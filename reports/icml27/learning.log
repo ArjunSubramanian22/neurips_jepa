@@ -377,3 +377,73 @@ reports/icml27/learning/snap_vicreg_inv_44_100.csv
 loss          seed epoch                                                                                 
 vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
                    200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_vicreg_inv_44_150.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_vicreg_inv_44_200.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_vicreg_44_8.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_vicreg_44_25.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_vicreg_44_50.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_vicreg_44_100.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_vicreg_44_150.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_vicreg_44_200.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_mse_44_8.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_mse_44_25.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_mse_44_50.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_mse_44_100.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_mse_44_150.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False
+reports/icml27/learning/snap_mse_44_200.csv
+                            h1_cos   h10_cos  h1_ratio  h10_ratio   h10_nve   decline  repair_harm   band
+loss          seed epoch                                                                                 
+vicreg_no_var 44   150    0.791222  0.645171  0.682793   0.715148  0.592625  0.182383    -0.013274  False
+                   200    0.849857  0.648019  0.677279   0.701067  0.583245  0.197996    -0.006405  False

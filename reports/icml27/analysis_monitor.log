@@ -144,3 +144,79 @@
 {'asof': '2026-12-22T17:57:06.575290+00:00', 'epochs': 2518, 'completed': 12, 'latest': 'vicreg_inv_44', 'latest_epoch': 118, 'snapshots': 76, 'verified': 76, 'nonfinite_validation': 123, 'seconds_per_epoch': 22.737333229451906, 'estimated_active_hours_left': 3.0442762823877274}
 {'asof': '2026-12-22T18:01:06.654712+00:00', 'epochs': 2529, 'completed': 12, 'latest': 'vicreg_inv_44', 'latest_epoch': 129, 'snapshots': 76, 'verified': 76, 'nonfinite_validation': 123, 'seconds_per_epoch': 21.124209916451946, 'estimated_active_hours_left': 2.763750797402463}
 {'asof': '2026-12-22T18:05:06.722310+00:00', 'epochs': 2542, 'completed': 12, 'latest': 'vicreg_inv_44', 'latest_epoch': 142, 'snapshots': 76, 'verified': 76, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.334795270988252, 'estimated_active_hours_left': 2.4598156205868387}
+{'asof': '2026-12-22T18:09:06.777453+00:00', 'epochs': 2553, 'completed': 12, 'latest': 'vicreg_inv_44', 'latest_epoch': 153, 'snapshots': 77, 'verified': 76, 'nonfinite_validation': 123, 'seconds_per_epoch': 18.96958143747179, 'estimated_active_hours_left': 2.355389695152747}
+{'asof': '2026-12-22T18:13:06.847792+00:00', 'epochs': 2565, 'completed': 12, 'latest': 'vicreg_inv_44', 'latest_epoch': 165, 'snapshots': 77, 'verified': 77, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.46530833299039, 'estimated_active_hours_left': 2.352058090236339}
+{'asof': '2026-12-22T18:17:06.916662+00:00', 'epochs': 2577, 'completed': 12, 'latest': 'vicreg_inv_44', 'latest_epoch': 177, 'snapshots': 77, 'verified': 77, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.188443687511608, 'estimated_active_hours_left': 2.254642133282614}
+{'asof': '2026-12-22T18:21:06.983618+00:00', 'epochs': 2589, 'completed': 12, 'latest': 'vicreg_inv_44', 'latest_epoch': 189, 'snapshots': 77, 'verified': 77, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.271171707950998, 'estimated_active_hours_left': 2.2001254366577387}
+{'asof': '2026-12-22T18:25:07.381458+00:00', 'epochs': 2601, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 1, 'snapshots': 77, 'verified': 77, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.665214520995505, 'estimated_active_hours_left': 2.179561276077002}
+{'asof': '2026-12-22T18:29:07.423890+00:00', 'epochs': 2612, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 12, 'snapshots': 79, 'verified': 78, 'nonfinite_validation': 123, 'seconds_per_epoch': 20.349652436969336, 'estimated_active_hours_left': 2.193240318206695}
+{'asof': '2026-12-22T18:33:07.465518+00:00', 'epochs': 2626, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 26, 'snapshots': 79, 'verified': 79, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.781912208534777, 'estimated_active_hours_left': 1.8473431016644464}
+{'asof': '2026-12-22T18:37:07.511090+00:00', 'epochs': 2639, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 39, 'snapshots': 80, 'verified': 80, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.547910229535773, 'estimated_active_hours_left': 1.7596654424617817}
+{'asof': '2026-12-22T18:41:07.560676+00:00', 'epochs': 2653, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 53, 'snapshots': 81, 'verified': 80, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.50143947947072, 'estimated_active_hours_left': 1.6869443053823165}
+{'asof': '2026-12-22T18:45:07.604033+00:00', 'epochs': 2667, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 67, 'snapshots': 81, 'verified': 81, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.23310199996922, 'estimated_active_hours_left': 1.594061934997153}
+{'asof': '2026-12-22T18:49:07.650802+00:00', 'epochs': 2681, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 81, 'snapshots': 81, 'verified': 81, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.166283915983513, 'estimated_active_hours_left': 1.5211234914440945}
+{'asof': '2026-12-22T18:53:07.699492+00:00', 'epochs': 2695, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 95, 'snapshots': 81, 'verified': 81, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.09680533350911, 'estimated_active_hours_left': 1.448479340755633}
+{'asof': '2026-12-22T18:57:07.747909+00:00', 'epochs': 2709, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 109, 'snapshots': 82, 'verified': 82, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.100900124991313, 'estimated_active_hours_left': 1.3823227601034644}
+{'asof': '2026-12-22T19:01:07.800206+00:00', 'epochs': 2723, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 123, 'snapshots': 82, 'verified': 82, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.12904260394862, 'estimated_active_hours_left': 1.3179846670260464}
+{'asof': '2026-12-22T19:05:07.846490+00:00', 'epochs': 2737, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 137, 'snapshots': 82, 'verified': 82, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.06872885406483, 'estimated_active_hours_left': 1.2469654690608474}
+{'asof': '2026-12-22T19:09:07.892686+00:00', 'epochs': 2751, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 151, 'snapshots': 82, 'verified': 82, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.029495646012947, 'estimated_active_hours_left': 1.1778734488492288}
+{'asof': '2026-12-22T19:13:07.942916+00:00', 'epochs': 2765, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 165, 'snapshots': 83, 'verified': 83, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.10952910449123, 'estimated_active_hours_left': 1.1168720387653996}
+{'asof': '2026-12-22T19:17:07.991147+00:00', 'epochs': 2779, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 179, 'snapshots': 83, 'verified': 83, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.099797083472367, 'estimated_active_hours_left': 1.0497375431798315}
+{'asof': '2026-12-22T19:21:08.043528+00:00', 'epochs': 2793, 'completed': 13, 'latest': 'vicreg_44', 'latest_epoch': 193, 'snapshots': 83, 'verified': 83, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.01170875004027, 'estimated_active_hours_left': 0.9781732531273155}
+{'asof': '2026-12-22T19:25:08.099429+00:00', 'epochs': 2807, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 7, 'snapshots': 84, 'verified': 84, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.084085542010143, 'estimated_active_hours_left': 0.9158968082244326}
+{'asof': '2026-12-22T19:29:08.148648+00:00', 'epochs': 2821, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 21, 'snapshots': 85, 'verified': 85, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.00444366649026, 'estimated_active_hours_left': 0.845498726750488}
+{'asof': '2026-12-22T19:33:08.201566+00:00', 'epochs': 2835, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 35, 'snapshots': 86, 'verified': 86, 'nonfinite_validation': 123, 'seconds_per_epoch': 16.963494104449637, 'estimated_active_hours_left': 0.777493479787275}
+{'asof': '2026-12-22T19:37:08.258158+00:00', 'epochs': 2849, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 49, 'snapshots': 86, 'verified': 86, 'nonfinite_validation': 123, 'seconds_per_epoch': 16.943672562483698, 'estimated_active_hours_left': 0.7106929324819551}
+{'asof': '2026-12-22T19:41:08.323633+00:00', 'epochs': 2862, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 62, 'snapshots': 87, 'verified': 87, 'nonfinite_validation': 123, 'seconds_per_epoch': 17.22516947949771, 'estimated_active_hours_left': 0.6602981633807455}
+{'asof': '2026-12-22T19:45:08.377501+00:00', 'epochs': 2874, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 74, 'snapshots': 87, 'verified': 87, 'nonfinite_validation': 123, 'seconds_per_epoch': 18.713880312396213, 'estimated_active_hours_left': 0.6549858109338674}
+{'asof': '2026-12-22T19:49:08.422170+00:00', 'epochs': 2886, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 86, 'snapshots': 87, 'verified': 87, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.338531791523565, 'estimated_active_hours_left': 0.6123868400649128}
+{'asof': '2026-12-22T19:53:08.489980+00:00', 'epochs': 2898, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 98, 'snapshots': 87, 'verified': 87, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.84639983298257, 'estimated_active_hours_left': 0.5623146619345062}
+{'asof': '2026-12-22T19:57:08.548552+00:00', 'epochs': 2910, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 110, 'snapshots': 88, 'verified': 88, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.674653083493467, 'estimated_active_hours_left': 0.4918663270873367}
+{'asof': '2026-12-22T20:01:08.606301+00:00', 'epochs': 2922, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 122, 'snapshots': 88, 'verified': 88, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.908099854481407, 'estimated_active_hours_left': 0.4313421635137638}
+{'asof': '2026-12-22T20:05:08.683178+00:00', 'epochs': 2935, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 135, 'snapshots': 88, 'verified': 88, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.470276813022792, 'estimated_active_hours_left': 0.3515466646795782}
+{'asof': '2026-12-22T20:09:08.746597+00:00', 'epochs': 2946, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 146, 'snapshots': 88, 'verified': 88, 'nonfinite_validation': 123, 'seconds_per_epoch': 20.087330187496264, 'estimated_active_hours_left': 0.30130995281244394}
+{'asof': '2026-12-22T20:13:08.796862+00:00', 'epochs': 2959, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 159, 'snapshots': 89, 'verified': 89, 'nonfinite_validation': 123, 'seconds_per_epoch': 19.123860750056338, 'estimated_active_hours_left': 0.21779952520897494}
+{'asof': '2026-12-22T20:17:08.861573+00:00', 'epochs': 2971, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 171, 'snapshots': 89, 'verified': 89, 'nonfinite_validation': 123, 'seconds_per_epoch': 18.558468771516345, 'estimated_active_hours_left': 0.14949877621499277}
+{'asof': '2026-12-22T20:21:08.920312+00:00', 'epochs': 2981, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 181, 'snapshots': 89, 'verified': 89, 'nonfinite_validation': 123, 'seconds_per_epoch': 21.423106395988725, 'estimated_active_hours_left': 0.11306639486771827}
+{'asof': '2026-12-22T20:25:08.982857+00:00', 'epochs': 2994, 'completed': 14, 'latest': 'mse_44', 'latest_epoch': 194, 'snapshots': 89, 'verified': 89, 'nonfinite_validation': 123, 'seconds_per_epoch': 18.976342791458592, 'estimated_active_hours_left': 0.03162723798576432}
+{'asof': '2026-12-22T20:29:09.037895+00:00', 'epochs': 3000, 'completed': 15, 'latest': 'mse_44', 'latest_epoch': 200, 'snapshots': 90, 'verified': 90, 'nonfinite_validation': 123, 'seconds_per_epoch': 18.454178916988894, 'estimated_active_hours_left': 0.0}
+nonfinite validation epochs 123 nonfinite validation milestones 3
+                     h10_cos  h10_ratio  repair_harm   joint
+loss          epoch                                         
+mse           8       0.7324     0.3193      -0.0251  0.0000
+              25      0.9092     0.9327      -0.0027  0.0000
+              50      0.8131     0.9909      -0.0055  0.0000
+              100     0.7869     0.9453      -0.0047  0.0000
+              150     0.8297     0.9557      -0.0010  0.0000
+              200     0.8574     0.9629      -0.0005  0.0000
+vicreg        8       0.2683     1.4554       0.7421  0.0000
+              25      0.7818     0.8462       0.0056  0.3333
+              50      0.3968     1.1260       0.0559  0.6667
+              100     0.3963     1.2328       0.1156  1.0000
+              150     0.3841     1.2158       0.1603  0.6667
+              200     0.3181     1.2348       0.2677  0.6667
+vicreg_inv    8       0.8213     0.3961      -0.0284  0.0000
+              25      0.8939     0.9522      -0.0024  0.0000
+              50      0.7953     0.9514      -0.0042  0.0000
+              100     0.7694     0.9157      -0.0048  0.0000
+              150     0.8359     0.9517      -0.0000  0.0000
+              200     0.8586     0.9741      -0.0011  0.0000
+vicreg_no_cov 8       0.2911     0.5129       4.0239  0.0000
+              25      0.6576     1.2574       0.2670  0.0000
+              50      0.7196     1.4657       0.1503  0.0000
+              100     0.5613     1.4479       0.1534  0.0000
+              150     0.5907     1.5048       0.1883  0.0000
+              200     0.5568     1.6274       0.2428  0.0000
+vicreg_no_var 8       0.8099     0.2129      -0.0109  0.0000
+              25      0.8175     0.4414       0.0014  0.0000
+              50      0.6343     0.6322      -0.0054  0.0000
+              100     0.6694     0.7670      -0.0090  0.0000
+              150     0.6538     0.7387      -0.0089  0.0000
+              200     0.6514     0.7192      -0.0065  0.0000
+    contrast      metric  epoch  change_since_8    mean      lo     hi     min     max  median     s42     s43     s44
+    variance repair_harm    200           False  0.2940  0.2463 0.3476  0.2512  0.3270  0.2620  0.2512  0.3038  0.3270
+  covariance repair_harm    200           False -0.0005 -0.0294 0.0261 -0.0216  0.0228  0.0110  0.0228 -0.0025 -0.0216
+ interaction repair_harm    200           False  0.0103 -0.0450 0.0651 -0.0289  0.0592  0.0360  0.0592  0.0007 -0.0289
+      weight repair_harm    200           False -0.0012 -0.0034 0.0012 -0.0012 -0.0010 -0.0009 -0.0012 -0.0010 -0.0012
+joint_vs_mse repair_harm    200           False  0.2924  0.2618 0.3270  0.2728  0.3042  0.2772  0.2728  0.3003  0.3042
+Verified full trajectory grid

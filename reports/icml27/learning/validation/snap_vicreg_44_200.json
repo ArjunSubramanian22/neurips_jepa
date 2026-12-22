@@ -1,0 +1,1 @@
+{"loss": "vicreg", "seed": 44, "epoch": 200, "mps_loss": 24.337976808901185, "invalid_validation": 0, "sha256": "40a4d24af36bd0989fc4192c13af26c77ea11b4e2de4f8ed310ff753b0319dab", "n": 2700, "cpu_loss": 24.2803247918023, "cpu_inv": 0.12075955993599362}

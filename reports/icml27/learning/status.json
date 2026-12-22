@@ -1,12 +1,12 @@
 {
-  "asof": "2026-12-22T18:05:06.722310+00:00",
-  "epochs": 2542,
-  "completed": 12,
-  "latest": "vicreg_inv_44",
-  "latest_epoch": 142,
-  "snapshots": 76,
-  "verified": 76,
+  "asof": "2026-12-22T20:29:09.037895+00:00",
+  "epochs": 3000,
+  "completed": 15,
+  "latest": "mse_44",
+  "latest_epoch": 200,
+  "snapshots": 90,
+  "verified": 90,
   "nonfinite_validation": 123,
-  "seconds_per_epoch": 19.334795270988252,
-  "estimated_active_hours_left": 2.4598156205868387
+  "seconds_per_epoch": 18.454178916988894,
+  "estimated_active_hours_left": 0.0
 }

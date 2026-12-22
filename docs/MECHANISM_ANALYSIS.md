@@ -14,7 +14,7 @@ For endpoint errors e₁,e₂, mean squared Euclidean error is ||(e₁+e₂)/2||
 
 Let the target and predicted chords be u and v. Swapping the two predicted endpoints increases summed squared error by 2 u·v. Cosine sign answers this balanced two-way assignment question exactly. Independent nearest-goal choices also depend on the predicted midpoint. A common translation leaves cosine perfect while moving both predictions to one side of both goals. Thus direction alone cannot certify even two independent goal choices. Moreover for ratio r>0 and normalized squared error e, c=(1+r²−e)/(2r). Adding c to exact r,e tests the functional form of a restricted estimator. It cannot add information to an unrestricted one. The historical baseline used absolute log-ratio, losing the above/below-one sign.
 
-The long-run loss factorial is pending. Teacher forcing supplies previous branch information. Its high score alone does not prove a transition defect. A frozen encoder crossover with retrained predictors would still be needed to isolate the representation contribution in the original system.
+The completed factorial appears below. Teacher forcing supplies previous branch information. Its high score alone does not prove a transition defect. A frozen encoder crossover with retrained predictors would still be needed to isolate the representation contribution in the original system.
 
 ## Exact temporal accounting
 
@@ -85,3 +85,23 @@ The largest late directional contribution in the initial screen coincided with r
 Local excess subtracts the average of the two adjacent-stage differences from the difference at the switch. It is positive for each tested timing in both families. The raw VICReg step-five contrast alone is uncertain. The mean change at the switch for a single direction repair is .098 and .039. The corresponding change in open loss is .122 and .078. These are different estimands. The stage effect is consistent with a disruption by a change of command, including changes to contact alone. It does not imply a particular share of the overall loss change. B was sampled at the original later state. Its contact effectiveness can change when applied earlier. Later switches also leave less time to recover. These factors prevent inferring an intrinsic decay rate.
 
 **Onset versus maximum.** The [complete difference curves](../reports/icml27/switch_effects.pdf) show that the upward change begins at the switch. For switches at steps five and seven the largest mean difference occurs at step eight in both families. With a switch at nine it occurs at nine. The local excess is a discrete second difference, not a test that the value is greater than each neighbor. Earlier allocations can change before the branch histories diverge because the same innovation faces a different future continuation and terminal target.
+
+## Matched training results
+
+**Which term drives harmful correction?** At fixed prediction weight 25, adding the variance term increases the mean step-five repair cost at epoch 200 by .294 [.246,.348] averaged over covariance settings. The three within-ID estimates are .251, .304 and .327. Covariance gives −.0005 [−.029,.026] and the interaction .010 [−.045,.065]. Changing only prediction weight gives −.0012 [−.0034,.0012]. These are mean paired differences across the same 64 validation episodes. See [design](../icml27/trajectory.md), [contrasts](../reports/icml27/learning/paired_effects.csv) and [per-seed trajectories](../reports/icml27/learning/matched_trajectories.csv).
+
+![Training trajectories of response cosine, size and harm](../reports/icml27/trajectories.png)
+
+The following are means of three within-seed medians. The intervention starts from the observed step-four state, corrects the shared error immediately after prediction at five and continues to the EMA target at ten. Open predictions supply the other two columns of diagnostics.
+
+| Epoch 200 recipe | H10 cosine | H10 size ratio | Repair cost | Seeds with decline / excessive size / harm / joint criterion |
+|---|---:|---:|---:|---:|
+| MSE | .857 | .963 | −.0005 | 0 / 0 / 0 / 0 |
+| Weighted MSE | .859 | .974 | −.0011 | 0 / 0 / 0 / 0 |
+| Weighted plus variance | .557 | 1.627 | .2428 | 1 / 3 / 3 / 0 |
+| Weighted plus covariance | .651 | .719 | −.0065 | 1 / 0 / 0 / 0 |
+| Weighted plus both | .318 | 1.235 | .2677 | 3 / 1 / 3 / 2 |
+
+Decline is at least .2 between median one- and ten-step cosine. Excess means H10 ratio above 1.25 and harm means median change above .01. Joint requires decline and both size ratios in [.75,1.25]. [First observed crossings and reversals](../reports/icml27/learning/thresholds.csv) show that only full VICReg ever meets the joint condition. All three meet it at 100. One exits by 200, with H10 ratio 1.323.
+
+**When does it emerge?** Full VICReg median repair cost averaged across IDs is .742, .006, .056, .116, .160 and .268 at epochs 8, 25, 50, 100, 150 and 200. The early transient is large and seed dependent. Each seed median increases at all measured intervals from 50 onward. From 25 to 100, mean CPU validation objective decreases from 33.43 to 24.00 in the sense that every seed improves, while H10 cosine drops from .782 to .396. Prediction error alone worsens from .035 to .134. Therefore monitoring the full objective can be misleading even when its invariance term is informative. The variance-only arm also shows harm despite substantial size inflation. This separates a near-unit ratio from the cause of the repair effect within this recipe. The training manipulation changes encoder and predictor jointly. Three IDs and one fixed dataset do not establish a universal regularizer effect.

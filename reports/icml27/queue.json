@@ -20,8 +20,8 @@
     "complete": true
   },
   "vicreg_inv_44": {
-    "epoch": 148,
-    "complete": false
+    "epoch": 200,
+    "complete": true
   },
   "vicreg_no_var_44": {
     "epoch": 200,
@@ -43,11 +43,19 @@
     "epoch": 200,
     "complete": true
   },
+  "vicreg_44": {
+    "epoch": 200,
+    "complete": true
+  },
   "vicreg_42": {
     "epoch": 200,
     "complete": true
   },
   "mse_43": {
+    "epoch": 200,
+    "complete": true
+  },
+  "mse_44": {
     "epoch": 200,
     "complete": true
   }

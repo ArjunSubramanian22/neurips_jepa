@@ -1,6 +1,6 @@
 # ICML 2027 research status
 
-**22 December UTC.** [Research registry](EXPERIMENT_REGISTRY.md) · [Current training queue](../reports/icml27/queue.json) · [Verification counts](../reports/icml27/learning/status.json) · [Readiness](ICML_READINESS_AUDIT.md)
+**22 December 2026. All 15 runs finished and all 90 milestones passed CPU verification.** [Research registry](EXPERIMENT_REGISTRY.md) · [Current training queue](../reports/icml27/queue.json) · [Verification counts](../reports/icml27/learning/status.json) · [Readiness](ICML_READINESS_AUDIT.md)
 
 The clearest finding is a cancellation effect. Shared prediction error can suppress excess action response magnitude. Correcting that error at step five raised terminal normalized squared response error on every one of 128 new particle starts in each of five historical VICReg seeds. It gave a small mean improvement for MSE. A signed decomposition identifies where the difference enters. The [closest paper](NOVELTY_AUDIT.md) already analyzes intermediate perturbations, cancellation, matched controls and candidate rankings. The case for novelty rests on exact temporal accounting and evidence of its limits.
 
@@ -16,7 +16,13 @@ The clearest finding is a cancellation effect. Shared prediction error can suppr
 
 ## Training
 
-Read [monitored state](../reports/icml27/learning/status.csv) for completed, incomplete and queued jobs. Three of fifteen had completed at 05:55 UTC. Intermittent mixed-precision validation NaNs require independent CPU evaluation. The study uses all six scheduled checkpoints rather than selecting by validation loss. [Trajectory protocol](../icml27/trajectory.md) · [CPU evidence](../reports/icml27/learning/cpu_validation.csv).
+The [full grid](../reports/icml27/learning/status.csv) covers 3,000 epochs. In [matched training](MECHANISM_ANALYSIS.md) the variance penalty raises average repair harm by .294 [.246,.348] at epoch 200. The three paired seed estimates are .251, .304 and .327. The covariance effect is unresolved. The strongest early transient subsides at epoch 25. Full VICReg harm rises consistently from 50 onward. Of 3,000 training-time validation values 123 were nonfinite. [CPU rescoring](../reports/icml27/learning/cpu_validation.csv) was finite at every milestone.
+
+## Decision reliability
+
+The [WMHS adaptation](SELECTIVE_ACTION_RANKING.md) covers particle plans and two additional visual environments. Disagreement selects lower average regret on both particle families. On Pendulum the entire clean gain comes from selecting easier tasks. The learned spread constraint failed. Ensemble fallback showed no benefit over always using the ensemble. The primary evaluation contribution remains conditional error propagation. These findings do not establish acceptance readiness.
+
+[Git-only replay](../icml27/verify_results.py) · [Stored outputs](../reports/icml27/) · [Training charts](../reports/icml27/trajectories.png) · [Reliability charts](../reports/icml27/reliability/coverage.png)
 
 ## Audit scope
 

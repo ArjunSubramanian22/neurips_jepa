@@ -1,5 +1,20 @@
 # Action-effect audit
 
+## ICML 2027 experiments
+
+[Research status](docs/ICML_RESEARCH_STATUS.md) · [Results](reports/icml27/) · [Selective ranking test](docs/SELECTIVE_ACTION_RANKING.md) · [Training analysis](docs/MECHANISM_ANALYSIS.md) · [Experiment registry](docs/EXPERIMENT_REGISTRY.md)
+
+Replay the main numerical checks from a checkout with Python 3.13. Run from the repository root. No simulator, GPU or checkpoint downloads are needed for this check.
+
+```sh
+python3.13 -m pip install -r icml27/requirements-replay.txt
+python3.13 -m icml27.verify_results
+```
+
+The command checks saved input hashes, milestone medians, paired training contrasts, fresh midpoint corrections, held-out planning counts and selective ranking. [Full experiment instructions](icml27/README.md) describe additional local data and training requirements.
+
+## Original study
+
 This repository records a diagnostic study of action interventions in latent world models: physical motion, observation change, target-embedding displacement, and predicted displacement. The current manuscript is `paper/main.tex`. Particle observations in that manuscript are density and velocity rasters, not camera RGB.
 
 There is no root `LICENSE`. `anonymous_release/LICENSE_AUDIT.md` does not grant redistribution. MuJoCo, if installed, is Apache-2.0.

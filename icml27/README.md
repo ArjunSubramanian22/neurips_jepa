@@ -1,5 +1,7 @@
 # Reproducing the ICML study
 
+**Offline replay from Git.** Install requirements-replay.txt in a Python 3.13 environment and run `python3.13 -m icml27.verify_results` from the root. The model-free check uses the stored per-episode outputs, predictions, calibration labels and physical costs. For the visual transfer it replays frozen thresholds on the stored scores. It verifies digests of the shipped inputs against the study snapshot. A changed source file will trigger a mismatch. Original training, model forward passes and simulator rendering are outside this check. The local-only `python3.13 -m icml27.final_manifest` rechecks the actual model files, then writes the study manifest. Its outputs/ hashes document ignored source artifacts.
+
 Use the repository root and Python 3.13.2. The study used the packages pinned in [manifest.json](../reports/icml27/manifest.json) with the original repository dependencies. The numerical results require the pre-existing particle dump and historical checkpoints identified in [inventory.csv](../reports/icml27/inventory.csv). The full experiment cannot be reproduced from the public base commit alone. Use a fresh output tree to rerun without mixing existing checkpoints. Scripts skip completed external runs by filename. Do not modify a configuration and reuse its output filenames.
 
 The local add-on environment is under /private/tmp/icml27gym. To recreate it from a fresh checkout, install the versions in the manifest. For example, in an isolated Python 3.13 environment:
@@ -86,7 +88,7 @@ python3.13 -m icml27.continuation_figures
 python3.13 -m unittest tests.test_temporal tests.test_icml27 icml27.test_order_sensitivity icml27.test_identity_null
 ```
 
-The active queue has read-only companions. Use one copy of each. With all 15 done markers and milestones present they can also run post hoc. The summary deliberately requires the complete 90-snapshot validation grid.
+The completed queue has read-only verification scripts. Use one copy of each. With all 15 done markers and milestones present they can also run post hoc. The summary deliberately requires the complete 90-snapshot validation grid.
 
 ```sh
 python3.13 -m icml27.learning
@@ -119,6 +121,7 @@ python3.13 -m icml27.reliability
 python3.13 -c 'from icml27 import data; data.SPLITS["selective"]=(88000,256); [data.collect(name,"selective") for name in ("push","pend_clean")]'
 python3.13 -m icml27.reliability_transfer
 python3.13 -m icml27.reliability_report
+python3.13 -m icml27.export_labels
 python3.13 -m icml27.verify_selective
 python3.13 -m unittest tests.test_reliability
 ```

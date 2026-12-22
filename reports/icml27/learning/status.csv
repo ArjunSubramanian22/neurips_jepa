@@ -11,6 +11,6 @@ vicreg_43,completed,200,6,6,0
 mse_43,completed,200,6,6,0
 vicreg_no_var_44,completed,200,6,6,0
 vicreg_no_cov_44,completed,200,6,6,0
-vicreg_inv_44,incomplete,142,4,4,0
-vicreg_44,queued,0,0,0,0
-mse_44,queued,0,0,0,0
+vicreg_inv_44,completed,200,6,6,0
+vicreg_44,completed,200,6,6,0
+mse_44,completed,200,6,6,0

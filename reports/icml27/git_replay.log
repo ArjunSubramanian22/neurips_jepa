@@ -1,0 +1,12 @@
+jepa clean verified 1200
+jepa masked verified 1200
+mse clean verified 1200
+mse masked verified 1200
+block clean frozen decisions verified 5120
+block masked frozen decisions verified 5120
+pendulum clean frozen decisions verified 5120
+pendulum masked frozen decisions verified 5120
+pusher clean frozen decisions verified 5120
+pusher masked frozen decisions verified 5120
+Transfer all verified 30720
+Transfer vary verified 27760

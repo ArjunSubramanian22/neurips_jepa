@@ -1,5 +1,15 @@
 # ICML experiment registry
 
+## Final run status, 22 December 2026
+
+**Completed.** All 15 matched runs, 3,000 epochs and 90 verified checkpoints. No training, analysis or monitoring jobs remain queued. Earlier running labels below describe prior snapshots. [Trajectory contrasts](../reports/icml27/learning/paired_effects.csv) · [CPU verification](../reports/icml27/learning/cpu_validation.csv) · [Integrity manifest](../reports/icml27/final_manifest.json).
+
+**Decision tests.** The [spread constraint](../reports/icml27/transport/screen.csv) failed. [WMHS-based ranking](SELECTIVE_ACTION_RANKING.md) used 240 eligible particle tasks and 256 more resets per visual environment. [Unit and integration results](../reports/icml27/release_tests.log) cover 59 checks. Replay from the repository with `python3.13 -m icml27.verify_results`.
+
+**Limitations.** The saved validation history includes 123 nonfinite entries. All scheduled CPU scores were finite. The Git checkout supports numerical replay. Original model and simulator caches are local under existing ignore rules. No separate human review has occurred.
+
+## Original inventory
+
 The [manifest](../reports/icml27/manifest.json) records base revision, code hashes, versions, local hardware, downloaded files and checkpoint hashes. The worktree already differed from HEAD. The [historical inventory](../reports/icml27/inventory.csv) is a byte-level snapshot excluding Git internals, caches and this study. [Stored configs](../reports/icml27/historical_configs.json) cover 62 historical final and smoke checkpoints. The older workshop artifacts and final split locks were left in place.
 
 ## Completed
@@ -14,7 +24,7 @@ The [manifest](../reports/icml27/manifest.json) records base revision, code hash
 | External repair | [Center](../reports/icml27/transfer.log), [geometry](../reports/icml27/transfer_geometry.log) | 64 distinct starts each, one released checkpoint |
 | Statistical checks | [Results](../reports/icml27/effects_all.csv), [tests](../reports/icml27/verification.log) | 34 tests passed |
 
-## Running and queued
+## Historical launch state
 
 [Live status](../reports/icml27/queue.json), [training](../reports/icml27/matched.log), [monitor](../reports/icml27/monitor.log). Local MPS runs one 200-epoch model at a time. First run removes variance at seed 42. In seed order 42,43,44 the queue covers no variance, no covariance, weighted invariance, full VICReg and unweighted MSE. An absent run in the live file is queued. Only complete=true marks completion. The monitor samples every 45 seconds and scores 8/25/50/100/150/200 on the validation screen, never the test. It reports a stall after 30 minutes without a step update. The launch depends on the local host staying awake and the processes remaining alive. It is not a hosted job.
 
