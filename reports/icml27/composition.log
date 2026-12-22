@@ -1,0 +1,50 @@
+           family   condition                   metric     mean       lo       hi
+            block       clean                      mix  0.00207 -0.00076  0.00502
+            block       clean                   within -0.00040 -0.00116  0.00024
+            block       clean matched_margin_advantage  0.00568  0.00181  0.01022
+            block       clean              gap_benefit -0.00475 -0.00799 -0.00164
+            block       clean                 relative  0.07718 -0.05802  0.21084
+            block mask_change                     base  0.00142 -0.00428  0.00613
+            block mask_change                 coverage -0.23379 -0.28653 -0.18027
+             jepa       clean                      mix  0.02130 -0.01100  0.05430
+             jepa       clean                   within  0.03128  0.01634  0.04693
+             jepa       clean matched_margin_advantage  0.01877 -0.02530  0.06803
+             jepa       clean              gap_benefit  0.05663  0.02806  0.08485
+             jepa       clean                 relative  0.16329  0.05144  0.28292
+             jepa mask_change                     base  0.39594  0.32331  0.47767
+             jepa mask_change                 coverage -0.43250 -0.48642 -0.37796
+              mse       clean                      mix  0.03476  0.01141  0.05927
+              mse       clean                   within  0.00857 -0.00212  0.02106
+              mse       clean matched_margin_advantage  0.00379 -0.02667  0.03735
+              mse       clean              gap_benefit  0.06077  0.03756  0.08495
+              mse       clean                 relative  0.17332  0.07133  0.28627
+              mse mask_change                     base  0.24277  0.18180  0.31210
+              mse mask_change                 coverage -0.43167 -0.48889 -0.36974
+         pendulum       clean                      mix  0.00477  0.00190  0.00767
+         pendulum       clean                   within  0.00000  0.00000  0.00000
+         pendulum       clean matched_margin_advantage  0.00889  0.00513  0.01300
+         pendulum       clean              gap_benefit -0.00986 -0.01555 -0.00441
+         pendulum       clean                 relative  0.05732  0.02280  0.09375
+         pendulum mask_change                     base  0.08854  0.07531  0.10186
+         pendulum mask_change                 coverage -0.79590 -0.82520 -0.76465
+           pusher       clean                      mix  0.04370  0.03440  0.05363
+           pusher       clean                   within  0.00374  0.00111  0.00640
+           pusher       clean matched_margin_advantage  0.02835  0.00474  0.05438
+           pusher       clean              gap_benefit  0.02843  0.01811  0.03871
+           pusher       clean                 relative  0.20367  0.16001  0.25326
+           pusher mask_change                     base  0.05943  0.04800  0.07049
+           pusher mask_change                 coverage -0.23379 -0.28653 -0.18027
+agent_minus_block       clean                 relative  0.12650 -0.01044  0.26749
+                     auroc     rho benefit        
+                      mean    mean     min     max
+family   condition                                
+block    clean      0.5160  0.0811  0.0006  0.0029
+         masked     0.5963  0.1355  0.0049  0.0098
+jepa     clean      0.5529  0.2291  0.0304  0.0673
+         masked     0.6657  0.3755  0.2493  0.4327
+mse      clean      0.5915  0.2863  0.0330  0.0565
+         masked     0.7363  0.4676  0.2570  0.4457
+pendulum clean      0.5476  0.1123  0.0038  0.0059
+         masked     0.5372  0.0632 -0.0408 -0.0107
+pusher   clean      0.6379  0.2555  0.0432  0.0526
+         masked     0.5537  0.1367  0.0206  0.0488

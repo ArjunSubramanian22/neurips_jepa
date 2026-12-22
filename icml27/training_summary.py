@@ -24,6 +24,9 @@ def trajectory_plot(q):
         ax.set_title(title,loc="left",fontsize=8,fontweight="bold")
         ax.set_xlabel("Training epoch",fontsize=8)
         ax.set_xticks([8,50,100,150,200])
+        if metric=="repair_harm":
+            ax.set_yscale("symlog",linthresh=.1)
+            ax.set_yticks([0,.1,.3,1,3,6],["0",".1",".3","1","3","6"])
         if metric!="h10_cos":
             ax.axhline(1 if metric=="h10_ratio" else 0,ls="--",lw=.65,color="black")
         ax.spines[["right","top"]].set_visible(False)

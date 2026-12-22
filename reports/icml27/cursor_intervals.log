@@ -1,0 +1,20 @@
+reports/icml27/parallel_pairs_20261221/audit_contact_reversal.csv
+checked 120 rows from 20 files; max absolute difference 5.77e-17
+reports/icml27/parallel_pairs_20261221/audit_reversal.csv
+checked 60 rows from 10 files; max absolute difference 2.11e-18
+reports/icml27/parallel_pairs_20261221/audit_rotation.csv
+checked 120 rows from 20 files; max absolute difference 7.16e-18
+reports/icml27/parallel_pairs_20261221/audit_scale.csv
+checked 120 rows from 20 files; max absolute difference 4.34e-18
+reports/icml27/parallel_pairs_20261221/audit_time_medium.csv
+checked 120 rows from 20 files; max absolute difference 5.97e-17
+reports/icml27/parallel_pairs_20261221/audit_time_persistent.csv
+checked 120 rows from 20 files; max absolute difference 6.68e-17
+reports/icml27/parallel_pairs_20261221/audit_time_reversal.csv
+checked 120 rows from 20 files; max absolute difference 5.33e-17
+reports/icml27/parallel_pairs_20261221/audit_zero.csv
+checked 120 rows from 20 files; max absolute difference 6.18e-18
+reports/icml27/env_transfer_20261222/audit_medium_scale.csv
+checked 120 rows from 20 files; max absolute difference 4.91e-18
+reports/icml27/env_transfer_20261222/audit_persistent_scale.csv
+checked 120 rows from 20 files; max absolute difference 8.36e-18

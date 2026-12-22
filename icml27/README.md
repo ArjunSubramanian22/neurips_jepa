@@ -99,3 +99,28 @@ The CPU check compares each milestone hash against its trajectory table and scor
 For the released model switch transfer use `python3.13 -m icml27.dino_switch`. Monitor the existing training history without opening checkpoints with `python3.13 -m icml27.progress`. All protocols and new evaluation seeds are recorded in the adjacent Markdown files. The optional validation tests depend on the generated tables and frozen evaluator checksum.
 
 Use `python3.13 -m icml27.turn` for the post hoc fixed-radius control after the particle switch bank has been built, then `python3.13 -m icml27.switch_figure` for the timing panels.
+
+## Selective action ranking
+
+[Results](../docs/SELECTIVE_ACTION_RANKING.md) and [WMHS provenance](wmhs/README.md). The standalone metric module needs NumPy, pandas and scikit-learn. Each split below is a dictionary with scores shaped models × tasks × candidates, costs shaped tasks × candidates, resets with one globally unique group ID per independent reset repeated across its tasks, and optional positive scale per task. Use lower costs for better choices. Keep model order and pool size fixed. Calibration and evaluation resets must be disjoint. At least two models and two choices are required. The method assumes all outcomes in each pool can be evaluated. It does not identify unobserved counterfactual outcomes from logged actions alone.
+
+```python
+from icml27.selective import audit, estimate
+thresholds, curves, choices = audit(calibration, evaluation)
+summary = estimate(choices.assign(family="example", condition="clean"))
+```
+
+To reconstruct the experiments after the earlier calibration banks, MLPs and historical particle weights are present, use the commands below. Use the same simulator environment described above. A new bank needs a new output name. Cached score tensors use task order in the fixed protocol. The check at the end uses only saved predictions and outcomes.
+
+```sh
+python3.13 -m icml27.transport
+python3.13 -c 'from icml27.pool_data import collect,ProcessPoolExecutor; p=ProcessPoolExecutor(2); list(p.map(collect,range(75000,75064))); p.shutdown()'
+python3.13 -m icml27.reliability
+python3.13 -c 'from icml27 import data; data.SPLITS["selective"]=(88000,256); [data.collect(name,"selective") for name in ("push","pend_clean")]'
+python3.13 -m icml27.reliability_transfer
+python3.13 -m icml27.reliability_report
+python3.13 -m icml27.verify_selective
+python3.13 -m unittest tests.test_reliability
+```
+
+The masked input uses training context means. Frozen coverage in curves.csv and transfer_curves.csv is the achieved fraction. The rank_only column uses evaluation sorting solely as a diagnostic. Read saved CSV thresholds with float_precision="round_trip" in pandas before comparing tied ranks.

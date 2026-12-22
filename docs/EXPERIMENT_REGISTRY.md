@@ -65,3 +65,7 @@ Completed runs are recorded below. The earlier status table is a launch record. 
 
 * [DINO-WM turn](../reports/icml27/dino_switch/differences.csv) and [matched-length particle turn](../reports/icml27/switch/turn_estimates.csv) completed. The small negative released-model effect differs from both positive particle shifts. The particle rotation arm was added after viewing DINO-WM and reused previous hold outcomes.
 * The [analysis monitor](../reports/icml27/analysis_monitor.log) snapshots status every four minutes and checks that all 90 CPU evaluations are present before computing paired training contrasts. The only model updates in this phase belong to the original queue.
+
+## Cursor snapshot
+
+[Commit and run audit](CURSOR_RUN_AUDIT.md). Verified the 7046fcc snapshot against the earlier inventory, reconstructed 1,140 estimates and intervals, checked 29 module tests, and ran the contact-advection comparator on both panels. The larger contact test gives predicted-H5 MSE credit .927 versus .821 for the comparator, with the VICReg margin unresolved. No training was repeated.

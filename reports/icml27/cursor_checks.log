@@ -1,0 +1,34 @@
+test_additive_null_and_bilinear_value (test_action_response.ActionResponseTest.test_additive_null_and_bilinear_value) ... ok
+test_invalid_shape (test_action_response.ActionResponseTest.test_invalid_shape) ... ok
+test_matched_direction (test_action_response.ActionResponseTest.test_matched_direction) ... ok
+test_sign_and_swaps (test_contact_advection.ContactAdvectionTest.test_sign_and_swaps) ... ok
+test_ties_and_invalid (test_contact_advection.ContactAdvectionTest.test_ties_and_invalid) ... ok
+test_direction_label_swap_and_tie (test_force_match.ForceMatchTest.test_direction_label_swap_and_tie) ... ok
+test_invalid (test_force_match.ForceMatchTest.test_invalid) ... ok
+test_perfect_reverse_and_tie (test_goal_choice.GoalChoiceTest.test_perfect_reverse_and_tie) ... ok
+test_swap_and_invalid (test_goal_choice.GoalChoiceTest.test_swap_and_invalid) ... ok
+test_paired_episode_resampling (test_goal_uncertainty.IntervalTest.test_paired_episode_resampling) ... ok
+test_rejects_bad_grid_and_reps (test_goal_uncertainty.IntervalTest.test_rejects_bad_grid_and_reps) ... ok
+test_exchange_geometry_and_mse (test_identity_null.IdentityNullTest.test_exchange_geometry_and_mse) ... ok
+test_invalid_grids (test_match_audit.MatchAuditTest.test_invalid_grids) ... ok
+test_paired_draw_averaging (test_match_audit.MatchAuditTest.test_paired_draw_averaging) ... ok
+test_additive (test_order_sensitivity.OrderSensitivityTest.test_additive) ... ok
+test_bad_tables_rejected (test_order_sensitivity.OrderSensitivityTest.test_bad_tables_rejected) ... ok
+test_interaction_changes_sign (test_order_sensitivity.OrderSensitivityTest.test_interaction_changes_sign) ... ok
+test_rank_partition (test_order_sensitivity.OrderSensitivityTest.test_rank_partition) ... ok
+test_two_step_closure_and_indices (test_order_sensitivity.OrderSensitivityTest.test_two_step_closure_and_indices) ... ok
+test_geometry_and_reproducibility (test_random_control.RandomControlTest.test_geometry_and_reproducibility) ... ok
+test_zero_and_invalid (test_random_control.RandomControlTest.test_zero_and_invalid) ... ok
+test_draws_are_averaged_within_episode (test_random_summary.SummaryTest.test_draws_are_averaged_within_episode) ... ok
+test_missing_and_nonfinite (test_random_summary.SummaryTest.test_missing_and_nonfinite) ... ok
+test_invalid_grid_and_norm (test_summarize_action_response.TestSummary.test_invalid_grid_and_norm) ... ok
+test_paired_draw_mean (test_summarize_action_response.TestSummary.test_paired_draw_mean) ... ok
+test_missing_duplicate_and_norm (test_summarize_goal_choice.SummaryTest.test_missing_duplicate_and_norm) ... ok
+test_paired_and_visibility (test_summarize_goal_choice.SummaryTest.test_paired_and_visibility) ... ok
+test_order_and_swaps (test_temporal_force_baseline.TestTemporalForce.test_order_and_swaps) ... ok
+test_paired_bind (test_temporal_force_baseline.TestTemporalForce.test_paired_bind) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.499s
+
+OK

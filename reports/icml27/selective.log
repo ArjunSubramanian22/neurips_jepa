@@ -1,0 +1,33 @@
+  family condition       method   metric  resets  tasks  estimate        lo       hi  level subset
+   block     clean disagreement   regret     256   1024  0.021630  0.015082 0.029064  0.950    all
+   block     clean disagreement coverage     256   1024  0.592578  0.558203 0.626367  0.950    all
+   block     clean disagreement retained     256   1024  0.019960  0.013230 0.027355  0.950    all
+   block     clean disagreement  benefit     256   1024  0.001669 -0.001516 0.005114  0.975    all
+   block    masked disagreement   regret     256   1024  0.023048  0.018237 0.028174  0.950    all
+   block    masked disagreement coverage     256   1024  0.358789  0.317969 0.400781  0.950    all
+   block    masked disagreement retained     256   1024  0.015004  0.009622 0.021427  0.950    all
+   block    masked disagreement  benefit     256   1024  0.008044  0.003797 0.012204  0.950    all
+pendulum     clean disagreement   regret     256   1024  0.083278  0.074994 0.091840  0.950    all
+pendulum     clean disagreement coverage     256   1024  0.825195  0.799805 0.851562  0.950    all
+pendulum     clean disagreement retained     256   1024  0.078504  0.069455 0.087426  0.950    all
+pendulum     clean disagreement  benefit     256   1024  0.004774  0.001414 0.008180  0.975    all
+pendulum    masked disagreement   regret     256   1024  0.171816  0.160494 0.183839  0.950    all
+pendulum    masked disagreement coverage     256   1024  0.029297  0.016602 0.043945  0.950    all
+pendulum    masked disagreement retained     256   1024  0.201378  0.110630 0.312141  0.950    all
+pendulum    masked disagreement  benefit     256   1024 -0.029562 -0.139037 0.061195  0.950    all
+  pusher     clean disagreement   regret     256   1024  0.232941  0.219557 0.246747  0.950    all
+  pusher     clean disagreement coverage     256   1024  0.592578  0.558203 0.626567  0.950    all
+  pusher     clean disagreement retained     256   1024  0.185497  0.168237 0.203452  0.950    all
+  pusher     clean disagreement  benefit     256   1024  0.047444  0.035971 0.059807  0.975    all
+  pusher    masked disagreement   regret     256   1024  0.292375  0.281419 0.303685  0.950    all
+  pusher    masked disagreement coverage     256   1024  0.358789  0.319141 0.400591  0.950    all
+  pusher    masked disagreement retained     256   1024  0.257548  0.233791 0.281403  0.950    all
+  pusher    masked disagreement  benefit     256   1024  0.034826  0.015865 0.054364  0.950    all
+   block     clean disagreement   regret     182    728  0.030424  0.021589 0.040535  0.950   vary
+   block     clean disagreement coverage     182    728  0.630769  0.591484 0.669231  0.950   vary
+   block     clean disagreement retained     182    728  0.026376  0.017995 0.036035  0.950   vary
+   block     clean disagreement  benefit     182    728  0.004048 -0.000226 0.008557  0.975   vary
+   block    masked disagreement   regret     182    728  0.032419  0.026181 0.039186  0.950   vary
+   block    masked disagreement coverage     182    728  0.368132  0.321429 0.415934  0.950   vary
+   block    masked disagreement retained     182    728  0.020569  0.013567 0.028970  0.950   vary
+   block    masked disagreement  benefit     182    728  0.011850  0.006435 0.017397  0.950   vary

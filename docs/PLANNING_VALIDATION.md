@@ -51,3 +51,7 @@ Write predicted candidates as m + r u_i with centered stack U of unit Frobenius 
 Equal centered radii eliminate the scale dependence. This holds automatically for a centered pair. With three or more candidates, unequal norms admit a positive crossing at the ratio of twice the projection difference to the squared-norm difference when signs agree. Pairwise response fidelity therefore cannot be interpreted as arbitrary pool selection accuracy. Center matching isolates this pathway from changes to the goal offset.
 
 Use the four possible combinations of unmodified and corrected terminal radius and normalized shape, with terminal mean fixed. Average both orders of changing them. Changes in radius contributed +.842 [.797,.886] to centered response error and +.028 [.016,.040] to regret. Shape contributed −.043 [−.054,−.030] to error and −.063 [−.088,−.033] to regret. This is a secondary accounting convention for oracle effects and does not rescue the failed primary test. No claim of unique mediation follows.
+
+## Full-coverage alternatives
+
+[Selective action ranking](SELECTIVE_ACTION_RANKING.md) uses a third proposal bank. Deferral cannot beat an ensemble by choosing the identical actions. A rank bound explains the observed equality for particle MSE. The [nonprivileged spread constraint](../icml27/transport.md) failed its initial screen and gave no benefit on the new bank. See the [screen](../reports/icml27/transport.log) and [new physical comparisons](../reports/icml27/reliability/estimates.csv). Both are open-loop tests with a common candidate pool.
