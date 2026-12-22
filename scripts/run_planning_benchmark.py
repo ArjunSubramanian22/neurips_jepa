@@ -3,12 +3,18 @@
     python3.13 scripts/run_planning_benchmark.py
 
 The CEM settings are the predeclared configuration. Learned-model highlight
-uses the validation seeds only.
+uses the validation seeds only. Goal images are encoded with the EMA target
+encoder, matching training and ``src.eval.rollout_predictions``.
+
+``experiments/runs/planning_benchmark_v1`` is the historical run, which
+encoded goals with the online encoder. This script refuses to overwrite
+that directory unless ``PLANNING_BENCHMARK_OVERWRITE=1``.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -30,7 +36,7 @@ from src.metrics.planning_benchmark import (
     record_episode,
 )
 from src.mpc import heuristic_push, learned_propose, mean_force_action, oracle_propose, random_action, run_closed_loop
-from src.planning_tasks import SUCCESS_FRACTION, make_reachable_goal, task_distance
+from src.planning_tasks import make_reachable_goal, success_distance, task_distance
 from src.registry import to_jsonable
 from src.train import load_model_from_checkpoint
 
@@ -65,14 +71,33 @@ def _cem(protocol: dict) -> dict:
     }
 
 
-def _encode(model: torch.nn.Module, frame: np.ndarray, device: torch.device) -> np.ndarray:
+def _encode(
+    model: torch.nn.Module,
+    frame: np.ndarray,
+    device: torch.device,
+    *,
+    target: bool,
+) -> np.ndarray:
+    """Encode one CHW frame in ``[0, 255]`` or ``[0, 1]``.
+
+    ``target=False`` is the online encoder, the predictor's training input.
+    ``target=True`` is the EMA encoder, the space the predictor is trained
+    to match. A goal image has to use the latter.
+    """
     tensor = torch.from_numpy(np.asarray(frame)).float()
     if float(tensor.max()) > 1.5:
         tensor /= 255.0
     if tensor.ndim == 3:
         tensor = tensor.unsqueeze(0)
     with torch.no_grad():
-        return model.encode(tensor.to(device)).squeeze(0).detach().cpu().numpy()
+        return model.encode(tensor.to(device), target=target).squeeze(0).detach().cpu().numpy()
+
+
+def _success_distance(protocol: dict, initial: float) -> float:
+    """Read the success threshold from the protocol, not a second constant."""
+    if "success_fraction_of_initial" not in protocol:
+        raise KeyError("planning protocol is missing success_fraction_of_initial.")
+    return success_distance(initial, protocol["success_fraction_of_initial"])
 
 
 def _rollout_fn(model: torch.nn.Module, device: torch.device):
@@ -87,7 +112,15 @@ def _rollout_fn(model: torch.nn.Module, device: torch.device):
     return rollout
 
 
-def _run_episode(sim, spec: dict, propose, max_steps: int, *, keep_frames: bool) -> tuple[dict, dict | None]:
+def _run_episode(
+    sim,
+    spec: dict,
+    propose,
+    max_steps: int,
+    *,
+    keep_frames: bool,
+    success_fraction: float,
+) -> tuple[dict, dict | None]:
     world = _SimWorld(sim)
     frames = [spec["start_frame"]] if keep_frames else None
     cfg = sim.cfg
@@ -98,7 +131,7 @@ def _run_episode(sim, spec: dict, propose, max_steps: int, *, keep_frames: bool)
             frames.append(render_rgb(sim.x, sim.v, cfg.img_size, cfg.render_sigma))
 
     initial = float(spec["initial_distance"])
-    threshold = SUCCESS_FRACTION * initial
+    threshold = _success_distance({"success_fraction_of_initial": success_fraction}, initial)
     result = run_closed_loop(
         propose,
         step,
@@ -133,6 +166,14 @@ def main() -> None:
     protocol = yaml.safe_load((ROOT / "configs/experiments/planning_benchmark_v1.yaml").read_text(encoding="utf-8"))
     if protocol.get("select_on_test"):
         raise SystemExit("refusing a planning protocol that selects on test.")
+    success_fraction = float(protocol["success_fraction_of_initial"])
+    out = ROOT / "experiments" / "runs" / protocol["experiment_id"]
+    if (out / "episodes.json").is_file() and os.environ.get("PLANNING_BENCHMARK_OVERWRITE") != "1":
+        raise SystemExit(
+            f"refusing to overwrite {out}. That directory holds the historical "
+            "benchmark, including the run that encoded goals with the online "
+            "encoder. Set PLANNING_BENCHMARK_OVERWRITE=1 to replace it."
+        )
     cem = _cem(protocol)
     max_steps = int(protocol["max_env_steps"])
     actions = np.load(ROOT / "outputs/physics_mpm/actions.npy")
@@ -191,7 +232,9 @@ def main() -> None:
             )
             for name, propose in controllers:
                 spec["sim"].restore(start)
-                result, trajectory = _run_episode(spec["sim"], spec, propose, max_steps, keep_frames=keep)
+                result, trajectory = _run_episode(
+                    spec["sim"], spec, propose, max_steps, keep_frames=keep, success_fraction=success_fraction
+                )
                 row = record_episode(name, task, int(seed), result)
                 row["observationally_ambiguous"] = bool(spec["observationally_ambiguous"])
                 records.append(row)
@@ -223,12 +266,17 @@ def main() -> None:
                     continue
                 model, _loaded = load_model_from_checkpoint(path, device)
                 model.eval()
-                goal_latent = _encode(model, spec["goal_frame"], device)
+                goal_latent = _encode(model, spec["goal_frame"], device, target=True)
                 rollout = _rollout_fn(model, device)
                 model_rng = np.random.default_rng(10_000 + task_index * 100 + int(seed))
 
                 def learned_call(warm, model=model, goal_latent=goal_latent, rollout=rollout, model_rng=model_rng, spec=spec):
-                    latent = _encode(model, render_rgb(spec["sim"].x, spec["sim"].v, mpm.img_size, mpm.render_sigma), device)
+                    latent = _encode(
+                        model,
+                        render_rgb(spec["sim"].x, spec["sim"].v, mpm.img_size, mpm.render_sigma),
+                        device,
+                        target=False,
+                    )
                     return learned_propose(
                         latent,
                         goal_latent,
@@ -240,7 +288,14 @@ def main() -> None:
                         action_std=action_std,
                     )
 
-                result, trajectory = _run_episode(spec["sim"], spec, learned_call, max_steps, keep_frames=keep)
+                result, trajectory = _run_episode(
+                    spec["sim"],
+                    spec,
+                    learned_call,
+                    max_steps,
+                    keep_frames=keep,
+                    success_fraction=success_fraction,
+                )
                 row = record_episode(item["name"], task, int(seed), result)
                 row["family"] = item["family"]
                 row["observationally_ambiguous"] = bool(spec["observationally_ambiguous"])
@@ -272,6 +327,9 @@ def main() -> None:
         "is_test_set": False,
         "select_on_test": False,
         "same_config_for_every_model": True,
+        "success_fraction_of_initial": success_fraction,
+        "goal_encoder": "target",
+        "context_encoder": "online",
         "planning_config_status": protocol["planning_config_status"],
         "active_config": protocol["active_config"],
         "selected_config": None,
@@ -297,7 +355,6 @@ def main() -> None:
             "selection_uses_this_seed": qualitative_seed in protocol["validation_seeds"],
         },
     }
-    out = ROOT / "experiments" / "runs" / "planning_benchmark_v1"
     out.mkdir(parents=True, exist_ok=True)
     (out / "episodes.json").write_text(json.dumps(to_jsonable(records), indent=2) + "\n", encoding="utf-8")
     (out / "aggregation.json").write_text(json.dumps(to_jsonable(summary), indent=2) + "\n", encoding="utf-8")

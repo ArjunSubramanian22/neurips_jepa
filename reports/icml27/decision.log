@@ -1,0 +1,87 @@
+74000 20
+74001 20
+excluded 74002 configuration goal_motion_below_floor
+74002 15
+74003 20
+74004 20
+74005 20
+74006 20
+74007 20
+excluded 74008 bar_orientation goal_motion_below_floor
+74008 15
+74009 20
+74010 20
+excluded 74011 configuration goal_motion_below_floor
+74011 15
+74012 20
+74013 20
+74014 20
+74015 20
+excluded 74016 bar_orientation goal_motion_below_floor
+74016 15
+74017 20
+excluded 74018 region_target goal_motion_below_floor
+excluded 74018 bar_orientation goal_motion_below_floor
+74018 10
+excluded 74019 region_target goal_motion_below_floor
+74019 15
+74020 20
+74021 20
+74022 20
+74023 20
+excluded 74024 bar_orientation goal_motion_below_floor
+74024 15
+74025 20
+74026 20
+74027 20
+excluded 74028 bar_orientation goal_motion_below_floor
+74028 15
+74029 20
+74030 20
+excluded 74031 bar_orientation goal_motion_below_floor
+74031 15
+74032 20
+excluded 74033 bar_orientation goal_motion_below_floor
+74033 15
+excluded 74034 bar_orientation goal_motion_below_floor
+74034 15
+74035 20
+excluded 74036 bar_orientation goal_motion_below_floor
+74036 15
+74037 20
+74038 20
+74039 20
+excluded 74040 center_target goal_motion_below_floor
+excluded 74040 bar_orientation goal_motion_below_floor
+74040 10
+74041 20
+74042 20
+74043 20
+74044 20
+74045 20
+74046 20
+74047 20
+74048 20
+74049 20
+74050 20
+74051 20
+excluded 74052 bar_orientation goal_motion_below_floor
+74052 15
+excluded 74053 bar_orientation goal_motion_below_floor
+74053 15
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/Arjun/cursor/neurips_jepa/icml27/decision.py", line 69, in <module>
+    run()
+    ~~~^^
+  File "/Users/Arjun/cursor/neurips_jepa/icml27/decision.py", line 52, in run
+    if time.time()-max(f.stat().st_mtime for f in BANK.glob("74*.npz"))>300:
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Arjun/cursor/neurips_jepa/icml27/decision.py", line 52, in <genexpr>
+    if time.time()-max(f.stat().st_mtime for f in BANK.glob("74*.npz"))>300:
+                       ~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py", line 515, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/icml27/candidate_bank/74055_center_target.tmp.npz'

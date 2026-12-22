@@ -1,0 +1,87 @@
+# Does the existing counterfactual alignment loss change physical control?
+# Written before any control checkpoint was scored.
+#
+# The loss is src/action_alignment.py. The four variants and the force-reversal
+# family come from configs/experiments/action_alignment_v1.yaml. This file does
+# not change that loss and does not claim a new paired-effect method.
+# Do-JEPA already supervises the latent effect of a same-state action pair.
+#
+# action_alignment_v1.yaml trains on the legacy dump. Planning benchmark v2
+# is the high-excitation environment, so this comparison trains on
+# outputs/physics_mpm_high with fresh_pool_v2. A legacy checkpoint scored
+# on v2 would mix actuators.
+#
+# The 200-epoch campaign is the historical VICReg budget. Every variant here
+# uses the same shorter schedule. This is not a claim about epoch 200.
+
+experiment_id: action_alignment_control_v1
+source_protocol: configs/experiments/action_alignment_v1.yaml
+base_config: configs/experiments/mpm_high_jepa_v1.yaml
+environment: configs/environments/mpm_high_excitation.yaml
+output_root: outputs/action_alignment_control_v1
+cache: outputs/counterfactual_pairs/mpm_high_force_reversal_train.npz
+select_on_test: false
+select_coefficients_on_planning: false
+is_test_set: false
+
+epochs: 8
+warmup_epochs: 1
+seeds:
+  selection: 42
+  confirmation: 43
+batch_size: 128
+lr: 0.0002
+min_lr: 0.000001
+weight_decay: 0.05
+grad_clip: 1.0
+sim_coeff: 25.0
+std_coeff: 25.0
+cov_coeff: 1.0
+cf_batch_fraction: 0.25
+cf_intervention: force_reversal
+cf_norm_tau: 1.0e-8
+cf_eps: 1.0e-8
+
+# Declared before scoring. Not adjusted after validation numbers exist.
+# Direction loss is in [0, 2]. Magnitude is a log ratio. VICReg invariance
+# is multiplied by 25, so these weights are auxiliaries.
+coefficient_grid:
+  direction: [0.25, 1.0, 4.0]
+  magnitude: [0.25, 1.0, 4.0]
+coefficient_rule: >
+  On the selection seed and the selection episodes only, pick the direction
+  weight with the higher open-loop horizon-1 cosine. Break ties by lower
+  normalized vector error, then by the smaller weight. Pick the magnitude
+  weight with the smaller absolute log ratio. Break ties the same way.
+  Planning, regret, retrieval, and the confirmation seed are not inputs.
+  direction+magnitude uses those two weights. It is not a third search.
+
+train_episodes: [0, 1440]
+selection_episodes: [1440, 1456]
+confirmation:
+  dump_seed: 2
+  episodes: [0, 16]
+horizons: [1, 10]
+branch_time: 0
+comparison_checkpoint: last.pt
+
+planning:
+  freeze: experiments/runs/planning_benchmark_v2/cem_freeze.json
+  goal_seeds: [110, 111, 112, 113]
+  horizon: 6
+  oracle_rows: experiments/runs/planning_benchmark_v2/learned_validation/episodes.jsonl
+
+decision:
+  alignment_improved: >
+    On confirmation episodes, open-loop horizon-1 cosine exceeds base and
+    the episode bootstrap interval excludes zero. Both seeds must agree.
+  control_improved: >
+    On the frozen v2 validation goals, horizon-6 regret versus the oracle
+    is lower than base and the goal bootstrap interval excludes zero.
+    Both seeds must agree. Success is reported and is not a substitute.
+  go: >
+    Go only means a longer matched replication is warranted. It is not a
+    new-method claim.
+  negative_finding: >
+    If alignment improves and control does not, record that and stop.
+    Do not retune coefficients on confirmation or planning.

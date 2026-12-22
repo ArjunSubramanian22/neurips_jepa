@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "ok": true,
+    "problems": [],
+    "loaded": {
+      "environment_id": "mpm_high_excitation",
+      "action_gain": 3200.0,
+      "damping": 0.01,
+      "command_hold": 8,
+      "img_size": 64,
+      "action_dim": 4,
+      "in_channels": 3
+    }
+  },
+  "dump": {
+    "ok": true,
+    "problems": [],
+    "action_shape": [
+      1800,
+      15,
+      4
+    ],
+    "action_dtype": "<f4",
+    "observation_shape": [
+      1800,
+      16,
+      3,
+      64,
+      64
+    ],
+    "observation_dtype": "|u1",
+    "n_train_episodes": 1440,
+    "sealed_test_start": 1620,
+    "uses_validation_or_test": false,
+    "action_moments": {
+      "mean": [
+        0.5025579818779672,
+        0.428874145993204,
+        0.012821508025776389,
+        -0.013005366593114794
+      ],
+      "std": [
+        0.0818360402918067,
+        0.05887774928150745,
+        0.39667453186949947,
+        0.38601672563327283
+      ]
+    }
+  },
+  "protocol_sha256": "a36d5b2b3b4c0b1f632bf74ce02c46aeba3ae08eae93a40500b381753c35f9f2"
+}

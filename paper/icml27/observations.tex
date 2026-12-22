@@ -1,0 +1,41 @@
+\section{Where does cancellation occur?}
+\paragraph{Particle setting.}
+A material point simulator renders density and two velocity channels at $64^2$ resolution. A four-block vision transformer produces a 128-dimensional latent. The predictor receives normalized actions and targets a detached exponential moving average (EMA) encoder. A VICReg-style objective weights invariance, variance and covariance by 25, 25 and 1 \citep{vicreg}. Only predictor-side penalties supply regularization gradients. The historical comparison uses unweighted MSE. Both use 1,440 training trajectories, 200 epochs and five initializations.
+
+\paragraph{How we chose this setting.}
+On weak-force validation data, 1,246 of 3,000 shuffled-action pairs changed physical states without changing the quantized images. We then increased force and command duration and reduced damping. Several factors changed together. On 180 held-out episodes we reverse force at fixed application positions. Taking medians successively over six branch times, episodes and seeds, VICReg cosine falls from .618 at one step to .308 at ten while the size ratio moves from .914 to 1.138. MSE reaches .810 cosine. With true preceding observations VICReg reaches .936, but those observations already distinguish the branches. In a separate rendered-arm study on 120 test episodes, validation-selected VICReg checkpoints yield .039 cosine and a size ratio of 47.30. The original near-unit-size observation does not generalize even to that setting.
+
+\paragraph{Inference.}
+Each new test pairs errors within reset and initialization. We average over dependent branches before resampling. Unless stated otherwise intervals use the 2.5 and 97.5 percentiles of 5,000 bootstrap draws, independently resampling reset clusters and paired initialization IDs. For a single checkpoint, only starts vary. The intervals describe fixed training data and model recipes. Five seeds cannot characterize the tails of training variation. Protocols were fixed locally in sequence after earlier probes. They do not provide global multiplicity control.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.99\linewidth]{propagation.pdf}
+\caption{Time of origin and a check on fresh starts. A and B allocate final response loss to individual steps across 191 complete starts and five seeds. The scales differ. C shows paired changes in final loss for VICReg after altering step five on 128 further starts. Intervals resample both axes. A positive change is harmful.}
+\label{fig:prop}
+\end{figure*}
+
+\paragraph{Signed budget.}
+On 192 new starts we observe all eight combinations at each of ten stages, following each branch through step ten. We exclude one start with a degenerate chord. Direction exceeds length by .897 [.744,1.087] on VICReg and .271 [.248,.296] on MSE (97.5\% intervals per comparison). Both differences are positive in every seed. On VICReg, the negative midpoint term offsets 54\% of the sum of length and direction. For MSE it is small and positive (Table~\ref{tab:budget}). A single insertion gives no estimate of that cumulative offset.
+
+\begin{table}[t]
+\caption{Mean signed allocations. Each row sums to that model's open loss up to rounding. The visual predictor uses three blocks, the particle predictors ten steps.}
+\label{tab:budget}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Predictor & Center & Length & Direction & Total\\
+\midrule
+VICReg & $-2.144$ & 1.553 & 2.451 & 1.860\\
+MSE & .017 & $-.006$ & .265 & .276\\
+DINO-WM & .031 & .002 & .131 & .163\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fresh midpoint intervention.}
+We fixed step five and generated 128 further starts. From the true step-four history, predict the next pair, translate both states to correct their midpoint and continue to step ten. Every VICReg seed on every start shows increased response loss. The mean increase is .327 [.289,.372], with seed means .311--.370. Replacing both states fully reduces loss by .200. Halving the translation increases loss by .157 and reversing it decreases loss by .251. The excess harm over an isotropic shift of equal norm is .377 [.331,.432]. Against a length-matched shift from another trajectory it is .343 [.300,.396], clustering 64 reciprocal donor pairs (Fig.~\ref{fig:prop}C). A displacement alone cannot explain the sign.
+
+The effect persists with an EMA terminal reference (+.327), and is larger when we intervene on an accumulated five-step prediction (+.807 [.696,.926]). MSE shows the opposite local sign with a much smaller effect, $-.00189$ [$-.00328,-.00056$].
+
+\paragraph{What changed?}
+In VICReg the mean initial terminal ratio is 1.417 and cosine .531 for this true-prefix test. Every example has $g>c$ and the intervention increases $g$. The two terms in Eq.~\ref{eq:radius} are .330 [.294,.375] and $-.003$ [$-.010,.003$]. In this setting a shared error limits later excess magnitude. The mean cosine changes little. For MSE, the ratio increases in only 40\% of comparisons. These results concern response loss in each learned space. They do not establish which representation is better for control.

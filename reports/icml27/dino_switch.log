@@ -1,0 +1,193 @@
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+objc[77539]: Class SDLApplication is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584890) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df12c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDLAppDelegate is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x1275848e0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1318). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDLTranslatorResponder is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584958) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1390). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDLMessageBoxPresenter is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584980) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df13b8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDL_cocoametalview is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x1275849d0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1408). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDLOpenGLContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584a20) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1458). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDL_ShapeData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584a98) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df14d0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDL_CocoaClosure is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584ae8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1520). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDL_VideoData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584b38) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1570). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDL_WindowData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584b88) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df15c0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDLWindow is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584bb0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df15e8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class Cocoa_WindowListener is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584bd8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1610). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDLView is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584c50) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1688). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class METAL_RenderData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584cc8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1700). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class METAL_TextureData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584d18) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1750). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDL_RumbleMotor is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584d40) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df1778). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[77539]: Class SDL_RumbleContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x127584d90) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128df17c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+/private/tmp/icml27gym/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+58000 12
+58001 12
+58002 12
+58003 12
+58004 12
+58005 12
+58006 12
+58007 12
+58008 12
+58009 12
+58010 12
+58011 12
+58012 12
+58013 12
+58014 12
+58015 12
+58016 12
+58017 12
+58018 12
+58019 12
+58020 12
+58021 12
+58022 12
+58023 12
+58024 12
+58025 12
+58026 12
+58027 12
+58028 12
+58029 12
+58030 12
+58031 12
+58032 12
+58033 12
+58034 12
+58035 12
+58036 12
+58037 12
+58038 12
+58039 12
+58040 12
+58041 12
+58042 12
+58043 12
+58044 12
+58045 12
+58046 12
+58047 12
+58048 12
+58049 12
+58050 12
+58051 12
+58052 12
+58053 12
+58054 12
+58055 12
+58056 12
+58057 12
+58058 12
+58059 12
+58060 12
+58061 12
+58062 12
+58063 12
+58064 12
+58065 12
+58066 12
+58067 12
+58068 12
+58069 12
+58070 12
+58071 12
+58072 12
+58073 12
+58074 12
+58075 12
+58076 12
+58077 12
+58078 12
+58079 12
+58080 12
+58081 12
+58082 12
+58083 12
+58084 12
+58085 12
+58086 12
+58087 12
+58088 12
+58089 12
+58090 12
+58091 12
+58092 12
+58093 12
+58094 12
+58095 12
+58096 12
+58097 12
+58098 12
+58099 12
+58100 12
+58101 12
+58102 12
+58103 12
+58104 12
+58105 12
+58106 12
+58107 12
+58108 12
+58109 12
+58110 12
+58111 12
+58112 12
+58113 12
+58114 12
+58115 12
+58116 12
+58117 12
+58118 12
+58119 12
+58120 12
+58121 12
+58122 12
+58123 12
+58124 12
+58125 12
+58126 12
+58127 12
+ step        metric   n        hold        turn      effect           lo          hi
+    1         angle 128     0.01291     0.00511    -0.00780     -0.01487    -0.00110
+    1      weighted 128     0.01390     0.00643    -0.00748     -0.01560     0.00089
+    1 weighted_loss 128     0.19373     0.16151    -0.03222     -0.06517    -0.00030
+    1        center 128     0.01590     0.01811     0.00221     -0.00563     0.01124
+    1        length 128    -0.00688     0.00167     0.00855      0.00341     0.01412
+    1           cos 128     0.90551     0.91232     0.00681     -0.00631     0.02036
+    1         ratio 128     0.95475     0.95399    -0.00076     -0.01805     0.01879
+    1         power 128 70043.99962 62360.48204 -7683.51758 -12435.83292 -2865.46005
+    1            e7 128     0.18237     0.17132    -0.01105     -0.03461     0.01263
+    1     immediate 128     0.11895     0.11895     0.00000      0.00000     0.00000
+    1  block_motion 128    13.09123     8.19969    -4.89154     -8.76214    -0.96041
+    1    angle_gain 128     0.00475    -0.00460    -0.00936     -0.01739    -0.00167
+    1   center_gain 128     0.01642     0.01908     0.00266     -0.00585     0.01254
+    2         angle 128     0.02911     0.01822    -0.01089     -0.02160    -0.00178
+    2      weighted 128     0.03323     0.01818    -0.01506     -0.03235    -0.00230
+    2 weighted_loss 128     0.17062     0.13714    -0.03349     -0.06931    -0.00008
+    2        center 128     0.01779     0.01683    -0.00096     -0.00808     0.00563
+    2        length 128    -0.00328     0.00151     0.00479     -0.00079     0.01062
+    2           cos 128     0.91773     0.92539     0.00766     -0.00493     0.02040
+    2         ratio 128     0.95882     0.95944     0.00062     -0.01453     0.01827
+    2         power 128 70043.99962 62360.48204 -7683.51758 -12435.83292 -2865.46005
+    2            e7 128     0.16044     0.14642    -0.01402     -0.03661     0.00866
+    2     immediate 128     0.10648     0.10665     0.00016     -0.01284     0.01179
+    2  block_motion 128    13.09123     8.19969    -4.89154     -8.76214    -0.96041
+    2    angle_gain 128     0.01533     0.00348    -0.01185     -0.02508    -0.00009
+    2   center_gain 128     0.02030     0.01545    -0.00485     -0.01371     0.00316
+    3         angle 128     0.11579     0.10970    -0.00609     -0.02257     0.00953
+    3      weighted 128     0.12019     0.10104    -0.01915     -0.04719     0.00327
+    3 weighted_loss 128     0.12092     0.10142    -0.01949     -0.04654     0.00261
+    3        center 128     0.00000    -0.00000    -0.00000     -0.00000     0.00000
+    3        length 128     0.00103     0.00015    -0.00087     -0.00228     0.00028
+    3           cos 128     0.93991     0.94376     0.00385     -0.00485     0.01289
+    3         ratio 128     0.95993     0.96052     0.00059     -0.01066     0.01273
+    3         power 128 70043.99962 62360.48204 -7683.51758 -12435.83292 -2865.46005
+    3            e7 128     0.11682     0.10985    -0.00696     -0.02329     0.00901
+    3     immediate 128     0.11682     0.10985    -0.00696     -0.02329     0.00901
+    3  block_motion 128    13.09123     8.19969    -4.89154     -8.76214    -0.96041
+    3    angle_gain 128     0.11169     0.10699    -0.00470     -0.01979     0.00978
+    3   center_gain 128     0.00000    -0.00000    -0.00000     -0.00000    -0.00000

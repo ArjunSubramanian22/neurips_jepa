@@ -233,14 +233,23 @@ def apply_action_alignment(
 
 
 def included_in_fraction(episode: int, time: int, fraction: float, seed: int) -> bool:
-    """Deterministic subset of transitions. The draw does not depend on process hash salt."""
+    """Deterministic subset of transitions. The draw does not depend on process hash salt.
+
+    The mix has to use the full modulus. Multiplying the episode by
+    ``1_000_003`` is only ``+3`` modulo ``1_000_000``, and with fewer than
+    about 15 times per episode every train row fell under a 0.25 cutoff.
+    """
     scale = float(fraction)
     if scale >= 1.0:
         return True
     if scale <= 0.0:
         return False
-    key = (int(episode) * 1_000_003 + int(time) * 9176 + int(seed) * 131) % 1_000_000
-    return key < int(round(scale * 1_000_000))
+    key = (int(episode) + 1) * 0x9E3779B1
+    key ^= (int(time) + 1) * 0x85EBCA77
+    key ^= (int(seed) + 1) * 0xC2B2AE3D
+    key &= 0xFFFFFFFF
+    key ^= key >> 16
+    return (key % 1_000_000) < int(round(scale * 1_000_000))
 
 
 class CounterfactualCache:

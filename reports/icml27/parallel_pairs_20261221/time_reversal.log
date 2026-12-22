@@ -1,0 +1,58 @@
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.383s
+
+OK
+START generate time_reversal 20261222 Tue Dec 22 00:05:22 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/cache_20261222_n60.npz n 60 physical gap range 0.0008199284476759829 0.018510632733775307 pixel-identical 0
+n 60 identical actions 0 identical pixels 0 zero physical gaps 0
+START score time_reversal 20261222 jepa_s42 Tue Dec 22 00:05:39 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_jepa_s42.csv episodes 60 rows 600
+START score time_reversal 20261222 jepa_s43 Tue Dec 22 00:05:42 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_jepa_s43.csv episodes 60 rows 600
+START score time_reversal 20261222 jepa_s44 Tue Dec 22 00:05:44 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_jepa_s44.csv episodes 60 rows 600
+START score time_reversal 20261222 jepa_s45 Tue Dec 22 00:05:47 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_jepa_s45.csv episodes 60 rows 600
+START score time_reversal 20261222 jepa_s46 Tue Dec 22 00:05:50 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_jepa_s46.csv episodes 60 rows 600
+START score time_reversal 20261222 mse_s42 Tue Dec 22 00:05:52 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_mse_s42.csv episodes 60 rows 600
+START score time_reversal 20261222 mse_s43 Tue Dec 22 00:05:54 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_mse_s43.csv episodes 60 rows 600
+START score time_reversal 20261222 mse_s44 Tue Dec 22 00:05:57 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_mse_s44.csv episodes 60 rows 600
+START score time_reversal 20261222 mse_s45 Tue Dec 22 00:05:59 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_mse_s45.csv episodes 60 rows 600
+START score time_reversal 20261222 mse_s46 Tue Dec 22 00:06:01 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_mse_s46.csv episodes 60 rows 600
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_summary.csv rows 20
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261222_intervals.csv rows 40
+DONE summarize time_reversal 20261222 Tue Dec 22 00:06:05 UTC 2026
+START generate time_reversal 20261224 Tue Dec 22 00:06:05 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/cache_20261224_n120.npz n 120 physical gap range 0.0009989026968983757 0.020021201264919318 pixel-identical 0
+n 120 identical actions 0 identical pixels 0 zero physical gaps 0
+START score time_reversal 20261224 jepa_s42 Tue Dec 22 00:06:41 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_jepa_s42.csv episodes 120 rows 1200
+START score time_reversal 20261224 jepa_s43 Tue Dec 22 00:06:44 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_jepa_s43.csv episodes 120 rows 1200
+START score time_reversal 20261224 jepa_s44 Tue Dec 22 00:06:47 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_jepa_s44.csv episodes 120 rows 1200
+START score time_reversal 20261224 jepa_s45 Tue Dec 22 00:06:50 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_jepa_s45.csv episodes 120 rows 1200
+START score time_reversal 20261224 jepa_s46 Tue Dec 22 00:06:52 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_jepa_s46.csv episodes 120 rows 1200
+START score time_reversal 20261224 mse_s42 Tue Dec 22 00:06:54 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_mse_s42.csv episodes 120 rows 1200
+START score time_reversal 20261224 mse_s43 Tue Dec 22 00:06:57 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_mse_s43.csv episodes 120 rows 1200
+START score time_reversal 20261224 mse_s44 Tue Dec 22 00:06:59 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_mse_s44.csv episodes 120 rows 1200
+START score time_reversal 20261224 mse_s45 Tue Dec 22 00:07:01 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_mse_s45.csv episodes 120 rows 1200
+START score time_reversal 20261224 mse_s46 Tue Dec 22 00:07:03 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_mse_s46.csv episodes 120 rows 1200
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_summary.csv rows 20
+wrote reports/icml27/parallel_pairs_20261221/time_reversal/20261224_intervals.csv rows 40
+DONE summarize time_reversal 20261224 Tue Dec 22 00:07:06 UTC 2026
+COMPLETE time_reversal Tue Dec 22 00:07:06 UTC 2026

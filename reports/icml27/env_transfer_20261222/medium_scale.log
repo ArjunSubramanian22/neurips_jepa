@@ -1,0 +1,56 @@
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.521s
+
+OK
+START generate medium_scale 20261222 Tue Dec 22 00:02:38 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/cache_20261222_n60.npz n 60 physical gap range 9.008899071486387e-05 0.0023120079466740894 pixel-identical 0
+START score medium_scale 20261222 jepa_s42 Tue Dec 22 00:02:58 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_jepa_s42.csv episodes 60 rows 600
+START score medium_scale 20261222 jepa_s43 Tue Dec 22 00:03:01 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_jepa_s43.csv episodes 60 rows 600
+START score medium_scale 20261222 jepa_s44 Tue Dec 22 00:03:03 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_jepa_s44.csv episodes 60 rows 600
+START score medium_scale 20261222 jepa_s45 Tue Dec 22 00:03:06 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_jepa_s45.csv episodes 60 rows 600
+START score medium_scale 20261222 jepa_s46 Tue Dec 22 00:03:09 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_jepa_s46.csv episodes 60 rows 600
+START score medium_scale 20261222 mse_s42 Tue Dec 22 00:03:11 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_mse_s42.csv episodes 60 rows 600
+START score medium_scale 20261222 mse_s43 Tue Dec 22 00:03:14 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_mse_s43.csv episodes 60 rows 600
+START score medium_scale 20261222 mse_s44 Tue Dec 22 00:03:16 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_mse_s44.csv episodes 60 rows 600
+START score medium_scale 20261222 mse_s45 Tue Dec 22 00:03:18 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_mse_s45.csv episodes 60 rows 600
+START score medium_scale 20261222 mse_s46 Tue Dec 22 00:03:21 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_mse_s46.csv episodes 60 rows 600
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_summary.csv rows 20
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261222_intervals.csv rows 40
+DONE summarize medium_scale 20261222 Tue Dec 22 00:03:25 UTC 2026
+START generate medium_scale 20261224 Tue Dec 22 00:03:25 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/cache_20261224_n120.npz n 120 physical gap range 0.00015032545961728337 0.0030531234717361025 pixel-identical 0
+START score medium_scale 20261224 jepa_s42 Tue Dec 22 00:04:08 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_jepa_s42.csv episodes 120 rows 1200
+START score medium_scale 20261224 jepa_s43 Tue Dec 22 00:04:12 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_jepa_s43.csv episodes 120 rows 1200
+START score medium_scale 20261224 jepa_s44 Tue Dec 22 00:04:15 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_jepa_s44.csv episodes 120 rows 1200
+START score medium_scale 20261224 jepa_s45 Tue Dec 22 00:04:18 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_jepa_s45.csv episodes 120 rows 1200
+START score medium_scale 20261224 jepa_s46 Tue Dec 22 00:04:20 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_jepa_s46.csv episodes 120 rows 1200
+START score medium_scale 20261224 mse_s42 Tue Dec 22 00:04:22 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_mse_s42.csv episodes 120 rows 1200
+START score medium_scale 20261224 mse_s43 Tue Dec 22 00:04:25 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_mse_s43.csv episodes 120 rows 1200
+START score medium_scale 20261224 mse_s44 Tue Dec 22 00:04:28 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_mse_s44.csv episodes 120 rows 1200
+START score medium_scale 20261224 mse_s45 Tue Dec 22 00:04:31 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_mse_s45.csv episodes 120 rows 1200
+START score medium_scale 20261224 mse_s46 Tue Dec 22 00:04:34 UTC 2026
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_mse_s46.csv episodes 120 rows 1200
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_summary.csv rows 20
+wrote reports/icml27/env_transfer_20261222/medium_scale/20261224_intervals.csv rows 40
+DONE summarize medium_scale 20261224 Tue Dec 22 00:04:39 UTC 2026
+COMPLETE medium_scale Tue Dec 22 00:04:39 UTC 2026

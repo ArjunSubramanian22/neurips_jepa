@@ -1,0 +1,17 @@
+{
+  "created": "2026-10-16T23:24:02+00:00",
+  "protocol_hash": "16f4758b8f33a20b933f51eabe4237777b18a5001a81475d94a712408e9588d8",
+  "confirmation": {
+    "families": [
+      "mse",
+      "pixel_full",
+      "resnet18",
+      "rssm"
+    ],
+    "object_effect_confirmed": true,
+    "dual_confirmed": false,
+    "masks_remove_confirmed": true,
+    "masks_fail_confirmed": false,
+    "positive_pilot_confirmed": false
+  }
+}

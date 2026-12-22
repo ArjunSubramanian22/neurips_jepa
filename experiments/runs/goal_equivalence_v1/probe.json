@@ -1,0 +1,52 @@
+{
+  "created": "2026-10-16T23:22:30+00:00",
+  "protocol_hash": "16f4758b8f33a20b933f51eabe4237777b18a5001a81475d94a712408e9588d8",
+  "replay": {
+    "image_exact": true,
+    "qpos_exact": true,
+    "qvel_exact": true
+  },
+  "rest_drift": {
+    "xy": 7.634549455806574e-05,
+    "z": 0.00015782421710808237,
+    "angle": 0.0018762109648646956,
+    "arm": 0.0,
+    "speed": 1.8213977924039368e-05
+  },
+  "tolerances": {
+    "xy": 0.005,
+    "z": 0.005,
+    "angle": 0.08726646259971647,
+    "arm": 0.01,
+    "speed": 0.02
+  },
+  "support_horizon": 3,
+  "support_qualified_counts": {
+    "10000": 0,
+    "10001": 0,
+    "10002": 0,
+    "10003": 0
+  },
+  "horizon_attempts": {
+    "8": {
+      "seconds": 0.4217237080447376,
+      "feasible": 4,
+      "reasons": [
+        "seed 10000 object_xy=ok arm_joints=ok",
+        "seed 10001 object_xy=ok arm_joints=ok",
+        "seed 10002 object_xy=ok arm_joints=ok",
+        "seed 10003 object_xy=ok arm_joints=ok"
+      ]
+    }
+  },
+  "palette_source": "xml",
+  "resnet18": "available",
+  "color_object_over_seg": 0.8506446039340776,
+  "color_robot_over_seg": 0.6191389599317988,
+  "status": "ready",
+  "horizon": 8,
+  "timing_encode_seconds": 0.10343033308163285,
+  "projected_develop_seconds": 9.16588831692934,
+  "device": "cpu",
+  "probe_seconds": 3.547136750072241
+}

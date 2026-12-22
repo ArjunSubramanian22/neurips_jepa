@@ -1,0 +1,146 @@
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261222_jepa_s42.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               1.000000      0.000000
+force_centroid      0.933333      0.000273
+random              0.991667      0.000113
+true                0.966667      0.000316
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261222_jepa_s43.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               1.000000      0.000000
+force_centroid      0.933333      0.000273
+random              0.972917      0.000393
+true                0.983333      0.000243
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261222_jepa_s44.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.966667      0.000694
+force_centroid      0.933333      0.000273
+random              0.966667      0.000559
+true                0.950000      0.000656
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261222_jepa_s45.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               1.000000      0.000000
+force_centroid      0.933333      0.000273
+random              0.979167      0.000385
+true                0.983333      0.000243
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261222_jepa_s46.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.983333      0.000171
+force_centroid      0.933333      0.000273
+random              0.983333      0.000346
+true                0.983333      0.000171
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261222_mse_s42.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               1.000000      0.000000
+force_centroid      0.933333      0.000273
+random              0.991667      0.000122
+true                0.983333      0.000243
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261222_mse_s43.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.983333      0.000243
+force_centroid      0.933333      0.000273
+random              0.985417      0.000213
+true                0.983333      0.000243
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261222_mse_s44.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.983333      0.000243
+force_centroid      0.933333      0.000273
+random              0.991667      0.000122
+true                1.000000      0.000000
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261222_mse_s45.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.983333      0.000243
+force_centroid      0.933333      0.000273
+random              0.981250      0.000316
+true                0.983333      0.000243
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261222_mse_s46.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               1.000000      0.000000
+force_centroid      0.933333      0.000273
+random              1.000000      0.000000
+true                1.000000      0.000000
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261224_jepa_s42.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.991667      0.000098
+force_centroid      0.950000      0.000394
+random              0.987500      0.000118
+true                0.975000      0.000186
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261224_jepa_s43.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               1.000000      0.000000
+force_centroid      0.950000      0.000394
+random              0.990625      0.000113
+true                0.991667      0.000067
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261224_jepa_s44.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.983333      0.000138
+force_centroid      0.950000      0.000394
+random              0.972917      0.000359
+true                0.966667      0.000278
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261224_jepa_s45.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.975000      0.000196
+force_centroid      0.950000      0.000394
+random              0.969792      0.000255
+true                0.975000      0.000141
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261224_jepa_s46.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.983333      0.000272
+force_centroid      0.950000      0.000394
+random              0.975000      0.000281
+true                0.950000      0.000502
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261224_mse_s42.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error                   1.00      0.000000
+force_centroid          0.95      0.000394
+random                  1.00      0.000000
+true                    1.00      0.000000
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261224_mse_s43.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error                   1.00      0.000000
+force_centroid          0.95      0.000394
+random                  1.00      0.000000
+true                    1.00      0.000000
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261224_mse_s44.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.991667      0.000222
+force_centroid      0.950000      0.000394
+random              0.993750      0.000166
+true                0.991667      0.000222
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261224_mse_s45.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error                   1.00      0.000000
+force_centroid          0.95      0.000394
+random                  1.00      0.000000
+true                    1.00      0.000000
+wrote reports/icml27/parallel_pairs_20261221/match_rotation/20261224_mse_s46.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error                   1.00      0.000000
+force_centroid          0.95      0.000394
+random                  1.00      0.000000
+true                    1.00      0.000000
+COMPLETE rotation Tue Dec 22 00:00:13 UTC 2026

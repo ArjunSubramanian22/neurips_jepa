@@ -1,0 +1,55 @@
+{
+  "role": "smoke",
+  "runs": [
+    {
+      "variant": "A_inv",
+      "seed": 42,
+      "loss_type": "vicreg_inv",
+      "augment": true,
+      "epochs": 1,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/smoke/A_inv_s42/last.pt",
+      "best_val": 0.1896749269520795,
+      "seconds": 61.37538587511517
+    },
+    {
+      "variant": "B_inv_var",
+      "seed": 42,
+      "loss_type": "vicreg_no_cov",
+      "augment": true,
+      "epochs": 1,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/smoke/B_inv_var_s42/last.pt",
+      "best_val": 45.52078086570457,
+      "seconds": 69.87163725006394
+    },
+    {
+      "variant": "C_inv_cov",
+      "seed": 42,
+      "loss_type": "vicreg_no_var",
+      "augment": true,
+      "epochs": 1,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/smoke/C_inv_cov_s42/last.pt",
+      "best_val": 0.18935408519374,
+      "seconds": 49.87948587490246
+    },
+    {
+      "variant": "D_full",
+      "seed": 42,
+      "loss_type": "vicreg",
+      "augment": true,
+      "epochs": 1,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/smoke/D_full_s42/last.pt",
+      "best_val": 45.79223038850007,
+      "seconds": 74.36404475010931
+    },
+    {
+      "variant": "E_full_no_photo",
+      "seed": 42,
+      "loss_type": "vicreg",
+      "augment": false,
+      "epochs": 1,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/smoke/E_full_no_photo_s42/last.pt",
+      "best_val": 45.61850984361437,
+      "seconds": 51.640536749968305
+    }
+  ]
+}

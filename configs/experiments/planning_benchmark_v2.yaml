@@ -1,0 +1,146 @@
+# Planning benchmark v2.
+# Written before any v2 development episode was scored.
+# v1 config, runner, and experiments/runs/planning_benchmark_v1 are unchanged.
+#
+# v1 on the legacy integrator had 0% learned MPC success, 20% oracle CEM
+# success, and 100% privileged-heuristic success on scored report goals,
+# with horizon 4, population 24, and 3 CEM iterations. The legacy 4-step
+# goals moved the centroid by about 1e-4. This protocol changes the
+# environment and the search budget. It does not change the success rule
+# after seeing v2 scores.
+
+experiment_id: planning_benchmark_v2
+protocol_version: 2
+split_version: fresh_pool_v2
+select_on_test: false
+is_test_set: false
+environment_config: configs/environments/mpm_high_excitation.yaml
+action_dump: outputs/physics_mpm_high/actions.npy
+observation_dump: outputs/physics_mpm_high/observations.npy
+
+# Train prefix of the 1800-episode high-excitation dump. Episodes 1440:1620
+# are validation. Episodes 1620:1800 are the sealed test and are not read.
+n_dump_episodes: 1800
+n_train_episodes: 1440
+sealed_test_start: 1620
+expected_action_shape: [1800, 15, 4]
+expected_observation_shape: [1800, 16, 3, 64, 64]
+
+expected_environment:
+  environment_id: mpm_high_excitation
+  action_gain: 3200.0
+  damping: 0.01
+  command_hold: 8
+  img_size: 64
+  action_dim: 4
+  in_channels: 3
+
+# Goal seeds are fresh simulator draws. They are not dump indices.
+# The four lists were fixed before scoring and must stay disjoint.
+# Smoke is a pipeline check and is not a CEM selection split.
+splits:
+  smoke: [9000]
+  development: [100, 101, 102, 103]
+  validation: [110, 111, 112, 113]
+  final: [120, 121, 122, 123]
+
+tasks: [center_target, region_target, configuration, bar_orientation]
+
+# In-distribution pushes: sample_action uses force N(0, 0.40) and contact
+# near the current centroid, matching scripts/generate_trajectories.py.
+# goal_hold equals scripted_steps, so each goal is one in-distribution push
+# held for the whole horizon. A two-push script was tried only on smoke seed
+# 9000 and the second push cancelled the first, leaving centroid motion near
+# 0.003. Development seeds had not been simulated. The dump resamples every
+# 8 frames; that hold is an environment fact, not this goal script.
+# bar_contact_offset shifts the bar push off the centroid along the force
+# normal so an orientation change is mechanically available.
+task:
+  scripted_steps: 6
+  max_env_steps: 6
+  horizon: 6
+  goal_hold: 6
+  bar_contact_offset: 0.12
+  success_fraction_of_initial: 0.25
+  boundary_fraction_limit: 0.5
+  # Floors were reset after smoke seed 9000 and before any development seed.
+  # The first draft used 0.01 and 0.05, from the calibration reversal RMS.
+  # On seed 9000 a constant in-distribution push moved the centroid by 0.0065
+  # and the bar by 0.024 rad. Those goals are above the legacy 1e-4 scale.
+  # The floor now sits under that smoke observation and still rejects
+  # numerical noise. Goals below it are kept and marked unscored.
+  min_initial_distance:
+    center_target: 0.002
+    region_target: 0.002
+    configuration: 0.002
+    bar_orientation: 0.01
+
+# Same raw action box for every controller. Force limits are three times
+# the training force standard deviation, as in v1.
+action_bounds:
+  lower: [0.08, 0.08, -1.2, -1.2]
+  upper: [0.92, 0.92, 1.2, 1.2]
+
+cem_init:
+  mean: [0.5, 0.5, 0.0, 0.0]
+  std: [0.2, 0.2, 0.4, 0.4]
+  elite_fraction: 0.25
+  temporal_smooth: 0.5
+
+# Search grid for oracle development only. The task, horizon, bounds, and
+# success fraction stay fixed. The wider row is the one predeclared increase
+# over the v1 population and iteration counts.
+cem_grid:
+  - name: search_v1
+    population: 24
+    n_iterations: 3
+  - name: search_wider
+    population: 48
+    n_iterations: 4
+
+# Smoke uses the same task length and environment with a tiny search.
+# Its rows are not selection rows.
+smoke_search:
+  name: smoke
+  population: 4
+  n_iterations: 1
+
+selection_rule: >
+  Read oracle rows whose split_role is development. Refuse validation,
+  final, and test rows. Among configs, maximize the success rate on scored
+  goals, then minimize mean final/initial distance, then minimize mean
+  cumulative cost, then minimize population times iterations, then the
+  config name. Freeze that config even if its success rate is zero.
+  Do not add a grid row after seeing the development scores.
+
+goal_status_priority: [simulation_nonfinite, pressed_into_boundary, observationally_ambiguous, goal_motion_below_floor, ready]
+
+information:
+  random: none
+  mean_action: training_split_mean_action
+  heuristic: particle_positions_and_goal_positions
+  oracle: true_simulator_and_goal_positions
+  learned: current_image_and_goal_image
+  scripted_open_loop: diagnostic_only_privileged_script
+
+# High-excitation checkpoints. Listed so a later frozen-config run can
+# load them. This protocol does not score them during CEM selection.
+learned_checkpoints:
+  - name: vicreg_action_s42
+    path: outputs/mpm_high_runs/jepa_s42/last.pt
+    family: vicreg_action
+  - name: vicreg_action_s43
+    path: outputs/mpm_high_runs/jepa_s43/last.pt
+    family: vicreg_action
+  - name: vicreg_noaction_s42
+    path: outputs/mpm_high_runs/noaction_s42/last.pt
+    family: vicreg_noaction
+  - name: mse_action_s42
+    path: outputs/mpm_high_runs/mse_s42/last.pt
+    family: mse_action
+  - name: rssm_s42
+    path: outputs/mpm_high_runs/rssm_s42/last.pt
+    family: rssm
+
+controllers: [random, mean_action, heuristic, oracle, learned]
+diagnostic_controllers: [scripted_open_loop]

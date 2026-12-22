@@ -1,0 +1,146 @@
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261222_jepa_s42.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.883333      0.000102
+force_centroid      0.925000      0.000030
+random              0.943750      0.000048
+true                0.900000      0.000091
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261222_jepa_s43.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.766667      0.000337
+force_centroid      0.925000      0.000030
+random              0.925000      0.000078
+true                0.816667      0.000178
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261222_jepa_s44.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.766667      0.000300
+force_centroid      0.925000      0.000030
+random              0.891667      0.000122
+true                0.833333      0.000184
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261222_jepa_s45.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.883333      0.000144
+force_centroid      0.925000      0.000030
+random              0.975000      0.000028
+true                0.883333      0.000098
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261222_jepa_s46.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.783333      0.000294
+force_centroid      0.925000      0.000030
+random              0.939583      0.000062
+true                0.833333      0.000189
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261222_mse_s42.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.766667      0.000317
+force_centroid      0.925000      0.000030
+random              0.954167      0.000070
+true                0.933333      0.000109
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261222_mse_s43.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.783333      0.000336
+force_centroid      0.925000      0.000030
+random              0.987500      0.000021
+true                0.966667      0.000073
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261222_mse_s44.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.733333      0.000376
+force_centroid      0.925000      0.000030
+random              0.991667      0.000010
+true                0.983333      0.000021
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261222_mse_s45.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.850000      0.000249
+force_centroid      0.925000      0.000030
+random              0.997917      0.000002
+true                1.000000      0.000000
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261222_mse_s46.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.700000      0.000389
+force_centroid      0.925000      0.000030
+random              0.945833      0.000071
+true                0.916667      0.000106
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261224_jepa_s42.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.775000      0.000249
+force_centroid      0.962500      0.000020
+random              0.916667      0.000099
+true                0.866667      0.000145
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261224_jepa_s43.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.691667      0.000358
+force_centroid      0.962500      0.000020
+random              0.865625      0.000138
+true                0.750000      0.000303
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261224_jepa_s44.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.708333      0.000348
+force_centroid      0.962500      0.000020
+random              0.896875      0.000107
+true                0.816667      0.000188
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261224_jepa_s45.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.891667      0.000151
+force_centroid      0.962500      0.000020
+random              0.938542      0.000071
+true                0.891667      0.000126
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261224_jepa_s46.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.750000      0.000300
+force_centroid      0.962500      0.000020
+random              0.880208      0.000122
+true                0.775000      0.000244
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261224_mse_s42.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.691667      0.000377
+force_centroid      0.962500      0.000020
+random              0.954167      0.000055
+true                0.933333      0.000083
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261224_mse_s43.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.725000      0.000379
+force_centroid      0.962500      0.000020
+random              0.974479      0.000037
+true                0.958333      0.000063
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261224_mse_s44.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.675000      0.000405
+force_centroid      0.962500      0.000020
+random              0.955208      0.000054
+true                0.933333      0.000085
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261224_mse_s45.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.775000      0.000285
+force_centroid      0.962500      0.000020
+random              0.989583      0.000011
+true                0.975000      0.000019
+wrote reports/icml27/env_transfer_20261222/match_medium_scale/20261224_mse_s46.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.633333      0.000439
+force_centroid      0.962500      0.000020
+random              0.910417      0.000113
+true                0.900000      0.000127
+COMPLETE medium_scale Tue Dec 22 00:05:11 UTC 2026

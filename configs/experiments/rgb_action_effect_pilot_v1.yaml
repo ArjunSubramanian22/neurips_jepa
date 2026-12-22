@@ -1,0 +1,49 @@
+# Scoped pilot: do action-effect direction and magnitude survive without
+# privileged velocity channels?
+# Written before this pilot was scored.
+#
+# Appearance RGB is not fed to a model trained on the density/velocity raster.
+# Particle positions, joint positions, and velocities are audit records.
+# They are not model inputs. Original arm result directories are not written.
+
+experiment_id: rgb_action_effect_pilot_v1
+select_on_test: false
+is_test_set: false
+
+mpm:
+  environment: configs/environments/mpm_high_excitation.yaml
+  dump: outputs/physics_mpm_high
+  episodes: [1440, 1444]
+  horizons: [1, 10]
+  branch_time: 0
+  intervention: force_reversal
+  models:
+    - {family: vicreg_action, path: "outputs/mpm_high_runs/jepa_s{seed}/last.pt"}
+    - {family: mse_action, path: "outputs/mpm_high_runs/mse_s{seed}/last.pt"}
+    - {family: vicreg_noaction, path: "outputs/mpm_high_runs/noaction_s{seed}/last.pt"}
+  seeds: [42, 43]
+  model_input_views: [matched_raster, velocity_ablated_raster]
+  audit_only_views: [appearance_rgb, appearance_rgb_shifted_camera]
+  appearance: configs/rgb/rgb_v1_64.yaml
+  shifted_camera:
+    camera_center: [0.42, 0.58]
+    camera_scale: 1.15
+
+arm:
+  dataset: outputs/mujoco_arm_campaign
+  episodes: [480, 486]
+  horizons: [1, 10]
+  intervention: reflect_through_control_range
+  models:
+    - {family: vicreg, path: "outputs/mujoco_arm_campaign_runs/vicreg_s{seed}/last.pt"}
+    - {family: mse, path: "outputs/mujoco_arm_campaign_runs/mse_s{seed}/last.pt"}
+    - {family: vicreg_noaction, path: "outputs/mujoco_arm_campaign_runs/noaction_s{seed}/last.pt"}
+    - {family: rssm, path: "outputs/mujoco_arm_campaign_runs/rssm_s{seed}/last.pt"}
+  seeds: [42, 43]
+  model_input_views: [side_camera_rgb]
+  audit_only_fields: [object_xy, joint_position, object_velocity, finger_object_contacts]
+  camera: side
+  second_viewpoint: not_added
+  note: >
+    The saved arm dataset has one side camera. A second camera would be a
+    new render, unmatched to these checkpoints, so it is not used.

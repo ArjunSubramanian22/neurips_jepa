@@ -1,0 +1,26 @@
+\section{Consequences for decisions}
+\paragraph{From two actions to a pool.}
+For a fixed candidate mean $m$ write candidate $i$ as $m+r u_i$ with $r>0$ and the stacked centered vectors of unit Frobenius norm. Let $v$ be the goal minus $m$. The squared goal-cost difference between $i,j$, divided by $r$, is
+\[
+ r(\|u_i\|^2-\|u_j\|^2)-2v^\top(u_i-u_j).
+\]
+For a centered pair the first term vanishes. With unequal centered lengths there can be a positive crossing as $r$ changes. A correction can affect pool rankings through magnitude even when two-candidate rankings would stay fixed.
+
+\paragraph{Holding the terminal mean fixed.}
+Following the matched-candidate logic of \citet{min}, retain the first 24 bounded and smoothed six-action proposals from a cross-entropy planner. Simulate each with the same initial state. For each of four tasks, define regret as the selected physical distance minus the best in the pool, divided by initial distance. Select by predicted squared latent distance to the goal. At step three, shift every candidate equally to restore the observed mean. After continuing the model, give both arms the same true terminal candidate mean. This privileged comparison isolates changes to the centered predictions after an initially common displacement.
+
+On 238 eligible tasks from 64 resets, VICReg centered response error increases by .804 [.745,.856]. Yet physical regret changes by $-.0305$ [$-.0583,-.0001$]. Against random and reversed shifts the regret result is inconclusive. MSE gives a small regret change of .004 [$-.010,.020$].
+
+We repeated the VICReg experiment on 128 further resets, retaining 472 of 512 tasks under the frozen eligibility rule. To conclude a specific benefit we required reductions against all three alternatives. None of the three 98.33\% intervals excludes zero (20,000 paired resamples). Changes are $-.035$ [$-.061,.007$] against baseline, $-.024$ [$-.049,.019$] against random and $-.019$ [$-.046,.018$] against reflection. All seed means are negative against baseline. Without matching terminal means the change is $-.023$ [$-.060,.011$].
+
+The response error increase replicates at .799 [.747,.845]. Combining the terminal radii and normalized clouds before and after correction in all four ways, we average over the two orders of changing them. Radius contributes $+.842$ to the error change and $+.028$ [.016,.040] to regret. Shape contributes $-.043$ to error and $-.063$ [$-.088,-.033$] to regret. These secondary contrasts illustrate cancellation within a decision metric. They do not establish a specific benefit for the oracle correction.
+
+\paragraph{Closed-loop search.}
+The original particle planner optimized distance six actions ahead even on the last executable action. For intuition consider $x_{t+1}=x_t+u_t$ with the least-energy plan from zero to one. Replanning at horizon six leaves distance $(5/6)^6>.25$ after six actions. Replanning over the remaining steps reaches one. This illustrates postponement without assuming the particle planner penalizes effort.
+
+We tested four tasks with a six-action deadline, success below 25\% of initial distance, and 24 proposals over three iterations per decision. Fixed lookahead solved 1/16 validation goals under true dynamics. Matching the remaining horizon solved 16/16, as did random shooting at the same proposal count. These goals informed the repair. The change also reduces search dimensionality.
+
+We then froze the controller and evaluated four reserved and sixteen extra reset seeds. Three of 80 tasks were below the motion floor. Fixed lookahead solved 1/16 reserved and 4/61 extra eligible goals. The revised true-dynamics controller solved 16/16 and 61/61. The paired gain was 93.5 percentage points [88.2,98.7], clustering all tasks by reset. Perfect performance here gives no guarantee on new resets. With image-based planning, MSE solved 299/385 attempts across five seeds and VICReg 218/385. The MSE advantage was 21.0 points [12.2,29.1]. A single no-action model solved 7/77. No controller used the continuation diagnostic.
+
+\paragraph{Remaining negative evidence.}
+On validation, adding offline reversal cosine to a leave-one-goal-out regret model with normalized error, absolute log ratio, rollout error, task and family increased mean absolute error by .000082. An earlier two-seed, eight-epoch alignment auxiliary improved one-step direction but missed its planning criterion under the original search. Neither comparison supports using the metric as a training objective.

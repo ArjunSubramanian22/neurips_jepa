@@ -1,0 +1,102 @@
+# Learned-model evaluation for planning benchmark v2.
+# Written before any learned v2 episode was scored.
+# Does not change cem_freeze.json, the development oracle rows, or final seeds.
+#
+# The search budget is the frozen development choice: population 24, 3 iterations.
+# That choice had oracle success 0 on development. It is not reopened here.
+
+experiment_id: planning_benchmark_v2_learned
+parent_protocol: configs/experiments/planning_benchmark_v2.yaml
+freeze: experiments/runs/planning_benchmark_v2/cem_freeze.json
+split_role: validation
+select_on_test: false
+is_test_set: false
+
+# Same goals and the same 6 executed steps. Horizon is lookahead only.
+# Horizon 6 is the frozen task horizon and the only headline.
+# Horizons 2 and 4 are secondary. A horizon is not promoted after seeing scores.
+primary_horizon: 6
+horizons: [2, 4, 6]
+max_env_steps: 6
+
+training_seeds: [42, 43, 44, 45, 46]
+families:
+  vicreg_action:
+    path: outputs/mpm_high_runs/jepa_s{seed}/last.pt
+    loss_type: vicreg
+    condition_on_action: true
+    kind: jepa
+    eligible_for_highlight: true
+  mse_action:
+    path: outputs/mpm_high_runs/mse_s{seed}/last.pt
+    loss_type: mse
+    condition_on_action: true
+    kind: jepa
+    eligible_for_highlight: true
+  vicreg_noaction:
+    path: outputs/mpm_high_runs/noaction_s{seed}/last.pt
+    loss_type: vicreg
+    condition_on_action: false
+    kind: jepa
+    eligible_for_highlight: false
+  rssm:
+    path: outputs/mpm_high_runs/rssm_s{seed}/last.pt
+    loss_type: rssm
+    condition_on_action: true
+    kind: rssm
+    eligible_for_highlight: true
+
+# Inputs are the current image, the goal image, and candidate actions.
+# JEPA compares the predictor rollout with the EMA target encoder of the goal.
+# RSSM does not receive the goal action or the goal trajectory. Its score is
+# the stochastic prior mean against the t=0 posterior of the goal image.
+# Those latents are not the filtered [h, z] state from paired_open_loop.
+rssm_interface:
+  receives_goal_actions: false
+  receives_goal_trajectory: false
+  goal_representation: t0_posterior_stochastic_mean
+  compared_quantity: stochastic_mean_mse
+  fair_image_inputs: true
+  latent_geometry_matched_to_jepa: false
+
+highlight:
+  horizon: 6
+  rule: >
+    Average training seeds within a family on scored validation goals.
+    Eligible families are those with eligible_for_highlight true.
+    Maximize mean success, then mean normalized progress, then minimize
+    mean final distance, then the family name. If every eligible success
+    rate is zero, still name the progress winner and set
+    highlight_clears_success false. Do not read final seeds.
+qualitative_episode_order:
+  - [center_target, 110]
+  - [region_target, 110]
+  - [configuration, 110]
+  - [bar_orientation, 110]
+  - [center_target, 111]
+  - [region_target, 111]
+  - [configuration, 111]
+  - [bar_orientation, 111]
+  - [center_target, 112]
+  - [region_target, 112]
+  - [configuration, 112]
+  - [bar_orientation, 112]
+  - [center_target, 113]
+  - [region_target, 113]
+  - [configuration, 113]
+  - [bar_orientation, 113]
+qualitative_training_seed: 42
+
+paired:
+  draws: 4000
+  seed: 0
+  primary_outcome: normalized_progress
+  comparisons:
+    - [vicreg_action, vicreg_noaction]
+    - [mse_action, vicreg_noaction]
+    - [rssm, vicreg_noaction]
+    - [vicreg_action, oracle]
+    - [mse_action, oracle]
+    - [rssm, oracle]
+    - [vicreg_action, mse_action]
+    - [vicreg_action, rssm]

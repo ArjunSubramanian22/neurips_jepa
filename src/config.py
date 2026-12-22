@@ -171,8 +171,10 @@ class TrainingConfig:
         beta1: AdamW first-moment coefficient.
         beta2: AdamW second-moment coefficient.
         loss_type: Latent prediction loss. ``vicreg`` is the AC-JEPA default;
-            ``vicreg_no_cov`` drops the covariance term; ``mse`` is invariance
-            only; ``pixel_ae`` trains a pixel-space autoencoder baseline;
+            ``vicreg_inv`` is weighted invariance alone; ``vicreg_no_cov``
+            drops covariance; ``vicreg_no_var`` drops the variance hinge;
+            ``mse`` is unweighted invariance.
+            ``pixel_ae`` trains a pixel-space autoencoder baseline;
             ``gnn`` trains the particle-graph (GNS/DPI-Net family) baseline.
         vicreg_sim_coeff: VICReg invariance (prediction error) weight.
         vicreg_std_coeff: VICReg variance hinge weight.
@@ -226,7 +228,7 @@ class TrainingConfig:
     grad_clip: float = 1.0
     beta1: float = 0.9
     beta2: float = 0.999
-    loss_type: Literal["smooth_l1", "mse", "cosine", "vicreg", "vicreg_no_cov", "pixel_ae", "gnn", "rssm", "latent_tf", "obs_pred"] = "vicreg"
+    loss_type: Literal["smooth_l1", "mse", "cosine", "vicreg", "vicreg_inv", "vicreg_no_cov", "vicreg_no_var", "pixel_ae", "gnn", "rssm", "latent_tf", "obs_pred"] = "vicreg"
     vicreg_sim_coeff: float = 25.0
     vicreg_std_coeff: float = 25.0
     vicreg_cov_coeff: float = 1.0

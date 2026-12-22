@@ -1,0 +1,182 @@
+[
+  {
+    "family": "vicreg_action",
+    "training_seed": 42,
+    "path": "outputs/mpm_high_runs/jepa_s42/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "vicreg_action",
+    "training_seed": 43,
+    "path": "outputs/mpm_high_runs/jepa_s43/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "vicreg_action",
+    "training_seed": 44,
+    "path": "outputs/mpm_high_runs/jepa_s44/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "vicreg_action",
+    "training_seed": 45,
+    "path": "outputs/mpm_high_runs/jepa_s45/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "vicreg_action",
+    "training_seed": 46,
+    "path": "outputs/mpm_high_runs/jepa_s46/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "mse_action",
+    "training_seed": 42,
+    "path": "outputs/mpm_high_runs/mse_s42/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "mse_action",
+    "training_seed": 43,
+    "path": "outputs/mpm_high_runs/mse_s43/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "mse_action",
+    "training_seed": 44,
+    "path": "outputs/mpm_high_runs/mse_s44/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "mse_action",
+    "training_seed": 45,
+    "path": "outputs/mpm_high_runs/mse_s45/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "mse_action",
+    "training_seed": 46,
+    "path": "outputs/mpm_high_runs/mse_s46/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "vicreg_noaction",
+    "training_seed": 42,
+    "path": "outputs/mpm_high_runs/noaction_s42/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "vicreg_noaction",
+    "training_seed": 43,
+    "path": "outputs/mpm_high_runs/noaction_s43/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "vicreg_noaction",
+    "training_seed": 44,
+    "path": "outputs/mpm_high_runs/noaction_s44/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "vicreg_noaction",
+    "training_seed": 45,
+    "path": "outputs/mpm_high_runs/noaction_s45/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "vicreg_noaction",
+    "training_seed": 46,
+    "path": "outputs/mpm_high_runs/noaction_s46/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "rssm",
+    "training_seed": 42,
+    "path": "outputs/mpm_high_runs/rssm_s42/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "rssm",
+    "training_seed": 43,
+    "path": "outputs/mpm_high_runs/rssm_s43/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "rssm",
+    "training_seed": 44,
+    "path": "outputs/mpm_high_runs/rssm_s44/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "rssm",
+    "training_seed": 45,
+    "path": "outputs/mpm_high_runs/rssm_s45/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  },
+  {
+    "family": "rssm",
+    "training_seed": 46,
+    "path": "outputs/mpm_high_runs/rssm_s46/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  }
+]

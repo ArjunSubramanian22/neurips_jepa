@@ -1,0 +1,61 @@
+{
+  "experiment_id": "planning_benchmark_v2",
+  "role": "development",
+  "protocol_sha256": "a36d5b2b3b4c0b1f632bf74ce02c46aeba3ae08eae93a40500b381753c35f9f2",
+  "validation_rows_read": false,
+  "final_rows_read": false,
+  "learned_controllers_ran": false,
+  "controllers": {
+    "oracle:search_v1": {
+      "n_episodes": 16,
+      "n_scored": 13,
+      "n_unscored": 3,
+      "n_success": 0,
+      "success_rate": 0.0,
+      "normalized_progress_mean": 0.5974818509728484,
+      "normalized_final_error_mean": 0.4025181490271515,
+      "final_distance_mean": 0.008661603862647893,
+      "cumulative_cost_mean": 0.08940514514736063,
+      "planning_runtime_s_mean": 21.683164939230593,
+      "actions_to_success_mean": null,
+      "statuses": {
+        "timeout": 13,
+        "goal_motion_below_floor": 3
+      }
+    },
+    "oracle:search_wider": {
+      "n_episodes": 16,
+      "n_scored": 13,
+      "n_unscored": 3,
+      "n_success": 0,
+      "success_rate": 0.0,
+      "normalized_progress_mean": 0.5758087041145483,
+      "normalized_final_error_mean": 0.4241912958854517,
+      "final_distance_mean": 0.009121765507252296,
+      "cumulative_cost_mean": 0.09408566383902166,
+      "planning_runtime_s_mean": 55.86991607041385,
+      "actions_to_success_mean": null,
+      "statuses": {
+        "timeout": 13,
+        "goal_motion_below_floor": 3
+      }
+    },
+    "scripted_open_loop:None": {
+      "n_episodes": 16,
+      "n_scored": 13,
+      "n_unscored": 3,
+      "n_success": 13,
+      "success_rate": 1.0,
+      "normalized_progress_mean": 1.0,
+      "normalized_final_error_mean": 0.0,
+      "final_distance_mean": 0.0,
+      "cumulative_cost_mean": 0.07806875049569546,
+      "planning_runtime_s_mean": 0.0001311921514570713,
+      "actions_to_success_mean": 6.0,
+      "statuses": {
+        "success": 13,
+        "goal_motion_below_floor": 3
+      }
+    }
+  }
+}

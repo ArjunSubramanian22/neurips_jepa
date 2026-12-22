@@ -1,0 +1,33 @@
+{
+  "run_name": "direction_l1_s42",
+  "epochs": 1,
+  "device": "mps",
+  "amp": true,
+  "seconds": 59.14489037496969,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 45.75284491079825,
+      "train_invariance": 0.1922134228547414,
+      "train_variance": 1.6034999575438322,
+      "train_covariance": 0.39197876112328633,
+      "train_cf_applied": 1.0,
+      "train_cf_n_valid": 127.84,
+      "train_cf_n_excluded": 0.017777777777777778,
+      "train_cf_dir": 0.4680314084777126,
+      "train_cf_mag": 3.089978253753097,
+      "train_cf_vec": 0.9444595069355435,
+      "train_lr": 0.00010005777777777785,
+      "train_grad_norm": 32.726555028844764,
+      "train_action_cond_grad_norm": 26.418999065823026,
+      "train_ema_param_l2": 0.8760158302455109,
+      "ema_param_l2": 0.795702563925363,
+      "val_loss": 45.683484067563654,
+      "val_invariance": 0.0912703095762818,
+      "val_variance": 1.7282036288579306,
+      "val_covariance": 0.19663611633081693
+    }
+  ],
+  "best_val": 45.683484067563654,
+  "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/action_alignment_control_v1/smoke/direction_l1_s42/last.pt"
+}

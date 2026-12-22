@@ -1,0 +1,82 @@
+# Loss-term ablation for the high-excitation H10 cosine gap.
+# Written before any ablation checkpoint was scored.
+# Original outputs/mpm_high_runs weights are not overwritten.
+#
+# Historical context, not a result of this run: open-loop VICReg directional
+# cosine on the already-opened high-excitation test falls to about 0.308 at
+# ten steps while the norm ratio stays near one. MSE stays near 0.810.
+# This file does not re-read that test.
+
+experiment_id: loss_ablation_v1
+base_config: configs/experiments/mpm_high_jepa_v1.yaml
+output_root: outputs/mpm_high_loss_ablation
+select_on_test: false
+is_test_set: false
+comparison_checkpoint: last.pt
+checkpoint_selection: validation_loss_writes_best_pt_but_the_table_uses_last_pt
+
+# The 200-epoch campaign is the historical reference. This ablation uses one
+# shared shorter schedule so every variant sees the same number of steps.
+# It is not a claim about epoch 200.
+ablation_epochs: 8
+ablation_warmup_epochs: 1
+seeds: [42, 43]
+batch_size: 128
+lr: 0.0002
+min_lr: 0.000001
+weight_decay: 0.05
+grad_clip: 1.0
+
+# Coefficients match the historical VICReg checkpoint (25, 25, 1).
+# Variant A is weighted invariance, not the historical unweighted MSE.
+# Historical mse_s* and jepa_s* stay outside this table.
+sim_coeff: 25.0
+std_coeff: 25.0
+cov_coeff: 1.0
+
+variants:
+  A_inv:
+    loss_type: vicreg_inv
+    augment: true
+    terms: [invariance]
+  B_inv_var:
+    loss_type: vicreg_no_cov
+    augment: true
+    terms: [invariance, variance]
+  C_inv_cov:
+    loss_type: vicreg_no_var
+    augment: true
+    terms: [invariance, covariance]
+  D_full:
+    loss_type: vicreg
+    augment: true
+    terms: [invariance, variance, covariance]
+  E_full_no_photo:
+    loss_type: vicreg
+    augment: false
+    terms: [invariance, variance, covariance]
+    note: >
+      crop_scale_min stays 1.0, as in the base yaml. Turning augment off
+      removes the historical color jitter 0.4 and blur probability 0.25.
+
+# Validation block of dump seed 0. Not the sealed test 1620-1799.
+# Used to describe the variants. Not used to drop a variant.
+validation_episodes: [1440, 1456]
+# New simulator seed. Not dump 0 and not the intervention dump-seed-1 holdout.
+confirmation:
+  dump_seed: 2
+  episodes: [0, 16]
+horizons: [1, 5, 10]
+modes: [open_loop, teacher_forced]
+intervention: force_reversal
+branch_time: 0
+
+# Planning uses the frozen v2 search only if that benchmark shows success
+# variation. Horizon 6 validation goals are the v2 headline. Final goal
+# seeds are not used. This does not retune CEM.
+planning:
+  enabled_because: v2_validation_horizon6_success_varies_across_families
+  freeze: experiments/runs/planning_benchmark_v2/cem_freeze.json
+  goal_seeds: [110, 111, 112, 113]
+  horizon: 6
+  oracle_rows: experiments/runs/planning_benchmark_v2/learned_validation/episodes.jsonl

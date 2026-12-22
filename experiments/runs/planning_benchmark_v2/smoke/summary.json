@@ -1,0 +1,93 @@
+{
+  "experiment_id": "planning_benchmark_v2",
+  "role": "smoke",
+  "protocol_sha256": "a36d5b2b3b4c0b1f632bf74ce02c46aeba3ae08eae93a40500b381753c35f9f2",
+  "validation_rows_read": false,
+  "final_rows_read": false,
+  "learned_controllers_ran": false,
+  "controllers": {
+    "heuristic:smoke": {
+      "n_episodes": 4,
+      "n_scored": 4,
+      "n_unscored": 0,
+      "n_success": 2,
+      "success_rate": 0.5,
+      "normalized_progress_mean": 0.5344872369102637,
+      "normalized_final_error_mean": 0.46551276308973644,
+      "final_distance_mean": 0.008006776704749363,
+      "cumulative_cost_mean": 0.056221816306731696,
+      "planning_runtime_s_mean": 0.00021802063565701246,
+      "actions_to_success_mean": 3.5,
+      "statuses": {
+        "success": 2,
+        "timeout": 2
+      }
+    },
+    "mean_action:smoke": {
+      "n_episodes": 4,
+      "n_scored": 4,
+      "n_unscored": 0,
+      "n_success": 0,
+      "success_rate": 0.0,
+      "normalized_progress_mean": -0.0035407053874385573,
+      "normalized_final_error_mean": 1.0035407053874386,
+      "final_distance_mean": 0.013340668595366454,
+      "cumulative_cost_mean": 0.08014861735382417,
+      "planning_runtime_s_mean": 5.713652353733778e-05,
+      "actions_to_success_mean": null,
+      "statuses": {
+        "timeout": 4
+      }
+    },
+    "oracle:smoke": {
+      "n_episodes": 4,
+      "n_scored": 4,
+      "n_unscored": 0,
+      "n_success": 0,
+      "success_rate": 0.0,
+      "normalized_progress_mean": 0.5231457648744747,
+      "normalized_final_error_mean": 0.4768542351255252,
+      "final_distance_mean": 0.005861302714014567,
+      "cumulative_cost_mean": 0.06661472420127235,
+      "planning_runtime_s_mean": 1.3965958225890063,
+      "actions_to_success_mean": null,
+      "statuses": {
+        "timeout": 4
+      }
+    },
+    "random:smoke": {
+      "n_episodes": 4,
+      "n_scored": 4,
+      "n_unscored": 0,
+      "n_success": 1,
+      "success_rate": 0.25,
+      "normalized_progress_mean": -0.13998500377391881,
+      "normalized_final_error_mean": 1.1399850037739188,
+      "final_distance_mean": 0.015024571440015896,
+      "cumulative_cost_mean": 0.074440960590848,
+      "planning_runtime_s_mean": 0.00027034280356019735,
+      "actions_to_success_mean": 4.0,
+      "statuses": {
+        "success": 1,
+        "timeout": 3
+      }
+    },
+    "scripted_open_loop:None": {
+      "n_episodes": 4,
+      "n_scored": 4,
+      "n_unscored": 0,
+      "n_success": 4,
+      "success_rate": 1.0,
+      "normalized_progress_mean": 1.0,
+      "normalized_final_error_mean": 0.0,
+      "final_distance_mean": 0.0,
+      "cumulative_cost_mean": 0.04715089650857955,
+      "planning_runtime_s_mean": 4.120805533602834e-05,
+      "actions_to_success_mean": 6.0,
+      "statuses": {
+        "success": 4
+      }
+    }
+  },
+  "used_for_cem_selection": false
+}

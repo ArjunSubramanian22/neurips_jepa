@@ -1,0 +1,62 @@
+[
+  {
+    "n_goals": 16,
+    "mean_difference": -0.5109567046138639,
+    "low": -0.790658863656834,
+    "high": -0.24324873424380206,
+    "status": "ok",
+    "draws": 4000,
+    "seed": 0,
+    "variant": "A_inv",
+    "reference": "oracle",
+    "outcome": "normalized_progress"
+  },
+  {
+    "n_goals": 16,
+    "mean_difference": -1.1617331148641232,
+    "low": -1.854339185660885,
+    "high": -0.6233826969381323,
+    "status": "ok",
+    "draws": 4000,
+    "seed": 0,
+    "variant": "B_inv_var",
+    "reference": "oracle",
+    "outcome": "normalized_progress"
+  },
+  {
+    "n_goals": 16,
+    "mean_difference": -1.6259500756051573,
+    "low": -2.1156809420154996,
+    "high": -1.1150461190221328,
+    "status": "ok",
+    "draws": 4000,
+    "seed": 0,
+    "variant": "C_inv_cov",
+    "reference": "oracle",
+    "outcome": "normalized_progress"
+  },
+  {
+    "n_goals": 16,
+    "mean_difference": -1.8711633916601111,
+    "low": -2.431017110330491,
+    "high": -1.433196596755552,
+    "status": "ok",
+    "draws": 4000,
+    "seed": 0,
+    "variant": "D_full",
+    "reference": "oracle",
+    "outcome": "normalized_progress"
+  },
+  {
+    "n_goals": 16,
+    "mean_difference": -1.7929752838372517,
+    "low": -2.8916363063853123,
+    "high": -0.9414130099070382,
+    "status": "ok",
+    "draws": 4000,
+    "seed": 0,
+    "variant": "E_full_no_photo",
+    "reference": "oracle",
+    "outcome": "normalized_progress"
+  }
+]

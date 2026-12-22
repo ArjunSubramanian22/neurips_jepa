@@ -1,0 +1,16 @@
+generated 32
+generated 64
+generated 96
+generated 128
+generated 160
+generated 192
+reports/icml27/temporal/jepa_42.csv.gz 10560 0.9990530303030303
+reports/icml27/temporal/mse_42.csv.gz 10560 0.9990530303030303
+reports/icml27/temporal/jepa_43.csv.gz 10560 0.9990530303030303
+reports/icml27/temporal/mse_43.csv.gz 10560 0.9990530303030303
+reports/icml27/temporal/jepa_44.csv.gz 10560 0.9990530303030303
+reports/icml27/temporal/mse_44.csv.gz 10560 0.9990530303030303
+reports/icml27/temporal/jepa_45.csv.gz 10560 0.9990530303030303
+reports/icml27/temporal/mse_45.csv.gz 10560 0.9990530303030303
+reports/icml27/temporal/jepa_46.csv.gz 10560 0.9990530303030303
+reports/icml27/temporal/mse_46.csv.gz 10560 0.9990530303030303

@@ -21,3 +21,9 @@ MUJOCO_LOG.TXT
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Temporary paper/deck render and validation files; deliverables are in output/.
+.build/research_revision/
+
+# Local double-blind bundle. Do not commit it to the author-named public repository.
+review_package/

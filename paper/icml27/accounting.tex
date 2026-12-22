@@ -1,0 +1,56 @@
+\section{An error budget along a fixed rollout}
+\label{sec:account}
+We fork two controls from the same physical state, replay both, and keep both sequences fixed. Write the encoded pair at $t$ as $M_t\pm R_tU_t$ and the one-step prediction from the \emph{observed} history as $m_t\pm r_t u_t$. The midpoint is shared, each radius is half the Euclidean separation, and directions point from the first to the second branch. A chord norm below numerical tolerance leaves direction undefined. We track exclusions.
+
+Let $b_h$ and $a_h$ denote predicted and observed differences at horizon $h$. For $g=\|b_h\|/\|a_h\|$ and cosine $c$ we use the response error of \citet{min},
+\begin{equation}
+ E=\|b_h-a_h\|^2/\|a_h\|^2=1+g^2-2gc .
+ \label{eq:nve}
+\end{equation}
+A zero prediction gives $E=1$ for a nonzero target. At fixed $g>0$, $E$ determines $c$. The decomposition provides an interpretation of the score rather than independent information about a given pair.
+
+\paragraph{A sequence of controlled continuations.}
+For each stage $t\le h$, replace a subset $S$ of the observed midpoint, radius and direction by their predicted values, and run the original suffix. Denote its terminal loss by $E_t(S)$. Use $N=\{C,L,A\}$ for the three components. For example $E_t(\{L,A\})$ starts the continuation at $M_t\pm r_t u_t$. The gain from correcting the midpoint alone is $E_t(N)-E_t(\{L,A\})$. These are interventions on frozen predictors. Partial replacements may be unreachable by the encoder.
+
+\paragraph{Exact identity.}
+For each component $i$, average its marginal loss over the six within-step orders, the Shapley convention used in feature attribution \citep{shap}:
+\begin{align}
+ \phi_{t,i}&=\sum_{S\subseteq N\setminus\{i\}}
+ \frac{|S|!(2-|S|)!}{6}\,\Delta_i E_t(S),\\
+ \Delta_i E_t(S)&=E_t(S\cup\{i\})-E_t(S).
+\end{align}
+For deterministic continuation, a complete observed history at each splice and the same terminal reference,
+\begin{equation}
+ \sum_{t=1}^h \sum_{i\in N}\phi_{t,i}= E_{\mathrm{open}} .
+ \label{eq:closure}
+\end{equation}
+
+\emph{Proof.} In any order, the three marginal losses sum to $E_t(N)-E_t(\emptyset)$. For $t<h$, the empty splice through $t$ predicts $t+1$ from exactly the same history as the next full splice. Hence $E_t(\emptyset)=E_{t+1}(N)$. The remaining terms are $E_1(N)$, the open error, and $E_h(\emptyset)=0$. \hfill$\square$
+
+This construction assigns errors chronologically. Within a step it shares interactions across components. For instance, suppressing braces for subsets,
+\[
+ 2(\phi_{t,A}-\phi_{t,L}) =
+ E_t(A)-E_t(L)+E_t(CA)-E_t(CL).
+\]
+A negative allocation means adding the predicted component lowers loss on average over these contexts. It can differ from the marginal with all other errors present. An alternative reference encoder at the terminal step leaves a reference mismatch in Eq.~\ref{eq:closure}. Our budget uses online observations throughout. Separate planning and training tests use the goal encoder from the controller.
+
+\paragraph{Why the midpoint can matter.}
+For fixed continuation maps $F_\pm$ from the two intermediate states, let $J_\pm$ denote their Jacobians along a common translation by $q$. The induced difference change is
+\[
+ \delta=\int_0^1 (J_+(s)-J_-(s))\,q\,ds,
+\]
+by integrating each continuation along its line segment. We assume absolute continuity and differentiability along the paths almost everywhere. A shared affine state matrix with additive actions gives zero at every horizon. Even affine maps with different state matrices can transfer midpoint error.
+
+At one step, let $P=(J_++J_-)/2$ and $Q=(J_+-J_-)/2$ for the two state derivatives. In midpoint and half-difference coordinates the linearization has diagonal blocks $P$ and off-diagonal blocks $Q$. Two steps transfer midpoint to half-difference through $Q_2P_1+P_2Q_1$. Terms can reinforce or cancel. This is a change of coordinates on the usual Jacobian product \citep{salt}. Our loss accounting uses finite interventions and requires no linear approximation.
+
+\paragraph{A limit of endpoint observations.}
+Take an observed scalar pair $(-1,1)$ at two consecutive steps. Suppose the model predicts $(0,2)$ followed by $(-2,2)$. Choose affine branch maps through these predicted points with slopes $(1,3)$ in one system and $(3,1)$ in another. All unmodified paths and terminal replacements agree. Correcting the intermediate midpoint shifts both inputs by $-1$. The final difference becomes 2 or 6. The loss changes from 1 to 0 or 4. Even access to the original paths cannot identify this sign without assumptions or intervention. Intermediate probes such as those of \citet[Appendix I]{min} can distinguish the systems.
+
+\paragraph{Diagnosing an adverse correction.}
+With baseline residual $e=b_h-a_h$, harm occurs exactly when $2 e^\top\delta+\|\delta\|^2>0$. For nonzero terminal chords, write primes for corrected values. Averaging over the two possible orders of changing $g$ and $c$ yields
+\begin{align}
+ E'-E ={}& (g'-g)(g'+g-c'-c)\nonumber\\
+         &-(c'-c)(g'+g).
+ \label{eq:radius}
+\end{align}
+When $g>c$, increasing $g$ without improving $c$ must hurt. This criterion explains a measured effect. It needs information about the corrected continuation.

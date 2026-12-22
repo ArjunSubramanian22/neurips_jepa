@@ -1215,7 +1215,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--baseline-ckpt", default=None, help="Optional MSE-baseline checkpoint.")
     parser.add_argument(
         "--loss-type",
-        choices=("vicreg", "vicreg_no_cov", "mse", "smooth_l1", "cosine", "pixel_ae", "gnn"),
+        choices=("vicreg", "vicreg_inv", "vicreg_no_cov", "vicreg_no_var", "mse", "smooth_l1", "cosine", "pixel_ae", "gnn"),
         default=None,
     )
     parser.add_argument("--max-horizon", type=int, default=10)
@@ -1267,7 +1267,12 @@ def _train_variant(
 
 
 def apply_dataset_path(cfg: ExperimentConfig, dataset_path: str, num_workers: int | None) -> ExperimentConfig:
-    """Point the run at a physics dump and align model tensor shapes."""
+    """Point the run at a physics dump and align channel and action sizes.
+
+    ``augment`` and ``normalize_actions`` stay as set on ``cfg``. Arm
+    campaign configs turn augmentation off on purpose; forcing it on here
+    trained those runs with a different observation pipeline than the yaml.
+    """
     meta = inspect_physics_source(dataset_path)
     workers = 2 if num_workers is None else num_workers
     data = replace(
@@ -1278,8 +1283,8 @@ def apply_dataset_path(cfg: ExperimentConfig, dataset_path: str, num_workers: in
         n_episodes=meta["n_episodes"],
         episode_length=meta["episode_length"],
         pin_memory=True,
-        augment=True,
-        normalize_actions=True,
+        augment=cfg.data.augment,
+        normalize_actions=cfg.data.normalize_actions,
     )
     model = replace(
         cfg.model,

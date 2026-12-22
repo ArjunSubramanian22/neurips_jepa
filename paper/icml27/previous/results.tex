@@ -1,0 +1,60 @@
+\section{External tests}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{external.pdf}
+\caption{Released Push-T predictor. Each point represents a reset with defined cosine. Rust indicates differing block positions, teal the same position to $10^{-6}$. Bars mark medians. Counts show defined pairs.}
+\end{figure}
+
+\paragraph{Pretrained visual prediction.}
+We test the epoch-50 DINO-WM baseline \citep{dinowm} released by \citet{terver} in its Push-T simulator. The predictor uses $224^2$ RGB patch features, pusher position and velocity, and five relative commands per block. We compare visual features only. Five zero commands supply a shared two-frame context. Each reset supplies a random direction and its opposite, repeated for 15 physical steps. After six pilot starts we fixed 128 new starts at two action radii.
+
+At radius .2, median patch cosine falls from .955 to .933, with ratio .956 to .970. The mean within-start cosine change is $-.019$ [$-.028,-.011$]. At .6 the final median is .859 with ratio .968, conditional on 85 defined pairs. All 43 undefined pairs have identical final images. Neither setting meets the specified .20 median decline with both ratios in $[.75,1.25]$. At .2, only 31 of 128 endpoints differ in block position across actions. Accurate prediction of the pusher can coexist with little object motion.
+
+On 64 additional starts at radius .2, we repair the joint predicted visual and proprioceptive features after block one and continue for two blocks. Center repair now beats contrast repair by .0063 [.0040,.0088] in visual cosine. On a separate 64 starts, direction repair beats length repair by .0094 [.0012,.0208]. Open, direction and length scores average .904, .908 and .899 respectively. These exploratory intervals resample starts for one checkpoint. The architectural, task and horizon changes preclude attributing the difference to any single factor.
+
+\paragraph{When persistence comparisons mislead.}
+We train small predictors on Gymnasium Push-T and Pendulum using only $24^2$ RGB with no action markers. For each environment, 4,096 training resets supply six transitions each. Seven residual predictors vary capacity, PCA dimension, whitening, action scale and autoregressive supervision. All use five initialization seeds, 30 epochs and training-only PCA. On 512 separate resets with two opposite action pairs each, the linear Pendulum predictor beats image persistence on 93.6\% of pairs at step six, yet its median latent cosine is $-.029$ and ratio .066. Initial velocity is hidden. The large particle decline with near-unit sizes does not recur in these models.
+
+\begin{table}[t]
+\caption{Change in final cosine after an intermediate repair. Positive values favor the first repair. All intervals are paired. Only the particle VICReg contrast versus center test was primary in the fresh repair study.}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Predictor & Contrast vs.\ center & Direction vs.\ length\\
+\midrule
+VICReg & .170 & .195\\
+ & [.154,.187] & [.179,.211]\\
+MSE & .019 & .023\\
+ & [.016,.022] & [.020,.027]\\
+DINO-WM & $-$.006 & .009\\
+ & [$-$.009,$-$.004] & [.001,.021]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Decisions and search}
+We give each true image goal four candidates, including its generating action, and minimize decoded pixel error. We predict realized physical discrepancy using ridge regression with latent MSE, MAE, magnitude error, ratio, target norm, reconstruction error, persistence error, initial action Jacobian norm, normalized vector error, model and horizon. We fit on 256 resets and score on the other 256. Adding cosine reduces Push-T pixel-regret MAE by .000025 [.000011,.000039] but worsens block-translation MAE by .702 [.420,.984]. Pendulum physical error shows no clear benefit. These intervals condition on fixed fits and resample starts and seeds. Candidate retrieval and feedback control answer different questions.
+
+\paragraph{Deadline mismatch.}
+Our particle planner optimized distance six steps ahead even on the final executed action. For intuition, take $x_{t+1}=x_t+u_t$ and choose the least-energy plan reaching one from zero. Equal controls minimize squared effort. Replanning with horizon six on each step leaves distance $(5/6)^6>.25$ after six actions. Planning over the remaining steps reaches the goal. This example illustrates postponement without assuming the particle optimizer explicitly penalizes effort.
+
+We replay four tasks on four validation seeds. With the true simulator and 24 candidates over three cross-entropy iterations per decision, fixed lookahead solves 1/16. Shortening the horizon to the remaining budget solves 16/16. Random shooting with 72 proposals per decision also solves 16/16. This change reduces the search dimension as well as matching the deadline. The tasks saturate for privileged controllers.
+
+With the revised search, five MSE seeds solve 57/80 attempts and VICReg solves 49/80. The no-action model repeats three successes on the same 16 goals. Adding offline reversal cosine to a leave-one-goal-out regret fit with normalized error, absolute log ratio, rollout error, task and family increases MAE by .000082. There are only four starting seeds. An earlier two-seed, eight-epoch alignment auxiliary improved one-step direction but failed its planning criterion under the old search. No training remedy follows from the repair experiments.
+
+\section{Scope}
+We find an ordering reversal between endpoint MSE and contrast fidelity within one particle model. The released predictor retains high directional agreement and responds differently to center repair. A useful audit reports observation visibility and null counts, evaluates both shared and relative errors, and validates the actual decision procedure separately. Neither a universal objective ranking nor a causal explanation of training follows from these data.
+
+\section*{Impact Statement}
+These experiments concern simulated prediction and evaluation. Global visual agreement may hide poor object control. The results provide no validation for physical deployment.
+
+\section*{AI Disclosure Statement}
+A generative AI coding assistant helped design experiments, implement evaluation code, run and analyze simulations, review literature, generate figures and draft this manuscript. This research draft awaits author verification.
+
+\begin{thebibliography}{9}
+\bibitem[Bardes et~al.(2021)]{vicreg} Bardes, A., Ponce, J., and LeCun, Y. VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning. arXiv:2105.04906, 2021.
+\bibitem[Min et~al.(2026)]{min} Min, R., Li, X., Xu, F., and Du, J. When Low Prediction Error Misleads Planning: Diagnosing Representation, Dynamics, and Decision Failures in Latent World Models. arXiv:2610.05550, 2026.
+\bibitem[Resani and Shi(2026)]{dojepa} Resani, H. and Shi, J. Q. Do-JEPA: From Masking to Intervention in Latent World Models. arXiv:2609.37378, 2026.
+\bibitem[Terver et~al.(2025)]{terver} Terver, B. et~al. What Drives Success in Physical Planning with Joint-Embedding Predictive World Models? arXiv:2512.24497, 2025.
+\bibitem[Zhou et~al.(2024)]{dinowm} Zhou, G. et~al. DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning. arXiv:2411.04983, 2024.
+\bibitem[Gaggar et~al.(2026)]{sensitivity} Gaggar, A., Berry, J., and Murphey, T. D. Does Your World Model Know Actions Have Consequences? arXiv:2611.15048, 2026.
+\end{thebibliography}

@@ -1,0 +1,99 @@
+push mlp 7 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push mlp 19 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push mlp 31 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push mlp 43 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push mlp 55 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push linear 7 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push linear 19 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push linear 31 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push linear 43 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push linear 55 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push multi 7 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 2, 'simple': 0, 'direct': 0}
+push multi 19 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 2, 'simple': 0, 'direct': 0}
+push multi 31 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 2, 'simple': 0, 'direct': 0}
+push multi 43 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 2, 'simple': 0, 'direct': 0}
+push multi 55 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 2, 'simple': 2, 'direct': 0}
+push wide 7 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push wide 19 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push wide 31 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push wide 43 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push wide 55 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push white 7 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push white 19 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push white 31 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push white 43 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push white 55 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+push dim16 7 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 2, 'simple': 2, 'direct': 0}
+push dim16 19 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 2, 'simple': 2, 'direct': 0}
+push dim16 31 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 2, 'simple': 2, 'direct': 0}
+push dim16 43 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 2, 'simple': 2, 'direct': 0}
+push dim16 55 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 2, 'simple': 2, 'direct': 0}
+push weak 7 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 2, 'simple': 2, 'direct': 0}
+push weak 19 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 2, 'simple': 2, 'direct': 2}
+push weak 31 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 2, 'simple': 2, 'direct': 2}
+push weak 43 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 2, 'simple': 2, 'direct': 0}
+push weak 55 1024 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 2, 'simple': 2, 'direct': 0}
+pend_clean mlp 7 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 4}
+pend_clean mlp 19 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 4}
+pend_clean mlp 31 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 4}
+pend_clean mlp 43 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 4}
+pend_clean mlp 55 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 4}
+pend_clean linear 7 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+pend_clean linear 19 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+pend_clean linear 31 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+pend_clean linear 43 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+pend_clean linear 55 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 0, 'simple': 0, 'direct': 0}
+pend_clean multi 7 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 4, 'simple': 4, 'direct': 5}
+pend_clean multi 19 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 4, 'simple': 4, 'direct': 5}
+pend_clean multi 31 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 4, 'simple': 4, 'direct': 5}
+pend_clean multi 43 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 4, 'simple': 4, 'direct': 5}
+pend_clean multi 55 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 4, 'simple': 4, 'direct': 5}
+pend_clean wide 7 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 4}
+pend_clean wide 19 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 4}
+pend_clean wide 31 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 4}
+pend_clean wide 43 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 4}
+pend_clean wide 55 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 4}
+pend_clean white 7 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 5, 'simple': 5, 'direct': 5}
+pend_clean white 19 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 5, 'simple': 5, 'direct': 5}
+pend_clean white 31 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 5, 'simple': 5, 'direct': 5}
+pend_clean white 43 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 5, 'simple': 5, 'direct': 5}
+pend_clean white 55 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 0, 'budget': 5, 'simple': 5, 'direct': 5}
+pend_clean dim16 7 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 1, 'simple': 1, 'direct': 4}
+pend_clean dim16 19 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 1, 'simple': 1, 'direct': 4}
+pend_clean dim16 31 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 1, 'simple': 1, 'direct': 4}
+pend_clean dim16 43 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 1, 'simple': 1, 'direct': 4}
+pend_clean dim16 55 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 1, 'simple': 1, 'direct': 4}
+pend_clean weak 7 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 5}
+pend_clean weak 19 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 5}
+pend_clean weak 31 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 5}
+pend_clean weak 43 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 5}
+pend_clean weak 55 954 {'never': 0, 'mid': 3, 'late': 5, 'probe': 3, 'budget': 5, 'simple': 5, 'direct': 5}
+       env      mode prefix policy reference  starts     mean       lo       hi  min_seed  max_seed  median_start  power_weighted
+pend_clean nonlinear   open budget     never     509  0.11161  0.09962  0.12365   0.10642   0.11806       0.07852         0.10046
+pend_clean nonlinear   open budget     probe     509  0.05457  0.03732  0.07197   0.05096   0.06081       0.07348         0.05698
+pend_clean nonlinear   open budget       mid     509  0.05459  0.03693  0.07232   0.05065   0.06105       0.07967         0.05552
+pend_clean nonlinear   open budget      late     509 -0.01543 -0.02091 -0.01003  -0.01809  -0.01231      -0.00930        -0.00997
+pend_clean nonlinear   open budget    simple     509  0.00000  0.00000  0.00000   0.00000   0.00000       0.00000         0.00000
+pend_clean nonlinear   open budget    direct     509 -0.02942 -0.03536 -0.02360  -0.03285  -0.02608      -0.00823        -0.02532
+pend_clean nonlinear  local budget     never     509  0.08814  0.08353  0.09267   0.08404   0.09068       0.08526         0.08354
+pend_clean nonlinear  local   gate     never     509  0.02107  0.01554  0.02683   0.01749   0.02395       0.01338         0.02146
+pend_clean nonlinear  local budget     probe     509  0.06996  0.06335  0.07641   0.06681   0.07314       0.05968         0.06475
+pend_clean nonlinear  local budget       mid     509  0.07137  0.06439  0.07830   0.06829   0.07413       0.06174         0.06572
+pend_clean nonlinear  local budget      late     509  0.01146  0.00587  0.01709   0.00809   0.01408       0.00348         0.00945
+pend_clean nonlinear  local budget    simple     509  0.00000  0.00000  0.00000   0.00000   0.00000       0.00000         0.00000
+pend_clean nonlinear  local budget    direct     509  0.01209  0.00636  0.01790   0.00798   0.01499       0.00069         0.00716
+pend_clean nonlinear  local   gate       mid     509  0.00429  0.00320  0.00544   0.00327   0.00527       0.00000         0.00363
+      push nonlinear   open budget     never     512 -0.07967 -0.11771 -0.04665  -0.08858  -0.07171      -0.00451         0.00936
+      push nonlinear   open budget     probe     512 -0.07909 -0.12380 -0.04280  -0.08781  -0.07092      -0.00450         0.00909
+      push nonlinear   open budget       mid     512  0.20670  0.14545  0.28002   0.19013   0.21818       0.03564         0.02002
+      push nonlinear   open budget      late     512  0.11720  0.09065  0.14638   0.10905   0.12574       0.04503         0.02842
+      push nonlinear   open budget    simple     512 -0.00932 -0.01460 -0.00424  -0.01273   0.00000      -0.00185         0.00061
+      push nonlinear   open budget    direct     512 -0.07949 -0.11748 -0.04658  -0.08811  -0.07124      -0.00433         0.00915
+      push nonlinear  local budget     never     512 -0.01078 -0.02869  0.00501  -0.01451  -0.00658       0.00900         0.01591
+      push nonlinear  local   gate     never     512  0.01831  0.01487  0.02215   0.01566   0.02143       0.01095         0.01828
+      push nonlinear  local budget     probe     512 -0.01123 -0.02915  0.00450  -0.01514  -0.00740       0.00808         0.01330
+      push nonlinear  local budget       mid     512  0.08752  0.06727  0.11098   0.07669   0.09468       0.03442         0.01786
+      push nonlinear  local budget      late     512  0.04959  0.03730  0.06358   0.04480   0.05840       0.03282         0.02335
+      push nonlinear  local budget    simple     512 -0.00094 -0.00404  0.00173  -0.00369   0.00196       0.00061         0.00177
+      push nonlinear  local budget    direct     512 -0.01139 -0.02931  0.00434  -0.01451  -0.00846       0.00864         0.01500
+      push nonlinear  local   gate       mid     512  0.11661  0.08854  0.14969   0.10686   0.12214       0.03532         0.02023

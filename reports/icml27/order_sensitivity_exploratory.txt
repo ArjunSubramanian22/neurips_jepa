@@ -1,0 +1,50 @@
+reports/icml27/temporal/jepa_42.csv.gz
+component   n      mean    range  sign_flip
+   center 191 -2.267148 0.506451        0.0
+   length 191  1.580673 0.439555        0.0
+    angle 191  2.333435 0.609514        0.0
+reports/icml27/temporal/jepa_43.csv.gz
+component   n      mean    range  sign_flip
+   center 191 -1.869092 0.460231        0.0
+   length 191  1.407762 0.409770        0.0
+    angle 191  2.272580 0.575941        0.0
+reports/icml27/temporal/jepa_44.csv.gz
+component   n      mean    range  sign_flip
+   center 191 -2.246426 0.530530        0.0
+   length 191  1.508232 0.417850        0.0
+    angle 191  2.677533 0.641928        0.0
+reports/icml27/temporal/jepa_45.csv.gz
+component   n      mean    range  sign_flip
+   center 191 -2.075102 0.501727        0.0
+   length 191  1.454338 0.449434        0.0
+    angle 191  2.404721 0.622223        0.0
+reports/icml27/temporal/jepa_46.csv.gz
+component   n      mean    range  sign_flip
+   center 191 -2.264604 0.575046        0.0
+   length 191  1.815824 0.544003        0.0
+    angle 191  2.565850 0.706663        0.0
+reports/icml27/temporal/mse_42.csv.gz
+component   n      mean    range  sign_flip
+   center 191  0.024816 0.013043   0.094241
+   length 191 -0.006036 0.012637   0.256545
+    angle 191  0.275578 0.021774   0.000000
+reports/icml27/temporal/mse_43.csv.gz
+component   n      mean    range  sign_flip
+   center 191  0.017349 0.010899   0.146597
+   length 191 -0.007506 0.011060   0.209424
+    angle 191  0.268092 0.018986   0.000000
+reports/icml27/temporal/mse_44.csv.gz
+component   n      mean    range  sign_flip
+   center 191  0.012402 0.008448   0.115183
+   length 191 -0.008265 0.012007   0.277487
+    angle 191  0.283942 0.017407   0.000000
+reports/icml27/temporal/mse_45.csv.gz
+component   n      mean    range  sign_flip
+   center 191  0.022083 0.010513   0.115183
+   length 191 -0.003384 0.009465   0.251309
+    angle 191  0.256988 0.016409   0.000000
+reports/icml27/temporal/mse_46.csv.gz
+component   n      mean    range  sign_flip
+   center 191  0.010321 0.009760   0.209424
+   length 191 -0.007127 0.010750   0.198953
+    angle 191  0.239121 0.017466   0.000000

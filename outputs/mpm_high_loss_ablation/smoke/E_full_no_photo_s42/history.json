@@ -1,0 +1,27 @@
+{
+  "run_name": "E_full_no_photo_s42",
+  "epochs": 1,
+  "device": "mps",
+  "amp": true,
+  "seconds": 51.640536749968305,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 47.5208213127984,
+      "train_invariance": 0.20059101577158328,
+      "train_variance": 1.6874876707571524,
+      "train_covariance": 0.31885383541799256,
+      "train_lr": 0.00010005777777777785,
+      "train_grad_norm": 36.21502078586155,
+      "train_action_cond_grad_norm": 31.842843644883896,
+      "train_ema_param_l2": 0.6968830601891379,
+      "ema_param_l2": 0.5677694354795729,
+      "val_loss": 45.61850984361437,
+      "val_invariance": 0.1446408971150716,
+      "val_variance": 1.6595910109413994,
+      "val_covariance": 0.5127115882344164
+    }
+  ],
+  "best_val": 45.61850984361437,
+  "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/smoke/E_full_no_photo_s42/last.pt"
+}

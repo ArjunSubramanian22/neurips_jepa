@@ -1,0 +1,27 @@
+{
+  "run_name": "D_full_s42",
+  "epochs": 1,
+  "device": "mps",
+  "amp": true,
+  "seconds": 74.36404475010931,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 45.42087713170935,
+      "train_invariance": 0.198607605960634,
+      "train_variance": 1.6035852481700756,
+      "train_covariance": 0.36605585904033094,
+      "train_lr": 0.00010005777777777785,
+      "train_grad_norm": 32.58840151751483,
+      "train_action_cond_grad_norm": 27.117842898898655,
+      "train_ema_param_l2": 0.8508347376922076,
+      "ema_param_l2": 0.7465079322772574,
+      "val_loss": 45.79223038850007,
+      "val_invariance": 0.1017431749789803,
+      "val_variance": 1.7206165940673264,
+      "val_covariance": 0.23323572744201454
+    }
+  ],
+  "best_val": 45.79223038850007,
+  "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/smoke/D_full_s42/last.pt"
+}

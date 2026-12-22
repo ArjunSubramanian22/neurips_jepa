@@ -1,0 +1,105 @@
+{
+  "role": "train",
+  "runs": [
+    {
+      "variant": "A_inv",
+      "seed": 42,
+      "loss_type": "vicreg_inv",
+      "augment": true,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/A_inv_s42/last.pt",
+      "best_val": 0.058233799597731346,
+      "seconds": 414.2097415421158
+    },
+    {
+      "variant": "A_inv",
+      "seed": 43,
+      "loss_type": "vicreg_inv",
+      "augment": true,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/A_inv_s43/last.pt",
+      "best_val": 0.02502180536036138,
+      "seconds": 457.82278662500903
+    },
+    {
+      "variant": "B_inv_var",
+      "seed": 42,
+      "loss_type": "vicreg_no_cov",
+      "augment": true,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/B_inv_var_s42/last.pt",
+      "best_val": 45.54378500479239,
+      "seconds": 340.2543735001236
+    },
+    {
+      "variant": "B_inv_var",
+      "seed": 43,
+      "loss_type": "vicreg_no_cov",
+      "augment": true,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/B_inv_var_s43/last.pt",
+      "best_val": 44.22809343126085,
+      "seconds": 370.5711395831313
+    },
+    {
+      "variant": "C_inv_cov",
+      "seed": 42,
+      "loss_type": "vicreg_no_var",
+      "augment": true,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/C_inv_cov_s42/last.pt",
+      "best_val": 0.04204763895383588,
+      "seconds": 444.9594694999978
+    },
+    {
+      "variant": "C_inv_cov",
+      "seed": 43,
+      "loss_type": "vicreg_no_var",
+      "augment": true,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/C_inv_cov_s43/last.pt",
+      "best_val": 0.041644967744747796,
+      "seconds": 361.6172288749367
+    },
+    {
+      "variant": "D_full",
+      "seed": 42,
+      "loss_type": "vicreg",
+      "augment": true,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/D_full_s42/last.pt",
+      "best_val": 44.78628180044669,
+      "seconds": 502.73875520797446
+    },
+    {
+      "variant": "D_full",
+      "seed": 43,
+      "loss_type": "vicreg",
+      "augment": true,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/D_full_s43/last.pt",
+      "best_val": 44.96619119714808,
+      "seconds": 410.5817188748624
+    },
+    {
+      "variant": "E_full_no_photo",
+      "seed": 42,
+      "loss_type": "vicreg",
+      "augment": false,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/E_full_no_photo_s42/last.pt",
+      "best_val": 33.311050234194155,
+      "seconds": 312.29074841714464
+    },
+    {
+      "variant": "E_full_no_photo",
+      "seed": 43,
+      "loss_type": "vicreg",
+      "augment": false,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/E_full_no_photo_s43/last.pt",
+      "best_val": 37.66186279296875,
+      "seconds": 336.69121962506324
+    }
+  ]
+}

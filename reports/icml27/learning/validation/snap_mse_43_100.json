@@ -1,0 +1,1 @@
+{"loss": "mse", "seed": 43, "epoch": 100, "mps_loss": 0.0608218150668674, "invalid_validation": 0, "sha256": "f18bca6a63bb63df5500b04a20b982b52424e295abb15d6ea7ae8451ca0fab89", "n": 2700, "cpu_loss": 0.06019334732382386, "cpu_inv": 0.06019334732382386}

@@ -1,0 +1,172 @@
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261222_jepa_s42.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.866667      0.000426
+force_centroid      0.500000      0.002101
+random              0.875000      0.000327
+true                0.900000      0.000107
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261222_jepa_s43.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.850000      0.000234
+force_centroid      0.500000      0.002101
+random              0.843750      0.000282
+true                0.783333      0.000287
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261222_jepa_s44.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error                0.95000      0.000132
+force_centroid       0.50000      0.002101
+random               0.90625      0.000158
+true                 0.80000      0.000369
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261222_jepa_s45.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.883333      0.000233
+force_centroid      0.500000      0.002101
+random              0.853125      0.000311
+true                0.800000      0.000427
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261222_jepa_s46.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.866667      0.000172
+force_centroid      0.500000      0.002101
+random              0.822917      0.000381
+true                0.800000      0.000462
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261222_mse_s42.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.850000      0.000326
+force_centroid      0.500000      0.002101
+random              0.870833      0.000288
+true                0.866667      0.000231
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261222_mse_s43.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.900000      0.000122
+force_centroid      0.500000      0.002101
+random              0.916667      0.000082
+true                0.916667      0.000072
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261222_mse_s44.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.866667      0.000254
+force_centroid      0.500000      0.002101
+random              0.883333      0.000215
+true                0.883333      0.000236
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261222_mse_s45.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.900000      0.000101
+force_centroid      0.500000      0.002101
+random              0.914583      0.000078
+true                0.916667      0.000068
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261222_mse_s46.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.866667      0.000354
+force_centroid      0.500000      0.002101
+random              0.860417      0.000359
+true                0.866667      0.000354
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261224_jepa_s42.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.866667      0.000452
+force_centroid      0.500000      0.001971
+random              0.859375      0.000438
+true                0.841667      0.000429
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261224_jepa_s43.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.858333      0.000297
+force_centroid      0.500000      0.001971
+random              0.871354      0.000282
+true                0.883333      0.000309
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261224_jepa_s44.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.908333      0.000211
+force_centroid      0.500000      0.001971
+random              0.906250      0.000232
+true                0.941667      0.000131
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261224_jepa_s45.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.875000      0.000300
+force_centroid      0.500000      0.001971
+random              0.878125      0.000307
+true                0.900000      0.000263
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261224_jepa_s46.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.866667      0.000514
+force_centroid      0.500000      0.001971
+random              0.870833      0.000412
+true                0.883333      0.000330
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261224_mse_s42.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.925000      0.000209
+force_centroid      0.500000      0.001971
+random              0.936458      0.000117
+true                0.933333      0.000120
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261224_mse_s43.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.916667      0.000165
+force_centroid      0.500000      0.001971
+random              0.936458      0.000130
+true                0.941667      0.000146
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261224_mse_s44.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.916667      0.000264
+force_centroid      0.500000      0.001971
+random              0.926042      0.000226
+true                0.925000      0.000187
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261224_mse_s45.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.925000      0.000167
+force_centroid      0.500000      0.001971
+random              0.921875      0.000175
+true                0.916667      0.000202
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+wrote reports/icml27/parallel_pairs_20261221/match_contact_reversal/20261224_mse_s46.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.950000      0.000176
+force_centroid      0.500000      0.001971
+random              0.946875      0.000188
+true                0.950000      0.000176
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.025s
+
+OK
+wrote reports/icml27/parallel_pairs_20261221/audit_contact_reversal.csv rows 120
+COMPLETE contact_reversal Tue Dec 22 00:15:40 UTC 2026

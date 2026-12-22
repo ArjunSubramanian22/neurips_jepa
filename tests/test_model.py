@@ -143,6 +143,13 @@ class VICRegLossTests(unittest.TestCase):
         collapsed = torch.ones(16, 8)
         self.assertGreater(float(variance_loss(collapsed).item()), 0.9)
 
+    def test_variance_hinge_is_zero_for_a_single_sample(self) -> None:
+        single = torch.ones(1, 4)
+        hinge = variance_loss(single)
+        self.assertEqual(tuple(hinge.shape), ())
+        self.assertTrue(torch.isfinite(hinge))
+        self.assertEqual(float(hinge), 0.0)
+
 
 class PixelSpaceAutoencoderTests(unittest.TestCase):
     def test_decode_and_rollout_shapes(self) -> None:

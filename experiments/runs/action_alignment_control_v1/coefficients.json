@@ -1,0 +1,31 @@
+{
+  "direction": {
+    "status": "selected_on_validation",
+    "kind": "direction",
+    "selected": 4.0,
+    "cosine_mean": 0.9774087428624002,
+    "normalized_vector_error_mean": 0.09970472284927495,
+    "planning_was_an_input": false
+  },
+  "magnitude": {
+    "status": "selected_on_validation",
+    "kind": "magnitude",
+    "selected": 4.0,
+    "log_ratio_distance_mean": 0.13565994733580053,
+    "normalized_vector_error_mean": 0.8164650829120533,
+    "planning_was_an_input": false
+  },
+  "direction_magnitude": {
+    "lambda_dir": 4.0,
+    "lambda_mag": 4.0,
+    "name": "direction_magnitude_l4_l4"
+  },
+  "planning_was_an_input": false,
+  "confirmation_was_an_input": false,
+  "runs": {
+    "base": "base",
+    "direction": "direction_l4",
+    "magnitude": "magnitude_l4",
+    "direction_magnitude": "direction_magnitude_l4_l4"
+  }
+}

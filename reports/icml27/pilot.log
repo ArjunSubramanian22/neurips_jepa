@@ -1,0 +1,16 @@
+pend_clean mlp 7 10 0.1619468331336975
+pend_clean mlp 7 20 0.16162270307540894
+pend_clean mlp 7 30 0.15490946173667908
+reports/icml27/pend_clean_pilot_mlp_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.738590  2.523718  0.698796        0.5
+3  0.643986  1.131107  0.638840        0.5
+6  0.510223  0.703770  0.509688        0.5
+pend_clean linear 7 10 0.20915505290031433
+pend_clean linear 7 20 0.19629141688346863
+pend_clean linear 7 30 0.18018236756324768
+reports/icml27/pend_clean_pilot_linear_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.012476  0.159936 -0.012134       0.25
+3 -0.028896  0.085837 -0.028675       0.00
+6 -0.023844  0.065272 -0.023839       0.00

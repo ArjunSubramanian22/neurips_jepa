@@ -1,0 +1,19 @@
+{
+  "indexed_text_files": 1079,
+  "canonical_headlines_verified": true,
+  "sources": [
+    {
+      "path": "experiments/runs/mpm_high_multih/branch_rows_physindex_v2.csv",
+      "sha256": "5ba655ccbdd8c7deb81e149b403fcd95b8d166fc63a84b8b77b676be20778cc4",
+      "rows": 194400
+    },
+    {
+      "path": "experiments/runs/mpm_high_test_final/branch_rows_physindex_v2.csv",
+      "sha256": "4a225fa8951d9560de49aaa75d474fc79db037991a4997cc8bddad2f401b6c8c",
+      "rows": 129600
+    }
+  ],
+  "models_loaded": false,
+  "simulators_run": false,
+  "test_episodes_rescored": false
+}

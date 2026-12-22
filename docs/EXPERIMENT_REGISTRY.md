@@ -1,0 +1,67 @@
+# ICML experiment registry
+
+The [manifest](../reports/icml27/manifest.json) records base revision, code hashes, versions, local hardware, downloaded files and checkpoint hashes. The worktree already differed from HEAD. The [historical inventory](../reports/icml27/inventory.csv) is a byte-level snapshot excluding Git internals, caches and this study. [Stored configs](../reports/icml27/historical_configs.json) cover 62 historical final and smoke checkpoints. The older workshop artifacts and final split locks were left in place.
+
+## Completed
+
+| Run | Evidence | Status |
+|---|---|---|
+| Historical reconstruction | [Audit log](../reports/icml27/audit2.log), [arm](../reports/icml27/arm.csv) | Recomputed 324,000 corrected particle rows and 14,400 arm rows, matched particle test weight digests |
+| Gymnasium pilot and evaluation | [Pilot](../reports/icml27/pushpilot.log), [Pendulum](../reports/icml27/pilot.log), [evaluation](../reports/icml27/evaluation.log) | 70 trained checkpoints, 430,080 evaluation rows, exploratory |
+| Released DINO-WM | [Pilot](../reports/icml27/dino.log), [comparison](../reports/icml27/dino_summary.csv) | Six pilot starts, then 128 paired starts with two action radii |
+| Oracle and learned control | [Search log](../reports/icml27/oracle.log), [learned log](../reports/icml27/control.log) | 80 oracle and 240 learned replays, validation only |
+| Particle repair | [Screen](../reports/icml27/mechanism.log), [fresh](../reports/icml27/confirm.log), [geometry](../reports/icml27/geometry.log) | 64 validation and 128 fresh starts, 10 historical models |
+| External repair | [Center](../reports/icml27/transfer.log), [geometry](../reports/icml27/transfer_geometry.log) | 64 distinct starts each, one released checkpoint |
+| Statistical checks | [Results](../reports/icml27/effects_all.csv), [tests](../reports/icml27/verification.log) | 34 tests passed |
+
+## Running and queued
+
+[Live status](../reports/icml27/queue.json), [training](../reports/icml27/matched.log), [monitor](../reports/icml27/monitor.log). Local MPS runs one 200-epoch model at a time. First run removes variance at seed 42. In seed order 42,43,44 the queue covers no variance, no covariance, weighted invariance, full VICReg and unweighted MSE. An absent run in the live file is queued. Only complete=true marks completion. The monitor samples every 45 seconds and scores 8/25/50/100/150/200 on the validation screen, never the test. It reports a stall after 30 minutes without a step update. The launch depends on the local host staying awake and the processes remaining alive. It is not a hosted job.
+
+## Failed, excluded or blocked
+
+The first sandbox dependency fetch failed on DNS. An approved public download succeeded. An early Pendulum dataset contained an action arrow. Files beginning with pend_ other than pend_clean_ are quarantined by name and never enter the results. Duplicate SDL library warnings appeared during headless rendering. The runs completed and paired initial images matched. The first sandbox TeX run lacked cache access and succeeded on retry. No paid compute or private upload was used. Fresh full-budget results remain constrained by local wall time. No remote training host was configured in the checked SSH location.
+
+## Proposed
+
+Independent closed-loop goals with richer control tasks, a frozen-encoder predictor swap, contact-targeted intervention sampling, and more released model families. These are not part of the running queue. See [reproduction instructions](../icml27/README.md).
+
+## Continuation study, begun 21 December 2026
+
+| State at launch of the object study | Design | Artifact |
+|---|---|---|
+| Complete | 192 new particle starts, 10 predictors, 10 insertions, all suffixes. 191 complete starts. Eight factorial states plus three reflections | [Protocol](../icml27/propagation.md), [estimates](../reports/icml27/account/particles.csv) |
+| Complete | Same temporal method on all 70 existing RGB models without gradient updates | [14 panels](../reports/icml27/account/visual.csv), [decision rule](../reports/icml27/visual_rule.csv) |
+| Complete | 3141 step-five negative controls, then 3182 fresh 128-start replication with identical interventions | [Screen](../reports/icml27/cancellation_jepa_effects.csv), [protocol](../icml27/sign.md), [VICReg](../reports/icml27/sign_jepa_effects.csv), [MSE](../reports/icml27/sign_mse_effects.csv), [rule](../reports/icml27/sign_rule.csv) |
+| Complete | 880 learned attempts including frozen exclusions across 80 fresh task/reset combinations | [Log](../reports/icml27/holdout_learned.log) |
+| Running | 160 paired oracle attempts on same goals, DINO-WM three-block accounting and object probe | [Lock](../reports/icml27/test_goals/freeze.json), [planning](../reports/icml27/holdout.log), [temporal](../reports/icml27/temporal_dino.log), [object protocol](../icml27/object.md), [object log](../reports/icml27/object_replay.log) |
+| Running and queued | Original training process unchanged. Added a read-only validation scorer for each of 90 snapshots | [Log](../reports/icml27/learning.log), [medians](../reports/icml27/learning/trajectory.csv) |
+| Failed check | Initial object render reconstruction failed byte comparison when setting a rotated body pose. Replay of the first branch replaces pose assignment. Require byte equality at both endpoints before scoring | [Failure](../reports/icml27/object.log) |
+
+The earlier proposed independent test goals and targeted object sampling have now been opened under fixed protocols. Neither is available for further tuning and independent testing.
+
+## Results reconciled on 22 December UTC
+
+Completed runs are recorded below. The earlier status table is a launch record. The historical benchmark's final-role command is still locked. The new independent holdout evaluator has now used the reserved seeds, which must never be called untouched again.
+
+| Completed | Artifacts | Interpretation |
+|---|---|---|
+| 160 oracle and 880 learned holdout combinations | [Summary](../reports/icml27/planning_estimates.csv), [results](PLANNING_VALIDATION.md) | 77 eligible task/reset pairs. The repaired true-dynamics oracle solves all 77. |
+| 128 DINO-WM fresh temporal starts | [Accounting](../reports/icml27/account/dino/summary.csv), [rule](../reports/icml27/dino_rule.csv) | Positive contribution from shared errors |
+| 128 new paired object-axis tests | [Intervals](../reports/icml27/object_effects.csv), [data](../reports/icml27/object_test.csv) | Direction differs with axis. Motion-conditional recovery differs between pusher and object. |
+| 512 additional starts per Gymnasium environment, all existing weights | [Protocol](../icml27/replication.md), [effects](../reports/icml27/timing/estimates.csv) | Comparing schedules on new starts does not support a universal timing rule. |
+| New CEM proposal bank, 64 resets | [Protocol](../icml27/pool.md), [estimates](../reports/icml27/candidate_test/estimates.csv) | 238 ready tasks, 24 common proposals, ten fixed predictors |
+| Supplemental shortcut and geometry audits in this worktree | [Identity](IDENTITY_NULL.md), [order](ORDER_SENSITIVITY.md), [time weights](TIMEWEIGHTED_BASELINE.md), [action effects](ACTION_RESPONSE.md), [matching](MATCH_COMPARISONS.md) | Shared starts, same simulator, exploratory only. No duplicate training. |
+
+**Running at 05:31 UTC.** [Candidate confirmation](../icml27/decision.md), [switch-time test](../icml27/switch.md), [training queue](../reports/icml27/queue.json), [read-only CPU audit](../reports/icml27/learning/cpu_validation.csv) and two pre-existing monitors. Two complete training runs. The third worker resumed at epoch 128 according to its log. No finished run was relaunched. The [trajectory analysis](../icml27/trajectory.md) distinguishes exploratory thresholds from the original joint criterion.
+
+**Recovered failures.** A boolean subtraction in the object summary and a pandas method lookup in a test were fixed without rerunning simulations. [Candidate worker](../reports/icml27/decision.log) stopped on a transient temporary file during a directory scan after writing 54 groups. The [resumed worker](../reports/icml27/decision_resume.log) checks the directory timestamp and skips stored groups. Intermittent MPS validation NaNs are tracked separately. No nonfinite loss is imputed. See [CPU checks](../reports/icml27/cpu_validation.log).
+
+### Subsequent outcomes
+
+* The [decision replication](../reports/icml27/decision/estimates.csv) completed on 128 resets and 472 eligible tasks. The three primary contrasts all include zero. Regret benefit failed the specificity criterion. The [initial and replication interpretations](PLANNING_VALIDATION.md) retain both outcomes.
+* [Particle switches](../reports/icml27/switch/estimates.csv) completed on 128 fresh starts and all ten checkpoints across six schedules. Switching increases the mean directional contribution in both families. The [transfer protocol](../icml27/dino_switch.md) specifies another 128 paired starts on the released predictor. See [worker](../reports/icml27/dino_switch.log).
+* [Unit and integration checks](../reports/icml27/switch_tests.log) passed all 51 cases including equal-radius selection invariance and command factorization. The [trajectory snapshot](../reports/icml27/learning/status.json) is written by python3.13 -m icml27.progress. Use the live monitor for newer epochs.
+
+* [DINO-WM turn](../reports/icml27/dino_switch/differences.csv) and [matched-length particle turn](../reports/icml27/switch/turn_estimates.csv) completed. The small negative released-model effect differs from both positive particle shifts. The particle rotation arm was added after viewing DINO-WM and reused previous hold outcomes.
+* The [analysis monitor](../reports/icml27/analysis_monitor.log) snapshots status every four minutes and checks that all 90 CPU evaluations are present before computing paired training contrasts. The only model updates in this phase belong to the original queue.

@@ -1,0 +1,8 @@
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.034s
+
+OK
+wrote reports/icml27/parallel_pairs_20261221/timeweighted_time_persistent_20261222_n60.csv rows 20
+wrote reports/icml27/parallel_pairs_20261221/timeweighted_time_persistent_20261224_n120.csv rows 20
+COMPLETE time_persistent Tue Dec 22 00:10:50 UTC 2026

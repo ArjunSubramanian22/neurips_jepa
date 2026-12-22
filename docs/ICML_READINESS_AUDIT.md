@@ -1,0 +1,23 @@
+# ICML 2027 adversarial review
+
+**Assessment on the evidence available so far: lean reject.** Stronger than the workshop framing, with a defensible negative result and a conditional propagation effect. I would still challenge the method's incremental value and transfer. This is a separate adversarial reading of the claims by the same research assistant. No independent human or external reviewer has endorsed it.
+
+## Three strongest reasons for rejection
+
+| Objection | Test that could change the judgment | Result and judgment |
+|---|---|---|
+| 1. Min et al. already intervene during continuation. The decomposition might simply give names to a known effect. | Show that the full accounting identifies information a midpoint comparison misses. Test whether moving an action change moves the measured effect. On new starts compare its intervention choices with a midpoint probe, direct open calibration and ordinary one-at-a-time sweeps. | [Command timing](MECHANISM_ANALYSIS.md) reveals the onset and cancellation. One-at-a-time gains are similar. [Timing recommendations](EXTERNAL_VALIDATION.md) lose to direct open calibration on both environments. Exact quantitative allocation is the defensible distinction. Incremental utility remains weak. |
+| 2. A custom particle representation, an action schedule and tiny visible responses could be creating the result. | Equal-norm translations, donor controls, identity and affine nulls, alternate encoder references, fresh draws, energy weighting, object-conditioned trials and equal-angle turns across systems. | Midpoint harm survives these particle controls. DINO-WM instead benefits slightly from center repair and shows a different switch response. Object-aligned actions expose a real diagnostic boundary. This rules out universality and leaves the training versus environment explanation underdetermined. [Evidence](EXTERNAL_VALIDATION.md) |
+| 3. A large change in representation error may be useless for decisions. The old oracle might just be broken. | Score 24 common proposals against simulator distance with terminal means matched. Replicate against equal-size random and reflected shifts. Test the repaired planner once on untouched goals. | [Physical decision tests](PLANNING_VALIDATION.md) reproduce the error increase but fail the primary specificity criterion. The deadline policy generalizes to 77/77 eligible goals. It also shortens search and leaves the oracle at ceiling. No deployed intervention benefit. |
+
+## Contribution type
+
+The [official guidance](https://icml.cc/Conferences/2027/ContributionTypes) describes the contribution categories. Under [the call](https://icml.cc/Conferences/2027/CallForPapers) the main content has an eight-page limit. This draft includes extra references and an appendix.
+
+* **Datasets, Evaluations and Benchmarks** is the closest fit. An actionable recommendation is to check shared corrections against no-op and equal-length controls, report whether actions actually move the object, and separate temporal diagnosis from ranking or control. The strongest threat is that a cheaper intervention sweep reaches similar conclusions.
+* **Negative Results** is plausible if framed narrowly around the failure to infer intervention priority or physical regret from component scores. The evidence does not refute a clearly specified community-wide belief across many modern architectures.
+* **General** is difficult to defend. The accounting is exact but uses standard ingredients. The empirical effect depends on the predictor. A training method or robust planning improvement has not been established.
+
+## Scope and integrity
+
+The [claim matrix](NOVELTY_AUDIT.md) distinguishes an unperturbed path from a paper that already queries continuations. The [statistical record](STATISTICAL_ANALYSIS.md) identifies dependence and reuse. No inference treats 70 variants as independent environments. Multiple testing and data-adaptive follow-ups remain. The MPS log contains nonfinite validation values. A CPU audit of saved checkpoints is necessary for the matched analysis. A public artifact still requires portable paths, release review of checkpoint and dataset rights, an anonymization check, and a way to reproduce the pre-existing local training dump. The authors need to verify publication status of workshop material and the research draft. No submission, upload or payment occurred.

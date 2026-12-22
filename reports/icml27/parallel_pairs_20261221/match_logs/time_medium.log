@@ -1,0 +1,172 @@
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261222_jepa_s42.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.733333      0.000267
+force_centroid      0.500000      0.000661
+random              0.393750      0.000682
+true                0.166667      0.001094
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261222_jepa_s43.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.783333      0.000246
+force_centroid      0.500000      0.000661
+random              0.391667      0.000752
+true                0.183333      0.001025
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261222_jepa_s44.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.666667      0.000423
+force_centroid      0.500000      0.000661
+random              0.343750      0.000837
+true                0.133333      0.001104
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261222_jepa_s45.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.850000      0.000251
+force_centroid      0.500000      0.000661
+random              0.360417      0.000843
+true                0.100000      0.001180
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261222_jepa_s46.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.600000      0.000421
+force_centroid      0.500000      0.000661
+random              0.297917      0.000838
+true                0.066667      0.001198
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261222_mse_s42.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.800000      0.000232
+force_centroid      0.500000      0.000661
+random              0.714583      0.000328
+true                0.633333      0.000440
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261222_mse_s43.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.916667      0.000072
+force_centroid      0.500000      0.000661
+random              0.806250      0.000239
+true                0.750000      0.000317
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261222_mse_s44.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error                   0.75      0.000371
+force_centroid          0.50      0.000661
+random                  0.75      0.000284
+true                    0.75      0.000286
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261222_mse_s45.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.683333      0.000386
+force_centroid      0.500000      0.000661
+random              0.777083      0.000259
+true                0.716667      0.000324
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261222_mse_s46.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.733333      0.000382
+force_centroid      0.500000      0.000661
+random              0.706250      0.000325
+true                0.650000      0.000427
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261224_jepa_s42.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.766667      0.000283
+force_centroid      0.500000      0.000672
+random              0.403125      0.000731
+true                0.150000      0.001097
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261224_jepa_s43.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.816667      0.000217
+force_centroid      0.500000      0.000672
+random              0.393750      0.000760
+true                0.175000      0.001063
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261224_jepa_s44.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.700000      0.000391
+force_centroid      0.500000      0.000672
+random              0.336458      0.000902
+true                0.116667      0.001189
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261224_jepa_s45.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.808333      0.000238
+force_centroid      0.500000      0.000672
+random              0.368750      0.000810
+true                0.066667      0.001255
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261224_jepa_s46.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.675000      0.000359
+force_centroid      0.500000      0.000672
+random              0.355208      0.000800
+true                0.125000      0.001167
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261224_mse_s42.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.783333      0.000266
+force_centroid      0.500000      0.000672
+random              0.767708      0.000255
+true                0.716667      0.000324
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261224_mse_s43.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.833333      0.000186
+force_centroid      0.500000      0.000672
+random              0.825000      0.000179
+true                0.766667      0.000254
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261224_mse_s44.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.800000      0.000257
+force_centroid      0.500000      0.000672
+random              0.736458      0.000293
+true                0.641667      0.000426
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261224_mse_s45.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.750000      0.000317
+force_centroid      0.500000      0.000672
+random              0.773958      0.000242
+true                0.658333      0.000392
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_medium/20261224_mse_s46.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.733333      0.000347
+force_centroid      0.500000      0.000672
+random              0.712500      0.000305
+true                0.600000      0.000447
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.031s
+
+OK
+wrote reports/icml27/parallel_pairs_20261221/audit_time_medium.csv rows 120
+COMPLETE time_medium Tue Dec 22 00:10:46 UTC 2026

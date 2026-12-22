@@ -53,7 +53,7 @@ def variance_loss(z: Tensor, gamma: float = 1.0, eps: float = 1e-4) -> Tensor:
     Enforces ``std_j(z) >= gamma`` for every latent channel ``j``.
 
     Args:
-        z: Embeddings of shape ``(B, D)``.
+        z: Embeddings of shape ``(B, D)``. ``B < 2`` returns zero.
         gamma: Minimum allowed standard deviation (VICReg uses 1).
         eps: Ridge added inside the square root for numerical stability.
 
@@ -62,6 +62,10 @@ def variance_loss(z: Tensor, gamma: float = 1.0, eps: float = 1e-4) -> Tensor:
     """
     if z.ndim != 2:
         raise ValueError(f"variance_loss expects (B, D) embeddings, got {tuple(z.shape)}.")
+    # Unbiased variance is undefined for a single row and is NaN in PyTorch.
+    # Match covariance_loss: a one-sample batch contributes no hinge.
+    if z.shape[0] < 2:
+        return z.new_zeros(())
     std = torch.sqrt(z.var(dim=0) + eps)
     return F.relu(gamma - std).mean()
 
@@ -146,9 +150,12 @@ def prediction_objective(
     """Train-time objective with VICReg logging terms always populated.
 
     ``loss_type="vicreg"`` backprops the full weighted VICReg objective.
-    ``"vicreg_no_cov"`` keeps invariance + variance (Variant A).
-    ``"mse"`` is invariance only (Variant B). ``smooth_l1`` and ``cosine``
-    similarly replace the invariance term while still reporting var/cov.
+    ``"vicreg_inv"`` is the weighted invariance term alone.
+    ``"vicreg_no_cov"`` keeps weighted invariance + variance.
+    ``"vicreg_no_var"`` keeps weighted invariance + covariance.
+    ``"mse"`` is unweighted invariance, the historical MSE checkpoint objective.
+    ``smooth_l1`` and ``cosine`` replace the invariance term while still
+    reporting var/cov.
     """
     _, terms = vicreg_loss(
         z_hat,
@@ -161,8 +168,16 @@ def prediction_objective(
     )
     if loss_type == "vicreg":
         return terms["loss"], terms
+    if loss_type == "vicreg_inv":
+        loss = sim_coeff * terms["invariance"]
+        terms["loss"] = loss
+        return loss, terms
     if loss_type == "vicreg_no_cov":
         loss = sim_coeff * terms["invariance"] + std_coeff * terms["variance"]
+        terms["loss"] = loss
+        return loss, terms
+    if loss_type == "vicreg_no_var":
+        loss = sim_coeff * terms["invariance"] + cov_coeff * terms["covariance"]
         terms["loss"] = loss
         return loss, terms
     if loss_type == "mse":
@@ -177,6 +192,82 @@ def prediction_objective(
         raise ValueError(f"Unknown loss_type '{loss_type}'.")
     terms["loss"] = loss
     return loss, terms
+
+
+INCLUDED_COMPONENTS = {
+    "mse": ("invariance",),
+    "vicreg_inv": ("invariance",),
+    "vicreg_no_cov": ("invariance", "variance"),
+    "vicreg_no_var": ("invariance", "covariance"),
+    "vicreg": ("invariance", "variance", "covariance"),
+}
+
+
+def component_gradient_norms(
+    z_hat: Tensor,
+    z_target: Tensor,
+    loss_type: str,
+    sim_coeff: float = 25.0,
+    std_coeff: float = 25.0,
+    cov_coeff: float = 1.0,
+    gamma: float = 1.0,
+    eps: float = 1e-4,
+) -> dict[str, float | bool]:
+    """Gradient norm of each VICReg term on ``z_hat``.
+
+    The target is detached, matching training. A term can be finite and
+    still have a zero gradient when its hinge is inactive. ``included``
+    records whether the term is in the scalar that ``prediction_objective``
+    backpropagates. ``matches_loss`` is whether the sum of the included
+    gradients equals the gradient of that scalar.
+    """
+    if loss_type not in INCLUDED_COMPONENTS:
+        raise ValueError(f"component gradients are defined for {sorted(INCLUDED_COMPONENTS)}, not {loss_type!r}.")
+    online = z_hat.detach().requires_grad_(True)
+    target = z_target.detach()
+    _, terms = vicreg_loss(
+        online,
+        target,
+        sim_coeff=sim_coeff,
+        std_coeff=std_coeff,
+        cov_coeff=cov_coeff,
+        gamma=gamma,
+        eps=eps,
+    )
+    weights = {
+        "invariance": 1.0 if loss_type == "mse" else float(sim_coeff),
+        "variance": float(std_coeff),
+        "covariance": float(cov_coeff),
+    }
+    included = INCLUDED_COMPONENTS[loss_type]
+    grads: list[Tensor] = []
+    report: dict[str, float | bool] = {}
+    for name in ("invariance", "variance", "covariance"):
+        weighted = weights[name] * terms[name]
+        grad = torch.autograd.grad(weighted, online, retain_graph=True, allow_unused=True)[0]
+        report[f"{name}_grad_norm"] = 0.0 if grad is None else float(grad.detach().norm())
+        report[f"{name}_included"] = name in included
+        if name in included and grad is not None:
+            grads.append(grad.detach())
+    loss, _ = prediction_objective(
+        online,
+        target,
+        loss_type=loss_type,
+        sim_coeff=sim_coeff,
+        std_coeff=std_coeff,
+        cov_coeff=cov_coeff,
+        gamma=gamma,
+        eps=eps,
+    )
+    total = torch.autograd.grad(loss, online, retain_graph=False)[0]
+    report["loss_grad_norm"] = float(total.detach().norm())
+    if grads:
+        summed = torch.stack(grads, dim=0).sum(dim=0)
+        report["matches_loss"] = bool(torch.allclose(summed, total.detach(), rtol=1e-4, atol=1e-5))
+    else:
+        report["matches_loss"] = bool(float(total.detach().norm()) == 0.0)
+    report["target_receives_grad"] = False
+    return report
 
 
 class VICRegLoss(nn.Module):

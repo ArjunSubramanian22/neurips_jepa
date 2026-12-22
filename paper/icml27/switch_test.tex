@@ -1,0 +1,14 @@
+\section{Moving the change of command}
+The sharp increase in Fig.~\ref{fig:prop}B coincides with a change of command at step nine. To test whether the timing matters, we draw 128 new starts and retain both command values $A,B$ within each start. Compare holding $A$ throughout with switching to $B$ at 5, 7 or 9 and holding it thereafter. Each sequence is paired with its force reversal. Simulator images agree exactly up to the switch. All starts are eligible.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\linewidth]{switch_effects.pdf}
+\caption{Change in directional allocation to step-ten error, switched minus held. Rings mark the first changed step. Bands span the five seed means. The difference rises at the switch but can reach its maximum later. Even identical early errors can have different downstream effects under different suffixes.}
+\label{fig:switch}
+\end{figure*}
+
+Our primary comparison averages the difference in $\phi_{t,A}$ at the three switch times within start. It increases by .095 [.066,.124] for VICReg and .039 [.033,.047] for MSE (97.5\% intervals). Using common mean target energy as denominator gives .105 and .039. The corresponding single-direction repair gains increase by .098 and .039. The timing pattern is visible without the full allocation.
+
+The VICReg differences for 5, 7 and 9 are .028 [$-.018,.073$], .096 [.061,.129] and .162 [.138,.188]. For MSE they are .015, .032 and .071. The difference at the switch exceeds the mean of its two neighbors by .076 [.059,.093] and .030 [.025,.035] respectively, averaging the three schedules. For the two earlier switches, the maximum difference occurs at step eight in both families (Fig.~\ref{fig:switch}). A later switch also leaves fewer steps for recovery.
+
+At step seven, independently replacing contact location and force gives mean main effects on the directional allocation of .033 and .063 on VICReg, with interaction $-.037$ [$-.058,-.019$]. On MSE these are .010, .022 and $-.006$. Changing contact alone can affect direction. The command $B$ was sampled on the original later reference state. Advancing it may change contact effectiveness. The intervention identifies an effect of the schedule, including its effect on physical targets.

@@ -1,0 +1,50 @@
+reports/icml27/temporal/jepa_42.csv.gz
+         pair   n  mean_diff  a_always_above  b_always_above  reversal  ties_or_boundary
+center-length 191  -3.847821        0.000000        1.000000  0.000000          0.000000
+ center-angle 191  -4.600583        0.000000        1.000000  0.000000          0.000000
+ length-angle 191  -0.752762        0.005236        0.586387  0.010471          0.397906
+reports/icml27/temporal/jepa_43.csv.gz
+         pair   n  mean_diff  a_always_above  b_always_above  reversal  ties_or_boundary
+center-length 191  -3.276853        0.000000        1.000000  0.000000          0.000000
+ center-angle 191  -4.141671        0.000000        1.000000  0.000000          0.000000
+ length-angle 191  -0.864818        0.010471        0.696335  0.005236          0.287958
+reports/icml27/temporal/jepa_44.csv.gz
+         pair   n  mean_diff  a_always_above  b_always_above  reversal  ties_or_boundary
+center-length 191  -3.754658             0.0        1.000000  0.000000           0.00000
+ center-angle 191  -4.923960             0.0        1.000000  0.000000           0.00000
+ length-angle 191  -1.169301             0.0        0.722513  0.015707           0.26178
+reports/icml27/temporal/jepa_45.csv.gz
+         pair   n  mean_diff  a_always_above  b_always_above  reversal  ties_or_boundary
+center-length 191  -3.529440        0.000000        1.000000  0.000000          0.000000
+ center-angle 191  -4.479823        0.000000        1.000000  0.000000          0.000000
+ length-angle 191  -0.950383        0.020942        0.769634  0.010471          0.198953
+reports/icml27/temporal/jepa_46.csv.gz
+         pair   n  mean_diff  a_always_above  b_always_above  reversal  ties_or_boundary
+center-length 191  -4.080428        0.000000        1.000000  0.000000          0.000000
+ center-angle 191  -4.830455        0.000000        1.000000  0.000000          0.000000
+ length-angle 191  -0.750027        0.015707        0.549738  0.052356          0.382199
+reports/icml27/temporal/mse_42.csv.gz
+         pair   n  mean_diff  a_always_above  b_always_above  reversal  ties_or_boundary
+center-length 191   0.030852        0.513089        0.026178  0.036649          0.424084
+ center-angle 191  -0.250762        0.000000        1.000000  0.000000          0.000000
+ length-angle 191  -0.281614        0.000000        1.000000  0.000000          0.000000
+reports/icml27/temporal/mse_43.csv.gz
+         pair   n  mean_diff  a_always_above  b_always_above  reversal  ties_or_boundary
+center-length 191   0.024855        0.439791         0.08377  0.010471          0.465969
+ center-angle 191  -0.250743        0.000000         1.00000  0.000000          0.000000
+ length-angle 191  -0.275598        0.000000         1.00000  0.000000          0.000000
+reports/icml27/temporal/mse_44.csv.gz
+         pair   n  mean_diff  a_always_above  b_always_above  reversal  ties_or_boundary
+center-length 191   0.020667        0.450262        0.115183  0.010471          0.424084
+ center-angle 191  -0.271540        0.000000        1.000000  0.000000          0.000000
+ length-angle 191  -0.292207        0.000000        1.000000  0.000000          0.000000
+reports/icml27/temporal/mse_45.csv.gz
+         pair   n  mean_diff  a_always_above  b_always_above  reversal  ties_or_boundary
+center-length 191   0.025468        0.481675        0.052356  0.031414          0.434555
+ center-angle 191  -0.234905        0.000000        1.000000  0.000000          0.000000
+ length-angle 191  -0.260372        0.000000        1.000000  0.000000          0.000000
+reports/icml27/temporal/mse_46.csv.gz
+         pair   n  mean_diff  a_always_above  b_always_above  reversal  ties_or_boundary
+center-length 191   0.017447        0.408377        0.073298  0.020942          0.497382
+ center-angle 191  -0.228800        0.000000        1.000000  0.000000          0.000000
+ length-angle 191  -0.246247        0.000000        1.000000  0.000000          0.000000

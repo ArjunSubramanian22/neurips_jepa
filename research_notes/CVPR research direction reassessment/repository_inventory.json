@@ -1,0 +1,5363 @@
+{
+  "scope_counts": {
+    "src": 77,
+    "scripts": 79,
+    "configs": 52,
+    "benchmark": 11,
+    "docs": 15,
+    "research_ops": 6,
+    "paper": 25,
+    "tests": 79,
+    "analysis": 6,
+    "evaluation": 4,
+    "stats": 3,
+    "anonymous_release": 178,
+    "results": 158,
+    "experiments": 425
+  },
+  "indexed_text_files": 702,
+  "parse_errors": [],
+  "files": [
+    {
+      "path": "src/__init__.py",
+      "bytes": 1447,
+      "description": "Action-Conditioned JEPA (AC-JEPA) for deformable object manipulation.",
+      "definitions": [
+        "__getattr__"
+      ]
+    },
+    {
+      "path": "src/ablation.py",
+      "bytes": 43062,
+      "description": "Automated AC-JEPA ablation suite and long-horizon representation-drift engine.\n\nVariants\n--------\n* **Full AC-JEPA** \u2014 VICReg invariance + variance + covariance.\n* **Variant A** \u2014 invariance + variance (no covariance penalty).\n* **Variant B** \u2014 MSE-o",
+      "definitions": [
+        "AblationVariant",
+        "ema_sweep_variants",
+        "study_variants",
+        "ema_variant_key",
+        "mean_std",
+        "_is_default_ema_control",
+        "build_ablation_config",
+        "build_workshop_ablation_config",
+        "apply_variant",
+        "_policy_actions",
+        "representation_drift",
+        "write_ablation_csv",
+        "plot_representation_drift",
+        "plot_multiseed_drift",
+        "run_ablation_suite",
+        "_output_root",
+        "_checkpoint_complete",
+        "_slice_eval",
+        "_eval_rows",
+        "write_multiseed_csv",
+        "write_ablation_summary_csv",
+        "aggregate_seed_metrics",
+        "_legacy_rows_from_summary",
+        "_persist_multiseed",
+        "_evaluate_variant",
+        "run_multiseed_ablation",
+        "_parse_int_tuple",
+        "_parse_float_tuple",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "src/ablation_plan.py",
+      "bytes": 14266,
+      "description": "Expand the declared ablation catalog. It does not cross every axis.",
+      "definitions": [
+        "load_catalog",
+        "load_seed_registry",
+        "measured_reference_seconds",
+        "_registry_checkpoint",
+        "_job_id",
+        "_seeds",
+        "_output_dir",
+        "_command",
+        "_cost_seconds",
+        "expand_jobs",
+        "_file_ready",
+        "annotate_status",
+        "unmet_dependencies",
+        "assert_output_available",
+        "dry_run_summary",
+        "format_dry_run",
+        "materialize_config",
+        "cartesian_upper_bound"
+      ]
+    },
+    {
+      "path": "src/action_alignment.py",
+      "bytes": 16813,
+      "description": "Counterfactual action alignment on simulator forks.\n\n``delta_pred`` is the predictor's change under an intervened action.\n``delta_target`` is the stop-gradient target encoder's change between the\nrecorded future and the future rolled under that same ",
+      "definitions": [
+        "assert_one_family",
+        "same_time_donor",
+        "apply_intervention",
+        "intervene_normalized",
+        "action_alignment_losses",
+        "combine_base_and_alignment",
+        "apply_action_alignment",
+        "included_in_fraction",
+        "CounterfactualCache",
+        "load_counterfactual_cache",
+        "simulate_fork",
+        "fork_episode",
+        "_as_frame",
+        "PairedCounterfactualDataset"
+      ]
+    },
+    {
+      "path": "src/baselines.py",
+      "bytes": 11054,
+      "description": "Within-simulator external baselines vs AC-JEPA.\n\nTrains every method on one frozen mass-spring split and scores them with\n:func:`src.eval.evaluate_model` at horizons ``k = 1..10``.\n\nMethods\n-------\n* AC-JEPA (VICReg / no-cov / MSE / pixel AE) \u2014 exist",
+      "definitions": [
+        "BaselineSpec",
+        "build_baseline_config",
+        "_spec_config",
+        "write_comparison_csv",
+        "write_readme",
+        "run_baseline_comparison",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "src/cascade_protocol.py",
+      "bytes": 6339,
+      "description": "Fork a reduced MLS-MPM state and score each causal layer separately.\n\nThe learned encoder, learned predictor, and planner are recorded as\n``not_measured``. Privileged particle coordinates and two stand-in predictors\nare positive controls. They are no",
+      "definitions": [
+        "synthetic_controls",
+        "_intervention_action",
+        "measure_forks"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "bytes": 29578,
+      "description": "Dataclass configurations for Action-Conditioned JEPA (AC-JEPA).\n\nThe three primary configs (`ModelConfig`, `TrainingConfig`, `DataConfig`)\nare grouped by `ExperimentConfig` so a training entrypoint can construct,\nvalidate, and serialize a full run wi",
+      "definitions": [
+        "ModelConfig",
+        "TrainingConfig",
+        "DataConfig",
+        "ExperimentConfig",
+        "resolve_warmup_epochs",
+        "workshop_config_path",
+        "_parse_config_file",
+        "load_experiment_config",
+        "build_workshop_config",
+        "resolve_device",
+        "validate_experiment",
+        "seed_everything",
+        "with_updates"
+      ]
+    },
+    {
+      "path": "src/counterfactual_direction_plots.py",
+      "bytes": 4202,
+      "description": "Plots of directional counterfactual metrics. They read the per-transition table.",
+      "definitions": [
+        "_valid_cosine",
+        "plot_directional"
+      ]
+    },
+    {
+      "path": "src/counterfactual_study.py",
+      "bytes": 7151,
+      "description": "Counterfactual metrics for the high-excitation study.\n\nBranch times are aggregated inside an episode before any bootstrap.\nUndefined cosine stays null. Episode 1620 and above of the high-excitation\ndump are rejected by :func:`assert_high_validation_e",
+      "definitions": [
+        "assert_high_validation_episodes",
+        "pair_metrics",
+        "classify_bottleneck",
+        "_finite",
+        "episode_aggregate",
+        "bootstrap_median",
+        "group_episode_rows",
+        "average_rank",
+        "rank_correlation",
+        "visibility_threshold"
+      ]
+    },
+    {
+      "path": "src/dataset.py",
+      "bytes": 62665,
+      "description": "Synthetic and physical-simulation datasets for AC-JEPA.\n\nEach training sample is a transition ``(x_t, a_t, x_{t+1})``:\n\n* ``x_t``     \u2014 observation frame, unbatched shape ``(C, H, W)``\n* ``a_t``     \u2014 action vector, unbatched shape ``(A_dim,)``\n* ``x",
+      "definitions": [
+        "_grid_positions",
+        "_edge_list",
+        "MassSpringSimulator",
+        "render_frame",
+        "_stiffness_levels",
+        "resolve_stiffness_values",
+        "_load_trajectory_archive",
+        "DeformableObjectDataset",
+        "ParticleTransitionDataset",
+        "_require_h5py",
+        "_as_float_tensor",
+        "_is_channel_last",
+        "canonicalize_observations",
+        "canonicalize_actions",
+        "_lookup_mapping",
+        "_load_h5_arrays",
+        "_load_npy_directory",
+        "load_physics_trajectories",
+        "inspect_physics_source",
+        "warp_contact_xy",
+        "ConsistentFrameAugment",
+        "_episode_split_counts",
+        "_worker_init_fn",
+        "_load_optional_geometry_labels",
+        "DeformablePhysicsDataset",
+        "build_dataset",
+        "dataloader_worker_kwargs",
+        "build_dataloader",
+        "generate_dummy_batch",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "src/environments.py",
+      "bytes": 4314,
+      "description": "Named MLS-MPM environments. ``mpm_legacy`` is the historical dump setting.\n\nOther regimes are calibration candidates or configs written after the\nexcitation sweep. They do not replace ``MPMConfig()``.",
+      "definitions": [
+        "EnvironmentSpec",
+        "mpm_legacy",
+        "environment_from_dict",
+        "candidate_id",
+        "calibration_candidates",
+        "with_overrides"
+      ]
+    },
+    {
+      "path": "src/envs/arm_audit.py",
+      "bytes": 1643,
+      "description": "Arm fork audit. Comparisons come from the shared fork evaluator.",
+      "definitions": [
+        "_goal",
+        "audit_task"
+      ]
+    },
+    {
+      "path": "src/envs/arm_campaign.py",
+      "bytes": 9198,
+      "description": "Larger arm dataset with varied starts and a sealed test suffix.\n\nThis does not replace ``outputs/mujoco_arm``. Episode order is train, then\nvalidation, then test. Training code that asks for split ``all`` receives\nonly the first two blocks.",
+      "definitions": [
+        "kind_for",
+        "actions_for",
+        "reflect_actions",
+        "rollout",
+        "generate_campaign_dataset",
+        "audit_campaign_dataset"
+      ]
+    },
+    {
+      "path": "src/envs/arm_data.py",
+      "bytes": 6756,
+      "description": "Modest arm dataset. The tail split is validation, not a test set.\n\nEpisodes cycle through a contact command, a non-contact fold, and a seeded\nrandom joint target. Thirty-two episodes is enough to check that those\ncommands change the object, the image",
+      "definitions": [
+        "episode_kind",
+        "_action_for",
+        "generate_arm_dataset",
+        "validate_arm_dataset"
+      ]
+    },
+    {
+      "path": "src/envs/base.py",
+      "bytes": 1611,
+      "description": "Common simulator surface for action forks.\n\nThe MLS-MPM dump and MuJoCo box push both implement these operations.\nLearned-model metrics are not part of the interface.",
+      "definitions": [
+        "ForkableEnv"
+      ]
+    },
+    {
+      "path": "src/envs/fork_audit.py",
+      "bytes": 8341,
+      "description": "Environment-agnostic action-fork audit.\n\nPhysical and image layers call the shared cascade metrics. Privileged\ntracked positions are the target latent until a checkpoint is attached.\n``predict`` and ``encode`` are optional and must return vectors in ",
+      "definitions": [
+        "_as_image",
+        "_capture",
+        "_roll",
+        "_pair",
+        "retrieval",
+        "_choose",
+        "_float_image",
+        "audit_forks"
+      ]
+    },
+    {
+      "path": "src/envs/mujoco_arm.py",
+      "bytes": 10786,
+      "description": "A two-link arm, a free object, and a static post.\n\nThe arm is a revolute chain under joint-position targets. That is a different\nmechanism from the mocap pusher, and the post gives the camera something the\narm can cover without moving the object. Ang",
+      "definitions": [
+        "_mujoco",
+        "post_visible_fraction",
+        "MujocoArm"
+      ]
+    },
+    {
+      "path": "src/envs/mujoco_audit.py",
+      "bytes": 2576,
+      "description": "Box-push fork audit.\n\nThe comparisons live in :mod:`src.envs.fork_audit`. This module only supplies\nthe box-push actions and the goal, which is a coordinate of the free box.",
+      "definitions": [
+        "task_actions",
+        "_goal",
+        "audit_task"
+      ]
+    },
+    {
+      "path": "src/envs/mujoco_box_push.py",
+      "bytes": 6260,
+      "description": "A free box and a mocap pusher in MuJoCo.\n\nThe scene is intentionally small: one contact body, one pusher, a fixed\ntimestep. ``mj_getState`` / ``mj_setState`` restore the physics and the mocap\npose. Rendering uses MuJoCo's offscreen renderer and needs",
+      "definitions": [
+        "_mujoco",
+        "MujocoBoxPush"
+      ]
+    },
+    {
+      "path": "src/eval.py",
+      "bytes": 37352,
+      "description": "Archival evaluation probes for Action-Conditioned JEPA.\n\n* Multi-step open-loop latent rollout MSE at horizons ``k = 1 \u2026 K``.\n* Frozen linear probes on ``z\u0302_{t+k}`` for stiffness class and contact quadrant.\n* Linear regression from ``z_t`` onto conti",
+      "definitions": [
+        "contact_classes",
+        "rollout_predictions",
+        "encode_frame_latents",
+        "horizon_mse",
+        "_horizon_labels",
+        "label_coverage",
+        "latent_health",
+        "effective_rank",
+        "effective_rank_record_is_final",
+        "_train_linear_probe",
+        "_train_linear_regressor",
+        "_accuracy",
+        "_regression_scores",
+        "linear_probe_over_horizon",
+        "linear_regression_over_horizon",
+        "_chance_finding",
+        "evaluate_model",
+        "write_probe_diagnostics",
+        "plot_horizon_metrics",
+        "run_archival_evaluation",
+        "main"
+      ]
+    },
+    {
+      "path": "src/eval_protocol.py",
+      "bytes": 6010,
+      "description": "Rules for which episodes may train, select, and headline a result.\n\nNormalization statistics are computed from training episodes only.\nModel selection reads validation episodes only.\n``cvpr_v1`` headline metrics read test episodes only.\n``legacy_v1``",
+      "definitions": [
+        "ProtocolError",
+        "_canonical",
+        "train_action_statistics",
+        "reporting_slice",
+        "fit_visibility_threshold",
+        "assert_checkpoint_eval_pairing",
+        "assert_legacy_reproduction_config",
+        "load_named_split"
+      ]
+    },
+    {
+      "path": "src/excitation.py",
+      "bytes": 17399,
+      "description": "Physical and raster metrics for excitation forks. No learned model is involved.\n\nRegime cuts are applied to these measurements. They are not fit to predictor\nerror or any checkpoint.",
+      "definitions": [
+        "excitation_index",
+        "channel_change_rates",
+        "correlation",
+        "stability_report",
+        "intervene",
+        "_roll",
+        "_fork_metrics",
+        "measure_environment",
+        "_median",
+        "aggregate_environment",
+        "_within_band",
+        "_eligible",
+        "_target_axis",
+        "_closest",
+        "select_regimes"
+      ]
+    },
+    {
+      "path": "src/excitation_plots.py",
+      "bytes": 2403,
+      "description": "Plots of physical and raster response against the predeclared excitation index.",
+      "definitions": [
+        "plot_excitation"
+      ]
+    },
+    {
+      "path": "src/future_ranking_plots.py",
+      "bytes": 8347,
+      "description": "Plots of counterfactual future ranking. They read the per-query table.",
+      "definitions": [
+        "_finite",
+        "_mean_top1",
+        "plot_future_ranking",
+        "_lines_by_horizon",
+        "_control_bars",
+        "_binned",
+        "_environment_bars",
+        "_margin_boxes"
+      ]
+    },
+    {
+      "path": "src/horizon_audit_plots.py",
+      "bytes": 7553,
+      "description": "Horizon curves for the counterfactual audit. Protocols are not pooled.",
+      "definitions": [
+        "_rows",
+        "_aggregate",
+        "plot_horizon_audit",
+        "_protocol_curves",
+        "_model_grid",
+        "_rollout_curves",
+        "_model_bars"
+      ]
+    },
+    {
+      "path": "src/losses.py",
+      "bytes": 6931,
+      "description": "VICReg loss for Action-Conditioned JEPA.\n\nVICReg (Bardes, Ponce, LeCun, ICLR 2022) prevents representation collapse\nwithout negative samples by combining three terms on a pair of embeddings\n``(z\u0302_{t+1}, z_{t+1})``:\n\n* **Invariance** \u2014 MSE between the",
+      "definitions": [
+        "VICRegTerms",
+        "invariance_loss",
+        "variance_loss",
+        "covariance_loss",
+        "vicreg_loss",
+        "prediction_objective",
+        "VICRegLoss"
+      ]
+    },
+    {
+      "path": "src/material_excitation.py",
+      "bytes": 5949,
+      "description": "Open-loop force schedules for material identifiability.\n\nThe waveform depends on time and the rest centroid. It does not read Young's\nmodulus, mu, or lambda. ``legacy_random`` is the historical state-dependent\nsampler and is not an open-loop protocol",
+      "definitions": [
+        "rest_centroid",
+        "open_loop_action",
+        "class_geometry",
+        "simulate_episode",
+        "_pack_mech"
+      ]
+    },
+    {
+      "path": "src/material_figures.py",
+      "bytes": 5489,
+      "description": "Figures for the material-identifiability study. They read saved probe rows.",
+      "definitions": [
+        "plot_accuracy_vs_protocol",
+        "plot_history_overview",
+        "plot_history_curve",
+        "plot_confusion"
+      ]
+    },
+    {
+      "path": "src/material_probes.py",
+      "bytes": 6820,
+      "description": "Fixed linear and MLP probes for material identifiability.\n\nHyperparameters are constants. The train split supplies both the readout and\nthe feature standardization. Regime selection reads validation accuracy only.",
+      "definitions": [
+        "SmallMLP",
+        "RasterProjector",
+        "train_standardize",
+        "_confusion",
+        "_fit",
+        "evaluate_probe",
+        "val_dtype",
+        "history_matrix",
+        "select_protocol"
+      ]
+    },
+    {
+      "path": "src/metrics/__init__.py",
+      "bytes": 762,
+      "description": "Intervention metrics that keep each causal layer separate.",
+      "definitions": []
+    },
+    {
+      "path": "src/metrics/action_alignment_sweep.py",
+      "bytes": 4759,
+      "description": "Aggregate action-alignment ablations without treating sensitivity as success.",
+      "definitions": [
+        "_blank",
+        "_read_metric",
+        "aggregate_action_alignment",
+        "_row",
+        "_select",
+        "_control_status"
+      ]
+    },
+    {
+      "path": "src/metrics/canonical_rollout.py",
+      "bytes": 1583,
+      "description": "Rollout reductions used by the canonical legacy evaluator.\n\n``scripts/evaluate_final.py`` reports these three tensors for each horizon:\n\n* ``rollout_mse``: mean over episodes of the per-dimension squared error\n* ``target_variance``: mean over latent ",
+      "definitions": [
+        "horizon_rollout_metrics"
+      ]
+    },
+    {
+      "path": "src/metrics/cascade.py",
+      "bytes": 11057,
+      "description": "Layer-separated intervention metrics.\n\nThe five layers are stored in separate fields and are never reduced to one score:\n\n1. physical response of the simulator state\n2. observation visibility in the rendered raster\n3. representation response of an en",
+      "definitions": [
+        "not_measured",
+        "_flat",
+        "action_delta",
+        "physical_response",
+        "observation_visibility",
+        "latent_contrast",
+        "cosine_alignment",
+        "counterfactual_alignment",
+        "variance_normalized_mse",
+        "summarize_defined",
+        "_require_layer",
+        "assemble_cascade"
+      ]
+    },
+    {
+      "path": "src/metrics/counterfactual_direction.py",
+      "bytes": 8307,
+      "description": "Directional counterfactual metrics for a paired action intervention.\n\n``delta_target`` is the target-encoder move between the two futures.\n``delta_pred`` is the predictor move from the same latent under the two actions.\nA cosine is stored only when b",
+      "definitions": [
+        "_as_batch",
+        "directional_contrast",
+        "_defined",
+        "summarize_metric",
+        "assign_quintiles",
+        "bootstrap_valid_cosine"
+      ]
+    },
+    {
+      "path": "src/metrics/future_ranking.py",
+      "bytes": 15447,
+      "description": "Counterfactual future ranking.\n\nFor one starting state and K candidate actions, ``pred[i]`` is the predicted\nfuture under action i and ``target[j]`` is the encoded true future under\naction j. Retrieval asks whether action i's prediction is closest to",
+      "definitions": [
+        "derangement",
+        "candidate_actions",
+        "control_predictions",
+        "distance_matrix",
+        "rank_candidates",
+        "_score_query",
+        "summarize_ranking",
+        "visibility_bin",
+        "physical_bin",
+        "bootstrap_top1"
+      ]
+    },
+    {
+      "path": "src/metrics/horizon_audit.py",
+      "bytes": 15134,
+      "description": "Multi-horizon counterfactual audit.\n\nEach row is one protocol and one rollout mode. Protocols are different\naction-sequence interventions. ``open_loop`` feeds the predictor its own\nprevious prediction. ``teacher_forced`` feeds it the true frame at th",
+      "definitions": [
+        "counterfactual_actions",
+        "open_loop_rollout",
+        "teacher_forced_rollout",
+        "_none",
+        "_pixel_fraction",
+        "_direction_vs_reference",
+        "score_horizon_pair",
+        "summarize_labeled",
+        "bootstrap_labeled"
+      ]
+    },
+    {
+      "path": "src/metrics/inverse_aux.py",
+      "bytes": 3068,
+      "description": "Aggregate the predetermined inverse-auxiliary sweep.\n\nWeight choice uses validation rollout only, and only after every joint\nweight has a completed run. The frozen probe is a control.",
+      "definitions": [
+        "_blank",
+        "aggregate_inverse_sweep",
+        "_row"
+      ]
+    },
+    {
+      "path": "src/metrics/planning_benchmark.py",
+      "bytes": 8160,
+      "description": "Planning-benchmark summaries. Sensitivity is not a substitute for success.",
+      "definitions": [
+        "record_episode",
+        "aggregate_controller",
+        "select_planning_config",
+        "choose_highlight",
+        "population_action_moments",
+        "_counts"
+      ]
+    },
+    {
+      "path": "src/metrics/plots.py",
+      "bytes": 2950,
+      "description": "Draw one panel per cascade layer. Mixed units are not placed on one axis.",
+      "definitions": [
+        "_values",
+        "plot_cascade_pairs"
+      ]
+    },
+    {
+      "path": "src/metrics/ranking.py",
+      "bytes": 2089,
+      "description": "Decision-utility summaries for a discrete set of candidate actions.\n\nThese functions score whether a planner recovers a designated correct action.\nThey do not convert that hit into a latent distance.",
+      "definitions": [
+        "chance_top1",
+        "decision_utility",
+        "random_ranking_top1"
+      ]
+    },
+    {
+      "path": "src/metrics/response_decomposition.py",
+      "bytes": 5450,
+      "description": "Decompose an intervention response into direction, scale, and tracking.\n\n``delta_pred`` and ``delta_target`` are the two-branch latent displacements\nfor one shared start state. Cosine is undefined when either displacement\nhas norm at or below ``norm_",
+      "definitions": [
+        "_as_batch",
+        "decompose_response",
+        "_finite",
+        "median_or_none",
+        "log_ratio_distance",
+        "ratio_rank_disagrees_with_error"
+      ]
+    },
+    {
+      "path": "src/metrics/target_mask_sweep.py",
+      "bytes": 4980,
+      "description": "Action-dependent target masks. An ablation, not required infrastructure.\n\nThe canonical run is CLS uniform. Weighted pooling with uniform weights is\nthe control for the soft and soft-top-k masks. Selection, when runs exist,\nreads validation only and ",
+      "definitions": [
+        "_blank",
+        "_metric",
+        "aggregate_target_masks",
+        "_row",
+        "_beats_control",
+        "_select",
+        "_control"
+      ]
+    },
+    {
+      "path": "src/metrics/visibility_sensitivity.py",
+      "bytes": 11836,
+      "description": "Visibility cuts that do not get chosen by the outcome.\n\nPercentile cuts describe the upper tail of a visibility sample. The primary\ncut is an absolute threshold fit earlier, on validation visibility only.\nThis module does not compare outcome metrics ",
+      "definitions": [
+        "top_fraction_name",
+        "nonzero_mask",
+        "percentile_cutoff",
+        "select_visibility",
+        "_finite",
+        "_median",
+        "summarize_selected",
+        "equal_frequency_bins",
+        "_spearman",
+        "spearman_visibility",
+        "integrate_top_fraction_curve"
+      ]
+    },
+    {
+      "path": "src/models/__init__.py",
+      "bytes": 511,
+      "description": "AC-JEPA model components.",
+      "definitions": []
+    },
+    {
+      "path": "src/models/ac_jepa.py",
+      "bytes": 24439,
+      "description": "Action-Conditioned JEPA world model.\n\nThe online encoder ``f_\u03b8`` maps an observation ``x_t`` to a latent ``z_t``.\nAn action-conditioned predictor ``g_\u03c6`` maps ``[z_t, a_t]`` to a forecast\n``z\u0302_{t+1}``. A stop-gradient target encoder ``f_\u03b8\u0304`` (EMA of ",
+      "definitions": [
+        "DropPath",
+        "FeedForward",
+        "TransformerBlock",
+        "ResidualMLPBlock",
+        "PatchEmbed",
+        "_zero_residual_mlp_heads",
+        "_init_transformer_weights",
+        "VisionTransformerEncoder",
+        "_BasicBlock",
+        "ResNetEncoder",
+        "build_encoder",
+        "ActionPredictor",
+        "action_conditioning_grad_norm",
+        "ACJEPAOutput",
+        "ACJEPA"
+      ]
+    },
+    {
+      "path": "src/models/action_conditioning.py",
+      "bytes": 3093,
+      "description": "Action-conditioning modules for the dynamics predictor.\n\n``concat`` remains the baseline and is implemented in ``ActionPredictor`` so\nexisting checkpoints keep their parameter names. New mechanisms live here and\nare selected with ``ModelConfig.fuse_m",
+      "definitions": [
+        "GatedResidualFuser",
+        "CrossAttentionFuser"
+      ]
+    },
+    {
+      "path": "src/models/capacity.py",
+      "bytes": 3348,
+      "description": "Parameter and forward-FLOP counts for action-conditioned predictors.\n\nFLOPs count multiply-adds as two operations. They cover one predictor\nforward at batch size 1, plus the encoder forwards in a training step.\nBackward is not included. The encoder i",
+      "definitions": [
+        "_numel",
+        "predictor_forward_flops",
+        "encoder_forward_flops",
+        "capacity_report"
+      ]
+    },
+    {
+      "path": "src/models/inverse_dynamics.py",
+      "bytes": 3205,
+      "description": "Inverse dynamics: predict the applied action from a latent transition.\n\nThe head reads ``(z_t, z_{t+1})`` and regresses the normalized action.\nCenter coordinates are the first half of the action vector and force\ncoordinates the second half, matching ",
+      "definitions": [
+        "InverseDynamicsHead",
+        "normalize_action",
+        "inverse_dynamics_loss",
+        "combine_prediction_and_inverse"
+      ]
+    },
+    {
+      "path": "src/models/latent_transformer.py",
+      "bytes": 12512,
+      "description": "Causal transformer dynamics over frame latents and action tokens.\n\nThe predictor is not an MLP and not a recurrent state. Each next-latent\nquery can attend to a bounded history of frame latents and explicit action\ntokens. Attention mass on those acti",
+      "definitions": [
+        "_FrameEncoder",
+        "_CausalBlock",
+        "history_mask",
+        "CausalLatentDynamics"
+      ]
+    },
+    {
+      "path": "src/models/obs_pred.py",
+      "bytes": 5556,
+      "description": "Compact U-Net that predicts the next observation from the current frame and action.\n\nThe action is concatenated as extra channels and also modulates the bottleneck.\nIt is not dropped by construction. Outputs are pixels in ``[0, 1]``, either the\nphysi",
+      "definitions": [
+        "_Block",
+        "ActionConditionedUNet"
+      ]
+    },
+    {
+      "path": "src/models/particle_gnn.py",
+      "bytes": 9388,
+      "description": "GNS / DPI-Net style particle-graph world model.\n\nMessage passing uses the mass-spring lattice connectivity already built by\n:func:`src.dataset._edge_list` (structural + shear springs). The model\npredicts the next particle positions (and velocities) r",
+      "definitions": [
+        "_mlp",
+        "ParticleGraphWorldModel"
+      ]
+    },
+    {
+      "path": "src/models/patch_targets.py",
+      "bytes": 1773,
+      "description": "Optional spatial targets. The canonical model does not construct these.",
+      "definitions": [
+        "LocalPatchHead",
+        "PatchTokenPredictor"
+      ]
+    },
+    {
+      "path": "src/models/pixel_ae.py",
+      "bytes": 4638,
+      "description": "Pixel-space action-conditioned autoencoder baseline (ablation Variant C).\n\nPredicts ``x_{t+1}`` in image space via ``Decoder(Predictor(Encoder(x_t), a_t))``\nwhile exposing the same latent rollout API as :class:`~src.models.ac_jepa.ACJEPA`\nso represen",
+      "definitions": [
+        "PixelDecoder",
+        "PixelSpaceAutoencoder"
+      ]
+    },
+    {
+      "path": "src/models/rssm.py",
+      "bytes": 12392,
+      "description": "Compact recurrent state-space model.\n\nThis is an original implementation of the RSSM transition published in\nPlaNet and Dreamer. It is not derived from the dreamerv3 source tree.\n\nProvenance:\n  Hafner et al., Learning Latent Dynamics for Planning fro",
+      "definitions": [
+        "diagonal_kl",
+        "_ConvEncoder",
+        "_ConvDecoder",
+        "CompactRSSM",
+        "window_index",
+        "RSSMWindowDataset"
+      ]
+    },
+    {
+      "path": "src/mpc.py",
+      "bytes": 9943,
+      "description": "Closed-loop model-predictive control.\n\nEach environment step proposes an action, executes only the first one, and\nmay warm-start the next plan from the unused tail. The loop scores the true\ntask distance, not the planner's internal cost.",
+      "definitions": [
+        "mean_force_action",
+        "heuristic_push",
+        "random_action",
+        "run_closed_loop",
+        "_finish",
+        "oracle_sequence_cost",
+        "oracle_propose",
+        "latent_plan_cost",
+        "learned_propose"
+      ]
+    },
+    {
+      "path": "src/observation_metrics.py",
+      "bytes": 4504,
+      "description": "Pixel metrics for the observation-space predictor.\n\nImages are float tensors in ``[0, 1]``. Counterfactual accuracy and action\nretrieval are the same two-future comparison: the prediction for an action\nis a hit when it is closer to that action's real",
+      "definitions": [
+        "pixel_mse",
+        "psnr",
+        "_window",
+        "ssim",
+        "_image_mse",
+        "counterfactual_observation_accuracy",
+        "observation_plan_cost"
+      ]
+    },
+    {
+      "path": "src/planning.py",
+      "bytes": 11426,
+      "description": "Action planning on a caller-supplied dynamics function.\n\nRandom shooting scores a fixed candidate list. Cross-entropy minimization\nsearches a Gaussian over continuous actions. Neither routine trains a world\nmodel. Oracle checks use linear residual dy",
+      "definitions": [
+        "select_lowest_cost",
+        "linear_residual_next",
+        "squared_error_cost",
+        "cem_minimize",
+        "smooth_action_sequences",
+        "shift_plan",
+        "cem_plan_sequence",
+        "oracle_linear_action_recovery"
+      ]
+    },
+    {
+      "path": "src/planning_figures.py",
+      "bytes": 4551,
+      "description": "Rollout strips and distance curves for closed-loop planning.",
+      "definitions": [
+        "as_time_channel_frames",
+        "write_rollout_gif",
+        "plot_distance_curves",
+        "plot_task_distances"
+      ]
+    },
+    {
+      "path": "src/planning_tasks.py",
+      "bytes": 4507,
+      "description": "Goal-reaching tasks whose targets are produced by an action, not the initial shape.",
+      "definitions": [
+        "principal_angle",
+        "angle_distance",
+        "task_distance",
+        "designated_region",
+        "make_reachable_goal"
+      ]
+    },
+    {
+      "path": "src/qualitative_figures.py",
+      "bytes": 9796,
+      "description": "Publication panels drawn from arrays, not from hand-edited images.\n\nTypography is shared. Family colors match the metric-planning figure.\nDifference images use ``difference_maps`` rather than a new color scale.",
+      "definitions": [
+        "apply_style",
+        "panel_meta",
+        "save_figure",
+        "_hwc",
+        "_blank",
+        "_show",
+        "_pair",
+        "fork_sequence_figure",
+        "bottleneck_figure",
+        "_scalar_text",
+        "example_grid",
+        "planning_figure",
+        "comparison_figure"
+      ]
+    },
+    {
+      "path": "src/qualitative_select.py",
+      "bytes": 6066,
+      "description": "Deterministic example selection for qualitative figures.\n\nRules are fixed here. They do not search for a photogenic frame, and they do\nnot use a test split. The visibility cutoff is the saved validation threshold.",
+      "definitions": [
+        "_matches",
+        "_finite",
+        "_order",
+        "select_fork_examples",
+        "select_counterfactual_models"
+      ]
+    },
+    {
+      "path": "src/registry.py",
+      "bytes": 7926,
+      "description": "Append-only registry for one experiment run.\n\nA run directory stores ``record.json``. The registry file\n``experiments/registry.jsonl`` receives one line when the run reaches\n``COMPLETE`` or ``FAILED``. A second launch of the same experiment id is\nref",
+      "definitions": [
+        "utc_now",
+        "capture_software",
+        "capture_hardware",
+        "_physical_memory_bytes",
+        "capture_git",
+        "to_jsonable",
+        "_json_ready",
+        "RunRecorder"
+      ]
+    },
+    {
+      "path": "src/repro_package.py",
+      "bytes": 8369,
+      "description": "Assemble a reproducibility bundle. Huge arrays are hashed, not copied twice.\n\npython3.13 scripts/package_reproduction.py --mode small_artifact --output /tmp/repro_small\npython3.13 scripts/package_reproduction.py --mode full_artifact --output /tmp/rep",
+      "definitions": [
+        "sha256_file",
+        "git_commit",
+        "_matches",
+        "checkpoint_paths",
+        "reproduce_markdown",
+        "_entry",
+        "iter_package_files",
+        "collect_manifest",
+        "write_artifact"
+      ]
+    },
+    {
+      "path": "src/rgb_figures.py",
+      "bytes": 1486,
+      "description": "Counterfactual difference maps for paired rendered futures.",
+      "definitions": [
+        "_hwc",
+        "save_counterfactual_figure"
+      ]
+    },
+    {
+      "path": "src/rgb_metrics.py",
+      "bytes": 4223,
+      "description": "Visibility metrics between two rendered frames.\n\nIdentical images leave PSNR undefined rather than storing a sentinel.\nLPIPS is reported only when the ``lpips`` package is already importable.\nThis environment does not download perceptual weights.",
+      "definitions": [
+        "_as_float",
+        "frame_visibility",
+        "ssim",
+        "lpips_distance",
+        "difference_maps"
+      ]
+    },
+    {
+      "path": "src/rgb_render.py",
+      "bytes": 9050,
+      "description": "Deterministic RGB renderer. It does not replace the density/velocity raster.\n\n``render_rgb`` in ``scripts/generate_trajectories.py`` remains the physical\nobservation. This module paints an appearance image from the same particle\npositions. ``rgb_v1``",
+      "definitions": [
+        "RGBRenderConfig",
+        "load_rgb_config",
+        "preset",
+        "splat_sigma_px",
+        "config_metadata",
+        "_distractors",
+        "_world_grid",
+        "_background",
+        "_shade",
+        "render_rgb_image",
+        "to_uint8",
+        "_cache_key",
+        "render_rgb_cached"
+      ]
+    },
+    {
+      "path": "src/rssm_eval.py",
+      "bytes": 3978,
+      "description": "Within-checkpoint metrics for the RSSM.\n\nOpen-loop features are prior states. Targets are filtered posterior states\nof the true frames. Both use this checkpoint's ``[h, z]`` coordinates.\nRaw latent MSE is not compared with a JEPA checkpoint. Variance",
+      "definitions": [
+        "within_model_rollout_error",
+        "rssm_rollout_predictions",
+        "rssm_counterfactual_deltas"
+      ]
+    },
+    {
+      "path": "src/scientific_report.py",
+      "bytes": 27103,
+      "description": "Build report tables from saved experiment files.\n\nRows with NaN or an undefined cosine stay in the table. This module does not\nrun a significance test and does not label a result significant.",
+      "definitions": [
+        "_load_json",
+        "_status_for_number",
+        "_row",
+        "_visibility_rows",
+        "_model_rows",
+        "_planning_rows",
+        "_correlation_rows",
+        "_seed_rows",
+        "_capacity_rows",
+        "_loss_rows",
+        "_architecture_rows",
+        "_benchmark_rows",
+        "collect_flags",
+        "build_report",
+        "_cell",
+        "write_csv",
+        "_tex",
+        "write_latex",
+        "_observed_sentence",
+        "_interpretation",
+        "write_markdown",
+        "write_audit",
+        "write_report"
+      ]
+    },
+    {
+      "path": "src/seed_uncertainty_plots.py",
+      "bytes": 3939,
+      "description": "Per-seed headline plots. Missing seeds stay on the axis.",
+      "definitions": [
+        "plot_seed_values",
+        "_one_metric",
+        "_paired"
+      ]
+    },
+    {
+      "path": "src/splits.py",
+      "bytes": 11341,
+      "description": "Episode splits for the historical dump and for future generated pools.\n\n``legacy_v1`` (also ``hist_v1_last_fraction_val``) reproduces the loader rule\nin ``src.dataset._episode_split_counts``: the tail fraction is validation, and\nthere is no test spli",
+      "definitions": [
+        "EpisodeSplit",
+        "_check_span",
+        "historical_val_counts",
+        "historical_split",
+        "fresh_pool_v2_split",
+        "VersionedEpisodeSplit",
+        "legacy_v1_split",
+        "_cvpr_v1_roles",
+        "cvpr_v1_split",
+        "get_split"
+      ]
+    },
+    {
+      "path": "src/stats.py",
+      "bytes": 2014,
+      "description": "Equal-episode bootstrap for clustered rollout statistics.\n\nEach episode contributes its within-episode mean, and episodes are resampled\nwith replacement. Observations inside an episode are not treated as\nindependent. Non-finite values raise; they are",
+      "definitions": [
+        "episode_bootstrap_mean"
+      ]
+    },
+    {
+      "path": "src/target_mask.py",
+      "bytes": 4749,
+      "description": "Observation-space masks from a counterfactual future.\n\nThe mask is ``abs(frame(a) - frame(a'))`` pooled onto encoder patches.\nIt is training supervision. Inference does not read it, and it does not\nread particle state.",
+      "definitions": [
+        "observation_difference",
+        "patch_scores",
+        "_normalize",
+        "uniform_weights",
+        "soft_weights",
+        "soft_topk_weights",
+        "weighted_patch_pool",
+        "mask_weights"
+      ]
+    },
+    {
+      "path": "src/train.py",
+      "bytes": 60296,
+      "description": "Clean PyTorch training loop for Action-Conditioned JEPA.\n\nSupports AMP, AdamW, cosine decay with warmup, EMA target updates, and\nJSON/stdout logging of the VICReg constituents (total, invariance, variance,\ncovariance) plus encoder\u2013target L2 distance.",
+      "definitions": [
+        "ExperimentLogger",
+        "_load_eval",
+        "build_smoke_config",
+        "build_world_model",
+        "_amp_enabled",
+        "_autocast",
+        "_grad_scaler",
+        "_DisabledScaler",
+        "_cosine_warmup_lambda",
+        "_AverageMeter",
+        "_unpack_transition_batch",
+        "_sequence_loaders",
+        "_rssm_loaders",
+        "_transition_subset",
+        "build_dataloaders",
+        "ACJEPATrainer",
+        "load_model_from_checkpoint",
+        "peek_checkpoint_epoch",
+        "_parse_args",
+        "_train_variant",
+        "apply_dataset_path",
+        "main"
+      ]
+    },
+    {
+      "path": "src/utils/__init__.py",
+      "bytes": 81,
+      "description": "Helpers for exporting camera-ready paper assets from experimental outputs.",
+      "definitions": []
+    },
+    {
+      "path": "src/utils/export_paper_artifacts.py",
+      "bytes": 42062,
+      "description": "Transform AC-JEPA experimental outputs into camera-ready paper assets.\n\n1. **LaTeX table** \u2014 multi-step rollout MSE (k=1,5,10,20), stiffness / friction\n   linear-probe accuracy, and inference latency (FPS and ms/frame).\n2. **Multi-seed table** \u2014 if `",
+      "definitions": [
+        "VariantPaperRow",
+        "load_ablation_csv",
+        "_latex_escape",
+        "_fmt_mse",
+        "_fmt_pct",
+        "_fmt_fps",
+        "_fmt_ms",
+        "_best_mask",
+        "render_ablation_table",
+        "MultiseedHorizonStats",
+        "MultiseedVariantRow",
+        "load_multiseed_summary",
+        "_fmt_mean_std",
+        "render_multiseed_table",
+        "render_trajectory_figure",
+        "pca_embed",
+        "_pairwise_sq_dists",
+        "_binary_search_beta",
+        "_joint_probabilities",
+        "_tsne_numpy",
+        "tsne_embed",
+        "_sync",
+        "_policy_actions",
+        "measure_inference_latency",
+        "_mean_at_horizons",
+        "_lookup_cached_metrics",
+        "load_cached_probes",
+        "discover_checkpoints",
+        "collect_latent_trajectories",
+        "_colorline",
+        "_axis_limits",
+        "plot_latent_trajectories",
+        "_apply_cached_probes",
+        "_order_like_variants",
+        "_enrich_from_checkpoints",
+        "write_paper_tables_tex",
+        "export_paper_artifacts",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "src/visibility_sensitivity_plots.py",
+      "bytes": 5447,
+      "description": "Plots for visibility sensitivity. They read the saved tables and raw rows.",
+      "definitions": [
+        "_selected",
+        "plot_visibility_sensitivity",
+        "_threshold_lines",
+        "_scatter",
+        "_outcome"
+      ]
+    },
+    {
+      "path": "scripts/__init__.py",
+      "bytes": 68,
+      "description": "Scripts package (trajectory generation / dataset validation).",
+      "definitions": []
+    },
+    {
+      "path": "scripts/aggregate_action_alignment.py",
+      "bytes": 2060,
+      "description": "Write the action-alignment ablation table. Missing runs stay unmeasured.",
+      "definitions": [
+        "load_records",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/aggregate_headline_seeds.py",
+      "bytes": 8658,
+      "description": "Aggregate headline checkpoints by the fixed training-seed registry.\n\n    python3.13 scripts/aggregate_headline_seeds.py\n\nEpisode intervals stay labeled as conditional on the checkpoint. A\ntraining-seed interval is written only when every registry see",
+      "definitions": [
+        "_configuration",
+        "_episode_values",
+        "_records_for",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/aggregate_inverse_aux.py",
+      "bytes": 1899,
+      "description": "Write the inverse-auxiliary sweep table. Missing runs stay unmeasured.",
+      "definitions": [
+        "load_records",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/aggregate_target_mask.py",
+      "bytes": 1792,
+      "description": "Write the target-mask ablation table. Missing runs stay unmeasured.",
+      "definitions": [
+        "load_records",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/analyze_mpm_high_pretest.py",
+      "bytes": 17686,
+      "description": "Aggregate the pre-test counterfactual rows. Does not read the test split.",
+      "definitions": [
+        "_load",
+        "_seed_table",
+        "_write_csv",
+        "_bottleneck",
+        "_visibility",
+        "_headline",
+        "_plot_horizon",
+        "_plot_legacy",
+        "main",
+        "_bottleneck_md",
+        "_plot_visibility"
+      ]
+    },
+    {
+      "path": "scripts/analyze_simulator_counterfactual.py",
+      "bytes": 25515,
+      "description": "Phase 2\u20133 analysis + candidate figures from Phase 1 CSVs.\n\nDoes not re-simulate. Does not overwrite Phase 1 raw CSVs.",
+      "definitions": [
+        "_load",
+        "_f",
+        "_write_csv",
+        "_spearman",
+        "_angle_deg",
+        "action_distance",
+        "merge_sensitivity",
+        "binned_and_corr",
+        "bootstrap",
+        "figures",
+        "tex_tables",
+        "statistical_summary",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/audit_reproducibility_baseline.py",
+      "bytes": 4440,
+      "description": "Record which declared artifacts are present and whether their hashes match.\n\n    python3.13 scripts/audit_reproducibility_baseline.py\n\nThe script does not train, does not evaluate a model, and does not fill in a\nhash for a file that is absent.",
+      "definitions": [
+        "_sha256",
+        "_check_row",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/audit_rssm_h1.py",
+      "bytes": 16969,
+      "description": "Negative controls for the high-excitation RSSM horizon-1 screen.\n\nValidation episodes 1440-1463 only. Does not read episodes 1620-1799.\nThe one-step deterministic state is a shared function of the branch state\nand the action, so concat(h, z) cosine c",
+      "definitions": [
+        "_git",
+        "_sha256",
+        "_frame",
+        "_action",
+        "_posterior",
+        "_pair",
+        "_summary",
+        "_physical_forks",
+        "_score_seed",
+        "_verdict",
+        "_markdown",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/check_regenerated_dump.py",
+      "bytes": 4692,
+      "description": "Hash a regenerated dump against DATA_MANIFEST.csv.\n\n    python3.13 scripts/check_regenerated_dump.py\n\nObservations are copied into ``outputs/physics_mpm/observations.npy`` only\nwhen the regenerated observations and actions both match the manifest.\nEx",
+      "definitions": [
+        "_sha256",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/correct_physical_index.py",
+      "bytes": 7438,
+      "description": "Rewrite teacher-forced JEPA physical and raster columns from cached forks.\n\nLatent columns are copied. Open-loop rows and RSSM rows are checked against\nthe same cache and left unchanged. The original CSVs are not overwritten.",
+      "definitions": [
+        "_regime",
+        "_needs_recompute",
+        "_close",
+        "metrics_at",
+        "correct_rows",
+        "_write",
+        "correct_file",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/corrected_seed43_audit.py",
+      "bytes": 14990,
+      "description": "Matched seed-42/43 eval for corrected no-crop VICReg (action + no-action).\n\nReuses ``evaluate_model`` / ``rollout_predictions`` from ``src/eval.py`` \u2014 the\nsame functions that wrote ``outputs/mpm_action_ablation.json``. Reports\n``last.pt`` (final epoc",
+      "definitions": [
+        "_mean",
+        "_mse_at",
+        "_pct_change",
+        "_mean_half_range",
+        "_one_step",
+        "action_counterfactual_audit",
+        "summarize_eval",
+        "eval_checkpoint",
+        "_fmt",
+        "print_table",
+        "two_seed_aggregates",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/diagnose_probes.py",
+      "bytes": 9155,
+      "description": "Probe diagnosis runner (smoke vs physics dump).\n\nDefault paths match the audited ``outputs/`` tree. Pass ``--output-dir`` from\n``scripts/reproduce_all.sh`` so a fresh tree is not mixed with that audit.",
+      "definitions": [
+        "_eval_ckpt",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/eval_arm_campaign_validation.py",
+      "bytes": 11272,
+      "description": "Open-loop arm diagnostic on validation episodes 480-599 only.\n\nScores best.pt and last.pt for the preregistered grid. Episodes 600-719\nare refused.",
+      "definitions": [
+        "_chw",
+        "_norm",
+        "_rssm_z",
+        "main",
+        "open_test_once"
+      ]
+    },
+    {
+      "path": "scripts/eval_arm_checkpoints.py",
+      "bytes": 3994,
+      "description": "Score arm checkpoints with the shared fork audit. Does not train.",
+      "definitions": [
+        "_finite",
+        "_represent",
+        "_loss_row",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/eval_mpm_high_screen.py",
+      "bytes": 15404,
+      "description": "Validation-only force-reversal screen for one high-excitation checkpoint.\n\nUses the fresh-pool validation block only. Episodes at or after the test\nstart are refused. This is not a frozen test evaluation.",
+      "definitions": [
+        "_sha256",
+        "_git_commit",
+        "_as_frame",
+        "_norm_action",
+        "_rssm_contrast",
+        "validation_episode_ids",
+        "assert_no_test_episodes",
+        "run_recorded_screen",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/eval_mpm_high_test_once.py",
+      "bytes": 3647,
+      "description": "One-shot held-out evaluation for high-excitation episodes 1620-1799.\n\nThis file is not called by scripts/run_confirmatory_queue.py. It does not\nscore anything unless the protocol freeze exists, the acknowledgment flag is\nset, and TEST_EVALUATED.lock ",
+      "definitions": [
+        "_warn",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/eval_reviewer_checkpoint.py",
+      "bytes": 1845,
+      "description": "Evaluate a reviewer-strengthening checkpoint with the same last.pt protocol.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/evaluate_final.py",
+      "bytes": 15334,
+      "description": "Canonical legacy-validation evaluator matching the revised-paper zip script.\n\nDifferences from the zip `evaluate_completed_runs.py`, all documented:\n- Default data root is `outputs/physics_mpm` (original dump), not a Linux replay.\n- Adds per-horizon ",
+      "definitions": [
+        "_sha256",
+        "_rank_slice",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/finalize_pretest.py",
+      "bytes": 15118,
+      "description": "Write the pre-test findings and freeze files from completed validation outputs.\n\nDoes not read episodes 1620-1799 and does not launch the test script.",
+      "definitions": [
+        "_read",
+        "_git",
+        "_sha",
+        "_fmt",
+        "_seed_lines",
+        "_plot_planning",
+        "_plot_arm",
+        "main",
+        "_findings",
+        "_freeze_payload",
+        "_freeze_md"
+      ]
+    },
+    {
+      "path": "scripts/generate_arm_campaign.py",
+      "bytes": 2329,
+      "description": "Generate the arm campaign dataset and refuse it if the audit fails.\n\nThe probe is a small disjoint train/validation/test file used to time the\nsimulator. The full file is a separate directory and is not a test-set\nevaluation of a trained model.",
+      "definitions": [
+        "_run",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/generate_arm_dataset.py",
+      "bytes": 788,
+      "description": "Generate the modest arm dataset and refuse to continue if validation fails.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/generate_capacity_configs.py",
+      "bytes": 6364,
+      "description": "Write the small/base/large width sweep.\n\nOnly ``embed_dim`` and ``predictor_embed_dim`` change. Depth, heads, MLP\nratio, action embedding, and the training recipe stay at the workshop\nvalues. Base width 128 is the architecture already trained under\n`",
+      "definitions": [
+        "_training",
+        "_data",
+        "_model",
+        "experiment_payload",
+        "seed_registry",
+        "protocol",
+        "write_configs",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/generate_counterfactual_pairs.py",
+      "bytes": 6440,
+      "description": "Write deterministic simulator forks for one intervention family.\n\nThe environment config is required. This script does not default to the\nlegacy actuator.\n\n    python3.13 scripts/generate_counterfactual_pairs.py       --env-config configs/environment",
+      "definitions": [
+        "_sha256",
+        "_git_commit",
+        "_refuse_wrong_actuator",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/generate_named_dump.py",
+      "bytes": 2364,
+      "description": "Write one named MLS-MPM dump from an environment YAML.\n\nThe historical generator stays on ``MPMConfig()`` and ``command_hold=3``.\nThis script is for a calibrated regime. ``--n-episodes`` should be a multiple\nof 60 when the dump will use ``fresh_pool_",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/generate_scientific_report.py",
+      "bytes": 530,
+      "description": "Write reports/latest from the saved experiment files.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/generate_trajectories.py",
+      "bytes": 26148,
+      "description": "Generate AC-JEPA physics dumps with a custom 2D MLS-MPM simulator.\n\nSimulator\n---------\n**Custom Taichi-style MLS-MPM** (Hu et al., 2018; the 88-line Taichi demo).\nThis is a continuum MPM dough/plasticine analogue used by PhysWorld / PhysTwin\nstyle d",
+      "definitions": [
+        "MPMConfig",
+        "lame",
+        "sample_geometry",
+        "MLSMPM2D",
+        "render_rgb",
+        "sample_action",
+        "generate_episode",
+        "episode_rng_seed",
+        "episode_class_geom",
+        "apply_action_frames",
+        "replay_episode",
+        "_simulate_index",
+        "generate_dataset",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/hw_train_plan.py",
+      "bytes": 4385,
+      "description": "Decide whether workshop train jobs may run concurrently.\n\nThis machine's Prompt-0 hardware is the source of truth: do not oversubscribe\na single accelerator. Prints JSON to stdout and writes outputs/hw_train_plan.json.",
+      "definitions": [
+        "_mem_bytes",
+        "_plan",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/launch_seed_sweep.py",
+      "bytes": 5660,
+      "description": "Plan or launch the headline training-seed sweep.\n\n    python3.13 scripts/launch_seed_sweep.py\n    python3.13 scripts/launch_seed_sweep.py --launch\n\nThe seed list is fixed. A missing checkpoint stays ``NOT_RUN``. A failed\nlaunch stays ``FAILED``. Neit",
+      "definitions": [
+        "load_seed_registry",
+        "slot_status",
+        "plan_sweep",
+        "launch_not_run",
+        "write_sweep_status",
+        "_train_runner",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/package_reproduction.py",
+      "bytes": 1027,
+      "description": "Package a small or full reproducibility bundle. See src/repro_package.py.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/plan_ablations.py",
+      "bytes": 4099,
+      "description": "Dry-run the declared ablation catalog.\n\n    python3.13 scripts/plan_ablations.py\n    python3.13 scripts/plan_ablations.py --tier 2 --required-only\n    python3.13 scripts/plan_ablations.py --output experiments/ablations/v1/dry_run.json\n\nThe default pr",
+      "definitions": [
+        "build_jobs",
+        "select_jobs",
+        "append_ledger",
+        "launch_jobs",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/plot_cascade_layers.py",
+      "bytes": 1024,
+      "description": "Regenerate the cascade smoke figure from saved pairs.json.\n\npython3.13 scripts/plot_cascade_layers.py",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/plot_planning_rollouts.py",
+      "bytes": 2449,
+      "description": "Draw the planning comparison from the saved qualitative episode.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/render_qualitative_figures.py",
+      "bytes": 18847,
+      "description": "Regenerate qualitative figures from saved experiment tables and frame caches.\n\n    python3.13 scripts/render_qualitative_figures.py\n\nSelection is ``src.qualitative_select``. Pixels come from the horizon-audit\ncache, the planning archive, or a re-rend",
+      "definitions": [
+        "_read_csv",
+        "_locate",
+        "_identity",
+        "_frames_for",
+        "_load_cache",
+        "_rgb_at_start",
+        "_particle_displacement",
+        "_visibility_module",
+        "_render_pair",
+        "_archived_mse",
+        "_family",
+        "main",
+        "_write_fork",
+        "_write_bottleneck",
+        "_write_examples",
+        "_write_planning",
+        "_checked_pair",
+        "_write_resolution",
+        "_write_excitation"
+      ]
+    },
+    {
+      "path": "scripts/render_rollout_comparison.py",
+      "bytes": 24908,
+      "description": "Qualitative pixel-space rollout grids for the workshop paper.\n\nFor held-out episodes, draws a 3\u00d73 grid at horizons ``k \u2208 {1, 5, 10}``\n(the paper / ``evaluate_model`` report set):\n\n* ground-truth observation frames\n* VICReg AC-JEPA open-loop latents d",
+      "definitions": [
+        "_policy_actions",
+        "frame_to_hwc",
+        "snapshot_checkpoint",
+        "discover_vicreg_checkpoint",
+        "discover_pixel_ae_checkpoint",
+        "train_frozen_latent_decoder",
+        "train_pixel_ae_baseline",
+        "decode_latents",
+        "per_episode_horizon_mse",
+        "select_showcase_episodes",
+        "worst_failure_episode",
+        "render_episode_grid",
+        "_physics_findings",
+        "write_failure_caption",
+        "_episode_title",
+        "_load_diagnostics",
+        "render_rollout_comparison",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/report_action_conditioning_capacity.py",
+      "bytes": 1826,
+      "description": "Write parameter and FLOP counts for each action-conditioning mode.\n\n    python3.13 scripts/report_action_conditioning_capacity.py\n\nThis does not train and does not score a test set.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_action_identifiability.py",
+      "bytes": 5543,
+      "description": "Phase 8: action persistence and incremental linear information for z_{t+1}.",
+      "definitions": [
+        "ridge_fit",
+        "mse",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_action_jacobian.py",
+      "bytes": 5644,
+      "description": "Phase 4 Jacobian / finite-difference / weight diagnostics (CPU).\n\nArchitectural/gradient sensitivity is descriptive; the simulator intervention\nremains the primary behavioral test.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_action_path_audit.py",
+      "bytes": 10665,
+      "description": "Phase 9 action-path audit. Writes results/reviewer_strengthening/09_action_path_audit/.\n\nDoes not modify checkpoints. If a wiring bug is found, writes CRITICAL_BUG_REPORT.md\nand exits non-zero without silently patching training code.",
+      "definitions": [
+        "_run_action_tests",
+        "_alignment_check",
+        "_checkpoint_weight_audit",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_anonymity_audit.py",
+      "bytes": 3055,
+      "description": "Scan submission-facing files for identity leaks. Never prints secret values.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_arm_campaign_grid.py",
+      "bytes": 2531,
+      "description": "Train the preregistered arm grid. Does not read episodes 600-719.\n\nFour models, seeds 42-46, 20 epochs. An existing 20-epoch history is left\nin place. Both best.pt and last.pt are produced by the trainer.",
+      "definitions": [
+        "_complete",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_arm_campaign_pilot_counterfactual.py",
+      "bytes": 6293,
+      "description": "Open-loop action contrast on the one-epoch arm pilots.\n\nValidation episodes 480-485 only. Test episodes 600-719 are not read.",
+      "definitions": [
+        "_chw",
+        "_parse",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_arm_counterfactual.py",
+      "bytes": 10104,
+      "description": "Counterfactual check on the existing MuJoCo arm validation tail.\n\nActions are joint-position targets, so the intervention reflects each target\nthrough the center of its control range. It does not reuse the MPM force flip.\nEpisodes 24-31 are validatio",
+      "definitions": [
+        "_reflect",
+        "_rollout",
+        "_chw",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_baseline_audit.py",
+      "bytes": 19662,
+      "description": "Phase 0 freeze/audit. Writes results/reviewer_strengthening/00_baseline_audit/.\n\nDoes not retrain. Does not overwrite existing checkpoints or JSON eval artifacts.\nHeadline numbers are read from already-executed artifacts and compared to the\nbrief's s",
+      "definitions": [
+        "_sha256",
+        "_rel",
+        "_safe_ram_gb",
+        "_git",
+        "_extract_run",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_cascade_protocol_smoke.py",
+      "bytes": 5462,
+      "description": "Run the reduced-simulator cascade protocol check and register it.\n\npython3.13 scripts/run_cascade_protocol_smoke.py",
+      "definitions": [
+        "_mpm",
+        "_write_csv",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_confirmatory_queue.py",
+      "bytes": 18031,
+      "description": "High-excitation queue.\n\nThe active phase waits until rssm_s46/last.pt exists, screens the checkpoints\nthat already exist, writes the horizon-1 summary, and stops. It does not\nstart latent-transformer, fusion, inverse, alignment, or legacy training.\nI",
+      "definitions": [
+        "_log",
+        "_free_bytes",
+        "_ready",
+        "_write_config",
+        "_load",
+        "_high_from",
+        "jobs",
+        "_train_command",
+        "_run",
+        "planned_screen_commands",
+        "rssm_run_complete",
+        "_pid_alive",
+        "_rssm46_running",
+        "_start_rssm46",
+        "_wait_for_rssm46",
+        "_screen",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_counterfactual_direction.py",
+      "bytes": 14067,
+      "description": "Directional counterfactuals for the ten legacy no-crop checkpoints.\n\n    python3.13 scripts/run_counterfactual_direction.py\n\nThe alternate action is a raw force reversal. Episodes 1800-1999 are legacy\nvalidation, not a test set. Every transition is w",
+      "definitions": [
+        "_optional",
+        "_affected",
+        "_collect_forks",
+        "_encode",
+        "_predict",
+        "_slice_summary",
+        "_analysis_slices",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_full_replay_diff.py",
+      "bytes": 3332,
+      "description": "Byte-level original observations.npy vs local RNG replay for all 2000 episodes.",
+      "definitions": [
+        "_one",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_future_ranking.py",
+      "bytes": 33577,
+      "description": "Counterfactual future ranking for the ten legacy no-crop checkpoints.\n\n    python3.13 scripts/run_future_ranking.py\n\nEach candidate action is held from the shared state. Episodes 1800-1999 are\nlegacy validation, not a test set. Queries whose rasters ",
+      "definitions": [
+        "_Bucket",
+        "_affected",
+        "_rms",
+        "_obs_equal",
+        "_n_unique",
+        "_roll_held",
+        "_simulate",
+        "_encode",
+        "_rollout",
+        "_blank_query",
+        "_arrow_schema",
+        "_row_fieldnames",
+        "_csv_value",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_heldout_reproduction.py",
+      "bytes": 4511,
+      "description": "Recompute the archived val-only table into a new run directory.\n\n    python3.13 scripts/run_heldout_reproduction.py\n\nDoes not overwrite ``results/final_checkpoint_results.csv``.",
+      "definitions": [
+        "_read_csv",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_horizon_audit.py",
+      "bytes": 25590,
+      "description": "Multi-horizon counterfactual audit for the ten legacy no-crop checkpoints.\n\n    python3.13 scripts/run_horizon_audit.py\n\nBranch A is the recorded action sequence. Branch B is one labeled intervention.\nOpen-loop forecasts recurse on predicted latents.",
+      "definitions": [
+        "_encode",
+        "_rollout",
+        "_predict",
+        "_zscore",
+        "_simulate",
+        "_arrow_schema",
+        "_csv_value",
+        "_save_cache",
+        "_load_cache",
+        "_cache_matches",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_intervention_decomposition.py",
+      "bytes": 16433,
+      "description": "Development sweep: does the median-ratio trap survive other interventions?\n\nValidation episodes only. High-excitation test episodes 1620-1799 are refused.\nThe recorded branch is the dump rollout. The other branch changes the force\nand is resimulated ",
+      "definitions": [
+        "_intervene",
+        "_simulate",
+        "_rms",
+        "_video",
+        "_norm_actions",
+        "_score_model",
+        "_summarize",
+        "_comparisons",
+        "_parse",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_matched_planning.py",
+      "bytes": 13085,
+      "description": "Finite-candidate planning with the same goal image for every model.\n\nJEPA and RSSM both see the current frame, the candidate action sequence, and\nthe final goal image. RSSM does not receive the goal trajectory or the actions\nthat generated it. Physic",
+      "definitions": [
+        "_simulate_sequence",
+        "_norm_sequence",
+        "_score_jepa_sequence",
+        "_score_rssm_goal_image",
+        "_endpoint_rms",
+        "_libraries",
+        "_parse",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_mpm_high_planning.py",
+      "bytes": 10552,
+      "description": "Finite-candidate planning on high-excitation validation episodes 1440-1463.\n\nThe candidate library is drawn from training episodes only. The goal action\nis held constant for the horizon. Test episodes are not read.",
+      "definitions": [
+        "_simulate",
+        "_video",
+        "_norm",
+        "_score_jepa",
+        "_score_rssm",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_mpm_high_pretest.py",
+      "bytes": 27342,
+      "description": "Validation multi-horizon counterfactuals for legacy and high-excitation MPM.\n\nDoes not read high-excitation episodes 1620-1799. RSSM cosine uses the\nstochastic mean. The deterministic state is stored separately because the\nhorizon-1 audit showed it i",
+      "definitions": [
+        "physical_step",
+        "latent_step",
+        "_git",
+        "_sha256",
+        "_raster_metrics",
+        "_state_metrics",
+        "_reverse_force",
+        "_simulate",
+        "_episode_path",
+        "build_cache",
+        "load_cache",
+        "_norm_actions",
+        "_as_video",
+        "_jepa_open",
+        "_jepa_teacher",
+        "_rssm_filter",
+        "_rssm_sequences",
+        "_append_rows",
+        "_done_keys",
+        "score_checkpoint",
+        "_moments",
+        "main",
+        "run_frozen_test"
+      ]
+    },
+    {
+      "path": "scripts/run_mujoco_box_audit.py",
+      "bytes": 1146,
+      "description": "Write the small MuJoCo fork audit. Does not train or load a checkpoint.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_phase1_diagnostics.py",
+      "bytes": 18861,
+      "description": "Cheap Phase-1 diagnostics. Does not retrain. Writes results/audit_phase1/.",
+      "definitions": [
+        "_sha256",
+        "_rms",
+        "_render_float",
+        "_roll",
+        "actuator_and_damping",
+        "replay_diff",
+        "visibility_bins",
+        "checkpoint_rows",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_planning_benchmark.py",
+      "bytes": 13470,
+      "description": "Run the closed-loop planning benchmark on fresh simulator goals.\n\n    python3.13 scripts/run_planning_benchmark.py\n\nThe CEM settings are the predeclared configuration. Learned-model highlight\nuses the validation seeds only.",
+      "definitions": [
+        "_SimWorld",
+        "_cem",
+        "_encode",
+        "_rollout_fn",
+        "_run_episode",
+        "_summarize",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_planning_oracle.py",
+      "bytes": 3635,
+      "description": "Record the linear-dynamics planner sanity check.\n\npython3.13 scripts/run_planning_oracle.py",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_planning_separability.py",
+      "bytes": 9683,
+      "description": "Physical separability of the published matched-planning candidate sets.\n\nDoes not load MPM checkpoints. The goal index matches the 24-episode list\nused by experiments/runs/mpm_high_planning_matched.",
+      "definitions": [
+        "_tertile_labels",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_release_plan.py",
+      "bytes": 3137,
+      "description": "Phase 11 artifact sizes and regeneration notes. No dump overwrite.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_rssm_target_controls.py",
+      "bytes": 9074,
+      "description": "Observation and action ablations for RSSM posterior targets.\n\nValidation cache only. The imagined action sequence stays intact. Each mode\nchanges what the target filter is allowed to see.",
+      "definitions": [
+        "ablate",
+        "_filter",
+        "contrast_at_horizon",
+        "_parse",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_scientific_regression.py",
+      "bytes": 797,
+      "description": "Run the scientific regression suite.\n\nThese tests check simulator, rendering, data, metric, model, planning, and\ncanonical-evaluator invariants. They do not require a training run to match\na stored loss.\n\n    python3.13 -m unittest discover -s tests/",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_simulator_counterfactual.py",
+      "bytes": 29252,
+      "description": "Ground-truth MLS-MPM counterfactuals vs frozen JEPA (Phase 1).\n\nWrites only under results/reviewer_strengthening/01_simulator_counterfactual/.\nDoes not modify checkpoints or the physics dump.\n\nProtocol: results/reviewer_strengthening/01_simulator_cou",
+      "definitions": [
+        "_command_for_step",
+        "roll_horizons",
+        "phys_metrics",
+        "raster_mse",
+        "uint8_to_nchw",
+        "derange",
+        "cosine_mse",
+        "make_alt",
+        "encode_many",
+        "_median",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_snapshot_validation.py",
+      "bytes": 1860,
+      "description": "Write snapshot_validation.json from Phase 1A unit tests.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_stiffness_observability.py",
+      "bytes": 9961,
+      "description": "Phase 7 stiffness/geometry observability probes (frozen latents + raw rasters).\n\nPredeclared. No architecture search. Seeds fixed.",
+      "definitions": [
+        "MLP",
+        "_acc",
+        "fit_linear",
+        "fit_mlp",
+        "downsample",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_stiffness_positive_controls.py",
+      "bytes": 9519,
+      "description": "Stiffness/geometry positive controls: particle state, float raster, uint8 raster.\n\nNo JEPA weights. Split 0:1800 / 1800:2000. Linear and MLP probes match Appendix F\n(AdamW lr=1e-2, wd=1e-4, 80 full-batch steps, seed 0).",
+      "definitions": [
+        "MLP",
+        "_acc",
+        "fit_linear",
+        "fit_mlp",
+        "render_float",
+        "pack_mech",
+        "_episode_features",
+        "majority_acc",
+        "shuffled_acc",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_visibility_sensitivity.py",
+      "bytes": 16478,
+      "description": "Visibility sensitivity for the multi-horizon counterfactual audit.\n\n    python3.13 scripts/run_visibility_sensitivity.py\n\nThe primary raster-MSE cut is fit on cvpr_v1 validation forks. No predictor\nis run on those episodes. Sensitivity cuts on the le",
+      "definitions": [
+        "_affected",
+        "_fit_primary",
+        "_column",
+        "_ratio",
+        "_cosine",
+        "_ranking",
+        "_write_csv",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/run_vn_state_controls.py",
+      "bytes": 10708,
+      "description": "Variance-normalized action contrast and matched state-perturbation control.\n\nUses original dump observations and the original shuffled-same-time forks\n(seeds 42/43 VICReg action last.pt). No training.",
+      "definitions": [
+        "derange",
+        "load_model",
+        "encode",
+        "summarize",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/summarize_canonical_counterfactual.py",
+      "bytes": 5146,
+      "description": "Seed-median summary of the corrected multi-horizon counterfactual rows.\n\nOpen-loop latent columns match the v1 files. Teacher-forced physical columns\ncome from the v2 correction. Cosine is undefined unless cosine_status is ok.",
+      "definitions": [
+        "_accumulate",
+        "_median",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/summarize_mpm_high_h1.py",
+      "bytes": 11591,
+      "description": "Aggregate high-excitation horizon-1 validation screens.\n\nReads existing screen.json files. Does not touch episodes 1620-1799.\nUndefined cosines stay null. Seed-level medians are the replication unit.",
+      "definitions": [
+        "_finite",
+        "_median",
+        "_mean",
+        "_quantile",
+        "_bootstrap_median",
+        "_row_from_screen",
+        "_markdown",
+        "_block",
+        "_complete",
+        "_answers",
+        "_seed_aggregation",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/two_seed_range.py",
+      "bytes": 4328,
+      "description": "Evaluate seed-42 and seed-43 VICReg / MSE checkpoints; write mean \u00b1 half-range.\n\nNot a sample std. Output: outputs/ablation_twoseed.json",
+      "definitions": [
+        "_ckpt",
+        "_mse_at",
+        "_mean_half_range",
+        "_eval",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/validate_dataset.py",
+      "bytes": 7489,
+      "description": "Validate a physics dump through :func:`src.dataset.build_dataset`.\n\nChecks the AC-JEPA data contract used by :class:`DeformablePhysicsDataset`:\n\n* Frame / action shapes match ModelConfig defaults (64\u00d764 RGB, action_dim=4)\n* ``stiffness_labels`` are a",
+      "definitions": [
+        "_disk_bytes",
+        "_assert",
+        "validate_physics_dataset",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/write_confirmatory_matrix.py",
+      "bytes": 10845,
+      "description": "Write the confirmatory matrix from declared cells and files on disk.\n\nA missing checkpoint stays NOT_RUN. This script does not launch training.",
+      "definitions": [
+        "_exists",
+        "_row",
+        "build_rows",
+        "write_markdown",
+        "main"
+      ]
+    },
+    {
+      "path": "configs/ablations/catalog_v1.yaml",
+      "bytes": 7792
+    },
+    {
+      "path": "configs/benchmark/arm_jepa_audit.yaml",
+      "bytes": 190
+    },
+    {
+      "path": "configs/benchmark/arm_jepa_plan.yaml",
+      "bytes": 190
+    },
+    {
+      "path": "configs/environments/mpm_high_excitation.yaml",
+      "bytes": 880
+    },
+    {
+      "path": "configs/environments/mpm_legacy.yaml",
+      "bytes": 416
+    },
+    {
+      "path": "configs/environments/mpm_medium_excitation.yaml",
+      "bytes": 880
+    },
+    {
+      "path": "configs/environments/mpm_persistent_excitation.yaml",
+      "bytes": 893
+    },
+    {
+      "path": "configs/environments/mujoco_arm.yaml",
+      "bytes": 506
+    },
+    {
+      "path": "configs/environments/mujoco_box_push.yaml",
+      "bytes": 650
+    },
+    {
+      "path": "configs/experiments/action_alignment_v1.yaml",
+      "bytes": 3422
+    },
+    {
+      "path": "configs/experiments/action_conditioning_v1.yaml",
+      "bytes": 1677
+    },
+    {
+      "path": "configs/experiments/arm_campaign_jepa_v1.yaml",
+      "bytes": 1295
+    },
+    {
+      "path": "configs/experiments/arm_campaign_rssm_v1.yaml",
+      "bytes": 1345
+    },
+    {
+      "path": "configs/experiments/arm_jepa_v1.yaml",
+      "bytes": 1165
+    },
+    {
+      "path": "configs/experiments/arm_latent_tf_v1.yaml",
+      "bytes": 1297
+    },
+    {
+      "path": "configs/experiments/arm_rssm_v1.yaml",
+      "bytes": 1260
+    },
+    {
+      "path": "configs/experiments/capacity_base_v1.yaml",
+      "bytes": 1414
+    },
+    {
+      "path": "configs/experiments/capacity_large_v1.yaml",
+      "bytes": 1416
+    },
+    {
+      "path": "configs/experiments/capacity_small_v1.yaml",
+      "bytes": 1413
+    },
+    {
+      "path": "configs/experiments/capacity_sweep_v1.yaml",
+      "bytes": 706
+    },
+    {
+      "path": "configs/experiments/cascade_protocol_smoke.yaml",
+      "bytes": 1190
+    },
+    {
+      "path": "configs/experiments/counterfactual_direction_v1.yaml",
+      "bytes": 594
+    },
+    {
+      "path": "configs/experiments/excitation_calibration_v1.yaml",
+      "bytes": 3394
+    },
+    {
+      "path": "configs/experiments/future_ranking_v2.yaml",
+      "bytes": 1104
+    },
+    {
+      "path": "configs/experiments/heldout_reproduction_v1.yaml",
+      "bytes": 1174
+    },
+    {
+      "path": "configs/experiments/horizon_audit_v1.yaml",
+      "bytes": 873
+    },
+    {
+      "path": "configs/experiments/inverse_aux_probe_v1.yaml",
+      "bytes": 1606
+    },
+    {
+      "path": "configs/experiments/inverse_aux_v1.yaml",
+      "bytes": 2378
+    },
+    {
+      "path": "configs/experiments/latent_transformer_v1.yaml",
+      "bytes": 2367
+    },
+    {
+      "path": "configs/experiments/mpm_high_jepa_v1.yaml",
+      "bytes": 1245
+    },
+    {
+      "path": "configs/experiments/obs_pred_v1.yaml",
+      "bytes": 2084
+    },
+    {
+      "path": "configs/experiments/planning_benchmark_v1.yaml",
+      "bytes": 2111
+    },
+    {
+      "path": "configs/experiments/planning_oracle_sanity.yaml",
+      "bytes": 838
+    },
+    {
+      "path": "configs/experiments/queue_example.yaml",
+      "bytes": 351
+    },
+    {
+      "path": "configs/experiments/rssm_v1.yaml",
+      "bytes": 2252
+    },
+    {
+      "path": "configs/experiments/target_mask_v1.yaml",
+      "bytes": 3731
+    },
+    {
+      "path": "configs/experiments/visibility_sensitivity_v1.yaml",
+      "bytes": 1205
+    },
+    {
+      "path": "configs/material_excitation/protocols.yaml",
+      "bytes": 1816
+    },
+    {
+      "path": "configs/protocols/confirmatory_environments_v1.yaml",
+      "bytes": 1381
+    },
+    {
+      "path": "configs/protocols/cvpr_v1_episode_ids.json",
+      "bytes": 19047
+    },
+    {
+      "path": "configs/protocols/cvpr_v1_split.yaml",
+      "bytes": 858
+    },
+    {
+      "path": "configs/protocols/fresh_pool_v2_split.yaml",
+      "bytes": 607
+    },
+    {
+      "path": "configs/protocols/hist_v1_split.yaml",
+      "bytes": 514
+    },
+    {
+      "path": "configs/rgb/rgb_v1_128.yaml",
+      "bytes": 338
+    },
+    {
+      "path": "configs/rgb/rgb_v1_256.yaml",
+      "bytes": 348
+    },
+    {
+      "path": "configs/rgb/rgb_v1_64.yaml",
+      "bytes": 351
+    },
+    {
+      "path": "configs/seeds/capacity_sweep_v1.yaml",
+      "bytes": 1083
+    },
+    {
+      "path": "configs/seeds/headline_v1.yaml",
+      "bytes": 1332
+    },
+    {
+      "path": "configs/seeds/latent_transformer_v1.yaml",
+      "bytes": 635
+    },
+    {
+      "path": "configs/seeds/obs_pred_v1.yaml",
+      "bytes": 676
+    },
+    {
+      "path": "configs/seeds/rssm_v1.yaml",
+      "bytes": 601
+    },
+    {
+      "path": "configs/workshop_vicreg.yaml",
+      "bytes": 1363
+    },
+    {
+      "path": "benchmark/README.md",
+      "bytes": 3872
+    },
+    {
+      "path": "benchmark/__init__.py",
+      "bytes": 229,
+      "description": "Counterfactual world-model benchmark.\n\nThe metric definitions stay in ``src.metrics.cascade`` and ``src.envs.fork_audit``.\nThis package is the adapter and the result schema.",
+      "definitions": []
+    },
+    {
+      "path": "benchmark/adapters.py",
+      "bytes": 6172,
+      "description": "Checkpoint adapters. A new model implements four methods; RSSM also overrides the fork target.\n\nThe fork target for JEPA and the latent transformer is the encoder of the final\nframe. The RSSM target is the filtered posterior along the frame sequence,",
+      "definitions": [
+        "assert_adapter_identity",
+        "_as_frame",
+        "CheckpointAdapter",
+        "load_adapter"
+      ]
+    },
+    {
+      "path": "benchmark/audit.py",
+      "bytes": 663,
+      "description": "Audit one registered environment.\n\n``--split test`` is accepted only when that environment declares a test split.\nThe arm and the box pusher do not. Their validation tails are not relabeled.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "benchmark/command.py",
+      "bytes": 3904,
+      "description": "Shared argument parsing for the audit and plan commands.",
+      "definitions": [
+        "load_options",
+        "_read_config",
+        "execute"
+      ]
+    },
+    {
+      "path": "benchmark/environments.py",
+      "bytes": 5477,
+      "description": "Wrap an existing simulator in the fork interface.\n\n``clone_state`` and ``restore_state`` call ``get_state`` and ``set_state``.\nThe simulators themselves are unchanged, so the older audit scripts keep working.",
+      "definitions": [
+        "resolve_split",
+        "ForkableEnvironment",
+        "make_env",
+        "register_task_spec",
+        "task_spec",
+        "register_env",
+        "make_registered"
+      ]
+    },
+    {
+      "path": "benchmark/evaluator.py",
+      "bytes": 6486,
+      "description": "Map a fork audit into the shared result schema.\n\nNumbers come from :func:`src.envs.fork_audit.audit_forks`. The methods below\nare the same cascade functions that audit already calls.",
+      "definitions": [
+        "CounterfactualEvaluator",
+        "_fork",
+        "_layer_status",
+        "_learned_layer_status",
+        "_schema"
+      ]
+    },
+    {
+      "path": "benchmark/interfaces.py",
+      "bytes": 3659,
+      "description": "Interfaces a new environment or checkpoint implements.\n\nThe methods are the ones the audit calls. Existing simulators keep\n``get_state`` and ``set_state``; :class:`benchmark.environments.ForkableEnvironment`\nexposes those operations under the names b",
+      "definitions": [
+        "WorldModelAdapter",
+        "ForkableEnvironment",
+        "CounterfactualEvaluator",
+        "Planner"
+      ]
+    },
+    {
+      "path": "benchmark/plan.py",
+      "bytes": 539,
+      "description": "Plan on one registered environment and write the same result schema.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "benchmark/planner.py",
+      "bytes": 1026,
+      "description": "Choose an action from fork costs.\n\n``plan`` is the same unique-minimum rule as the fork audit. ``evaluate``\nreturns a full schema record so a plan file can be read by the same checker\nas an audit file.",
+      "definitions": [
+        "Planner"
+      ]
+    },
+    {
+      "path": "benchmark/schema.py",
+      "bytes": 2983,
+      "description": "One result file for every audit and plan command.\n\nA file is valid when :func:`validate_result` accepts it and\n:func:`src.registry.to_jsonable` can encode it. Non-finite floats are refused.",
+      "definitions": [
+        "validate_result",
+        "write_result"
+      ]
+    },
+    {
+      "path": "docs/ACTION_CONDITIONING.md",
+      "bytes": 1672
+    },
+    {
+      "path": "docs/CHANGELOG_RESEARCH.md",
+      "bytes": 5925
+    },
+    {
+      "path": "docs/COUNTERFACTUAL_DIRECTION.md",
+      "bytes": 3523
+    },
+    {
+      "path": "docs/DATA_SPLITS.md",
+      "bytes": 4135
+    },
+    {
+      "path": "docs/EVALUATION.md",
+      "bytes": 4699
+    },
+    {
+      "path": "docs/EXCITATION_REGIMES.md",
+      "bytes": 4540
+    },
+    {
+      "path": "docs/EXPERIMENTS.md",
+      "bytes": 11235
+    },
+    {
+      "path": "docs/FUTURE_RANKING.md",
+      "bytes": 6030
+    },
+    {
+      "path": "docs/HORIZON_AUDIT.md",
+      "bytes": 5420
+    },
+    {
+      "path": "docs/MATERIAL_IDENTIFIABILITY.md",
+      "bytes": 5092
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "bytes": 3567
+    },
+    {
+      "path": "docs/RGB_OBSERVATIONS.md",
+      "bytes": 3916
+    },
+    {
+      "path": "docs/VISIBILITY_SENSITIVITY.md",
+      "bytes": 2752
+    },
+    {
+      "path": "docs/_tmp_enumerate_zips.py",
+      "bytes": 2921,
+      "description": "Enumerate attached ZIP archives for the Med-Reasoner audit. Read-only.",
+      "definitions": [
+        "top_level",
+        "enumerate_zip",
+        "main"
+      ]
+    },
+    {
+      "path": "docs/_tmp_zip_enum.json",
+      "bytes": 37735
+    },
+    {
+      "path": "research_ops/ACCEPTANCE.md",
+      "bytes": 1319
+    },
+    {
+      "path": "research_ops/DECISIONS.md",
+      "bytes": 1522
+    },
+    {
+      "path": "research_ops/INDEPENDENT_AUDIT.md",
+      "bytes": 12876
+    },
+    {
+      "path": "research_ops/ISSUES.md",
+      "bytes": 1573
+    },
+    {
+      "path": "research_ops/STATE.md",
+      "bytes": 1220
+    },
+    {
+      "path": "paper/CLAIMS.md",
+      "bytes": 2309
+    },
+    {
+      "path": "paper/README.md",
+      "bytes": 1046
+    },
+    {
+      "path": "paper/check_claims.py",
+      "bytes": 6014,
+      "description": "Flag quantitative claims in paper/main.tex that are not macros from artifacts.\n\n    python paper/check_claims.py\n\nA claim is a numeric token in the body of main.tex. Allowed:\n  * LaTeX macros defined in paper/generated/macros.tex (values synced from\n",
+      "definitions": [
+        "defined_macros",
+        "strip_skipped",
+        "main"
+      ]
+    },
+    {
+      "path": "paper/diagnostic.tex",
+      "bytes": 10286
+    },
+    {
+      "path": "paper/generated/ablation_table.tex",
+      "bytes": 1460
+    },
+    {
+      "path": "paper/generated/baseline_table.tex",
+      "bytes": 1209
+    },
+    {
+      "path": "paper/generated/effective_rank_experiment.tex",
+      "bytes": 400
+    },
+    {
+      "path": "paper/generated/effective_rank_finding.tex",
+      "bytes": 1052
+    },
+    {
+      "path": "paper/generated/macros.tex",
+      "bytes": 5659
+    },
+    {
+      "path": "paper/generated/multiseed_table.tex",
+      "bytes": 419
+    },
+    {
+      "path": "paper/generated/probe_findings.tex",
+      "bytes": 1085
+    },
+    {
+      "path": "paper/generated/rollout_caption.tex",
+      "bytes": 339
+    },
+    {
+      "path": "paper/generated/twoseed_table.tex",
+      "bytes": 642
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 12494
+    },
+    {
+      "path": "paper/sync_tables.py",
+      "bytes": 28699,
+      "description": "Emit LaTeX fragments + macros from generated artifacts.\n\nRun from repo root or paper/:\n\n    python paper/sync_tables.py\n\nWrites paper/generated/*.tex. The workshop source \\input{}s those files so\ntable cells cannot drift from outputs/*.csv and output",
+      "definitions": [
+        "_mean",
+        "_tex_escape",
+        "_fmt_mse",
+        "_fmt_acc_pct",
+        "effective_rank_record_is_final",
+        "_completed_epochs",
+        "_git_head",
+        "_add_rank_macros",
+        "_add_twoseed_macros",
+        "_macro",
+        "load_csv_rows",
+        "write_macros",
+        "write_baseline_table",
+        "_replace_caption",
+        "write_ablation_from_export",
+        "write_multiseed_or_flag",
+        "write_twoseed_table",
+        "write_rank_finding",
+        "write_rollout_caption",
+        "write_probe_table",
+        "main"
+      ]
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 0,
+      "description": "",
+      "definitions": []
+    },
+    {
+      "path": "tests/fixtures/canonical_rollout_v1.json",
+      "bytes": 542
+    },
+    {
+      "path": "tests/scientific/test_data.py",
+      "bytes": 3360,
+      "description": "Split and normalization invariants.",
+      "definitions": [
+        "SplitInvariantTests",
+        "NormalizationProvenanceTests"
+      ]
+    },
+    {
+      "path": "tests/scientific/test_metrics.py",
+      "bytes": 4801,
+      "description": "Metric invariants on synthetic inputs, not on a training run.",
+      "definitions": [
+        "CosineInvariantTests",
+        "RankingInvariantTests",
+        "EffectiveRankInvariantTests",
+        "VisibilityThresholdTests"
+      ]
+    },
+    {
+      "path": "tests/scientific/test_model.py",
+      "bytes": 3090,
+      "description": "Forward and action-conditioning invariants at initialization.",
+      "definitions": [
+        "_model",
+        "ModelInvariantTests"
+      ]
+    },
+    {
+      "path": "tests/scientific/test_planning.py",
+      "bytes": 1937,
+      "description": "Planner invariants on analytic tasks. No learned dynamics.",
+      "definitions": [
+        "PlanningInvariantTests"
+      ]
+    },
+    {
+      "path": "tests/scientific/test_rendering.py",
+      "bytes": 1875,
+      "description": "Renderer invariants for the physical training raster.",
+      "definitions": [
+        "_particles",
+        "RenderingInvariantTests"
+      ]
+    },
+    {
+      "path": "tests/scientific/test_reproduction.py",
+      "bytes": 1188,
+      "description": "The canonical rollout reduction stays inside the stored fixture tolerance.",
+      "definitions": [
+        "CanonicalEvaluatorFixtureTests"
+      ]
+    },
+    {
+      "path": "tests/scientific/test_simulator.py",
+      "bytes": 3335,
+      "description": "Simulator invariants. These do not pin a training loss.",
+      "definitions": [
+        "_tiny",
+        "_recorded_actions",
+        "SimulatorInvariantTests"
+      ]
+    },
+    {
+      "path": "tests/test_ablation.py",
+      "bytes": 10222,
+      "description": "Tests for the automated ablation suite and long-horizon drift engine.",
+      "definitions": [
+        "AblationConfigTests",
+        "RepresentationDriftTests",
+        "AblationExportTests",
+        "PixelAETrainerTests"
+      ]
+    },
+    {
+      "path": "tests/test_ablation_plan.py",
+      "bytes": 5351,
+      "description": "The ablation plan is smaller than the product and does not overwrite a finished run.",
+      "definitions": [
+        "AblationPlanTests",
+        "yaml_fuse"
+      ]
+    },
+    {
+      "path": "tests/test_action_alignment.py",
+      "bytes": 10308,
+      "description": "Counterfactual alignment matches a forked target move and stops its gradient.",
+      "definitions": [
+        "_Toy",
+        "ActionAlignmentTests",
+        "_FakeBase"
+      ]
+    },
+    {
+      "path": "tests/test_action_alignment_sweep.py",
+      "bytes": 4020,
+      "description": "Alignment aggregation does not treat a larger action response as success.",
+      "definitions": [
+        "_complete",
+        "ActionAlignmentSweepTests"
+      ]
+    },
+    {
+      "path": "tests/test_action_path.py",
+      "bytes": 5022,
+      "description": "Action pathway wiring tests (Phase 9). Fail closed on silent no-ops.",
+      "definitions": [
+        "_cfg",
+        "ActionPathTests"
+      ]
+    },
+    {
+      "path": "tests/test_arm_campaign.py",
+      "bytes": 1783,
+      "description": "Campaign arm episodes keep the sealed test out of the training loader.",
+      "definitions": [
+        "ArmCampaignTests"
+      ]
+    },
+    {
+      "path": "tests/test_arm_dataset.py",
+      "bytes": 1033,
+      "description": "A tiny arm dataset must move, render, replay, and be plannable before training.",
+      "definitions": [
+        "ArmDatasetTests"
+      ]
+    },
+    {
+      "path": "tests/test_baselines.py",
+      "bytes": 5275,
+      "description": "Within-simulator baseline comparison: GNN edge reuse, no-action, CSV schema.",
+      "definitions": [
+        "BaselineConfigTests",
+        "EdgeListReuseTests",
+        "ComparisonExportTests",
+        "TinyJointEvalTests"
+      ]
+    },
+    {
+      "path": "tests/test_benchmark_cli.py",
+      "bytes": 3475,
+      "description": "The audit and plan commands write one schema and refuse a missing test split.",
+      "definitions": [
+        "_register",
+        "CommandTests"
+      ]
+    },
+    {
+      "path": "tests/test_benchmark_evaluator.py",
+      "bytes": 5973,
+      "description": "The evaluator and planner run on a toy fork without a simulator.",
+      "definitions": [
+        "_Toy",
+        "_register",
+        "EvaluatorTests"
+      ]
+    },
+    {
+      "path": "tests/test_benchmark_schema.py",
+      "bytes": 1969,
+      "description": "The result schema rejects a partial record and a non-finite number.",
+      "definitions": [
+        "_record",
+        "SchemaTests"
+      ]
+    },
+    {
+      "path": "tests/test_bootstrap.py",
+      "bytes": 1599,
+      "description": "Sanity checks for the equal-episode bootstrap.",
+      "definitions": [
+        "BootstrapTests"
+      ]
+    },
+    {
+      "path": "tests/test_capacity_sweep.py",
+      "bytes": 2888,
+      "description": "The width sweep changes one factor and does not invent a scale trend.",
+      "definitions": [
+        "_load",
+        "CapacitySweepTests"
+      ]
+    },
+    {
+      "path": "tests/test_cascade_metrics.py",
+      "bytes": 5720,
+      "description": "Known-value checks for layer-separated intervention metrics.",
+      "definitions": [
+        "CascadeMetricTests"
+      ]
+    },
+    {
+      "path": "tests/test_cascade_protocol.py",
+      "bytes": 3475,
+      "description": "Known-value checks for reduced-simulator forks and the cascade figure.",
+      "definitions": [
+        "_tiny_config",
+        "CascadeProtocolTests"
+      ]
+    },
+    {
+      "path": "tests/test_cem_sequence.py",
+      "bytes": 3030,
+      "description": "Sequence CEM reaches a known action trajectory and respects its constraints.",
+      "definitions": [
+        "SequenceCEMTests"
+      ]
+    },
+    {
+      "path": "tests/test_counterfactual_direction.py",
+      "bytes": 5995,
+      "description": "Synthetic checks for directional counterfactual metrics.",
+      "definitions": [
+        "DirectionalContrastTests"
+      ]
+    },
+    {
+      "path": "tests/test_counterfactual_fork.py",
+      "bytes": 4669,
+      "description": "Exact MLS-MPM snapshot / clone / restore tests (Phase 1A).",
+      "definitions": [
+        "_assert_state_close",
+        "SnapshotForkTests"
+      ]
+    },
+    {
+      "path": "tests/test_counterfactual_study.py",
+      "bytes": 2872,
+      "description": "Guards for the pre-test counterfactual study. No test-set reads.",
+      "definitions": [
+        "CounterfactualStudyTest"
+      ]
+    },
+    {
+      "path": "tests/test_cvpr_split.py",
+      "bytes": 4238,
+      "description": "cvpr_v1 ids are disjoint, frozen, and disjoint from the legacy reporting tail.",
+      "definitions": [
+        "_margins",
+        "CvprSplitTests"
+      ]
+    },
+    {
+      "path": "tests/test_dataset.py",
+      "bytes": 8264,
+      "description": "Tests for synthetic and physics-dump dataset loaders.",
+      "definitions": [
+        "_write_npy_dump",
+        "CanonicalizeTests",
+        "ConsistentAugmentTests",
+        "PhysicsDatasetTests",
+        "GeneratedPhysicsPipelineTests"
+      ]
+    },
+    {
+      "path": "tests/test_environments.py",
+      "bytes": 2805,
+      "description": "Legacy actuator defaults stay bit-identical to MPMConfig().",
+      "definitions": [
+        "LegacyEnvironmentTests"
+      ]
+    },
+    {
+      "path": "tests/test_eval_probes.py",
+      "bytes": 7205,
+      "description": "Probe diagnostics: label coverage, train acc, latent health, stiffness regression.",
+      "definitions": [
+        "LabelCoverageTests",
+        "LatentHealthTests",
+        "EffectiveRankTests",
+        "EffectiveRankProvenanceTests",
+        "LinearProbeTrainAccTests",
+        "EvaluateModelDiagnosticsTests"
+      ]
+    },
+    {
+      "path": "tests/test_eval_protocol.py",
+      "bytes": 10459,
+      "description": "Normalization, thresholds, and checkpoint pairing follow the split roles.",
+      "definitions": [
+        "NormalizationProvenanceTests",
+        "ThresholdAndPairingTests",
+        "DatasetProvenanceTests"
+      ]
+    },
+    {
+      "path": "tests/test_excitation.py",
+      "bytes": 8719,
+      "description": "Known-value checks for excitation metrics and regime selection.",
+      "definitions": [
+        "_row",
+        "ExcitationMetricTests",
+        "RegimeSelectionTests"
+      ]
+    },
+    {
+      "path": "tests/test_excitation_grid.py",
+      "bytes": 3623,
+      "description": "The excitation grid is predeclared and includes the legacy anchor once.",
+      "definitions": [
+        "ExcitationGridTests"
+      ]
+    },
+    {
+      "path": "tests/test_experiment_queue.py",
+      "bytes": 10840,
+      "description": "The queue records failures, retries, and does not resize a model.",
+      "definitions": [
+        "_job",
+        "_script",
+        "QueueTests"
+      ]
+    },
+    {
+      "path": "tests/test_export_paper_artifacts.py",
+      "bytes": 13785,
+      "description": "Tests for camera-ready paper artifact export.",
+      "definitions": [
+        "_tiny_csv",
+        "EmbedTests",
+        "LatexTableTests",
+        "MultiseedLatexTests",
+        "TrajectoryPlotTests",
+        "ExportPipelineTests",
+        "LatencyAndRolloutTests"
+      ]
+    },
+    {
+      "path": "tests/test_future_ranking.py",
+      "bytes": 8116,
+      "description": "Synthetic embeddings with a known future-ranking answer.",
+      "definitions": [
+        "_distinct",
+        "FutureRankingTests"
+      ]
+    },
+    {
+      "path": "tests/test_hierarchical_bootstrap.py",
+      "bytes": 4106,
+      "description": "Hierarchical bootstrap weights seeds equally and withholds incomplete registries.",
+      "definitions": [
+        "HierarchicalBootstrapTests"
+      ]
+    },
+    {
+      "path": "tests/test_horizon_audit.py",
+      "bytes": 8325,
+      "description": "Toy dynamics for the multi-horizon counterfactual audit.",
+      "definitions": [
+        "_add",
+        "_biased",
+        "_raster",
+        "_particle",
+        "HorizonAuditTests"
+      ]
+    },
+    {
+      "path": "tests/test_inverse_aux_aggregation.py",
+      "bytes": 2185,
+      "description": "The inverse sweep does not pick a weight from the test split.",
+      "definitions": [
+        "InverseAggregationTests"
+      ]
+    },
+    {
+      "path": "tests/test_inverse_dynamics.py",
+      "bytes": 3999,
+      "description": "Inverse dynamics keeps center and force errors separate.",
+      "definitions": [
+        "InverseDynamicsTests"
+      ]
+    },
+    {
+      "path": "tests/test_latent_transformer.py",
+      "bytes": 4317,
+      "description": "The latent transformer reads action tokens and respects its history.",
+      "definitions": [
+        "_cfg",
+        "LatentTransformerTests"
+      ]
+    },
+    {
+      "path": "tests/test_matched_planning.py",
+      "bytes": 2444,
+      "description": "Matched planning gives RSSM the final goal image and no goal actions.",
+      "definitions": [
+        "MatchedPlanningTest"
+      ]
+    },
+    {
+      "path": "tests/test_material_excitation.py",
+      "bytes": 1760,
+      "description": "Open-loop material schedules do not read the stiffness label.",
+      "definitions": [
+        "MaterialScheduleTests"
+      ]
+    },
+    {
+      "path": "tests/test_material_probes.py",
+      "bytes": 3940,
+      "description": "Probe sanity checks and validation-only regime selection.",
+      "definitions": [
+        "_record",
+        "ProbeTests",
+        "SelectionTests"
+      ]
+    },
+    {
+      "path": "tests/test_metric_planning_relationship.py",
+      "bytes": 2106,
+      "description": "Correlations stay undefined when a planning outcome does not vary.",
+      "definitions": [
+        "MetricPlanningTests"
+      ]
+    },
+    {
+      "path": "tests/test_model.py",
+      "bytes": 14794,
+      "description": "Sanity checks for the AC-JEPA encoder, predictor, EMA target, and VICReg loss.",
+      "definitions": [
+        "_tiny_cfg",
+        "_dummy_batch",
+        "_named_params_require_grad",
+        "VICRegLossTests",
+        "PixelSpaceAutoencoderTests",
+        "ACJEPAModelTests",
+        "NoActionPredictorTests",
+        "ParticleGNNTests"
+      ]
+    },
+    {
+      "path": "tests/test_mpc_loop.py",
+      "bytes": 3589,
+      "description": "The closed loop executes one action, then replans from the new state.",
+      "definitions": [
+        "ClosedLoopTests"
+      ]
+    },
+    {
+      "path": "tests/test_mpm_high_protocol.py",
+      "bytes": 9743,
+      "description": "Queue, screen, and cache guards for the high-excitation study.\n\nThese checks do not read episodes 1620-1799 and do not write a pair cache.",
+      "definitions": [
+        "HighExcitationProtocolTest"
+      ]
+    },
+    {
+      "path": "tests/test_mujoco_arm.py",
+      "bytes": 4379,
+      "description": "The arm restores exactly, and the three tasks separate contact from appearance.",
+      "definitions": [
+        "MujocoArmTests"
+      ]
+    },
+    {
+      "path": "tests/test_mujoco_audit.py",
+      "bytes": 1921,
+      "description": "The box-push forks separate the diagnostic layers.",
+      "definitions": [
+        "MujocoAuditTests"
+      ]
+    },
+    {
+      "path": "tests/test_mujoco_restore.py",
+      "bytes": 2379,
+      "description": "MuJoCo box-push state restoration is exact, not approximate.",
+      "definitions": [
+        "MujocoRestoreTests"
+      ]
+    },
+    {
+      "path": "tests/test_obs_pred.py",
+      "bytes": 2595,
+      "description": "The observation U-Net uses the action and can predict a short pixel future.",
+      "definitions": [
+        "_cfg",
+        "ObservationPredictorTests"
+      ]
+    },
+    {
+      "path": "tests/test_observation_metrics.py",
+      "bytes": 3007,
+      "description": "Pixel metrics stay defined without a trained observation model.",
+      "definitions": [
+        "_Echo",
+        "ObservationMetricTests"
+      ]
+    },
+    {
+      "path": "tests/test_oracle_planner.py",
+      "bytes": 3709,
+      "description": "Oracle MPC rolls true dynamics and puts the live state back.",
+      "definitions": [
+        "LinearWorld",
+        "OraclePlannerTests"
+      ]
+    },
+    {
+      "path": "tests/test_physical_index.py",
+      "bytes": 4823,
+      "description": "Teacher-forced physical rows must use the horizon frame, not the latent slot.",
+      "definitions": [
+        "_blob",
+        "PhysicalIndexCorrectionTest"
+      ]
+    },
+    {
+      "path": "tests/test_plan_ablations.py",
+      "bytes": 1663,
+      "description": "The dry-run prints commands and will not replace an existing plan file.",
+      "definitions": [
+        "_load_main",
+        "PlanAblationCommandTests"
+      ]
+    },
+    {
+      "path": "tests/test_planning_benchmark.py",
+      "bytes": 5956,
+      "description": "Planning benchmark metrics on toy dynamics, with checkpoints left unmeasured.",
+      "definitions": [
+        "_identity_rollout",
+        "_constant_rollout",
+        "PlanningBenchmarkTests"
+      ]
+    },
+    {
+      "path": "tests/test_planning_figures.py",
+      "bytes": 1527,
+      "description": "Planning figures write a GIF and a distance curve from frame stacks.",
+      "definitions": [
+        "PlanningFigureTests"
+      ]
+    },
+    {
+      "path": "tests/test_planning_oracle.py",
+      "bytes": 2226,
+      "description": "Oracle checks for random shooting and CEM before any learned dynamics.",
+      "definitions": [
+        "PlanningOracleTests"
+      ]
+    },
+    {
+      "path": "tests/test_qualitative_figures.py",
+      "bytes": 1750,
+      "description": "A synthetic fork writes PDF, SVG, PNG, and panel metadata.",
+      "definitions": [
+        "FigureTests"
+      ]
+    },
+    {
+      "path": "tests/test_qualitative_select.py",
+      "bytes": 4607,
+      "description": "Selection rules stay the same if the table is reordered.",
+      "definitions": [
+        "_row",
+        "SelectionTests"
+      ]
+    },
+    {
+      "path": "tests/test_registry.py",
+      "bytes": 3359,
+      "description": "Registry records keep failures and refuse to overwrite a finished run.",
+      "definitions": [
+        "_recorder",
+        "RegistryTests"
+      ]
+    },
+    {
+      "path": "tests/test_repro_package.py",
+      "bytes": 4130,
+      "description": "The small bundle hashes large files and the full bundle copies each one once.",
+      "definitions": [
+        "_mini_repo",
+        "PackageTests"
+      ]
+    },
+    {
+      "path": "tests/test_response_decomposition.py",
+      "bytes": 3601,
+      "description": "The median ratio can rank a rotated response ahead of an aligned one.",
+      "definitions": [
+        "ResponseDecompositionTests"
+      ]
+    },
+    {
+      "path": "tests/test_rgb_metrics.py",
+      "bytes": 2470,
+      "description": "Known-value checks for RGB visibility metrics.",
+      "definitions": [
+        "RGBMetricTests"
+      ]
+    },
+    {
+      "path": "tests/test_rgb_render.py",
+      "bytes": 5611,
+      "description": "Deterministic RGB renderer tests. The physical raster function is untouched.",
+      "definitions": [
+        "RGBRenderTests"
+      ]
+    },
+    {
+      "path": "tests/test_rollout_figures.py",
+      "bytes": 8734,
+      "description": "Tests for qualitative rollout grids, post-hoc decoder, and multi-seed drift bands.",
+      "definitions": [
+        "_tiny_model_cfg",
+        "RolloutFigureTests",
+        "MultiseedDriftPlotTests"
+      ]
+    },
+    {
+      "path": "tests/test_rssm.py",
+      "bytes": 3989,
+      "description": "The RSSM transition uses the action, and its ELBO is finite.",
+      "definitions": [
+        "_cfg",
+        "_Frames",
+        "RSSMTests"
+      ]
+    },
+    {
+      "path": "tests/test_rssm_eval.py",
+      "bytes": 2984,
+      "description": "RSSM rollout error stays inside one checkpoint's latent scale.",
+      "definitions": [
+        "RSSMEvalTests"
+      ]
+    },
+    {
+      "path": "tests/test_scientific_report.py",
+      "bytes": 7752,
+      "description": "NaN rows stay in the report, and undefined cosines are not written as zero.",
+      "definitions": [
+        "_fixture",
+        "ReportTests"
+      ]
+    },
+    {
+      "path": "tests/test_seed_aggregation.py",
+      "bytes": 3239,
+      "description": "Seed summaries stay descriptive until every registry seed is complete.",
+      "definitions": [
+        "_complete",
+        "SeedAggregationTests"
+      ]
+    },
+    {
+      "path": "tests/test_seed_launcher.py",
+      "bytes": 2911,
+      "description": "The headline seed registry keeps every seed, including ones that have not run.",
+      "definitions": [
+        "SeedLauncherTests"
+      ]
+    },
+    {
+      "path": "tests/test_splits.py",
+      "bytes": 2157,
+      "description": "Disjointness checks for historical and fresh-pool episode splits.",
+      "definitions": [
+        "SplitTests"
+      ]
+    },
+    {
+      "path": "tests/test_target_mask.py",
+      "bytes": 6592,
+      "description": "Spatial target masks stay off the canonical CLS path.",
+      "definitions": [
+        "TargetMaskTests"
+      ]
+    },
+    {
+      "path": "tests/test_target_mask_sweep.py",
+      "bytes": 3925,
+      "description": "Target-mask aggregation keeps the CLS baseline and ignores sensitivity.",
+      "definitions": [
+        "_done",
+        "TargetMaskSweepTests"
+      ]
+    },
+    {
+      "path": "tests/test_visibility_sensitivity.py",
+      "bytes": 4966,
+      "description": "Visibility cuts keep excluded rows counted and do not follow the outcome.",
+      "definitions": [
+        "VisibilitySensitivityTests"
+      ]
+    },
+    {
+      "path": "tests/test_workshop_config.py",
+      "bytes": 4020,
+      "description": "Workshop schedule, warmup scaling, and pixel-AE routing.",
+      "definitions": [
+        "WarmupScheduleTests",
+        "WorkshopConfigTests"
+      ]
+    },
+    {
+      "path": "analysis/capacity_sweep.py",
+      "bytes": 8403,
+      "description": "Join the width sweep with the metrics that already exist.\n\nOnly the base width has trained seeds. Small and large stay empty. No line\nis fit across a single trained scale.",
+      "definitions": [
+        "scale_trend",
+        "_mean",
+        "_load_base_metrics",
+        "_history_seconds",
+        "_capacity",
+        "build_report",
+        "_float_or_none",
+        "_panel",
+        "plot_report",
+        "main"
+      ]
+    },
+    {
+      "path": "analysis/capacity_sweep_headline.json",
+      "bytes": 6863
+    },
+    {
+      "path": "analysis/metric_planning_headline.json",
+      "bytes": 25860
+    },
+    {
+      "path": "analysis/metric_planning_relationship.py",
+      "bytes": 22072,
+      "description": "Do simple audit metrics predict closed-loop planning better than ordinary ones?\n\nThe unit is a trained checkpoint. Audit metrics come from legacy validation.\nPlanning outcomes come from the report seeds of the predeclared CEM benchmark.\nNeither sourc",
+      "definitions": [
+        "family_and_seed",
+        "average_ranks",
+        "_finite_pair",
+        "pearson",
+        "spearman",
+        "bootstrap_spearman_ci",
+        "loo_r2",
+        "_column",
+        "leave_one_label_out",
+        "_median",
+        "_mean",
+        "load_conventional",
+        "load_counterfactual",
+        "load_planning",
+        "assemble_rows",
+        "_sign_status",
+        "evaluate_metric",
+        "headline_sentence",
+        "write_headline",
+        "plot_relationships",
+        "main"
+      ]
+    },
+    {
+      "path": "evaluation/__init__.py",
+      "bytes": 45,
+      "description": "Directional counterfactual evaluation.",
+      "definitions": []
+    },
+    {
+      "path": "evaluation/counterfactual_direction.py",
+      "bytes": 716,
+      "description": "Public entry for directional counterfactual metrics.\n\nThe implementation lives in ``src.metrics.counterfactual_direction``.",
+      "definitions": []
+    },
+    {
+      "path": "evaluation/future_ranking.py",
+      "bytes": 531,
+      "description": "Counterfactual future-ranking evaluation.",
+      "definitions": []
+    },
+    {
+      "path": "evaluation/horizon_audit.py",
+      "bytes": 482,
+      "description": "Multi-horizon counterfactual audit.",
+      "definitions": []
+    },
+    {
+      "path": "stats/__init__.py",
+      "bytes": 88,
+      "description": "Seed-level summaries. Training-seed intervals live in the hierarchical bootstrap.",
+      "definitions": []
+    },
+    {
+      "path": "stats/hierarchical_bootstrap.py",
+      "bytes": 4671,
+      "description": "Training-seed bootstrap, with episode resampling nested inside each seed.\n\nThe interval is the uncertainty of the mean of per-seed means. It is not the\nepisode bootstrap of one checkpoint. That conditional interval is returned\nbeside it and is labele",
+      "definitions": [
+        "hierarchical_bootstrap_mean"
+      ]
+    },
+    {
+      "path": "stats/seed_aggregation.py",
+      "bytes": 5767,
+      "description": "Summaries across training seeds.\n\nA training-seed confidence interval is not computed here. Two-seed\nhalf-ranges are not intervals. The hierarchical bootstrap is a separate\nstatistic and is only available once every registry seed is complete.",
+      "definitions": [
+        "_required",
+        "_index",
+        "_complete_values",
+        "aggregate_seeds",
+        "paired_seed_comparison"
+      ]
+    },
+    {
+      "path": "anonymous_release/ANONYMITY_AUDIT.md",
+      "bytes": 2474
+    },
+    {
+      "path": "anonymous_release/LICENSE_AUDIT.md",
+      "bytes": 3903
+    },
+    {
+      "path": "anonymous_release/README.md",
+      "bytes": 6885
+    },
+    {
+      "path": "anonymous_release/REPRODUCIBILITY.md",
+      "bytes": 2188
+    },
+    {
+      "path": "anonymous_release/configs/workshop_vicreg.yaml",
+      "bytes": 1336
+    },
+    {
+      "path": "anonymous_release/outputs/no_action/history.json",
+      "bytes": 110649
+    },
+    {
+      "path": "anonymous_release/outputs/physics_mpm/metadata.json",
+      "bytes": 515
+    },
+    {
+      "path": "anonymous_release/outputs/vicreg_nocrop/history.json",
+      "bytes": 110681
+    },
+    {
+      "path": "anonymous_release/outputs/vicreg_nocrop_noaction_seed43/history.json",
+      "bytes": 110758
+    },
+    {
+      "path": "anonymous_release/outputs/vicreg_nocrop_seed43/history.json",
+      "bytes": 110607
+    },
+    {
+      "path": "anonymous_release/reproduce_paper_results.py",
+      "bytes": 2958,
+      "description": "Regenerate paper-facing analysis from cached artifacts when present.\n\nDoes not retrain. Does not overwrite original outputs/ checkpoints or JSON.\nDataset regeneration and training are explicit subcommands.",
+      "definitions": [
+        "_run",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/results/audit_phase1/phase1_summary.json",
+      "bytes": 1696
+    },
+    {
+      "path": "anonymous_release/results/audit_phase1/replay_diff_subset.json",
+      "bytes": 395
+    },
+    {
+      "path": "anonymous_release/results/audit_phase1/visibility_preview.json",
+      "bytes": 2165
+    },
+    {
+      "path": "anonymous_release/results/audit_phase1/visibility_stratification.json",
+      "bytes": 2179
+    },
+    {
+      "path": "anonymous_release/results/audit_phase2/replay_diff_full.json",
+      "bytes": 401
+    },
+    {
+      "path": "anonymous_release/results/audit_phase2/stiffness_positive_controls_summary.json",
+      "bytes": 2916
+    },
+    {
+      "path": "anonymous_release/results/audit_phase2/vn_state_perturbation.json",
+      "bytes": 17364
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/completed_evaluation.json",
+      "bytes": 414082
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/mse_action_s42.json",
+      "bytes": 35278
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/mse_action_s43.json",
+      "bytes": 35300
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/vicreg_action_s42.json",
+      "bytes": 35241
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/vicreg_action_s43.json",
+      "bytes": 35151
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/vicreg_action_s44.json",
+      "bytes": 35311
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/vicreg_action_s45.json",
+      "bytes": 35468
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/vicreg_noaction_s42.json",
+      "bytes": 34982
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/vicreg_noaction_s43.json",
+      "bytes": 35068
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/vicreg_noaction_s44.json",
+      "bytes": 35170
+    },
+    {
+      "path": "anonymous_release/results/final_evaluation/vicreg_noaction_s45.json",
+      "bytes": 35311
+    },
+    {
+      "path": "anonymous_release/results/regenerated/heldout_eval_table.md",
+      "bytes": 1851
+    },
+    {
+      "path": "anonymous_release/results/regenerated/phase1_summary_excerpt.json",
+      "bytes": 1697
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/00_baseline_audit/baseline_audit.md",
+      "bytes": 1177
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/00_baseline_audit/baseline_reproduction.json",
+      "bytes": 10214
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/00_baseline_audit/environment.json",
+      "bytes": 422
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/01_simulator_counterfactual/aggregate_metrics.json",
+      "bytes": 5865
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/01_simulator_counterfactual/protocol.md",
+      "bytes": 2808
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/01_simulator_counterfactual/snapshot_validation.json",
+      "bytes": 1391
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/01_simulator_counterfactual/snapshot_validation.md",
+      "bytes": 273
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/01_simulator_counterfactual/statistical_summary.md",
+      "bytes": 3655
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/02_action_distance/summary.md",
+      "bytes": 1496
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/03_episode_bootstrap/bootstrap_protocol.md",
+      "bytes": 455
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/03_episode_bootstrap/bootstrap_summary.json",
+      "bytes": 6060
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/05_more_seeds/vicreg_action_s44/history.json",
+      "bytes": 110219
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/05_more_seeds/vicreg_action_s45/history.json",
+      "bytes": 110792
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/05_more_seeds/vicreg_noaction_s44/history.json",
+      "bytes": 110677
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/05_more_seeds/vicreg_noaction_s45/history.json",
+      "bytes": 110644
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/06_corrected_objective/mse_action_s42/history.json",
+      "bytes": 112140
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/06_corrected_objective/mse_action_s43/history.json",
+      "bytes": 111815
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/09_action_path_audit/audit.md",
+      "bytes": 1244
+    },
+    {
+      "path": "anonymous_release/results/reviewer_strengthening/paper_figures/captions.md",
+      "bytes": 915
+    },
+    {
+      "path": "anonymous_release/scripts/__init__.py",
+      "bytes": 68,
+      "description": "Scripts package (trajectory generation / dataset validation).",
+      "definitions": []
+    },
+    {
+      "path": "anonymous_release/scripts/analyze_simulator_counterfactual.py",
+      "bytes": 25515,
+      "description": "Phase 2\u20133 analysis + candidate figures from Phase 1 CSVs.\n\nDoes not re-simulate. Does not overwrite Phase 1 raw CSVs.",
+      "definitions": [
+        "_load",
+        "_f",
+        "_write_csv",
+        "_spearman",
+        "_angle_deg",
+        "action_distance",
+        "merge_sensitivity",
+        "binned_and_corr",
+        "bootstrap",
+        "figures",
+        "tex_tables",
+        "statistical_summary",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/check_anonymity.py",
+      "bytes": 8574,
+      "description": "Recursive anonymity / secret scanner for this anonymous artifact.\n\nScans the entire tree (not just results/). Prints file, line, and reason for\nevery unresolved hit. Exit status is 1 if any unresolved leak remains.\n\nBibliography author names, NeurIPS",
+      "definitions": [
+        "_is_text",
+        "_rel",
+        "_whitelisted",
+        "scan_line",
+        "scan_binary_meta",
+        "iter_files",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/diagnose_probes.py",
+      "bytes": 9190,
+      "description": "Probe diagnosis runner (smoke vs physics dump).\n\nDefault paths match the audited ``outputs/`` tree. Pass ``--output-dir`` from\n``scripts/reproduce_all.sh`` so a fresh tree is not mixed with that audit.",
+      "definitions": [
+        "_eval_ckpt",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/evaluate_final.py",
+      "bytes": 12859,
+      "description": "Canonical held-out evaluator matching the revised-paper zip script.\n\nDifferences from the zip `evaluate_completed_runs.py`, all documented:\n- Default data root is `outputs/physics_mpm` (original dump), not a Linux replay.\n- Adds per-horizon rank/top-",
+      "definitions": [
+        "_sha256",
+        "_rank_slice",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/generate_trajectories.py",
+      "bytes": 22569,
+      "description": "Generate AC-JEPA physics dumps with a custom 2D MLS-MPM simulator.\n\nSimulator\n---------\n**Custom Taichi-style MLS-MPM** (Hu et al., 2018; the 88-line Taichi demo).\nThis is a continuum MPM dough/plasticine analogue used by PhysWorld / PhysTwin\nstyle d",
+      "definitions": [
+        "MPMConfig",
+        "lame",
+        "sample_geometry",
+        "MLSMPM2D",
+        "render_rgb",
+        "sample_action",
+        "generate_episode",
+        "episode_rng_seed",
+        "episode_class_geom",
+        "apply_action_frames",
+        "replay_episode",
+        "_simulate_index",
+        "generate_dataset",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/regenerate_cached_tables.py",
+      "bytes": 2182,
+      "description": "Rebuild paper-facing tables from cached CSVs/JSON. Does not train or load checkpoints.",
+      "definitions": [
+        "_load_csv",
+        "heldout_table",
+        "phase1_summary",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/render_rollout_comparison.py",
+      "bytes": 24908,
+      "description": "Qualitative pixel-space rollout grids for the workshop paper.\n\nFor held-out episodes, draws a 3\u00d73 grid at horizons ``k \u2208 {1, 5, 10}``\n(the paper / ``evaluate_model`` report set):\n\n* ground-truth observation frames\n* VICReg AC-JEPA open-loop latents d",
+      "definitions": [
+        "_policy_actions",
+        "frame_to_hwc",
+        "snapshot_checkpoint",
+        "discover_vicreg_checkpoint",
+        "discover_pixel_ae_checkpoint",
+        "train_frozen_latent_decoder",
+        "train_pixel_ae_baseline",
+        "decode_latents",
+        "per_episode_horizon_mse",
+        "select_showcase_episodes",
+        "worst_failure_episode",
+        "render_episode_grid",
+        "_physics_findings",
+        "write_failure_caption",
+        "_episode_title",
+        "_load_diagnostics",
+        "render_rollout_comparison",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/run_action_identifiability.py",
+      "bytes": 5543,
+      "description": "Phase 8: action persistence and incremental linear information for z_{t+1}.",
+      "definitions": [
+        "ridge_fit",
+        "mse",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/run_action_jacobian.py",
+      "bytes": 5644,
+      "description": "Phase 4 Jacobian / finite-difference / weight diagnostics (CPU).\n\nArchitectural/gradient sensitivity is descriptive; the simulator intervention\nremains the primary behavioral test.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/run_action_path_audit.py",
+      "bytes": 10665,
+      "description": "Phase 9 action-path audit. Writes results/reviewer_strengthening/09_action_path_audit/.\n\nDoes not modify checkpoints. If a wiring bug is found, writes CRITICAL_BUG_REPORT.md\nand exits non-zero without silently patching training code.",
+      "definitions": [
+        "_run_action_tests",
+        "_alignment_check",
+        "_checkpoint_weight_audit",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/run_full_replay_diff.py",
+      "bytes": 3332,
+      "description": "Byte-level original observations.npy vs local RNG replay for all 2000 episodes.",
+      "definitions": [
+        "_one",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/run_phase1_diagnostics.py",
+      "bytes": 18861,
+      "description": "Cheap Phase-1 diagnostics. Does not retrain. Writes results/audit_phase1/.",
+      "definitions": [
+        "_sha256",
+        "_rms",
+        "_render_float",
+        "_roll",
+        "actuator_and_damping",
+        "replay_diff",
+        "visibility_bins",
+        "checkpoint_rows",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/run_simulator_counterfactual.py",
+      "bytes": 29252,
+      "description": "Ground-truth MLS-MPM counterfactuals vs frozen JEPA (Phase 1).\n\nWrites only under results/reviewer_strengthening/01_simulator_counterfactual/.\nDoes not modify checkpoints or the physics dump.\n\nProtocol: results/reviewer_strengthening/01_simulator_cou",
+      "definitions": [
+        "_command_for_step",
+        "roll_horizons",
+        "phys_metrics",
+        "raster_mse",
+        "uint8_to_nchw",
+        "derange",
+        "cosine_mse",
+        "make_alt",
+        "encode_many",
+        "_median",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/run_snapshot_validation.py",
+      "bytes": 1860,
+      "description": "Write snapshot_validation.json from Phase 1A unit tests.",
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/run_stiffness_observability.py",
+      "bytes": 9961,
+      "description": "Phase 7 stiffness/geometry observability probes (frozen latents + raw rasters).\n\nPredeclared. No architecture search. Seeds fixed.",
+      "definitions": [
+        "MLP",
+        "_acc",
+        "fit_linear",
+        "fit_mlp",
+        "downsample",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/run_stiffness_positive_controls.py",
+      "bytes": 9519,
+      "description": "Stiffness/geometry positive controls: particle state, float raster, uint8 raster.\n\nNo JEPA weights. Split 0:1800 / 1800:2000. Linear and MLP probes match Appendix F\n(AdamW lr=1e-2, wd=1e-4, 80 full-batch steps, seed 0).",
+      "definitions": [
+        "MLP",
+        "_acc",
+        "fit_linear",
+        "fit_mlp",
+        "render_float",
+        "pack_mech",
+        "_episode_features",
+        "majority_acc",
+        "shuffled_acc",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/run_vn_state_controls.py",
+      "bytes": 10708,
+      "description": "Variance-normalized action contrast and matched state-perturbation control.\n\nUses original dump observations and the original shuffled-same-time forks\n(seeds 42/43 VICReg action last.pt). No training.",
+      "definitions": [
+        "derange",
+        "load_model",
+        "encode",
+        "summarize",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/two_seed_range.py",
+      "bytes": 4328,
+      "description": "Evaluate seed-42 and seed-43 VICReg / MSE checkpoints; write mean \u00b1 half-range.\n\nNot a sample std. Output: outputs/ablation_twoseed.json",
+      "definitions": [
+        "_ckpt",
+        "_mse_at",
+        "_mean_half_range",
+        "_eval",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/scripts/validate_dataset.py",
+      "bytes": 7489,
+      "description": "Validate a physics dump through :func:`src.dataset.build_dataset`.\n\nChecks the AC-JEPA data contract used by :class:`DeformablePhysicsDataset`:\n\n* Frame / action shapes match ModelConfig defaults (64\u00d764 RGB, action_dim=4)\n* ``stiffness_labels`` are a",
+      "definitions": [
+        "_disk_bytes",
+        "_assert",
+        "validate_physics_dataset",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/__init__.py",
+      "bytes": 1447,
+      "description": "Action-Conditioned JEPA (AC-JEPA) for deformable object manipulation.",
+      "definitions": [
+        "__getattr__"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/ablation.py",
+      "bytes": 43062,
+      "description": "Automated AC-JEPA ablation suite and long-horizon representation-drift engine.\n\nVariants\n--------\n* **Full AC-JEPA** \u2014 VICReg invariance + variance + covariance.\n* **Variant A** \u2014 invariance + variance (no covariance penalty).\n* **Variant B** \u2014 MSE-o",
+      "definitions": [
+        "AblationVariant",
+        "ema_sweep_variants",
+        "study_variants",
+        "ema_variant_key",
+        "mean_std",
+        "_is_default_ema_control",
+        "build_ablation_config",
+        "build_workshop_ablation_config",
+        "apply_variant",
+        "_policy_actions",
+        "representation_drift",
+        "write_ablation_csv",
+        "plot_representation_drift",
+        "plot_multiseed_drift",
+        "run_ablation_suite",
+        "_output_root",
+        "_checkpoint_complete",
+        "_slice_eval",
+        "_eval_rows",
+        "write_multiseed_csv",
+        "write_ablation_summary_csv",
+        "aggregate_seed_metrics",
+        "_legacy_rows_from_summary",
+        "_persist_multiseed",
+        "_evaluate_variant",
+        "run_multiseed_ablation",
+        "_parse_int_tuple",
+        "_parse_float_tuple",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/baselines.py",
+      "bytes": 11054,
+      "description": "Within-simulator external baselines vs AC-JEPA.\n\nTrains every method on one frozen mass-spring split and scores them with\n:func:`src.eval.evaluate_model` at horizons ``k = 1..10``.\n\nMethods\n-------\n* AC-JEPA (VICReg / no-cov / MSE / pixel AE) \u2014 exist",
+      "definitions": [
+        "BaselineSpec",
+        "build_baseline_config",
+        "_spec_config",
+        "write_comparison_csv",
+        "write_readme",
+        "run_baseline_comparison",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/config.py",
+      "bytes": 19765,
+      "description": "Dataclass configurations for Action-Conditioned JEPA (AC-JEPA).\n\nThe three primary configs (`ModelConfig`, `TrainingConfig`, `DataConfig`)\nare grouped by `ExperimentConfig` so a training entrypoint can construct,\nvalidate, and serialize a full run wi",
+      "definitions": [
+        "ModelConfig",
+        "TrainingConfig",
+        "DataConfig",
+        "ExperimentConfig",
+        "resolve_warmup_epochs",
+        "workshop_config_path",
+        "_parse_config_file",
+        "load_experiment_config",
+        "build_workshop_config",
+        "resolve_device",
+        "validate_experiment",
+        "seed_everything",
+        "with_updates"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/dataset.py",
+      "bytes": 52490,
+      "description": "Synthetic and physical-simulation datasets for AC-JEPA.\n\nEach training sample is a transition ``(x_t, a_t, x_{t+1})``:\n\n* ``x_t``     \u2014 observation frame, unbatched shape ``(C, H, W)``\n* ``a_t``     \u2014 action vector, unbatched shape ``(A_dim,)``\n* ``x",
+      "definitions": [
+        "_grid_positions",
+        "_edge_list",
+        "MassSpringSimulator",
+        "render_frame",
+        "_stiffness_levels",
+        "resolve_stiffness_values",
+        "_load_trajectory_archive",
+        "DeformableObjectDataset",
+        "ParticleTransitionDataset",
+        "_require_h5py",
+        "_as_float_tensor",
+        "_is_channel_last",
+        "canonicalize_observations",
+        "canonicalize_actions",
+        "_lookup_mapping",
+        "_load_h5_arrays",
+        "_load_npy_directory",
+        "load_physics_trajectories",
+        "inspect_physics_source",
+        "warp_contact_xy",
+        "ConsistentFrameAugment",
+        "_episode_split_counts",
+        "_worker_init_fn",
+        "_load_optional_geometry_labels",
+        "DeformablePhysicsDataset",
+        "build_dataset",
+        "dataloader_worker_kwargs",
+        "build_dataloader",
+        "generate_dummy_batch",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/eval.py",
+      "bytes": 37003,
+      "description": "Archival evaluation probes for Action-Conditioned JEPA.\n\n* Multi-step open-loop latent rollout MSE at horizons ``k = 1 \u2026 K``.\n* Frozen linear probes on ``z\u0302_{t+k}`` for stiffness class and contact quadrant.\n* Linear regression from ``z_t`` onto conti",
+      "definitions": [
+        "contact_classes",
+        "rollout_predictions",
+        "encode_frame_latents",
+        "horizon_mse",
+        "_horizon_labels",
+        "label_coverage",
+        "latent_health",
+        "effective_rank",
+        "effective_rank_record_is_final",
+        "_train_linear_probe",
+        "_train_linear_regressor",
+        "_accuracy",
+        "_regression_scores",
+        "linear_probe_over_horizon",
+        "linear_regression_over_horizon",
+        "_chance_finding",
+        "evaluate_model",
+        "write_probe_diagnostics",
+        "plot_horizon_metrics",
+        "run_archival_evaluation",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/losses.py",
+      "bytes": 6931,
+      "description": "VICReg loss for Action-Conditioned JEPA.\n\nVICReg (Bardes, Ponce, LeCun, ICLR 2022) prevents representation collapse\nwithout negative samples by combining three terms on a pair of embeddings\n``(z\u0302_{t+1}, z_{t+1})``:\n\n* **Invariance** \u2014 MSE between the",
+      "definitions": [
+        "VICRegTerms",
+        "invariance_loss",
+        "variance_loss",
+        "covariance_loss",
+        "vicreg_loss",
+        "prediction_objective",
+        "VICRegLoss"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/models/__init__.py",
+      "bytes": 511,
+      "description": "AC-JEPA model components.",
+      "definitions": []
+    },
+    {
+      "path": "anonymous_release/src/models/ac_jepa.py",
+      "bytes": 19902,
+      "description": "Action-Conditioned JEPA world model.\n\nThe online encoder ``f_\u03b8`` maps an observation ``x_t`` to a latent ``z_t``.\nAn action-conditioned predictor ``g_\u03c6`` maps ``[z_t, a_t]`` to a forecast\n``z\u0302_{t+1}``. A stop-gradient target encoder ``f_\u03b8\u0304`` (EMA of ",
+      "definitions": [
+        "DropPath",
+        "FeedForward",
+        "TransformerBlock",
+        "ResidualMLPBlock",
+        "PatchEmbed",
+        "_zero_residual_mlp_heads",
+        "_init_transformer_weights",
+        "VisionTransformerEncoder",
+        "_BasicBlock",
+        "ResNetEncoder",
+        "build_encoder",
+        "ActionPredictor",
+        "ACJEPAOutput",
+        "ACJEPA"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/models/particle_gnn.py",
+      "bytes": 9388,
+      "description": "GNS / DPI-Net style particle-graph world model.\n\nMessage passing uses the mass-spring lattice connectivity already built by\n:func:`src.dataset._edge_list` (structural + shear springs). The model\npredicts the next particle positions (and velocities) r",
+      "definitions": [
+        "_mlp",
+        "ParticleGraphWorldModel"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/models/pixel_ae.py",
+      "bytes": 4638,
+      "description": "Pixel-space action-conditioned autoencoder baseline (ablation Variant C).\n\nPredicts ``x_{t+1}`` in image space via ``Decoder(Predictor(Encoder(x_t), a_t))``\nwhile exposing the same latent rollout API as :class:`~src.models.ac_jepa.ACJEPA`\nso represen",
+      "definitions": [
+        "PixelDecoder",
+        "PixelSpaceAutoencoder"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/train.py",
+      "bytes": 37215,
+      "description": "Clean PyTorch training loop for Action-Conditioned JEPA.\n\nSupports AMP, AdamW, cosine decay with warmup, EMA target updates, and\nJSON/stdout logging of the VICReg constituents (total, invariance, variance,\ncovariance) plus encoder\u2013target L2 distance.",
+      "definitions": [
+        "ExperimentLogger",
+        "_load_eval",
+        "build_smoke_config",
+        "build_world_model",
+        "_amp_enabled",
+        "_autocast",
+        "_grad_scaler",
+        "_DisabledScaler",
+        "_cosine_warmup_lambda",
+        "_AverageMeter",
+        "_transition_subset",
+        "build_dataloaders",
+        "ACJEPATrainer",
+        "load_model_from_checkpoint",
+        "peek_checkpoint_epoch",
+        "_parse_args",
+        "_train_variant",
+        "apply_dataset_path",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/src/utils/__init__.py",
+      "bytes": 81,
+      "description": "Helpers for exporting camera-ready paper assets from experimental outputs.",
+      "definitions": []
+    },
+    {
+      "path": "anonymous_release/src/utils/export_paper_artifacts.py",
+      "bytes": 42062,
+      "description": "Transform AC-JEPA experimental outputs into camera-ready paper assets.\n\n1. **LaTeX table** \u2014 multi-step rollout MSE (k=1,5,10,20), stiffness / friction\n   linear-probe accuracy, and inference latency (FPS and ms/frame).\n2. **Multi-seed table** \u2014 if `",
+      "definitions": [
+        "VariantPaperRow",
+        "load_ablation_csv",
+        "_latex_escape",
+        "_fmt_mse",
+        "_fmt_pct",
+        "_fmt_fps",
+        "_fmt_ms",
+        "_best_mask",
+        "render_ablation_table",
+        "MultiseedHorizonStats",
+        "MultiseedVariantRow",
+        "load_multiseed_summary",
+        "_fmt_mean_std",
+        "render_multiseed_table",
+        "render_trajectory_figure",
+        "pca_embed",
+        "_pairwise_sq_dists",
+        "_binary_search_beta",
+        "_joint_probabilities",
+        "_tsne_numpy",
+        "tsne_embed",
+        "_sync",
+        "_policy_actions",
+        "measure_inference_latency",
+        "_mean_at_horizons",
+        "_lookup_cached_metrics",
+        "load_cached_probes",
+        "discover_checkpoints",
+        "collect_latent_trajectories",
+        "_colorline",
+        "_axis_limits",
+        "plot_latent_trajectories",
+        "_apply_cached_probes",
+        "_order_like_variants",
+        "_enrich_from_checkpoints",
+        "write_paper_tables_tex",
+        "export_paper_artifacts",
+        "_parse_args",
+        "main"
+      ]
+    },
+    {
+      "path": "anonymous_release/tests/__init__.py",
+      "bytes": 0,
+      "description": "",
+      "definitions": []
+    },
+    {
+      "path": "anonymous_release/tests/test_ablation.py",
+      "bytes": 10222,
+      "description": "Tests for the automated ablation suite and long-horizon drift engine.",
+      "definitions": [
+        "AblationConfigTests",
+        "RepresentationDriftTests",
+        "AblationExportTests",
+        "PixelAETrainerTests"
+      ]
+    },
+    {
+      "path": "anonymous_release/tests/test_action_path.py",
+      "bytes": 2979,
+      "description": "Action pathway wiring tests (Phase 9). Fail closed on silent no-ops.",
+      "definitions": [
+        "_cfg",
+        "ActionPathTests"
+      ]
+    },
+    {
+      "path": "anonymous_release/tests/test_baselines.py",
+      "bytes": 5275,
+      "description": "Within-simulator baseline comparison: GNN edge reuse, no-action, CSV schema.",
+      "definitions": [
+        "BaselineConfigTests",
+        "EdgeListReuseTests",
+        "ComparisonExportTests",
+        "TinyJointEvalTests"
+      ]
+    },
+    {
+      "path": "anonymous_release/tests/test_counterfactual_fork.py",
+      "bytes": 4669,
+      "description": "Exact MLS-MPM snapshot / clone / restore tests (Phase 1A).",
+      "definitions": [
+        "_assert_state_close",
+        "SnapshotForkTests"
+      ]
+    },
+    {
+      "path": "anonymous_release/tests/test_dataset.py",
+      "bytes": 8264,
+      "description": "Tests for synthetic and physics-dump dataset loaders.",
+      "definitions": [
+        "_write_npy_dump",
+        "CanonicalizeTests",
+        "ConsistentAugmentTests",
+        "PhysicsDatasetTests",
+        "GeneratedPhysicsPipelineTests"
+      ]
+    },
+    {
+      "path": "anonymous_release/tests/test_eval_probes.py",
+      "bytes": 7205,
+      "description": "Probe diagnostics: label coverage, train acc, latent health, stiffness regression.",
+      "definitions": [
+        "LabelCoverageTests",
+        "LatentHealthTests",
+        "EffectiveRankTests",
+        "EffectiveRankProvenanceTests",
+        "LinearProbeTrainAccTests",
+        "EvaluateModelDiagnosticsTests"
+      ]
+    },
+    {
+      "path": "anonymous_release/tests/test_export_paper_artifacts.py",
+      "bytes": 13785,
+      "description": "Tests for camera-ready paper artifact export.",
+      "definitions": [
+        "_tiny_csv",
+        "EmbedTests",
+        "LatexTableTests",
+        "MultiseedLatexTests",
+        "TrajectoryPlotTests",
+        "ExportPipelineTests",
+        "LatencyAndRolloutTests"
+      ]
+    },
+    {
+      "path": "anonymous_release/tests/test_model.py",
+      "bytes": 14772,
+      "description": "Sanity checks for the AC-JEPA encoder, predictor, EMA target, and VICReg loss.",
+      "definitions": [
+        "_tiny_cfg",
+        "_dummy_batch",
+        "_named_params_require_grad",
+        "VICRegLossTests",
+        "PixelSpaceAutoencoderTests",
+        "ACJEPAModelTests",
+        "NoActionPredictorTests",
+        "ParticleGNNTests"
+      ]
+    },
+    {
+      "path": "anonymous_release/tests/test_rollout_figures.py",
+      "bytes": 8734,
+      "description": "Tests for qualitative rollout grids, post-hoc decoder, and multi-seed drift bands.",
+      "definitions": [
+        "_tiny_model_cfg",
+        "RolloutFigureTests",
+        "MultiseedDriftPlotTests"
+      ]
+    },
+    {
+      "path": "anonymous_release/tests/test_workshop_config.py",
+      "bytes": 4020,
+      "description": "Workshop schedule, warmup scaling, and pixel-AE routing.",
+      "definitions": [
+        "WarmupScheduleTests",
+        "WorkshopConfigTests"
+      ]
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/README.md",
+      "bytes": 1095
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/anonymity_summary.md",
+      "bytes": 314
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/claim_boundaries.md",
+      "bytes": 4060
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/current_result_verification.md",
+      "bytes": 1439
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/headline_numbers.json",
+      "bytes": 3778
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/limitations.md",
+      "bytes": 1162
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/methods_details.md",
+      "bytes": 2650
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/new_experiment_summary.md",
+      "bytes": 3014
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/paper_figures/captions.md",
+      "bytes": 915
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/paper_tables/table_action_distance.tex",
+      "bytes": 385
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/paper_tables/table_simulator_counterfactual.tex",
+      "bytes": 712
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/raw_metric_links.md",
+      "bytes": 638
+    },
+    {
+      "path": "results/PAPER_INTEGRATION_PHYSWORLD/reproducibility_summary.md",
+      "bytes": 581
+    },
+    {
+      "path": "results/audit_phase1/phase1_summary.json",
+      "bytes": 1696
+    },
+    {
+      "path": "results/audit_phase1/replay_diff_subset.json",
+      "bytes": 395
+    },
+    {
+      "path": "results/audit_phase1/visibility_preview.json",
+      "bytes": 2165
+    },
+    {
+      "path": "results/audit_phase1/visibility_stratification.json",
+      "bytes": 2179
+    },
+    {
+      "path": "results/audit_phase2/replay_diff_full.json",
+      "bytes": 401
+    },
+    {
+      "path": "results/audit_phase2/stiffness_positive_controls_summary.json",
+      "bytes": 2916
+    },
+    {
+      "path": "results/audit_phase2/vn_state_perturbation.json",
+      "bytes": 17364
+    },
+    {
+      "path": "results/final_evaluation/completed_evaluation.json",
+      "bytes": 414082
+    },
+    {
+      "path": "results/final_evaluation/mse_action_s42.json",
+      "bytes": 35278
+    },
+    {
+      "path": "results/final_evaluation/mse_action_s43.json",
+      "bytes": 35300
+    },
+    {
+      "path": "results/final_evaluation/vicreg_action_s42.json",
+      "bytes": 35241
+    },
+    {
+      "path": "results/final_evaluation/vicreg_action_s43.json",
+      "bytes": 35151
+    },
+    {
+      "path": "results/final_evaluation/vicreg_action_s44.json",
+      "bytes": 35311
+    },
+    {
+      "path": "results/final_evaluation/vicreg_action_s45.json",
+      "bytes": 35468
+    },
+    {
+      "path": "results/final_evaluation/vicreg_noaction_s42.json",
+      "bytes": 34982
+    },
+    {
+      "path": "results/final_evaluation/vicreg_noaction_s43.json",
+      "bytes": 35068
+    },
+    {
+      "path": "results/final_evaluation/vicreg_noaction_s44.json",
+      "bytes": 35170
+    },
+    {
+      "path": "results/final_evaluation/vicreg_noaction_s45.json",
+      "bytes": 35311
+    },
+    {
+      "path": "results/reviewer_strengthening/00_baseline_audit/baseline_audit.md",
+      "bytes": 1158
+    },
+    {
+      "path": "results/reviewer_strengthening/00_baseline_audit/baseline_reproduction.json",
+      "bytes": 10214
+    },
+    {
+      "path": "results/reviewer_strengthening/00_baseline_audit/environment.json",
+      "bytes": 611
+    },
+    {
+      "path": "results/reviewer_strengthening/00_baseline_audit/repository_map.md",
+      "bytes": 1633
+    },
+    {
+      "path": "results/reviewer_strengthening/01_simulator_counterfactual/aggregate_metrics.json",
+      "bytes": 5865
+    },
+    {
+      "path": "results/reviewer_strengthening/01_simulator_counterfactual/protocol.md",
+      "bytes": 2808
+    },
+    {
+      "path": "results/reviewer_strengthening/01_simulator_counterfactual/snapshot_validation.json",
+      "bytes": 1391
+    },
+    {
+      "path": "results/reviewer_strengthening/01_simulator_counterfactual/snapshot_validation.md",
+      "bytes": 273
+    },
+    {
+      "path": "results/reviewer_strengthening/01_simulator_counterfactual/statistical_summary.md",
+      "bytes": 3655
+    },
+    {
+      "path": "results/reviewer_strengthening/01_simulator_counterfactual/table_simulator_counterfactual.tex",
+      "bytes": 712
+    },
+    {
+      "path": "results/reviewer_strengthening/02_action_distance/summary.md",
+      "bytes": 1496
+    },
+    {
+      "path": "results/reviewer_strengthening/02_action_distance/table_action_distance.tex",
+      "bytes": 385
+    },
+    {
+      "path": "results/reviewer_strengthening/03_episode_bootstrap/bootstrap_protocol.md",
+      "bytes": 455
+    },
+    {
+      "path": "results/reviewer_strengthening/03_episode_bootstrap/bootstrap_summary.json",
+      "bytes": 6060
+    },
+    {
+      "path": "results/reviewer_strengthening/05_more_seeds/vicreg_action_s44/history.json",
+      "bytes": 110219
+    },
+    {
+      "path": "results/reviewer_strengthening/05_more_seeds/vicreg_action_s44_launch.json",
+      "bytes": 475
+    },
+    {
+      "path": "results/reviewer_strengthening/05_more_seeds/vicreg_action_s45/history.json",
+      "bytes": 110792
+    },
+    {
+      "path": "results/reviewer_strengthening/05_more_seeds/vicreg_action_s45_launch.json",
+      "bytes": 475
+    },
+    {
+      "path": "results/reviewer_strengthening/05_more_seeds/vicreg_noaction_s44/history.json",
+      "bytes": 110677
+    },
+    {
+      "path": "results/reviewer_strengthening/05_more_seeds/vicreg_noaction_s44_launch.json",
+      "bytes": 478
+    },
+    {
+      "path": "results/reviewer_strengthening/05_more_seeds/vicreg_noaction_s45/history.json",
+      "bytes": 110644
+    },
+    {
+      "path": "results/reviewer_strengthening/05_more_seeds/vicreg_noaction_s45_launch.json",
+      "bytes": 478
+    },
+    {
+      "path": "results/reviewer_strengthening/06_corrected_objective/mse_action_s42/history.json",
+      "bytes": 112140
+    },
+    {
+      "path": "results/reviewer_strengthening/06_corrected_objective/mse_action_s42_launch.json",
+      "bytes": 478
+    },
+    {
+      "path": "results/reviewer_strengthening/06_corrected_objective/mse_action_s43/history.json",
+      "bytes": 111815
+    },
+    {
+      "path": "results/reviewer_strengthening/06_corrected_objective/mse_action_s43_launch.json",
+      "bytes": 478
+    },
+    {
+      "path": "results/reviewer_strengthening/09_action_path_audit/audit.md",
+      "bytes": 1244
+    },
+    {
+      "path": "results/reviewer_strengthening/11_release_plan/minimum_reproduction_bundle.md",
+      "bytes": 677
+    },
+    {
+      "path": "results/reviewer_strengthening/11_release_plan/regeneration_manifest.json",
+      "bytes": 344
+    },
+    {
+      "path": "results/reviewer_strengthening/12_anonymity/anonymity_audit.md",
+      "bytes": 614
+    },
+    {
+      "path": "results/reviewer_strengthening/paper_figures/captions.md",
+      "bytes": 915
+    },
+    {
+      "path": "experiments/ARM_DECISION.md",
+      "bytes": 1801
+    },
+    {
+      "path": "experiments/CAMPAIGN_2026.md",
+      "bytes": 7179
+    },
+    {
+      "path": "experiments/CONFIRMATORY_MATRIX.md",
+      "bytes": 15789
+    },
+    {
+      "path": "experiments/MPM_HIGH_PROTOCOL_FREEZE.md",
+      "bytes": 1155
+    },
+    {
+      "path": "experiments/PHYSICAL_INDEX_CORRECTION.md",
+      "bytes": 1707
+    },
+    {
+      "path": "experiments/PRETEST_FINDINGS.md",
+      "bytes": 10502
+    },
+    {
+      "path": "experiments/RESPONSE_DECOMPOSITION.md",
+      "bytes": 7785
+    },
+    {
+      "path": "experiments/__init__.py",
+      "bytes": 168,
+      "description": "Local experiment queue.\n\nRun records go to ``experiments/runs/queue_v1/registry.jsonl``. That file is\nappend-only and is separate from the RunRecorder registry.",
+      "definitions": []
+    },
+    {
+      "path": "experiments/action_conditioning/capacity.json",
+      "bytes": 3043
+    },
+    {
+      "path": "experiments/arm_protocol_freeze.json",
+      "bytes": 810
+    },
+    {
+      "path": "experiments/caches/horizon_audit_legacy_v1/manifest.json",
+      "bytes": 308
+    },
+    {
+      "path": "experiments/calibrate_excitation.py",
+      "bytes": 8346,
+      "description": "Calibrate MPM excitation regimes from simulator forks.\n\n    python3.13 experiments/calibrate_excitation.py\n\nWrites raw tables, plots, and selected configs. Does not train a model.",
+      "definitions": [
+        "_cell",
+        "write_table",
+        "_selected_payload",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/confirmatory_queue/configs/mpm_high_cross_attn.yaml",
+      "bytes": 1079
+    },
+    {
+      "path": "experiments/confirmatory_queue/configs/mpm_high_film.yaml",
+      "bytes": 1073
+    },
+    {
+      "path": "experiments/confirmatory_queue/configs/mpm_high_gate.yaml",
+      "bytes": 1073
+    },
+    {
+      "path": "experiments/confirmatory_queue/configs/mpm_high_inverse.yaml",
+      "bytes": 1123
+    },
+    {
+      "path": "experiments/confirmatory_queue/configs/mpm_high_latent_tf.yaml",
+      "bytes": 2215
+    },
+    {
+      "path": "experiments/confirmatory_queue/configs/mpm_high_rssm.yaml",
+      "bytes": 2060
+    },
+    {
+      "path": "experiments/confirmatory_queue/deferred.json",
+      "bytes": 1353
+    },
+    {
+      "path": "experiments/material_identifiability/run_study.py",
+      "bytes": 13910,
+      "description": "Run the material-identifiability search and select a regime on validation.\n\npython3.13 experiments/material_identifiability/run_study.py",
+      "definitions": [
+        "_lookup",
+        "_features_for",
+        "_probe_split",
+        "_append_probe",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/mpm_high_protocol_freeze.json",
+      "bytes": 5067
+    },
+    {
+      "path": "experiments/queue.py",
+      "bytes": 18664,
+      "description": "Queue local jobs without hiding failures or resizing a model.\n\npython -m experiments.queue --config configs/experiments/queue_example.yaml --dry-run",
+      "definitions": [
+        "config_hash",
+        "detect_devices",
+        "load_queue_config",
+        "read_registry",
+        "append_registry",
+        "latest_status",
+        "pid_alive",
+        "is_oom",
+        "is_transient",
+        "apply_fallback_batch",
+        "resolve_job_device",
+        "_accelerator",
+        "_Process",
+        "_start_process",
+        "reconcile_interrupted",
+        "_skip_reason",
+        "_can_start",
+        "_log_paths",
+        "_read_text",
+        "run_queue",
+        "_finish_without_process",
+        "_finish_process",
+        "_adapted_job",
+        "_terminal_record",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/rgb_observations/run_visibility.py",
+      "bytes": 9513,
+      "description": "Compare action-fork visibility in the physical raster and in RGB.\n\n    python3.13 experiments/rgb_observations/run_visibility.py\n\nThe showcase frame is the RGB-128 high-excitation disk frame with the largest\naffected-pixel fraction. Ties use the late",
+      "definitions": [
+        "_fork",
+        "_render",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/runs/action_alignment_v1/aggregation.json",
+      "bytes": 3688
+    },
+    {
+      "path": "experiments/runs/arm_campaign_v2/epoch1_counterfactual.json",
+      "bytes": 7214
+    },
+    {
+      "path": "experiments/runs/arm_campaign_v2/mse_s42_counterfactual.json",
+      "bytes": 8040
+    },
+    {
+      "path": "experiments/runs/arm_campaign_v2/probe/audit.json",
+      "bytes": 1371
+    },
+    {
+      "path": "experiments/runs/arm_campaign_v2/probe/metadata.json",
+      "bytes": 873
+    },
+    {
+      "path": "experiments/runs/arm_campaign_v2/test_once/summary.json",
+      "bytes": 17457
+    },
+    {
+      "path": "experiments/runs/arm_campaign_v2/validation_grid/summary.json",
+      "bytes": 17486
+    },
+    {
+      "path": "experiments/runs/arm_counterfactual/protocol.json",
+      "bytes": 460
+    },
+    {
+      "path": "experiments/runs/arm_counterfactual/report.md",
+      "bytes": 2804
+    },
+    {
+      "path": "experiments/runs/canonical_counterfactual/headline.json",
+      "bytes": 31870
+    },
+    {
+      "path": "experiments/runs/canonical_counterfactual/seed_summary.json",
+      "bytes": 101863
+    },
+    {
+      "path": "experiments/runs/canonical_counterfactual/summary.md",
+      "bytes": 1613
+    },
+    {
+      "path": "experiments/runs/cascade_protocol_smoke_v1/config.json",
+      "bytes": 1184
+    },
+    {
+      "path": "experiments/runs/cascade_protocol_smoke_v1/pairs.json",
+      "bytes": 8999
+    },
+    {
+      "path": "experiments/runs/cascade_protocol_smoke_v1/record.json",
+      "bytes": 3508
+    },
+    {
+      "path": "experiments/runs/counterfactual_direction_v1/config.json",
+      "bytes": 546
+    },
+    {
+      "path": "experiments/runs/counterfactual_direction_v1/record.json",
+      "bytes": 2537
+    },
+    {
+      "path": "experiments/runs/counterfactual_direction_v1/summary.json",
+      "bytes": 268210
+    },
+    {
+      "path": "experiments/runs/dump_regeneration_hashcheck_v1/config.json",
+      "bytes": 123
+    },
+    {
+      "path": "experiments/runs/dump_regeneration_hashcheck_v1/hashcheck.json",
+      "bytes": 1787
+    },
+    {
+      "path": "experiments/runs/dump_regeneration_hashcheck_v1/record.json",
+      "bytes": 3239
+    },
+    {
+      "path": "experiments/runs/excitation_calibration_v1/config.json",
+      "bytes": 4363
+    },
+    {
+      "path": "experiments/runs/excitation_calibration_v1/record.json",
+      "bytes": 7202
+    },
+    {
+      "path": "experiments/runs/excitation_calibration_v1/regime_summary.json",
+      "bytes": 1225
+    },
+    {
+      "path": "experiments/runs/excitation_calibration_v1/regime_summary.md",
+      "bytes": 743
+    },
+    {
+      "path": "experiments/runs/excitation_calibration_v1/selected/mpm_high_excitation.yaml",
+      "bytes": 880
+    },
+    {
+      "path": "experiments/runs/excitation_calibration_v1/selected/mpm_medium_excitation.yaml",
+      "bytes": 880
+    },
+    {
+      "path": "experiments/runs/excitation_calibration_v1/selected/mpm_persistent_excitation.yaml",
+      "bytes": 893
+    },
+    {
+      "path": "experiments/runs/future_ranking_v1/config.json",
+      "bytes": 1088
+    },
+    {
+      "path": "experiments/runs/future_ranking_v1/record.json",
+      "bytes": 2782
+    },
+    {
+      "path": "experiments/runs/future_ranking_v2/config.json",
+      "bytes": 1088
+    },
+    {
+      "path": "experiments/runs/future_ranking_v2/record.json",
+      "bytes": 85363
+    },
+    {
+      "path": "experiments/runs/headline_seed_uncertainty_v1/config.json",
+      "bytes": 210
+    },
+    {
+      "path": "experiments/runs/headline_seed_uncertainty_v1/record.json",
+      "bytes": 2056
+    },
+    {
+      "path": "experiments/runs/headline_seed_uncertainty_v1/seed_summaries.json",
+      "bytes": 68527
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/comparison.json",
+      "bytes": 12147
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/config.json",
+      "bytes": 1095
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/completed_evaluation.json",
+      "bytes": 414077
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/mse_action_s42.json",
+      "bytes": 35278
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/mse_action_s43.json",
+      "bytes": 35298
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/vicreg_action_s42.json",
+      "bytes": 35240
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/vicreg_action_s43.json",
+      "bytes": 35150
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/vicreg_action_s44.json",
+      "bytes": 35312
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/vicreg_action_s45.json",
+      "bytes": 35468
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/vicreg_noaction_s42.json",
+      "bytes": 34982
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/vicreg_noaction_s43.json",
+      "bytes": 35067
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/vicreg_noaction_s44.json",
+      "bytes": 35170
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/evaluation/vicreg_noaction_s45.json",
+      "bytes": 35310
+    },
+    {
+      "path": "experiments/runs/heldout_reproduction_v1/record.json",
+      "bytes": 15938
+    },
+    {
+      "path": "experiments/runs/horizon_audit_v1/cache/manifest.json",
+      "bytes": 308
+    },
+    {
+      "path": "experiments/runs/horizon_audit_v1/config.json",
+      "bytes": 872
+    },
+    {
+      "path": "experiments/runs/horizon_audit_v1/record.json",
+      "bytes": 175500
+    },
+    {
+      "path": "experiments/runs/integration_smoke_v1/config.json",
+      "bytes": 1379
+    },
+    {
+      "path": "experiments/runs/integration_smoke_v1/pairs.json",
+      "bytes": 8999
+    },
+    {
+      "path": "experiments/runs/integration_smoke_v1/record.json",
+      "bytes": 3734
+    },
+    {
+      "path": "experiments/runs/intervention_decomposition_dev/summary.json",
+      "bytes": 24149
+    },
+    {
+      "path": "experiments/runs/intervention_decomposition_holdout/summary.json",
+      "bytes": 51266
+    },
+    {
+      "path": "experiments/runs/intervention_decomposition_protocol.json",
+      "bytes": 1357
+    },
+    {
+      "path": "experiments/runs/intervention_decomposition_rep/summary.json",
+      "bytes": 51287
+    },
+    {
+      "path": "experiments/runs/inverse_aux_v1/aggregation.json",
+      "bytes": 2941
+    },
+    {
+      "path": "experiments/runs/latent_transformer_v1/evaluation_status.json",
+      "bytes": 531
+    },
+    {
+      "path": "experiments/runs/material_identifiability_v1/config.json",
+      "bytes": 2183
+    },
+    {
+      "path": "experiments/runs/material_identifiability_v1/confusion.json",
+      "bytes": 80928
+    },
+    {
+      "path": "experiments/runs/material_identifiability_v1/record.json",
+      "bytes": 4018
+    },
+    {
+      "path": "experiments/runs/material_identifiability_v1/summary.json",
+      "bytes": 4836
+    },
+    {
+      "path": "experiments/runs/mpm_high_bottleneck/bottleneck_summary.json",
+      "bytes": 43741
+    },
+    {
+      "path": "experiments/runs/mpm_high_bottleneck/branch_rows_physindex_v2.json",
+      "bytes": 348
+    },
+    {
+      "path": "experiments/runs/mpm_high_bottleneck/report.md",
+      "bytes": 5346
+    },
+    {
+      "path": "experiments/runs/mpm_high_cross_model_screen_report.md",
+      "bytes": 4231
+    },
+    {
+      "path": "experiments/runs/mpm_high_dump_v1/manifest.json",
+      "bytes": 735
+    },
+    {
+      "path": "experiments/runs/mpm_high_h1_summary.json",
+      "bytes": 20572
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s42_val_screen_v1/config.json",
+      "bytes": 195
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s42_val_screen_v1/record.json",
+      "bytes": 2265
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s42_val_screen_v1/screen.json",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s43_val_screen_v1/config.json",
+      "bytes": 195
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s43_val_screen_v1/record.json",
+      "bytes": 2266
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s43_val_screen_v1/screen.json",
+      "bytes": 7310
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s44_val_screen_v2/config.json",
+      "bytes": 306
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s44_val_screen_v2/record.json",
+      "bytes": 5656
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s44_val_screen_v2/screen.json",
+      "bytes": 15197
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s45_val_screen_v2/config.json",
+      "bytes": 306
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s45_val_screen_v2/record.json",
+      "bytes": 5654
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s45_val_screen_v2/screen.json",
+      "bytes": 15214
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s46_val_screen_v2/config.json",
+      "bytes": 306
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s46_val_screen_v2/record.json",
+      "bytes": 5656
+    },
+    {
+      "path": "experiments/runs/mpm_high_jepa_s46_val_screen_v2/screen.json",
+      "bytes": 15212
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s42_val_screen_v2/config.json",
+      "bytes": 304
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s42_val_screen_v2/record.json",
+      "bytes": 5648
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s42_val_screen_v2/screen.json",
+      "bytes": 15219
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s43_val_screen_v2/config.json",
+      "bytes": 304
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s43_val_screen_v2/record.json",
+      "bytes": 5648
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s43_val_screen_v2/screen.json",
+      "bytes": 15214
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s44_val_screen_v2/config.json",
+      "bytes": 304
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s44_val_screen_v2/record.json",
+      "bytes": 5647
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s44_val_screen_v2/screen.json",
+      "bytes": 15222
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s45_val_screen_v2/config.json",
+      "bytes": 304
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s45_val_screen_v2/record.json",
+      "bytes": 5645
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s45_val_screen_v2/screen.json",
+      "bytes": 15215
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s46_val_screen_v2/config.json",
+      "bytes": 304
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s46_val_screen_v2/record.json",
+      "bytes": 5648
+    },
+    {
+      "path": "experiments/runs/mpm_high_mse_s46_val_screen_v2/screen.json",
+      "bytes": 15217
+    },
+    {
+      "path": "experiments/runs/mpm_high_multih/branch_rows_physindex_v2.json",
+      "bytes": 341
+    },
+    {
+      "path": "experiments/runs/mpm_high_multih/visibility.json",
+      "bytes": 45700
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s42_val_screen_v1/config.json",
+      "bytes": 203
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s42_val_screen_v1/record.json",
+      "bytes": 2281
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s42_val_screen_v1/screen.json",
+      "bytes": 7279
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s43_val_screen_v2/config.json",
+      "bytes": 314
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s43_val_screen_v2/record.json",
+      "bytes": 5645
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s43_val_screen_v2/screen.json",
+      "bytes": 14266
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s44_val_screen_v2/config.json",
+      "bytes": 314
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s44_val_screen_v2/record.json",
+      "bytes": 5645
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s44_val_screen_v2/screen.json",
+      "bytes": 14261
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s45_val_screen_v2/config.json",
+      "bytes": 314
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s45_val_screen_v2/record.json",
+      "bytes": 5644
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s45_val_screen_v2/screen.json",
+      "bytes": 14255
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s46_val_screen_v2/config.json",
+      "bytes": 314
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s46_val_screen_v2/record.json",
+      "bytes": 5644
+    },
+    {
+      "path": "experiments/runs/mpm_high_noaction_s46_val_screen_v2/screen.json",
+      "bytes": 14256
+    },
+    {
+      "path": "experiments/runs/mpm_high_planning/library.json",
+      "bytes": 482
+    },
+    {
+      "path": "experiments/runs/mpm_high_planning/report.md",
+      "bytes": 3114
+    },
+    {
+      "path": "experiments/runs/mpm_high_planning_matched/protocol.json",
+      "bytes": 943
+    },
+    {
+      "path": "experiments/runs/mpm_high_planning_matched/report.md",
+      "bytes": 2083
+    },
+    {
+      "path": "experiments/runs/mpm_high_planning_matched_pilot/protocol.json",
+      "bytes": 650
+    },
+    {
+      "path": "experiments/runs/mpm_high_planning_separability/report.md",
+      "bytes": 5455
+    },
+    {
+      "path": "experiments/runs/mpm_high_planning_separability/summary.json",
+      "bytes": 13675
+    },
+    {
+      "path": "experiments/runs/mpm_high_protocol_freeze_hashes.json",
+      "bytes": 237
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s42_val_screen_v2/config.json",
+      "bytes": 306
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s42_val_screen_v2/record.json",
+      "bytes": 6146
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s42_val_screen_v2/screen.json",
+      "bytes": 15803
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s43_val_screen_v2/config.json",
+      "bytes": 306
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s43_val_screen_v2/record.json",
+      "bytes": 6148
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s43_val_screen_v2/screen.json",
+      "bytes": 15805
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s44_val_screen_v2/config.json",
+      "bytes": 306
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s44_val_screen_v2/record.json",
+      "bytes": 6148
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s44_val_screen_v2/screen.json",
+      "bytes": 15824
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s45_val_screen_v2/config.json",
+      "bytes": 306
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s45_val_screen_v2/record.json",
+      "bytes": 6147
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s45_val_screen_v2/screen.json",
+      "bytes": 15813
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s46_val_screen_v2/config.json",
+      "bytes": 306
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s46_val_screen_v2/record.json",
+      "bytes": 6145
+    },
+    {
+      "path": "experiments/runs/mpm_high_rssm_s46_val_screen_v2/screen.json",
+      "bytes": 15789
+    },
+    {
+      "path": "experiments/runs/mpm_high_smoke_jepa_s44_h1/config.json",
+      "bytes": 300
+    },
+    {
+      "path": "experiments/runs/mpm_high_smoke_jepa_s44_h1/record.json",
+      "bytes": 5089
+    },
+    {
+      "path": "experiments/runs/mpm_high_smoke_jepa_s44_h1/screen.json",
+      "bytes": 2870
+    },
+    {
+      "path": "experiments/runs/mpm_high_smoke_rssm_s42_h1/config.json",
+      "bytes": 300
+    },
+    {
+      "path": "experiments/runs/mpm_high_smoke_rssm_s42_h1/record.json",
+      "bytes": 5581
+    },
+    {
+      "path": "experiments/runs/mpm_high_smoke_rssm_s42_h1/screen.json",
+      "bytes": 3380
+    },
+    {
+      "path": "experiments/runs/mpm_high_test_final/branch_rows_physindex_v2.json",
+      "bytes": 348
+    },
+    {
+      "path": "experiments/runs/mujoco_arm_v1/benchmark_jepa.json",
+      "bytes": 11575
+    },
+    {
+      "path": "experiments/runs/mujoco_arm_v1/benchmark_jepa_plan.json",
+      "bytes": 4107
+    },
+    {
+      "path": "experiments/runs/mujoco_arm_v1/benchmark_jepa_push.json",
+      "bytes": 4108
+    },
+    {
+      "path": "experiments/runs/mujoco_arm_v1/benchmark_latent_tf.json",
+      "bytes": 11652
+    },
+    {
+      "path": "experiments/runs/mujoco_arm_v1/benchmark_rssm.json",
+      "bytes": 11583
+    },
+    {
+      "path": "experiments/runs/mujoco_arm_v1/model_audit.json",
+      "bytes": 57024
+    },
+    {
+      "path": "experiments/runs/mujoco_arm_v1/validation.json",
+      "bytes": 564
+    },
+    {
+      "path": "experiments/runs/mujoco_box_push_v1/audit.json",
+      "bytes": 15741
+    },
+    {
+      "path": "experiments/runs/obs_pred_v1/evaluation_status.json",
+      "bytes": 589
+    },
+    {
+      "path": "experiments/runs/planning_benchmark_v1/aggregation.json",
+      "bytes": 30783
+    },
+    {
+      "path": "experiments/runs/planning_benchmark_v1/episodes.json",
+      "bytes": 100673
+    },
+    {
+      "path": "experiments/runs/planning_benchmark_v1/qualitative_status.json",
+      "bytes": 445
+    },
+    {
+      "path": "experiments/runs/planning_oracle_sanity_v1/config.json",
+      "bytes": 834
+    },
+    {
+      "path": "experiments/runs/planning_oracle_sanity_v1/metrics.json",
+      "bytes": 2628
+    },
+    {
+      "path": "experiments/runs/planning_oracle_sanity_v1/record.json",
+      "bytes": 5011
+    },
+    {
+      "path": "experiments/runs/reproducibility_baseline_v1/baseline.json",
+      "bytes": 15912
+    },
+    {
+      "path": "experiments/runs/reproducibility_baseline_v1/config.json",
+      "bytes": 205
+    },
+    {
+      "path": "experiments/runs/reproducibility_baseline_v1/record.json",
+      "bytes": 18194
+    },
+    {
+      "path": "experiments/runs/rgb_visibility_v1/cache/rgb_128/renderer_metadata.json",
+      "bytes": 553
+    },
+    {
+      "path": "experiments/runs/rgb_visibility_v1/cache/rgb_256/renderer_metadata.json",
+      "bytes": 553
+    },
+    {
+      "path": "experiments/runs/rgb_visibility_v1/cache/rgb_64/renderer_metadata.json",
+      "bytes": 553
+    },
+    {
+      "path": "experiments/runs/rgb_visibility_v1/config.json",
+      "bytes": 424
+    },
+    {
+      "path": "experiments/runs/rgb_visibility_v1/record.json",
+      "bytes": 4145
+    },
+    {
+      "path": "experiments/runs/rgb_visibility_v1/visibility_summary.json",
+      "bytes": 2306
+    },
+    {
+      "path": "experiments/runs/rssm_h1_audit/audit.json",
+      "bytes": 17086
+    },
+    {
+      "path": "experiments/runs/rssm_h1_audit/audit.md",
+      "bytes": 3370
+    },
+    {
+      "path": "experiments/runs/rssm_target_controls_pilot/summary.json",
+      "bytes": 1923
+    },
+    {
+      "path": "experiments/runs/rssm_target_controls_seeds/summary.json",
+      "bytes": 3861
+    },
+    {
+      "path": "experiments/runs/rssm_target_controls_val/report.md",
+      "bytes": 1236
+    },
+    {
+      "path": "experiments/runs/rssm_target_controls_val/summary.json",
+      "bytes": 5650
+    },
+    {
+      "path": "experiments/runs/rssm_v1/evaluation_status.json",
+      "bytes": 457
+    },
+    {
+      "path": "experiments/runs/target_mask_v1/aggregation.json",
+      "bytes": 2948
+    },
+    {
+      "path": "experiments/runs/visibility_sensitivity_v1/config.json",
+      "bytes": 1182
+    },
+    {
+      "path": "experiments/runs/visibility_sensitivity_v1/primary_threshold.json",
+      "bytes": 393
+    },
+    {
+      "path": "experiments/runs/visibility_sensitivity_v1/record.json",
+      "bytes": 10383
+    },
+    {
+      "path": "experiments/seed_sweeps/headline_v1/status.json",
+      "bytes": 4735
+    }
+  ]
+}

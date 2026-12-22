@@ -1,0 +1,84 @@
+test_accounting (tests.test_temporal.Temporal.test_accounting) ... ERROR
+test_controls (tests.test_temporal.Temporal.test_controls) ... ok
+test_holdout (tests.test_temporal.Temporal.test_holdout) ... ok
+test_nonidentification_and_closure (tests.test_temporal.Temporal.test_nonidentification_and_closure) ... ok
+test_selection (tests.test_temporal.Temporal.test_selection) ... ok
+test_angular_and_radial_repairs (tests.test_icml27.Audit.test_angular_and_radial_repairs) ... ok
+test_assignment_identity (tests.test_icml27.Audit.test_assignment_identity) ... ok
+test_crossed (tests.test_icml27.Audit.test_crossed) ... ok
+test_deadline (tests.test_icml27.Audit.test_deadline) ... ok
+test_directions_and_nulls (tests.test_icml27.Audit.test_directions_and_nulls) ... ok
+test_pairs (tests.test_icml27.Audit.test_pairs) ... ok
+test_planning_integrity (tests.test_icml27.Audit.test_planning_integrity) ... ok
+test_ground_truth_columns_do_not_change_the_fit (tests.test_metric_planning_incremental.IncrementalCosineTests.test_ground_truth_columns_do_not_change_the_fit) ... ok
+test_held_out_goal_is_not_fit_on_its_own_regret (tests.test_metric_planning_incremental.IncrementalCosineTests.test_held_out_goal_is_not_fit_on_its_own_regret) ... ok
+test_redundant_cosine_does_not_reduce_error (tests.test_metric_planning_incremental.IncrementalCosineTests.test_redundant_cosine_does_not_reduce_error) ... ok
+test_undefined_cosine_is_excluded_and_not_filled (tests.test_metric_planning_incremental.IncrementalCosineTests.test_undefined_cosine_is_excluded_and_not_filled) ... ok
+test_unique_cosine_reduces_out_of_sample_error (tests.test_metric_planning_incremental.IncrementalCosineTests.test_unique_cosine_reduces_out_of_sample_error) ... ok
+test_zero_displacement_keeps_cosine_null (tests.test_metric_planning_incremental.IncrementalCosineTests.test_zero_displacement_keeps_cosine_null) ... ok
+test_each_included_term_has_a_gradient_and_excluded_terms_do_not_enter_the_sum (tests.test_loss_ablation.LossComponentGradientTests.test_each_included_term_has_a_gradient_and_excluded_terms_do_not_enter_the_sum) ... ok
+test_inactive_variance_hinge_has_zero_gradient (tests.test_loss_ablation.LossComponentGradientTests.test_inactive_variance_hinge_has_zero_gradient) ... ok
+test_unweighted_mse_is_not_the_weighted_invariance_term (tests.test_loss_ablation.LossComponentGradientTests.test_unweighted_mse_is_not_the_weighted_invariance_term) ... ok
+test_moments_use_the_train_prefix_only (tests.test_planning_benchmark_v2.ActionScaleTests.test_moments_use_the_train_prefix_only) ... ok
+test_normalization_matches_the_training_zscore (tests.test_planning_benchmark_v2.ActionScaleTests.test_normalization_matches_the_training_zscore) ... ok
+test_goal_is_deterministic_reachable_and_hides_the_script (tests.test_planning_benchmark_v2.GoalTests.test_goal_is_deterministic_reachable_and_hides_the_script) ... ok
+test_material_cycle_covers_stiffness_and_bar_geometry (tests.test_planning_benchmark_v2.GoalTests.test_material_cycle_covers_stiffness_and_bar_geometry) ... ok
+test_status_priority (tests.test_planning_benchmark_v2.GoalTests.test_status_priority) ... ok
+test_scripted_action_beats_zero_force_and_the_state_returns (tests.test_planning_benchmark_v2.OracleScoreTests.test_scripted_action_beats_zero_force_and_the_state_returns) ... ok
+test_equal_scores_prefer_the_smaller_budget (tests.test_planning_benchmark_v2.SelectionTests.test_equal_scores_prefer_the_smaller_budget) ... ok
+test_protocol_splits_are_disjoint_and_final_is_refused (tests.test_planning_benchmark_v2.SelectionTests.test_protocol_splits_are_disjoint_and_final_is_refused) ... ok
+test_selection_uses_development_oracle_only (tests.test_planning_benchmark_v2.SelectionTests.test_selection_uses_development_oracle_only) ... ok
+test_zero_success_still_freezes_the_better_search (tests.test_planning_benchmark_v2.SelectionTests.test_zero_success_still_freezes_the_better_search) ... ok
+test_restore_puts_back_particle_state (tests.test_planning_benchmark_v2.SnapshotTests.test_restore_puts_back_particle_state) ... ok
+test_jepa_goal_uses_the_target_encoder_and_normalized_actions (tests.test_planning_benchmark_v2_learned.EncoderAndCostTests.test_jepa_goal_uses_the_target_encoder_and_normalized_actions) ... ok
+test_rssm_goal_image_does_not_receive_goal_actions (tests.test_planning_benchmark_v2_learned.EncoderAndCostTests.test_rssm_goal_image_does_not_receive_goal_actions) ... ok
+test_checkpoint_audit_rejects_the_wrong_dataset (tests.test_planning_benchmark_v2_learned.SelectionTests.test_checkpoint_audit_rejects_the_wrong_dataset) ... ok
+test_final_role_is_refused (tests.test_planning_benchmark_v2_learned.SelectionTests.test_final_role_is_refused) ... ok
+test_highlight_uses_validation_progress_when_success_is_zero (tests.test_planning_benchmark_v2_learned.SelectionTests.test_highlight_uses_validation_progress_when_success_is_zero) ... ok
+test_paired_bootstrap_keeps_goals_aligned (tests.test_planning_benchmark_v2_learned.SelectionTests.test_paired_bootstrap_keeps_goals_aligned) ... ok
+test_qualitative_episode_follows_the_predeclared_order (tests.test_planning_benchmark_v2_learned.SelectionTests.test_qualitative_episode_follows_the_predeclared_order) ... ok
+test_additive (icml27.test_order_sensitivity.OrderSensitivityTest.test_additive) ... ok
+test_bad_tables_rejected (icml27.test_order_sensitivity.OrderSensitivityTest.test_bad_tables_rejected) ... ok
+test_interaction_changes_sign (icml27.test_order_sensitivity.OrderSensitivityTest.test_interaction_changes_sign) ... ok
+test_rank_partition (icml27.test_order_sensitivity.OrderSensitivityTest.test_rank_partition) ... ok
+test_two_step_closure_and_indices (icml27.test_order_sensitivity.OrderSensitivityTest.test_two_step_closure_and_indices) ... ok
+test_exchange_geometry_and_mse (icml27.test_identity_null.IdentityNullTest.test_exchange_geometry_and_mse) ... ok
+test_geometry_and_reproducibility (icml27.test_random_control.RandomControlTest.test_geometry_and_reproducibility) ... ok
+test_zero_and_invalid (icml27.test_random_control.RandomControlTest.test_zero_and_invalid) ... ok
+test_draws_are_averaged_within_episode (icml27.test_random_summary.SummaryTest.test_draws_are_averaged_within_episode) ... ok
+test_missing_and_nonfinite (icml27.test_random_summary.SummaryTest.test_missing_and_nonfinite) ... ok
+
+======================================================================
+ERROR: test_accounting (tests.test_temporal.Temporal.test_accounting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/Arjun/cursor/neurips_jepa/tests/test_temporal.py", line 66, in test_accounting
+    np.testing.assert_allclose(a.aggregate+a.length+a.angle,a.net,atol=2e-6)
+                               ~~~~~~~~~~~^~~~~~~~~
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/pandas/core/ops/common.py", line 85, in new_method
+    return method(self, other)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/pandas/core/arraylike.py", line 194, in __radd__
+    return self._arith_method(other, roperator.radd)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/pandas/core/series.py", line 6751, in _arith_method
+    return base.IndexOpsMixin._arith_method(self, other, op)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/pandas/core/base.py", line 1644, in _arith_method
+    result = ops.arithmetic_op(lvalues, rvalues, op)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/pandas/core/ops/array_ops.py", line 289, in arithmetic_op
+    res_values = _na_arithmetic_op(left, right, op)  # type: ignore[arg-type]
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/pandas/core/ops/array_ops.py", line 220, in _na_arithmetic_op
+    result = func(left, right)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/pandas/core/computation/expressions.py", line 252, in evaluate
+    return _evaluate(op, op_str, left_op, right_op)  # type: ignore[misc]
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/pandas/core/computation/expressions.py", line 83, in _evaluate_standard
+    return op(left_op, right_op)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/pandas/core/roperator.py", line 12, in radd
+    return right + left
+           ~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for +: 'method' and 'float'
+
+----------------------------------------------------------------------
+Ran 49 tests in 1.338s
+
+FAILED (errors=1)

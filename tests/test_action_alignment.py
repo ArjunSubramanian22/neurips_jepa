@@ -178,6 +178,18 @@ class ActionAlignmentTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertTrue(all(included_in_fraction(episode, 0, 1.0, 1) for episode in range(5)))
         self.assertFalse(any(included_in_fraction(episode, 0, 0.0, 1) for episode in range(5)))
+        selected = [
+            included_in_fraction(episode, time, 0.25, seed)
+            for seed in (42, 43)
+            for episode in range(1440)
+            for time in range(15)
+        ]
+        rate = sum(selected) / len(selected)
+        self.assertGreater(rate, 0.23)
+        self.assertLess(rate, 0.27)
+        seed_a = {episode for episode in range(100) if included_in_fraction(episode, 0, 0.25, 42)}
+        seed_b = {episode for episode in range(100) if included_in_fraction(episode, 0, 0.25, 43)}
+        self.assertNotEqual(seed_a, seed_b)
 
     def test_cache_roundtrip_and_paired_subset(self) -> None:
         cache = CounterfactualCache(

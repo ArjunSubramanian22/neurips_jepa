@@ -1,0 +1,16 @@
+push mlp 7 10 0.10131751000881195
+push mlp 7 20 0.10222700983285904
+push mlp 7 30 0.10919533669948578
+reports/icml27/push_pilot_mlp_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.003471  0.255427 -0.001118        0.5
+3  0.115937  0.445733  0.072802        0.5
+6  0.157177  0.576564  0.080522        0.5
+push linear 7 10 0.10417476296424866
+push linear 7 20 0.10904283821582794
+push linear 7 30 0.11750315129756927
+reports/icml27/push_pilot_linear_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.100932  0.068160  0.054999        0.5
+3  0.194920  0.137458  0.127108        0.5
+6  0.207958  0.219127  0.105891        0.5

@@ -1,0 +1,32 @@
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/Arjun/.cache/fontconfig
+	/Users/Arjun/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/Arjun/.cache/fontconfig
+	/Users/Arjun/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/Arjun/.cache/fontconfig
+	/Users/Arjun/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/Arjun/.cache/fontconfig
+	/Users/Arjun/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+jepa_s42_last {'both': 0.6265873779285657, 'center': 0.39676867154534445, 'contrast': 0.5973354736790994, 'open': 0.38514419883222195}
+mse_s42_last {'both': 0.863437630017677, 'center': 0.8540375067441757, 'contrast': 0.8648156987180535, 'open': 0.8511136185378052}
+jepa_s43_last {'both': 0.6044922488270257, 'center': 0.3790845720402929, 'contrast': 0.5213649690917048, 'open': 0.33705100328670234}
+mse_s43_last {'both': 0.8828015914483209, 'center': 0.8643450589423843, 'contrast': 0.8808827416009858, 'open': 0.8513051868565213}
+jepa_s44_last {'both': 0.5485612931047057, 'center': 0.3402037346942352, 'contrast': 0.5172928285523988, 'open': 0.31690771119749106}
+mse_s44_last {'both': 0.8742124163220508, 'center': 0.8562120970262123, 'contrast': 0.8697271407370508, 'open': 0.8467804571071476}
+jepa_s45_last {'both': 0.6283348560330003, 'center': 0.41239447823782943, 'contrast': 0.5681438209894218, 'open': 0.40638122689355916}
+mse_s45_last {'both': 0.8856276749857359, 'center': 0.8696686740578203, 'contrast': 0.8850984428536767, 'open': 0.8692583976043037}
+jepa_s46_last {'both': 0.5961378653885423, 'center': 0.36201033185835696, 'contrast': 0.5453387400319745, 'open': 0.34913227931337515}
+mse_s46_last {'both': 0.8988928343852212, 'center': 0.8845507163395787, 'contrast': 0.8989895097013496, 'open': 0.8787868745635259}
+vicreg_no_var_42_epoch8 {'both': 0.9366268869856991, 'center': 0.887464072736888, 'contrast': 0.9065861856073547, 'open': 0.839997857053723}

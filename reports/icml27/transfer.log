@@ -1,0 +1,89 @@
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+objc[80163]: Class SDLApplication is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90c890) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a992c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDLAppDelegate is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90c8e0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99318). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDLTranslatorResponder is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90c958) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99390). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDLMessageBoxPresenter is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90c980) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a993b8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDL_cocoametalview is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90c9d0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99408). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDLOpenGLContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90ca20) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99458). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDL_ShapeData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90ca98) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a994d0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDL_CocoaClosure is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90cae8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99520). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDL_VideoData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90cb38) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99570). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDL_WindowData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90cb88) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a995c0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDLWindow is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90cbb0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a995e8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class Cocoa_WindowListener is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90cbd8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99610). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDLView is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90cc50) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99688). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class METAL_RenderData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90ccc8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99700). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class METAL_TextureData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90cd18) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99750). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDL_RumbleMotor is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90cd40) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a99778). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[80163]: Class SDL_RumbleContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x11a90cd90) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x134a997c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+/private/tmp/icml27gym/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+52000 [0.949208387833832, 0.9604732122636704, 0.9493288187725576, 0.9600624978646743]
+52001 [0.9170262233590302, 0.9161884355072786, 0.9202804408748494, 0.9222159498672388]
+52002 [0.9593834511764754, 0.9653704744150733, 0.9605359674399877, 0.9691319847980086]
+52003 [0.9500327459676304, 0.957604796679532, 0.9494883586436987, 0.9571981721715132]
+52004 [0.8783875499933556, 0.8668212716789833, 0.8628880822384928, 0.8645427635689429]
+52005 [0.9473901522272935, 0.9651925324247104, 0.9453694424251108, 0.9652171848785509]
+52006 [0.9478877617248289, 0.9494579455839939, 0.946508193322261, 0.9481951504276633]
+52007 [0.9156616985374965, 0.942880366439145, 0.9187574525749724, 0.9450387250186904]
+52008 [0.8695253068349584, 0.9069953400527034, 0.9000397580524347, 0.9138461959560522]
+52009 [0.9663379237812101, 0.9645839268942633, 0.9672523770505421, 0.9700995145583866]
+52010 [0.9484296315293913, 0.9615266368499944, 0.9492103775768514, 0.9630701232551679]
+52011 [0.8749356159137003, 0.879402490053094, 0.8736602509281932, 0.8795333835926175]
+52012 [0.9464981162946116, 0.9544811307946472, 0.9489440598357698, 0.9572118753804691]
+52013 [0.9337153275437327, 0.9373230677656174, 0.9280991101359437, 0.9364040710130636]
+52014 [0.9322209502147661, 0.9425934339093341, 0.9358181306976743, 0.9455596534801647]
+52015 [0.9459842763372337, 0.952718383468492, 0.950338686423198, 0.9555362614037447]
+52016 [0.9258779044755265, 0.9394421277898914, 0.9242837071309052, 0.9390097475982353]
+52017 [0.9436483107408283, 0.9471132056430198, 0.9479998230379487, 0.9471529046825982]
+52018 [0.9526278973809922, 0.956495692664518, 0.9564816878532592, 0.9603438492332812]
+52019 [0.9254154315261798, 0.9231251981006122, 0.9267981958237296, 0.9234550620491859]
+52020 [0.9355898530760131, 0.9450255576733722, 0.9369426111935916, 0.9486440323013504]
+52021 [0.9071416482300279, 0.9136980651272836, 0.9102147152395725, 0.9173935151225416]
+52022 [0.9523724740285127, 0.9495377032794328, 0.9533274265057773, 0.9499747147199071]
+52023 [0.9592928551667509, 0.9665711515592997, 0.9592434662133501, 0.9676778941683907]
+52024 [0.9594118390178338, 0.962786829740852, 0.9563219160510693, 0.963593049458733]
+52025 [0.952328110913185, 0.9539441145768448, 0.9527505588413088, 0.9549399449649589]
+52026 [0.9306751167664177, 0.9370721567620225, 0.9329096147491599, 0.9370923881687212]
+52027 [0.928470652388757, 0.9370289886678619, 0.927270419676801, 0.9364188659680103]
+52028 [0.9474440254028716, 0.9487735160534604, 0.9485486635447196, 0.954202566828964]
+52029 [0.939464726422259, 0.9419886008093878, 0.9402803522301518, 0.9441374092052925]
+52030 [0.9488732514474828, 0.9558910888328045, 0.9552177338887562, 0.9590526120409669]
+52031 [0.9448421430168367, 0.9523317338632536, 0.948302406944049, 0.9549648149554456]
+52032 [0.9372259760446893, 0.945404488203289, 0.9378400437298071, 0.9515296689165398]
+52033 [0.9178162437400119, 0.9529587515049176, 0.9296024825914632, 0.9555581690062684]
+52034 [0.8938281896690476, 0.9034830970582467, 0.9054593254766665, 0.9071579815506026]
+52035 [0.9713492012910313, 0.9739051378228342, 0.9717380213169039, 0.9745867607836189]
+52036 [0.9346862476969374, 0.9380824251299315, 0.9337081584485738, 0.9356639836689151]
+52037 [0.9392232307086796, 0.9652117281056699, 0.9428621710117949, 0.963521689734079]
+52038 [0.9212370844930639, 0.9355501492807733, 0.9334093589330408, 0.9466962107947295]
+52039 [0.9328907787810982, 0.9328950126484354, 0.9361069535349135, 0.9371200906653157]
+52040 [0.947660789375269, 0.961126379255518, 0.9519227992453366, 0.956955431165527]
+52041 [0.8057115078687651, 0.8818242825211927, 0.825623186028491, 0.8880718918260624]
+52042 [0.9588329368192118, 0.9647011113855041, 0.9565443347275837, 0.963384504089624]
+52043 [0.9628373981417021, 0.9648360936301167, 0.9634521748778968, 0.9654651728196442]
+52044 [0.9711177469890533, 0.9703692029912878, 0.9704545853365022, 0.9688278745923731]
+52045 [0.9426379595855251, 0.9427559466786579, 0.944541825924278, 0.9456127338035493]
+52046 [0.9531358653198986, 0.9624452765844733, 0.953923032323113, 0.9627770542823035]
+52047 [0.9097142016556279, 0.9117885831322776, 0.9136912993297364, 0.9180507974234638]
+52048 [0.9134188131756067, 0.9173589646734509, 0.9169384684121658, 0.9160754839488872]
+52049 [0.9442317653220922, 0.943130633903244, 0.9432311454619131, 0.9423055018682069]
+52050 [0.9537702848855816, 0.9624938343608961, 0.9540368040839304, 0.9624658325403797]
+52051 [0.718666989354245, 0.7198032468753418, 0.7148666949434161, 0.7176173018710126]
+52052 [0.9544066526262971, 0.9599426285085356, 0.9538555577184002, 0.9608800705833705]
+52053 [0.8899554195431618, 0.9134176066818644, 0.9251617559895401, 0.9414489600089778]
+52054 [0.9298069912125964, 0.9310758570469693, 0.926709887508044, 0.9279537427290098]
+52055 [0.8818157408225448, 0.8793212070144364, 0.886749589290344, 0.8862520762072024]
+52056 [0.9209107716998822, 0.9533539109999334, 0.9401926349415055, 0.9564343510801925]
+52057 [0.9255829749139897, 0.9257702801696792, 0.9198962118750199, 0.9281322555188134]
+52058 [0.8593988354467265, 0.8789129963052112, 0.8593562144611052, 0.8813568363850006]
+52059 [0.9364106654465565, 0.9475967947350334, 0.9412438657101025, 0.9566263453126728]
+52060 [0.9646668715579706, 0.9666303074841147, 0.9661502086656611, 0.9671863002963582]
+52061 [0.9215093367820211, 0.9466502157699389, 0.9250245527030778, 0.9510201487703887]
+52062 [0.9465994515603984, 0.9522472450717565, 0.9449427628056656, 0.947755321866341]
+52063 [0.9175413409583179, 0.9278693460224806, 0.9118629364175337, 0.9385794901028289]

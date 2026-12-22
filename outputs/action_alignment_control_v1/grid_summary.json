@@ -1,0 +1,103 @@
+{
+  "role": "grid",
+  "runs": [
+    {
+      "name": "base",
+      "seed": 42,
+      "lambda_dir": 0.0,
+      "lambda_mag": 0.0,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/action_alignment_control_v1/base_s42/last.pt",
+      "best_val": 44.7798578954626,
+      "seconds": 293.14144283300266,
+      "cf_dir": null,
+      "cf_mag": null,
+      "cf_n_valid": null,
+      "cf_n_excluded": null
+    },
+    {
+      "name": "direction_l0p25",
+      "seed": 42,
+      "lambda_dir": 0.25,
+      "lambda_mag": 0.0,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/action_alignment_control_v1/direction_l0p25_s42/last.pt",
+      "best_val": 43.659068496138964,
+      "seconds": 389.4964542500675,
+      "cf_dir": 0.19029960950215657,
+      "cf_mag": 1.1962916623221502,
+      "cf_n_valid": 31.52148148148148,
+      "cf_n_excluded": 96.3362962962963
+    },
+    {
+      "name": "direction_l1",
+      "seed": 42,
+      "lambda_dir": 1.0,
+      "lambda_mag": 0.0,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/action_alignment_control_v1/direction_l1_s42/last.pt",
+      "best_val": 40.26142858434606,
+      "seconds": 370.9940502080135,
+      "cf_dir": 0.11629267741132665,
+      "cf_mag": 0.5696458757365191,
+      "cf_n_valid": 31.52148148148148,
+      "cf_n_excluded": 96.3362962962963
+    },
+    {
+      "name": "direction_l4",
+      "seed": 42,
+      "lambda_dir": 4.0,
+      "lambda_mag": 0.0,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/action_alignment_control_v1/direction_l4_s42/last.pt",
+      "best_val": 36.855340259693286,
+      "seconds": 369.2866235419642,
+      "cf_dir": 0.08207639066157518,
+      "cf_mag": 0.4249729131769251,
+      "cf_n_valid": 31.52148148148148,
+      "cf_n_excluded": 96.3362962962963
+    },
+    {
+      "name": "magnitude_l0p25",
+      "seed": 42,
+      "lambda_dir": 0.0,
+      "lambda_mag": 0.25,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/action_alignment_control_v1/magnitude_l0p25_s42/last.pt",
+      "best_val": 39.9609058521412,
+      "seconds": 370.14025658299215,
+      "cf_dir": 0.22062332758197079,
+      "cf_mag": 0.3512602096133762,
+      "cf_n_valid": 31.52148148148148,
+      "cf_n_excluded": 96.3362962962963
+    },
+    {
+      "name": "magnitude_l1",
+      "seed": 42,
+      "lambda_dir": 0.0,
+      "lambda_mag": 1.0,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/action_alignment_control_v1/magnitude_l1_s42/last.pt",
+      "best_val": 40.273808011655454,
+      "seconds": 368.511181499809,
+      "cf_dir": 0.253440977246673,
+      "cf_mag": 0.30200195361066745,
+      "cf_n_valid": 31.52148148148148,
+      "cf_n_excluded": 96.3362962962963
+    },
+    {
+      "name": "magnitude_l4",
+      "seed": 42,
+      "lambda_dir": 0.0,
+      "lambda_mag": 4.0,
+      "epochs": 8,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/action_alignment_control_v1/magnitude_l4_s42/last.pt",
+      "best_val": 38.93703292281539,
+      "seconds": 369.34336245805025,
+      "cf_dir": 0.4249478429335135,
+      "cf_mag": 0.25421369656368537,
+      "cf_n_valid": 31.52148148148148,
+      "cf_n_excluded": 96.3362962962963
+    }
+  ]
+}

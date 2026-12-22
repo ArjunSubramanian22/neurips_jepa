@@ -1,0 +1,58 @@
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.461s
+
+OK
+START generate contact_reversal 20261222 Tue Dec 22 00:13:33 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 physical gap range 0.0001014493024965055 0.01755666513337643 pixel-identical 0
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261222_n60.npz n 60 identical actions 0 identical pixels 0 zero gaps 0 gap range 0.0001014493024965055 0.01755666513337643
+START score contact_reversal 20261222 jepa_s42 Tue Dec 22 00:13:49 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_jepa_s42.csv episodes 60 rows 600
+START score contact_reversal 20261222 jepa_s43 Tue Dec 22 00:13:51 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_jepa_s43.csv episodes 60 rows 600
+START score contact_reversal 20261222 jepa_s44 Tue Dec 22 00:13:53 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_jepa_s44.csv episodes 60 rows 600
+START score contact_reversal 20261222 jepa_s45 Tue Dec 22 00:13:54 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_jepa_s45.csv episodes 60 rows 600
+START score contact_reversal 20261222 jepa_s46 Tue Dec 22 00:13:56 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_jepa_s46.csv episodes 60 rows 600
+START score contact_reversal 20261222 mse_s42 Tue Dec 22 00:13:58 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_mse_s42.csv episodes 60 rows 600
+START score contact_reversal 20261222 mse_s43 Tue Dec 22 00:13:59 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_mse_s43.csv episodes 60 rows 600
+START score contact_reversal 20261222 mse_s44 Tue Dec 22 00:14:01 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_mse_s44.csv episodes 60 rows 600
+START score contact_reversal 20261222 mse_s45 Tue Dec 22 00:14:03 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_mse_s45.csv episodes 60 rows 600
+START score contact_reversal 20261222 mse_s46 Tue Dec 22 00:14:05 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_mse_s46.csv episodes 60 rows 600
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_summary.csv rows 20
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261222_intervals.csv rows 40
+DONE summarize contact_reversal 20261222 Tue Dec 22 00:14:07 UTC 2026
+START generate contact_reversal 20261224 Tue Dec 22 00:14:07 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 physical gap range 6.0097417826620034e-05 0.016478844869702813 pixel-identical 0
+reports/icml27/parallel_pairs_20261221/contact_reversal_main/cache_20261224_n120.npz n 120 identical actions 0 identical pixels 0 zero gaps 0 gap range 6.0097417826620034e-05 0.016478844869702813
+START score contact_reversal 20261224 jepa_s42 Tue Dec 22 00:14:40 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_jepa_s42.csv episodes 120 rows 1200
+START score contact_reversal 20261224 jepa_s43 Tue Dec 22 00:14:42 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_jepa_s43.csv episodes 120 rows 1200
+START score contact_reversal 20261224 jepa_s44 Tue Dec 22 00:14:44 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_jepa_s44.csv episodes 120 rows 1200
+START score contact_reversal 20261224 jepa_s45 Tue Dec 22 00:14:46 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_jepa_s45.csv episodes 120 rows 1200
+START score contact_reversal 20261224 jepa_s46 Tue Dec 22 00:14:48 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_jepa_s46.csv episodes 120 rows 1200
+START score contact_reversal 20261224 mse_s42 Tue Dec 22 00:14:50 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_mse_s42.csv episodes 120 rows 1200
+START score contact_reversal 20261224 mse_s43 Tue Dec 22 00:14:51 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_mse_s43.csv episodes 120 rows 1200
+START score contact_reversal 20261224 mse_s44 Tue Dec 22 00:14:53 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_mse_s44.csv episodes 120 rows 1200
+START score contact_reversal 20261224 mse_s45 Tue Dec 22 00:14:55 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_mse_s45.csv episodes 120 rows 1200
+START score contact_reversal 20261224 mse_s46 Tue Dec 22 00:14:57 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_mse_s46.csv episodes 120 rows 1200
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_summary.csv rows 20
+wrote reports/icml27/parallel_pairs_20261221/contact_reversal_main/20261224_intervals.csv rows 40
+DONE summarize contact_reversal 20261224 Tue Dec 22 00:14:59 UTC 2026
+COMPLETE contact_reversal Tue Dec 22 00:14:59 UTC 2026

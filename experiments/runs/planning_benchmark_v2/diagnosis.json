@@ -1,0 +1,49 @@
+{
+  "scripted_open_loop_success_rate_on_ready_goals": 1.0,
+  "n_ready_goals": 13,
+  "by_config": [
+    {
+      "config": "search_v1",
+      "n_scored": 13,
+      "success_rate": 0.0,
+      "normalized_progress_mean": 0.5974818509728484,
+      "statuses": {
+        "timeout": 13,
+        "goal_motion_below_floor": 3
+      }
+    },
+    {
+      "config": "search_wider",
+      "n_scored": 13,
+      "success_rate": 0.0,
+      "normalized_progress_mean": 0.5758087041145483,
+      "statuses": {
+        "timeout": 13,
+        "goal_motion_below_floor": 3
+      }
+    }
+  ],
+  "initial_distance_by_task": {
+    "bar_orientation": {
+      "n": 4,
+      "initial_distance_median": 0.03023493368674446,
+      "initial_distance_min": 0.00021028744518991616
+    },
+    "center_target": {
+      "n": 4,
+      "initial_distance_median": 0.00787739276470098,
+      "initial_distance_min": 0.003793511598514894
+    },
+    "configuration": {
+      "n": 4,
+      "initial_distance_median": 0.012599841817311875,
+      "initial_distance_min": 0.0017820969205288167
+    },
+    "region_target": {
+      "n": 4,
+      "initial_distance_median": 0.0172857061074554,
+      "initial_distance_min": 0.009517559262634433
+    }
+  },
+  "interpretation": "Ready goals are reachable by their scripted pushes, and neither predeclared search succeeded on a scored development goal."
+}

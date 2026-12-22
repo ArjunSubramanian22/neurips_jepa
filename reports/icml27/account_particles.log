@@ -1,0 +1,2 @@
+jepa {'primary': 0.89746, 'improve': -1e-05, 'accuracy': -0.00013, 'angle_harm': 0.03089, 'center_harm': 0.97513, 'total': 1.85971}
+mse {'primary': 0.27121, 'improve': 0.00013, 'accuracy': 0.00707, 'angle_harm': 0.24149, 'center_harm': 0.40654, 'total': 0.27568}

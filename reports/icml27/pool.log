@@ -1,0 +1,103 @@
+73000 40
+73001 40
+73002 40
+73003 40
+73004 40
+73005 40
+73006 40
+excluded outputs/icml27/candidate_bank/73007_region_target.npz goal_motion_below_floor
+73007 30
+excluded outputs/icml27/candidate_bank/73008_bar_orientation.npz goal_motion_below_floor
+73008 30
+excluded outputs/icml27/candidate_bank/73009_configuration.npz goal_motion_below_floor
+73009 30
+73010 40
+73011 40
+excluded outputs/icml27/candidate_bank/73012_bar_orientation.npz goal_motion_below_floor
+73012 30
+73013 40
+73014 40
+73015 40
+73016 40
+excluded outputs/icml27/candidate_bank/73017_bar_orientation.npz goal_motion_below_floor
+73017 30
+73018 40
+excluded outputs/icml27/candidate_bank/73019_bar_orientation.npz goal_motion_below_floor
+73019 30
+73020 40
+73021 40
+73022 40
+73023 40
+excluded outputs/icml27/candidate_bank/73024_bar_orientation.npz goal_motion_below_floor
+73024 30
+excluded outputs/icml27/candidate_bank/73025_bar_orientation.npz goal_motion_below_floor
+73025 30
+73026 40
+73027 40
+73028 40
+73029 40
+73030 40
+73031 40
+73032 40
+73033 40
+excluded outputs/icml27/candidate_bank/73034_bar_orientation.npz goal_motion_below_floor
+73034 30
+73035 40
+73036 40
+73037 40
+excluded outputs/icml27/candidate_bank/73038_bar_orientation.npz goal_motion_below_floor
+73038 30
+73039 40
+excluded outputs/icml27/candidate_bank/73040_bar_orientation.npz goal_motion_below_floor
+73040 30
+73041 40
+73042 40
+73043 40
+73044 40
+73045 40
+excluded outputs/icml27/candidate_bank/73046_bar_orientation.npz goal_motion_below_floor
+73046 30
+73047 40
+73048 40
+excluded outputs/icml27/candidate_bank/73049_bar_orientation.npz goal_motion_below_floor
+73049 30
+excluded outputs/icml27/candidate_bank/73050_bar_orientation.npz goal_motion_below_floor
+73050 30
+73051 40
+excluded outputs/icml27/candidate_bank/73052_bar_orientation.npz goal_motion_below_floor
+73052 30
+73053 40
+excluded outputs/icml27/candidate_bank/73054_bar_orientation.npz goal_motion_below_floor
+73054 30
+73055 40
+73056 40
+73057 40
+73058 40
+73059 40
+73060 40
+73061 40
+excluded outputs/icml27/candidate_bank/73062_bar_orientation.npz goal_motion_below_floor
+73062 30
+excluded outputs/icml27/candidate_bank/73063_bar_orientation.npz goal_motion_below_floor
+73063 30
+family  matched        metric   mode reference  starts  tasks  estimate       lo       hi  min_seed  max_seed
+  jepa    False        regret center      base      64    238  -0.00703 -0.03863  0.02149  -0.02380   0.00832
+  jepa    False pair_accuracy center      base      64    238   0.00003 -0.00568  0.00713  -0.00653   0.01209
+  jepa    False    cloud_loss center      base      64    238   0.80449  0.74519  0.85622   0.69890   0.86530
+  jepa    False         ratio center      base      64    238   0.36525  0.34140  0.38887   0.33136   0.40092
+  jepa    False        cosine center      base      64    238   0.01356  0.00931  0.01708   0.00585   0.01825
+  jepa     True        regret center      base      64    238  -0.03048 -0.05831 -0.00011  -0.05032  -0.01024
+  jepa     True pair_accuracy center      base      64    238   0.00906  0.00340  0.01482   0.00029   0.01458
+  jepa     True    cloud_loss center      base      64    238   0.80449  0.74519  0.85622   0.69890   0.86530
+  jepa     True         ratio center      base      64    238   0.36525  0.34140  0.38887   0.33136   0.40092
+  jepa     True        cosine center      base      64    238   0.01356  0.00931  0.01708   0.00585   0.01825
+   mse    False        regret center      base      64    238  -0.00596 -0.02252  0.01088  -0.02167   0.00835
+   mse    False pair_accuracy center      base      64    238  -0.00049 -0.00233  0.00120  -0.00311   0.00146
+   mse    False    cloud_loss center      base      64    238   0.00030 -0.00160  0.00222  -0.00212   0.00295
+   mse    False         ratio center      base      64    238   0.01185  0.00969  0.01449   0.00896   0.01634
+   mse    False        cosine center      base      64    238   0.00249  0.00149  0.00346   0.00103   0.00401
+   mse     True        regret center      base      64    238   0.00364 -0.00987  0.02411  -0.00653   0.02001
+   mse     True pair_accuracy center      base      64    238   0.00016 -0.00140  0.00178  -0.00142   0.00239
+   mse     True    cloud_loss center      base      64    238   0.00030 -0.00160  0.00222  -0.00212   0.00295
+   mse     True         ratio center      base      64    238   0.01185  0.00969  0.01449   0.00896   0.01634
+   mse     True        cosine center      base      64    238   0.00249  0.00149  0.00346   0.00103   0.00401

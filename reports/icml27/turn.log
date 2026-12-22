@@ -1,0 +1,25 @@
+reports/icml27/switch/turn_jepa_42.csv.gz
+reports/icml27/switch/turn_mse_42.csv.gz
+reports/icml27/switch/turn_jepa_43.csv.gz
+reports/icml27/switch/turn_mse_43.csv.gz
+reports/icml27/switch/turn_jepa_44.csv.gz
+reports/icml27/switch/turn_mse_44.csv.gz
+reports/icml27/switch/turn_jepa_45.csv.gz
+reports/icml27/switch/turn_mse_45.csv.gz
+reports/icml27/switch/turn_jepa_46.csv.gz
+reports/icml27/switch/turn_mse_46.csv.gz
+family     metric   n     hold     turn     mean       lo       hi  min_seed  max_seed  median_start
+  jepa      angle 128  0.19047  0.35027  0.15980  0.14382  0.17746   0.14959   0.17038       0.14742
+  jepa   weighted 128  0.18776  0.33645  0.14869  0.13010  0.17035   0.13408   0.16136       0.13209
+  jepa     center 128 -0.12065 -0.12109 -0.00044 -0.00548  0.00496  -0.00481   0.00232      -0.00059
+  jepa     length 128  0.14326  0.15824  0.01498  0.00370  0.02643   0.00771   0.02367       0.00882
+  jepa  immediate 128  0.19842  0.25832  0.05990  0.04962  0.07249   0.05221   0.07183       0.04724
+  jepa      total 128  1.72514  1.84633  0.12119  0.07585  0.15897   0.07436   0.14995       0.12173
+  jepa angle_gain 128  0.18980  0.35172  0.16192  0.14583  0.17951   0.15199   0.17036       0.14872
+   mse      angle 128  0.03281  0.09396  0.06115  0.05387  0.06862   0.05195   0.06553       0.05229
+   mse   weighted 128  0.03281  0.09252  0.05972  0.05160  0.06834   0.04992   0.06338       0.05268
+   mse     center 128  0.00059  0.00287  0.00227  0.00129  0.00330   0.00058   0.00317       0.00141
+   mse     length 128  0.00017 -0.00040 -0.00057 -0.00100 -0.00016  -0.00099  -0.00030      -0.00040
+   mse  immediate 128  0.03797  0.07565  0.03768  0.03203  0.04365   0.03079   0.04245       0.03142
+   mse      total 128  0.23361  0.28190  0.04829  0.03849  0.05828   0.04076   0.05843       0.04702
+   mse angle_gain 128  0.03311  0.09394  0.06083  0.05352  0.06835   0.05149   0.06513       0.05182

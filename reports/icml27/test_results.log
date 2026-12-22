@@ -1,0 +1,24 @@
+reserved              sum  size    mean
+controller                    
+fixed        1.0    16  0.0625
+jepa        44.0    80  0.5500
+mse         57.0    80  0.7125
+noaction     0.0    16  0.0000
+remaining   16.0    16  1.0000
+extension               sum  size      mean
+controller                       
+fixed         4.0    61  0.065574
+jepa        174.0   305  0.570492
+mse         242.0   305  0.793443
+noaction      7.0    61  0.114754
+remaining    61.0    61  1.000000
+combined               sum  size      mean
+controller                       
+fixed         5.0    77  0.064935
+jepa        218.0   385  0.566234
+mse         299.0   385  0.776623
+noaction      7.0    77  0.090909
+remaining    77.0    77  1.000000
+metric  always  chosen  frequency      go    harm   hit  never  vs_always  vs_never
+family                                                                             
+dino    0.1472  0.1492     0.1562  0.8594 -0.0158  0.75  0.163     -0.002    0.0138

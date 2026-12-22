@@ -1,0 +1,87 @@
+{
+  "selected_config": "search_v1",
+  "selection_status": "selected_on_development_oracle",
+  "oracle_clears_any_development_goal": false,
+  "oracle_success_rate": 0.0,
+  "validation_rows_read": false,
+  "final_rows_read": false,
+  "learned_controllers_ran": false,
+  "candidates": [
+    {
+      "config": "search_v1",
+      "n_episodes": 16,
+      "n_scored": 13,
+      "n_success": 0,
+      "success_rate": 0.0,
+      "normalized_final_error_mean": 0.4025181490271515,
+      "cumulative_cost_mean": 0.08940514514736063,
+      "normalized_progress_mean": 0.5974818509728484,
+      "population": 24,
+      "n_iterations": 3
+    },
+    {
+      "config": "search_wider",
+      "n_episodes": 16,
+      "n_scored": 13,
+      "n_success": 0,
+      "success_rate": 0.0,
+      "normalized_final_error_mean": 0.4241912958854517,
+      "cumulative_cost_mean": 0.09408566383902166,
+      "normalized_progress_mean": 0.5758087041145483,
+      "population": 48,
+      "n_iterations": 4
+    }
+  ],
+  "protocol_sha256": "a36d5b2b3b4c0b1f632bf74ce02c46aeba3ae08eae93a40500b381753c35f9f2",
+  "selection_rule": "Read oracle rows whose split_role is development. Refuse validation, final, and test rows. Among configs, maximize the success rate on scored goals, then minimize mean final/initial distance, then minimize mean cumulative cost, then minimize population times iterations, then the config name. Freeze that config even if its success rate is zero. Do not add a grid row after seeing the development scores.\n",
+  "frozen_search": {
+    "name": "search_v1",
+    "population": 24,
+    "n_iterations": 3
+  },
+  "frozen_task": {
+    "scripted_steps": 6,
+    "max_env_steps": 6,
+    "horizon": 6,
+    "goal_hold": 6,
+    "bar_contact_offset": 0.12,
+    "success_fraction_of_initial": 0.25,
+    "boundary_fraction_limit": 0.5,
+    "min_initial_distance": {
+      "center_target": 0.002,
+      "region_target": 0.002,
+      "configuration": 0.002,
+      "bar_orientation": 0.01
+    }
+  },
+  "frozen_action_bounds": {
+    "lower": [
+      0.08,
+      0.08,
+      -1.2,
+      -1.2
+    ],
+    "upper": [
+      0.92,
+      0.92,
+      1.2,
+      1.2
+    ]
+  },
+  "frozen_cem_init": {
+    "mean": [
+      0.5,
+      0.5,
+      0.0,
+      0.0
+    ],
+    "std": [
+      0.2,
+      0.2,
+      0.4,
+      0.4
+    ],
+    "elite_fraction": 0.25,
+    "temporal_smooth": 0.5
+  }
+}

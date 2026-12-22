@@ -1,0 +1,36 @@
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  a=v.mean(1)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  a=v.mean(1)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  a=v.mean(1)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  a=v.mean(1)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  a=v.mean(1)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  a=v.mean(1)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)
+/Users/Arjun/cursor/neurips_jepa/icml27/switch_figure.py:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  ax.fill_between(a.index,v.min(1),v.max(1),color=color,alpha=.10,lw=0)

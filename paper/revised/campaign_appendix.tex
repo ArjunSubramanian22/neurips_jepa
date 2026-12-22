@@ -1,0 +1,85 @@
+\section{Completed campaigns and result provenance}
+\label{app:campaigns}
+This revision integrates the completed campaign records dated 15--16 October 2026 with the supplied submitted source archive. It derives tables from stored observations of model behavior, rather than retraining checkpoints, generating a fresh test score, or reopening either campaign lock. Stale queue entries and pre-test notes are not interpreted as current results. The training-seed range is 42--46 for high-excitation particles and the arm. All comparisons retain their original split and checkpoint policy.
+
+\paragraph{High-excitation particles.}
+The 1,800-episode pool uses 1,440 training, 180 validation, and 180 held-out test episodes. The completed particle grid contains action-conditioned VICReg, no-action VICReg, action-conditioned MSE, and RSSM for five seeds. JEPA configurations retain the four-block, width-128 encoder and final epoch-200 checkpoints. AdamW uses batch 128, learning rate $2\times10^{-4}$, weight decay 0.05, 20 warmup epochs, gradient clipping 1, and cosine decay to $10^{-6}$. No random cropping is used. Other photometric augmentation remains a limitation for physical sensor channels. RSSM is a separately trained model family with its own recurrent objective, not a loss-only ablation. The frozen protocol and configuration files accompany the repository.
+
+The governing aggregation is a median over branch times inside an episode, then over episodes inside a training seed, then over seeds. Physical position RMS is $\sqrt{N_p^{-1}\sum_i\|x_i'-x_i\|_2^2}$, with simulator-coordinate units. Raster MSE is computed after mapping uint8 channels to $[0,1]$. The same physical fork is reused across models. The number of model evaluations is not the number of independent physical episodes.
+
+\begin{table}[H]
+\centering\small
+\caption{\textbf{Every high-excitation test seed, open loop.} Each entry is a median of 180 episode estimates after aggregation across six branch times. Undefined cosine is retained as such. RSSM targets include actions; no-action ratios are structural nulls.}
+\begin{tabular}{llrrrr}\toprule
+Model & Seed & $c_1$ & $c_{10}$ & $r_1$ & $r_{10}$\\\midrule
+\csname @@input\endcsname revised/tables/high_test_per_seed.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Arm configuration and checkpoint policy.}
+Arm configurations use width 64, two encoder/predictor blocks, four heads, batch 32, 20 epochs, two warmup epochs, learning rate $2\times10^{-4}$, and no data augmentation. AdamW weight decay is 0.05 and the learning-rate minimum is $10^{-6}$. The arm RSSM has deterministic width 64, stochastic width 16, embedding width 64, and a four-frame training window (three transitions). Actions are normalized using training episodes 0--479 only. The best checkpoint minimizes validation loss; the final checkpoint is retained independently. The source summary contains both and must not be filtered using the test. Test episodes 600--719 were evaluated once after the checkpoint policy was recorded. The frozen arm decision was a boundary check, not a search for a second positive particle result.
+
+For example, validation-selected arm VICReg norm ratios are approximately 64, 48, and 47 at horizons 1, 5, and 10. MSE's selected checkpoint has ratios 0.69, 0.42, and 0.44, whereas its final checkpoint can have ratios growing to about 9. This disagreement constrains claims based on a single checkpoint or on latent MSE alone. Training occurred on the recorded Apple Silicon MPS system with 8 GiB memory. Detailed per-run timing remains in the training histories; no new training budget is attributed to this revision.
+
+\paragraph{Corrected indices and target controls.}
+Original teacher-forced non-RSSM physical columns at horizons 5 and 10 accidentally indexed frames 2 and 3. The corrected v2 files compute those columns from frames 5 and 10 of the saved forks. Their physical/raster summaries match the corresponding open-loop summaries. Latent columns were unchanged, and v1 files remain historical records. The canonical headline table is independently recomputed from the corrected branch CSVs during the revision build.
+
+RSSM target controls use all 180 validation episodes, two branch times, and five seeds. One-step blank-image stochastic cosine medians are 0.865, 0.919, 0.907, 0.914, and 0.888; zero-action medians are 0.220, 0.350, 0.180, 0.155, and 0.259. At ten steps, cross-fork image substitution has medians $-0.158$, $-0.043$, $-0.048$, $0.156$, and $-0.118$. Hence the image matters at longer horizons but there is no seed-universal sign reversal. An algebraically negated swap is not treated as independent evidence.
+
+\paragraph{Saved sources and rebuilds.}
+The following are the governing repository paths, relative to the repository root. They distinguish a frozen protocol from a completed result:
+\begin{itemize}
+\item \texttt{experiments/runs/canonical\_counterfactual/}: headline and per-seed summaries derived from corrected validation and test branch rows.
+\item \texttt{experiments/runs/mpm\_high\_test\_final/}: saved held-out branch rows and test record. No test evaluator is called by the paper build.
+\item \texttt{experiments/runs/mpm\_high\_planning\_matched/}: matched final-image protocol, raw decisions, and seed summaries.
+\item \texttt{experiments/runs/mpm\_high\_planning\_separability/}: candidate margins and stratified checks on the same 24 validation episodes.
+\item \texttt{experiments/runs/arm\_campaign\_v2/test\_once/}: both checkpoint policies, raw episode rows, summary, and retained test lock.
+\item \texttt{experiments/runs/rssm\_target\_controls\_val/}: full validation target controls superseding the earlier four-episode sign claim.
+\end{itemize}
+The revision bundle includes derived CSV/JSON tables and source hashes. The original public artifact link describes the legacy ten-checkpoint study; its contents have not been checked for coverage of later campaigns. We do not claim that link releases every new checkpoint. Exact rerunning of later checkpoint inference requires their local data, weights, and environment. The paper/table build itself needs no checkpoint inference. The repository script \texttt{scripts/build\_research\_revision.py} independently verifies the canonical headlines against stored corrected branch rows and builds the new evidence layer.
+
+\section{Additional force interventions}
+\label{app:decomposition}
+The development slice used dump seed 0, episodes 1440--1455, branch times 0 and 4, and training seed 42. The rule was fixed before a same-dump replication on episodes 1456--1471 and the fresh dump-seed-1 analysis on episodes 0--23. The latter uses training seeds 42 and 43 and is the source of Table~\ref{tab:decomposition}. These are additional analysis trajectories, not a new independent simulator or a retrained model. The frozen rule requires a 0.05 advantage in absolute log-distance from unit norm ratio for open loop, while normalized squared vector error favors teacher forcing. That threshold was selected on development and is not claimed to be universal.
+
+\begin{table}[H]
+\centering\small
+\caption{\textbf{Fresh-trajectory VICReg interventions, horizon 10.} Open loop $\rightarrow$ teacher forcing. Triples are separately aggregated cosine / norm ratio / normalized squared vector error. Twenty-four episodes, two branch times. ``Reversal'' denotes the frozen ratio-versus-error ranking criterion, not force direction.}
+\label{tab:decomposition}
+\begin{tabular}{llrr}\toprule
+Intervention & Seed 42 & Seed 43 & Reversal\\\midrule
+Half force & .260/.725/1.20 $\to$ .844/1.261/.46 & .227/.779/1.19 $\to$ .826/1.248/.45 & no\\
+Zero force & .284/1.006/1.35 $\to$ .930/1.258/.25 & .299/.871/1.28 $\to$ .937/1.244/.23 & yes\\
+Reverse force & .361/1.170/1.48 $\to$ .938/1.279/.24 & .328/1.100/1.61 $\to$ .927/1.272/.26 & yes\\
+Rotate $90^\circ$ & .314/1.117/1.48 $\to$ .931/1.302/.29 & .324/1.043/1.46 $\to$ .931/1.262/.24 & yes\\
+\bottomrule\end{tabular}
+\end{table}
+MSE does not meet the reversal criterion on the same fresh trajectories. Identical actions yield zero predicted difference and undefined cosine in both models. The geometric decomposition is descriptive; it does not demonstrate a mechanism that changes decision performance. The repository's planning-regret prediction pilot did not establish incremental predictive value beyond simpler metrics, and no alignment-loss repair is presented as a result.
+
+\section{Exploratory goal-equivalent image audit}
+\label{app:goals}
+A task can specify an object endpoint without specifying the arm pose. We therefore ask whether different images of the same physical object goal change which real candidate endpoint a visual cost prefers. Functional goal abstraction is established prior work~\citep{hansenestruch2022bisimulation}; this is a controlled evaluation pilot, not a new concept or masking algorithm.
+
+\paragraph{Construction and estimand.}
+The arm campaign checkpoints are reused without retraining. Development initial-state seeds are 10000--10031 and reserved replication seeds are 20000--20031, disjoint from the campaign. Sixteen constant joint holds on a $4\times4$ lattice produce eight-step candidate endpoints. An object-task state must have a settled, visible object displacement of at least 2 cm and three alternate goal images with equivalent object state and arm poses at least 0.3 radians apart. Tolerances are 5 mm in position, 5 degrees in orientation, and 0.01 radians for joints. Twenty-nine development and thirty replication states satisfy the object-task conditions. Candidates are actual simulator endpoints; visual costs on those endpoints remove learned dynamics error from this comparison.
+
+For task distance $d_q$ and selected candidate $\hat j(g)$ under goal image $g$, regret is the selected distance minus the minimum candidate distance, with changes within the fixed equivalence tolerance counted as zero. The primary effect is the within-state mean regret of three alternate goal images minus the reference goal regret. The reference image is itself a candidate endpoint, so zero reference regret is often available by construction. Intervals resample initial states 10,000 times, not candidate sequences or alternate goals.
+
+\begin{table}[H]
+\centering\small
+\caption{\textbf{Object-task visual-cost pilot.} Mean paired increase in physical regret, centimeters [95\% state-bootstrap interval]. Costs rank \emph{real simulated endpoints}. These are not open-loop model execution results. Development $n=29$; replication $n=30$.}
+\label{tab:goals}
+\begin{tabular}{lrr}\toprule
+Visual cost & Development & Replication\\\midrule
+\csname @@input\endcsname revised/tables/goal_equivalence_rows.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Controls and failed joint criterion.}
+Full-image costs increase object regret across pixel MSE, both MSE checkpoints, both RSSM checkpoints, and a frozen ImageNet ResNet-18~\citep{he2016resnet}; VICReg also exhibits the effect. A simple object crop reduces the paired increase to approximately zero. The physical oracle's increase is exactly zero. Each compared cost is evaluated against the explicit object-only task contract; unmodified generic costs do not themselves receive a learned task instruction.
+
+The predeclared complementary arm task changes object position while holding the requested joints fixed. It fails the joint success criterion: object-crop paired arm-regret changes are negative ($-1.65$ radians in development and $-1.27$ in replication), rather than exceeding the required positive 0.05 radians. In addition, the arm is often outside the camera view; robot-color masks are defined on only 13 development and 12 replication states, below the required minimum of 16. The recorded \texttt{positive\_pilot\_confirmed} flag is false. The replicated object-task effect and the crop control remain informative, but neither repairs this failed complementary control.
+
+Eight-step model-prediction scores were recorded but excluded from the primary gate because the JEPA objective trains one-step transitions and the RSSM window spans three transitions. Their reference planning was already poor. This avoids attributing an extrapolation failure to a visual-goal effect; planning horizon is a known confound~\citep{alrasheed2026limits}. A stronger extension needs goals with visible task-relevant bodies, a public manipulation task, strong external baselines, and evidence beyond a crop-solvable toy failure. The governing source is \texttt{experiments/GOAL\_EQUIVALENCE.md}; the full protocol and confirmation flags are retained.
+
+\clearpage

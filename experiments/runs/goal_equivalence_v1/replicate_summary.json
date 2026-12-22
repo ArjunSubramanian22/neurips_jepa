@@ -1,0 +1,2299 @@
+{
+  "n_rows": 32,
+  "tasks": {
+    "object_xy": {
+      "n_feasible": 30,
+      "oracle_sensitivity": 1.0,
+      "n_sensitivity_checks": 30,
+      "margin_bins": {
+        "medium": 2,
+        "easy": 28
+      },
+      "methods": {
+        "color_mask_object": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.001023696806945595,
+            "ci_low": 0.0,
+            "ci_high": 0.0030710904208367845,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0010236968069455947,
+            "ci_low": 0.0,
+            "ci_high": 0.0030710904208367845,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.03333333333333333,
+            "ci_low": 0.0,
+            "ci_high": 0.1,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.975,
+            "ci_low": 0.925,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "color_mask_robot": {
+          "n_states": 25,
+          "paired_effect": {
+            "mean": 0.11430193687233721,
+            "ci_low": 0.0926544160379101,
+            "ci_high": 0.13843862610040222,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.17058248671454962,
+            "ci_low": 0.13127601792816657,
+            "ci_high": 0.21548408563666094,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.31,
+            "ci_low": 0.27,
+            "ci_high": 0.35,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "crop_object": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.001023696806945595,
+            "ci_low": 0.0,
+            "ci_high": 0.0030710904208367845,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0010236968069455947,
+            "ci_low": 0.0,
+            "ci_high": 0.0030710904208367845,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.03333333333333333,
+            "ci_low": 0.0,
+            "ci_high": 0.1,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.975,
+            "ci_low": 0.925,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "crop_robot": {
+          "n_states": 25,
+          "paired_effect": {
+            "mean": 0.1318236269743115,
+            "ci_low": 0.10050605718502141,
+            "ci_high": 0.16915763588958577,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.1997797892999877,
+            "ci_low": 0.14020404512842521,
+            "ci_high": 0.27163961986855995,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.31,
+            "ci_low": 0.27,
+            "ci_high": 0.35,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "mse_s42_predicted": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.11415464671044757,
+            "ci_low": 0.09614759817554488,
+            "ci_high": 0.1333622597592209,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "mse_s42_visual": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.08937844203772015,
+            "ci_low": 0.07104811806487883,
+            "ci_high": 0.10865488891697653,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.13065749976975946,
+            "ci_low": 0.09969397691667585,
+            "ci_high": 0.1664599468466619,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.9666666666666667,
+            "ci_low": 0.9,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.4,
+            "ci_low": 0.325,
+            "ci_high": 0.48333333333333334,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "mse_s43_predicted": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": -0.016119339013234105,
+            "ci_low": -0.06874944580767278,
+            "ci_high": 0.01687223338889732,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.1503251634424186,
+            "ci_low": 0.10673475974798173,
+            "ci_high": 0.21200844618228373,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.9,
+            "ci_low": 0.7666666666666667,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.008333333333333333,
+            "ci_low": 0.0,
+            "ci_high": 0.025,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "mse_s43_visual": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.07712251153479267,
+            "ci_low": 0.05987076145472555,
+            "ci_high": 0.09583399228839799,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.10181654748385954,
+            "ci_low": 0.08083538095839397,
+            "ci_high": 0.12432220761000463,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.9,
+            "ci_low": 0.8,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.43333333333333335,
+            "ci_low": 0.35,
+            "ci_high": 0.525,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "physical_oracle": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "pixel_full": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.10968353806101044,
+            "ci_low": 0.07526994029122794,
+            "ci_high": 0.15237977657306773,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.17740832538381557,
+            "ci_low": 0.11475693464377759,
+            "ci_high": 0.251566145456309,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.8666666666666667,
+            "ci_low": 0.7333333333333333,
+            "ci_high": 0.9666666666666667,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.4166666666666667,
+            "ci_low": 0.325,
+            "ci_high": 0.5166666666666667,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "privileged_task_mask": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.001023696806945595,
+            "ci_low": 0.0,
+            "ci_high": 0.0030710904208367845,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0010236968069455947,
+            "ci_low": 0.0,
+            "ci_high": 0.0030710904208367845,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.03333333333333333,
+            "ci_low": 0.0,
+            "ci_high": 0.1,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.975,
+            "ci_low": 0.925,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "resnet18_visual": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.11195373989045208,
+            "ci_low": 0.09393505200558057,
+            "ci_high": 0.13047755822061124,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.17851387874112531,
+            "ci_low": 0.14142546319098848,
+            "ci_high": 0.22069567916954344,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.31666666666666665,
+            "ci_low": 0.2833333333333333,
+            "ci_high": 0.35833333333333334,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "rssm_s42_predicted": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.09283431050115341,
+            "ci_low": 0.07180198750505175,
+            "ci_high": 0.11448285540764411,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.13333333333333333,
+            "ci_low": 0.03333333333333333,
+            "ci_high": 0.26666666666666666,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "rssm_s42_visual": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.11559096428534912,
+            "ci_low": 0.09332081757694706,
+            "ci_high": 0.13940483651114632,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.18510574779619865,
+            "ci_low": 0.1430191217496282,
+            "ci_high": 0.23099813797737187,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.3333333333333333,
+            "ci_low": 0.2916666666666667,
+            "ci_high": 0.38333333333333336,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "rssm_s43_predicted": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.00027060298952759864,
+            "ci_low": -0.016607208866907246,
+            "ci_high": 0.02147973464592316,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.07549012476904231,
+            "ci_low": 0.04856886964706735,
+            "ci_high": 0.10441701207837081,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.4,
+            "ci_low": 0.23333333333333334,
+            "ci_high": 0.5666666666666667,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.425,
+            "ci_low": 0.26666666666666666,
+            "ci_high": 0.5916666666666667,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "rssm_s43_visual": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.1305839259120989,
+            "ci_low": 0.10720392782890184,
+            "ci_high": 0.15578835102841504,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.1958921671720327,
+            "ci_low": 0.15190878165072375,
+            "ci_high": 0.2430486838253383,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.2833333333333333,
+            "ci_low": 0.25833333333333336,
+            "ci_high": 0.31666666666666665,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "swapped_crop": {
+          "n_states": 25,
+          "paired_effect": {
+            "mean": 0.1318236269743115,
+            "ci_low": 0.1003767147228553,
+            "ci_high": 0.16877683171118948,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.1997797892999877,
+            "ci_low": 0.1413846489547611,
+            "ci_high": 0.2725574501156748,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.31,
+            "ci_low": 0.27,
+            "ci_high": 0.35,
+            "alpha": 0.05,
+            "n_episodes": 25,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "task_color_mask": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.001023696806945595,
+            "ci_low": 0.0,
+            "ci_high": 0.0030710904208367845,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0010236968069455947,
+            "ci_low": 0.0,
+            "ci_high": 0.0030710904208367845,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.03333333333333333,
+            "ci_low": 0.0,
+            "ci_high": 0.1,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.975,
+            "ci_low": 0.925,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "task_crop": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.001023696806945595,
+            "ci_low": 0.0,
+            "ci_high": 0.0030710904208367845,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0010236968069455947,
+            "ci_low": 0.0,
+            "ci_high": 0.0030710904208367845,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.03333333333333333,
+            "ci_low": 0.0,
+            "ci_high": 0.1,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.975,
+            "ci_low": 0.925,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "vicreg_s42_predicted": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.17827367940586464,
+            "ci_low": 0.12088780960790171,
+            "ci_high": 0.24961495972753037,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "vicreg_s42_visual": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.08649788943895592,
+            "ci_low": 0.0658765697740831,
+            "ci_high": 0.11095684510187638,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.11574638172174835,
+            "ci_low": 0.09003314810692718,
+            "ci_high": 0.14521088721151806,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.9333333333333333,
+            "ci_low": 0.8333333333333334,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.4,
+            "ci_low": 0.31666666666666665,
+            "ci_high": 0.49166666666666664,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "vicreg_s43_predicted": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.06267967080153733,
+            "ci_low": 0.03618847291991292,
+            "ci_high": 0.09212683025116786,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.4,
+            "ci_low": 0.23333333333333334,
+            "ci_high": 0.5666666666666667,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "vicreg_s43_visual": {
+          "n_states": 30,
+          "paired_effect": {
+            "mean": 0.07756842288781277,
+            "ci_low": 0.060238281857088745,
+            "ci_high": 0.09636122558102758,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.10813271277596688,
+            "ci_low": 0.08486988729759265,
+            "ci_high": 0.13300572034119026,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.9333333333333333,
+            "ci_low": 0.8333333333333334,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.43333333333333335,
+            "ci_low": 0.35,
+            "ci_high": 0.525,
+            "alpha": 0.05,
+            "n_episodes": 30,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        }
+      }
+    },
+    "arm_joints": {
+      "n_feasible": 28,
+      "oracle_sensitivity": 1.0,
+      "n_sensitivity_checks": 28,
+      "margin_bins": {
+        "easy": 28
+      },
+      "methods": {
+        "color_mask_object": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": -1.2225000537592998,
+            "ci_low": -1.7445154447987055,
+            "ci_high": -0.634163946453087,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 3.8766526970564295,
+            "ci_low": 3.57037877293348,
+            "ci_high": 4.132063526927186,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.0625,
+            "ci_low": 0.017857142857142856,
+            "ci_high": 0.125,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "color_mask_robot": {
+          "n_states": 12,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "crop_object": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": -1.272163112811786,
+            "ci_low": -1.8722120245258327,
+            "ci_high": -0.5912585040497229,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 3.9595520880540565,
+            "ci_low": 3.6849331142693953,
+            "ci_high": 4.182698287239583,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.08928571428571429,
+            "ci_low": 0.044642857142857144,
+            "ci_high": 0.13392857142857142,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "crop_robot": {
+          "n_states": 12,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "mse_s42_predicted": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 3.2397342332539085,
+            "ci_low": 2.779993350002378,
+            "ci_high": 3.6234110512358986,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.07142857142857142,
+            "ci_low": 0.0,
+            "ci_high": 0.17857142857142858,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "mse_s42_visual": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.37470676995517405,
+            "ci_low": 0.16022752397842285,
+            "ci_high": 0.6491342219312037,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.8694993763122107,
+            "ci_low": 0.4372608728970965,
+            "ci_high": 1.3645067392088737,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.39285714285714285,
+            "ci_low": 0.21428571428571427,
+            "ci_high": 0.5714285714285714,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.875,
+            "ci_low": 0.8035714285714286,
+            "ci_high": 0.9375,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "mse_s43_predicted": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.07861235670656762,
+            "ci_low": -0.3983305859915427,
+            "ci_high": 0.6026671108210095,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 3.541043651506049,
+            "ci_low": 3.186241022058028,
+            "ci_high": 3.8005957865894686,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.7142857142857143,
+            "ci_low": 0.5357142857142857,
+            "ci_high": 0.8571428571428571,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.21428571428571427,
+            "ci_low": 0.10714285714285714,
+            "ci_high": 0.33035714285714285,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "mse_s43_visual": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.8545667437057325,
+            "ci_low": 0.6086514275466908,
+            "ci_high": 1.124019530349523,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 1.9593733489022704,
+            "ci_low": 1.4563936818776737,
+            "ci_high": 2.464892581287634,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.7857142857142857,
+            "ci_low": 0.6428571428571429,
+            "ci_high": 0.9285714285714286,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.7053571428571429,
+            "ci_low": 0.625,
+            "ci_high": 0.7857142857142857,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "physical_oracle": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "pixel_full": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.6141448126929487,
+            "ci_low": 0.2912551875066862,
+            "ci_high": 1.0122797427953987,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 1.1666643230288105,
+            "ci_low": 0.6325833069149794,
+            "ci_high": 1.7311550863374312,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.39285714285714285,
+            "ci_low": 0.21428571428571427,
+            "ci_high": 0.5714285714285714,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.8392857142857143,
+            "ci_low": 0.75,
+            "ci_high": 0.9196428571428571,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "privileged_task_mask": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "resnet18_visual": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "rssm_s42_predicted": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 2.543903417612136,
+            "ci_low": 2.3221726322291767,
+            "ci_high": 2.736349295292493,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "rssm_s42_visual": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 2.193132868651745,
+            "ci_low": 1.7632890549512377,
+            "ci_high": 2.612400224212181,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 3.032216276231163,
+            "ci_low": 2.6399456320093955,
+            "ci_high": 3.383753787088217,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.9642857142857143,
+            "ci_low": 0.8928571428571429,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.4017857142857143,
+            "ci_low": 0.32142857142857145,
+            "ci_high": 0.49107142857142855,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "rssm_s43_predicted": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 1.9317942814544613,
+            "ci_low": 1.7510066207178705,
+            "ci_high": 2.1119608652960586,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "rssm_s43_visual": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.7650540027234511,
+            "ci_low": 0.44021023129864,
+            "ci_high": 1.1209410306773786,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 1.6505441331116535,
+            "ci_low": 1.0090030958844352,
+            "ci_high": 2.307650321609291,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.5714285714285714,
+            "ci_low": 0.39285714285714285,
+            "ci_high": 0.75,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.8035714285714286,
+            "ci_low": 0.7321428571428571,
+            "ci_high": 0.875,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "swapped_crop": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": -1.272163112811786,
+            "ci_low": -1.8681631629268378,
+            "ci_high": -0.5917521042742017,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 3.9595520880540565,
+            "ci_low": 3.6979912801595165,
+            "ci_high": 4.179776159675202,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.08928571428571429,
+            "ci_low": 0.044642857142857144,
+            "ci_high": 0.13392857142857142,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "task_color_mask": {
+          "n_states": 12,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "task_crop": {
+          "n_states": 12,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "alpha": 0.05,
+            "n_episodes": 12,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "vicreg_s42_predicted": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 1.1450475064043502,
+            "ci_low": 0.6387176142330716,
+            "ci_high": 1.6980301606635784,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.5357142857142857,
+            "ci_low": 0.35714285714285715,
+            "ci_high": 0.7142857142857143,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "vicreg_s42_visual": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.4596645709275462,
+            "ci_low": 0.2297242377407819,
+            "ci_high": 0.7390153221259119,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 1.080701086512642,
+            "ci_low": 0.5943331730798219,
+            "ci_high": 1.5932869153185816,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.4642857142857143,
+            "ci_low": 0.2857142857142857,
+            "ci_high": 0.6428571428571429,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.8482142857142857,
+            "ci_low": 0.7678571428571429,
+            "ci_high": 0.9196428571428571,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "vicreg_s43_predicted": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 1.9317942814544613,
+            "ci_low": 1.7524500624161838,
+            "ci_high": 2.1101145783483557,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        },
+        "vicreg_s43_visual": {
+          "n_states": 28,
+          "paired_effect": {
+            "mean": 0.5725641674050322,
+            "ci_low": 0.32946489848269744,
+            "ci_high": 0.8581401454745072,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "worst_regret": {
+            "mean": 1.2594201716863949,
+            "ci_low": 0.7631452838596955,
+            "ci_high": 1.8048541341661117,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "disagreement_rate": {
+            "mean": 0.5357142857142857,
+            "ci_low": 0.35714285714285715,
+            "ci_high": 0.7142857142857143,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          },
+          "success_rate": {
+            "mean": 0.8035714285714286,
+            "ci_low": 0.7232142857142857,
+            "ci_high": 0.8839285714285714,
+            "alpha": 0.05,
+            "n_episodes": 28,
+            "n_observations_per_episode": 1,
+            "n_resamples": 10000,
+            "weighting": "equal_episode",
+            "n_undefined_dropped": 0
+          }
+        }
+      }
+    }
+  },
+  "gate": {
+    "status": "object_effect_without_dual_control",
+    "families": [
+      "pixel_full",
+      "mse",
+      "rssm",
+      "resnet18"
+    ],
+    "object_effect": true,
+    "masks_remove": true,
+    "masks_fail": false,
+    "distractor_control": false,
+    "relevant_arm_crop_stable": true,
+    "oracle_sensitive": true,
+    "enough_states": true,
+    "positive_pilot": false,
+    "run_replication": true,
+    "prediction_scores_used": false,
+    "material_object_m": 0.01,
+    "material_arm_rad": 0.05
+  },
+  "created": "2026-10-16T23:24:02+00:00",
+  "phase": "replicate",
+  "protocol_hash": "16f4758b8f33a20b933f51eabe4237777b18a5001a81475d94a712408e9588d8",
+  "horizon": 8,
+  "tolerances": {
+    "xy": 0.005,
+    "z": 0.005,
+    "angle": 0.08726646259971647,
+    "arm": 0.01,
+    "speed": 0.02
+  },
+  "seeds": [
+    20000,
+    20001,
+    20002,
+    20003,
+    20004,
+    20005,
+    20006,
+    20007,
+    20008,
+    20009,
+    20010,
+    20011,
+    20012,
+    20013,
+    20014,
+    20015,
+    20016,
+    20017,
+    20018,
+    20019,
+    20020,
+    20021,
+    20022,
+    20023,
+    20024,
+    20025,
+    20026,
+    20027,
+    20028,
+    20029,
+    20030,
+    20031
+  ],
+  "model_times": {
+    "mse_s42": {
+      "status": "scored",
+      "seconds": 0.4097858329769224,
+      "within_training_support": false
+    },
+    "mse_s43": {
+      "status": "scored",
+      "seconds": 0.3109976251143962,
+      "within_training_support": false
+    },
+    "rssm_s42": {
+      "status": "scored",
+      "seconds": 0.34963491605594754,
+      "within_training_support": false
+    },
+    "rssm_s43": {
+      "status": "scored",
+      "seconds": 0.30267599993385375,
+      "within_training_support": false
+    },
+    "vicreg_s42": {
+      "status": "scored",
+      "seconds": 0.33073299983516335,
+      "within_training_support": false
+    },
+    "vicreg_s43": {
+      "status": "scored",
+      "seconds": 0.27696129214018583,
+      "within_training_support": false
+    },
+    "resnet18": {
+      "status": "scored",
+      "seconds": 25.153933082940057,
+      "within_training_support": false
+    }
+  },
+  "seconds": 31.750051208073273,
+  "prediction_note": "Open-loop scores use the same candidate library. They are outside the one-step JEPA objective and the RSSM window of three transitions, so the gate ignores them.",
+  "support_qualified_counts": {
+    "10000": 0,
+    "10001": 0,
+    "10002": 0,
+    "10003": 0
+  }
+}

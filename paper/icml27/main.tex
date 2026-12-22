@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage{graphicx,amsmath,amssymb,booktabs,hyperref}
+\usepackage{icml2027}
+\icmltitlerunning{Shared Error in Rollouts}
+\graphicspath{{../../reports/icml27/}}
+\begin{document}
+\twocolumn[
+\icmltitle{When Correcting Shared Error Hurts Action Prediction\\in Latent World Models}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlkeywords{world models, counterfactual evaluation, error propagation}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+Moving two predicted futures by the same vector leaves their difference unchanged. What happens to that difference after further simulation? We allocate terminal response error to the midpoint, length and direction of each new prediction error along a rollout. The signed contributions sum exactly to the uncorrected loss. On fresh particle trajectories, correcting a midpoint increased final response error in all five VICReg-style models on every one of 128 starts. It amplified an already excessive response magnitude. MSE training produced a small benefit instead. Moving a change of command localized directional error in both particle families, while a released DINO-WM showed a small opposite effect under a matched-angle turn. On new visual episodes the allocation did not consistently improve intervention timing. A separate physical ranking study confirmed the increase in response error but failed to establish a specific effect on regret. The analysis identifies cancellation within predictors and delineates limits on interpreting it as a decision failure.
+\end{abstract}
+
+\section{Introduction}
+Imagine a model that places two possible futures too far to the left. Translating both back to the correct midpoint preserves the predicted action response exactly. If the model uses the corrected positions to simulate another step, the futures may now move farther apart. A shared mistake can therefore partly protect a model from overpredicting the effect of an action.
+
+Action sensitivity \citep{sensitivity}, paired intervention training \citep{dojepa} and model-based planning tests \citep{terver} provide related views. Most directly, \citet{min} separate candidate centers and responses, study direction and amplitude, and measure physical rankings after oracle replacements. Their Appendix I also intervenes at intermediate states, using donor residuals, action secants, matched energies and true histories. These controls show that directional effects need not be specific to the model's own residual. Intermediate correction and cancellation already have precedents.
+
+We ask how the measured response error at a fixed horizon can be assigned to errors entering at different times. We restore observed prefixes, insert each combination of three paired error components and measure how later predictions change. Our first contribution is an exact signed accounting identity with explicit assumptions about the state and reference. Second, we use the temporal profile to test a change of command at different points in the rollout and a case in which correcting a shared error predictably increases magnitude error. Third, we test whether these measurements are useful for selecting a repair or interpreting a physical decision. The answers limit the scope of the diagnostic.
+
+\input{accounting}
+\input{observations}
+\input{switch_test}
+\input{training}
+\input{external_tests}
+\input{decisions}
+
+\section{Discussion}
+A shared error can alter a future response through a difference between the two continuation maps. In one particle model it limits excess response magnitude. The temporal analysis shows when this happens, including contributions from stages with no immediate response effect. A single signed sum can hide opposite marginal effects. A single midpoint query can miss the time of a command change. For choosing an intervention, however, simpler calibration may suffice.
+
+The failure to transfer is informative. In the released predictor the visual outcome depends on which object moves. In two small visual settings intervention timing depends on the target weighting. Neither the number of model variants nor the number of branch comparisons substitutes for additional independent training populations. The effects are conditional on the encoders, the rendered observations and the oracle splices. An intermediate intervention in a frozen predictor does not identify a physical mechanism. Even a large response change is insufficient evidence of a useful controller.
+
+\section*{Impact Statement}
+These tests concern simulated environments. Accurate visual forecasts can hide errors on an object of interest. The evaluations provide no validation for physical deployment.
+
+\section*{AI Disclosure Statement}
+A generative AI coding assistant helped design and run experiments, analyze results, review literature, generate figures and draft the manuscript. This research draft awaits author verification.
+\input{references}
+\input{additional}
+\end{document}

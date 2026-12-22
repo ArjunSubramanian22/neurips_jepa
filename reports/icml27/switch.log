@@ -1,0 +1,69 @@
+generated 8
+generated 16
+generated 24
+generated 32
+generated 40
+generated 48
+generated 56
+generated 64
+generated 72
+generated 80
+generated 88
+generated 96
+generated 104
+generated 112
+generated 120
+generated 128
+scored reports/icml27/switch/jepa_42.csv.gz
+scored reports/icml27/switch/mse_42.csv.gz
+scored reports/icml27/switch/jepa_43.csv.gz
+scored reports/icml27/switch/mse_43.csv.gz
+scored reports/icml27/switch/jepa_44.csv.gz
+scored reports/icml27/switch/mse_44.csv.gz
+scored reports/icml27/switch/jepa_45.csv.gz
+scored reports/icml27/switch/mse_45.csv.gz
+scored reports/icml27/switch/jepa_46.csv.gz
+scored reports/icml27/switch/mse_46.csv.gz
+family   comparison              metric  starts     mean       lo       hi
+  jepa        swap5               angle     128  0.02799 -0.01816  0.07264
+  jepa        peak5               angle     128  0.03733  0.00797  0.06517
+  jepa        swap7               angle     128  0.09558  0.06139  0.12856
+  jepa        peak7               angle     128  0.05422  0.03177  0.07514
+  jepa        swap9               angle     128  0.16220  0.13845  0.18798
+  jepa        peak9               angle     128  0.13561  0.11429  0.15918
+  jepa       pooled               angle     128  0.09526  0.06558  0.12389
+  jepa         peak               angle     128  0.07572  0.05903  0.09251
+  jepa       force7               angle     128  0.06263  0.02823  0.09597
+  jepa       point7               angle     128  0.03294  0.01853  0.05113
+  jepa interaction7               angle     128 -0.03732 -0.05757 -0.01887
+  jepa       pooled              center     128  0.03519 -0.00864  0.08400
+  jepa       pooled              length     128 -0.01426 -0.05854  0.02188
+  jepa       pooled          angle_gain     128  0.09757  0.07282  0.12193
+  jepa       pooled           immediate     128  0.13980  0.11309  0.17144
+  jepa       pooled      angle_weighted     128  0.10456  0.08950  0.11971
+  jepa       pooled               total     128  0.12199  0.05128  0.18833
+  jepa       pooled     center_weighted     128  0.00319 -0.01301  0.01996
+  jepa       pooled     length_weighted     128  0.01193  0.00016  0.02368
+  jepa       pooled angle_gain_weighted     128  0.10541  0.09048  0.12063
+  jepa       pooled      total_weighted     128  0.13762  0.09621  0.18312
+   mse        swap5               angle     128  0.01506  0.00841  0.02165
+   mse        peak5               angle     128  0.01607  0.01047  0.02205
+   mse        swap7               angle     128  0.03230  0.02506  0.03951
+   mse        peak7               angle     128  0.01823  0.01070  0.02592
+   mse        swap9               angle     128  0.07086  0.05820  0.08477
+   mse        peak9               angle     128  0.05512  0.04468  0.06617
+   mse       pooled               angle     128  0.03941  0.03265  0.04692
+   mse         peak               angle     128  0.02981  0.02462  0.03534
+   mse       force7               angle     128  0.02211  0.01627  0.02780
+   mse       point7               angle     128  0.01018  0.00607  0.01473
+   mse interaction7               angle     128 -0.00606 -0.01198 -0.00024
+   mse       pooled              center     128  0.00641  0.00437  0.00867
+   mse       pooled              length     128 -0.00477 -0.00663 -0.00328
+   mse       pooled          angle_gain     128  0.03911  0.03312  0.04552
+   mse       pooled           immediate     128  0.09094  0.07352  0.11087
+   mse       pooled      angle_weighted     128  0.03855  0.03309  0.04452
+   mse       pooled               total     128  0.07827  0.05547  0.10089
+   mse       pooled     center_weighted     128  0.00653  0.00443  0.00895
+   mse       pooled     length_weighted     128 -0.00482 -0.00671 -0.00329
+   mse       pooled angle_gain_weighted     128  0.03824  0.03284  0.04421
+   mse       pooled      total_weighted     128  0.08725  0.07055  0.10508

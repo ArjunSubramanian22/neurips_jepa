@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{graphicx,amsmath,booktabs,hyperref}
+\usepackage{icml2027}
+\icmltitlerunning{Error Propagation}
+\graphicspath{{../../reports/icml27/}}
+\begin{document}
+\twocolumn[
+\icmltitle{Which Action Errors Persist in Latent World Models?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlkeywords{world models, counterfactual evaluation, planning}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+A model may accurately predict the size of an action response while misrepresenting its direction. We test which errors persist by correcting one component of a predicted pair halfway through a simulated rollout. Across five particle-model seeds and 128 fresh starts, correcting the action contrast instead of the shared center improves final directional cosine by 0.170 but increases endpoint mean squared error by 0.148. In a released DINO-WM on Push-T, the ordering reverses and the difference is small. We also isolate a planning confound. Matching search lookahead to remaining execution time raises a true-dynamics planner from one to sixteen successes on sixteen validation goals. Directional cosine still fails to improve held-out regret prediction in that setting. We identify when an intervention audit changes an evaluation conclusion and where its interpretation stops.
+\end{abstract}
+
+\section{Why test the continuation?}
+Suppose two actions from the same state would produce different images. A predictor can fit what the futures share while missing what distinguishes them. The consequences for a multi-step rollout depend on how errors enter the next transition. A diagnostic that only examines endpoints cannot tell us what would have happened had we corrected an earlier prediction.
+
+Prior work measures action sensitivity \citep{sensitivity}, learns paired differences \citep{dojepa}, and tests how well learned representations support planning \citep{terver}. Most directly, \citet{min} replace centers and responses of candidate pools and compare physical rankings. We ask a narrower question. After manipulating an intermediate pair, how do its remaining transitions propagate error? We distinguish length from direction and compare the result with a control experiment using a fixed execution deadline.
+
+\section{Paired interventions}
+We replay a state under two controls. Let $u$ be the difference between encoded outcomes, $v$ the difference between predictions in the same coordinates. We report $r=\|v\|/\|u\|$ and $c=u^\top v/(\|u\|\|v\|)$. A norm at or below $10^{-8}$ excludes a direction. A zero prediction with nonzero target has ratio zero and normalized squared error one. For nonzero chords,
+\[
+ e=\|v-u\|^2/\|u\|^2=1+r^2-2rc.
+\]
+Thus a model given $e$ and $r$ already has enough information to recover $c$. Testing $c$ as an additional linear feature tests the estimator's functional form.
+
+\paragraph{A precise decision interpretation.}
+Swapping the two predictions increases summed squared distance to the two targets by $2u^\top v$, by expansion. Positive cosine therefore guarantees the correct minimum-cost bijection. Independent goal retrieval has no such guarantee. For targets $0,1$ and predictions $2,3$, both ratio and cosine are one, yet both goals choose the first prediction. A common translation changes neither diagnostic.
+
+\paragraph{Repair protocol.}
+Write the intermediate predictions as $m\pm d$ and online encodings of actual observations as $M\pm D$. We substitute $M$ for $m$, $D$ for $d$, or both, then continue each branch with its original controls. We separately replace $d$ by $\|d\|D/\|D\|$ or $\|D\|d/\|d\|$. These privileged interventions use observed intermediate outcomes. Partial replacements can yield states outside the training distribution.
+
+For continuation maps $F_+,F_-$, the contrast is $F_+(m+d)-F_-(m-d)$. Its derivative in $m$ is the difference of the two local Jacobians. A shared affine state transition with additive actions cancels the midpoint exactly at every horizon. A midpoint correction that changes the final contrast thus identifies coupling beyond this simple model. It does not identify a training cause.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\linewidth]{repairs.pdf}
+\caption{Each dot in A and B is a training-seed mean over the same 128 fresh particle starts. Bars show averages. Center repair yields lower endpoint error than contrast repair but worse direction. C pairs the same 16 validation goals under two oracle horizon policies.}
+\end{figure*}
+
+\section{Particle experiments}
+An MLS-MPM-style simulator renders density and two velocity channels at $64^2$ resolution. A four-block vision transformer produces a 128-dimensional latent. A residual predictor uses normalized action inputs and learns against a detached exponential moving average encoder. The VICReg-style variant weights invariance, variance and covariance by 25, 25 and 1 \citep{vicreg}. Only predictor-side penalties supply regularization gradients. The comparison uses unweighted MSE. Both trained for 200 epochs on 1,440 trajectories with five seeds. The two objectives learn different geometries.
+
+\paragraph{Observability.}
+On a separate weak-force validation set, 1,246 of 3,000 shuffled-action pairs moved particles but gave identical quantized images. A larger force, reduced damping and longer command duration define the high-excitation study. Several parameters change together. On 180 held-out episodes we reverse the force at fixed application centers. Across six branch times, episodes and seeds, taking successive medians, VICReg cosine falls from .618 at step one to .308 at ten while the ratio moves from .914 to 1.138. MSE cosine reaches .810. Feeding true preceding observations restores VICReg cosine to .936, but those observations already distinguish the branches. On a separate rendered arm with validation-selected checkpoints, VICReg has ten-step cosine .039 and ratio 47.30 across 120 test episodes, a different failure.
+
+\paragraph{Fresh continuation test.}
+After a 64-episode validation screen we fixed the step-five center versus contrast comparison and generated 128 fresh trajectories. We fork at time zero, predict to step five, intervene, and predict through step ten. We average paired differences over starts and five final checkpoints. Percentile intervals use 2,000 independent resamples of the seed and start axes with replacement. The same resampled indices apply to every repair.
+
+On VICReg, contrast repair improves cosine over center repair by .170 [.154,.187], but increases endpoint MSE by .148 [.126,.171] (Fig.~1). Shortening the larger correction to match the smaller Euclidean length retains the cosine advantage of .177 [.161,.194]. The corresponding full contrast advantage on MSE-trained models is .019 [.016,.022]. In a subsequent exploratory comparison, replacing direction instead of length improves final VICReg cosine by .195 [.179,.211]. Matching perturbation distances by interpolating along each correction vector reduces this advantage to .050 [.041,.060]. The partial interpolation may also change length.
+\input{controls_audit}
+\input{results}
+\end{document}

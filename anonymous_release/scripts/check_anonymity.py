@@ -11,6 +11,7 @@ fragments so this file does not itself contain those strings.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -216,7 +217,13 @@ def iter_files() -> list[Path]:
     return files
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    global ROOT
+    parser = argparse.ArgumentParser(description="Scan a tree for submitter identifiers.")
+    parser.add_argument("--root", type=Path, default=None, help="Directory to scan. Default is this artifact.")
+    args = parser.parse_args(argv)
+    if args.root is not None:
+        ROOT = args.root.resolve()
     files = iter_files()
     hits: list[tuple[str, int, str]] = []
     n_text = 0

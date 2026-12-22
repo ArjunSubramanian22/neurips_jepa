@@ -1,0 +1,10 @@
+jepa 42 {'angle_partial': 0.4306, 'contrast': 0.5842, 'direction': 0.5898, 'length': 0.373, 'length_partial': 0.373, 'open': 0.3682}
+mse 42 {'angle_partial': 0.8481, 'contrast': 0.8695, 'direction': 0.8693, 'length': 0.8429, 'length_partial': 0.8429, 'open': 0.8428}
+jepa 43 {'angle_partial': 0.3998, 'contrast': 0.5409, 'direction': 0.5484, 'length': 0.3539, 'length_partial': 0.3539, 'open': 0.3493}
+mse 43 {'angle_partial': 0.858, 'contrast': 0.8756, 'direction': 0.8753, 'length': 0.8546, 'length_partial': 0.8546, 'open': 0.8543}
+jepa 44 {'angle_partial': 0.3588, 'contrast': 0.501, 'direction': 0.5064, 'length': 0.3115, 'length_partial': 0.3115, 'open': 0.3052}
+mse 44 {'angle_partial': 0.8472, 'contrast': 0.8665, 'direction': 0.8665, 'length': 0.8431, 'length_partial': 0.8431, 'open': 0.8431}
+jepa 45 {'angle_partial': 0.4196, 'contrast': 0.5474, 'direction': 0.5527, 'length': 0.3834, 'length_partial': 0.3834, 'open': 0.3782}
+mse 45 {'angle_partial': 0.8561, 'contrast': 0.8771, 'direction': 0.8772, 'length': 0.8521, 'length_partial': 0.8521, 'open': 0.8524}
+jepa 46 {'angle_partial': 0.4034, 'contrast': 0.5299, 'direction': 0.5405, 'length': 0.3393, 'length_partial': 0.3393, 'open': 0.3328}
+mse 46 {'angle_partial': 0.8763, 'contrast': 0.8932, 'direction': 0.893, 'length': 0.8721, 'length_partial': 0.8721, 'open': 0.8722}

@@ -1,0 +1,172 @@
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261222_jepa_s42.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.750000      0.001318
+force_centroid      0.500000      0.003944
+random              0.583333      0.002868
+true                0.466667      0.003789
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261222_jepa_s43.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.866667      0.001180
+force_centroid      0.500000      0.003944
+random              0.620833      0.003107
+true                0.500000      0.004067
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261222_jepa_s44.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.683333      0.002569
+force_centroid      0.500000      0.003944
+random              0.547917      0.003754
+true                0.316667      0.005801
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261222_jepa_s45.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.716667      0.002324
+force_centroid      0.500000      0.003944
+random              0.525000      0.003796
+true                0.333333      0.005010
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261222_jepa_s46.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.516667      0.003516
+force_centroid      0.500000      0.003944
+random              0.447917      0.004179
+true                0.300000      0.005324
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261222_mse_s42.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.883333      0.001016
+force_centroid      0.500000      0.003944
+random              0.931250      0.000687
+true                0.950000      0.000408
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261222_mse_s43.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.833333      0.001040
+force_centroid      0.500000      0.003944
+random              0.856250      0.000951
+true                0.833333      0.001040
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261222_mse_s44.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.866667      0.000835
+force_centroid      0.500000      0.003944
+random              0.862500      0.000902
+true                0.883333      0.000782
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261222_mse_s45.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.933333      0.000528
+force_centroid      0.500000      0.003944
+random              0.893750      0.000805
+true                0.916667      0.000578
+force baseline ties 60 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261222_mse_s46.csv episodes 60
+                match_credit  match_regret
+kind                                      
+error               0.850000      0.001146
+force_centroid      0.500000      0.003944
+random              0.825000      0.001375
+true                0.816667      0.001241
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261224_jepa_s42.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.650000      0.002950
+force_centroid      0.500000      0.004000
+random              0.571875      0.003502
+true                0.475000      0.004216
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261224_jepa_s43.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.700000      0.002363
+force_centroid      0.500000      0.004000
+random              0.576042      0.003595
+true                0.441667      0.004557
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261224_jepa_s44.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.600000      0.003127
+force_centroid      0.500000      0.004000
+random              0.513542      0.003934
+true                0.433333      0.004493
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261224_jepa_s45.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.716667      0.002205
+force_centroid      0.500000      0.004000
+random              0.568750      0.003375
+true                0.458333      0.004166
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261224_jepa_s46.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error                0.65000      0.002840
+force_centroid       0.50000      0.004000
+random               0.51875      0.003927
+true                 0.37500      0.005234
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261224_mse_s42.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.925000      0.000580
+force_centroid      0.500000      0.004000
+random              0.908333      0.000742
+true                0.925000      0.000595
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261224_mse_s43.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.891667      0.000812
+force_centroid      0.500000      0.004000
+random              0.887500      0.000925
+true                0.900000      0.000752
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261224_mse_s44.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.891667      0.000797
+force_centroid      0.500000      0.004000
+random              0.884375      0.000932
+true                0.900000      0.000796
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261224_mse_s45.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.866667      0.000845
+force_centroid      0.500000      0.004000
+random              0.890625      0.000782
+true                0.875000      0.000848
+force baseline ties 120 episodes
+wrote reports/icml27/parallel_pairs_20261221/match_time_reversal/20261224_mse_s46.csv episodes 120
+                match_credit  match_regret
+kind                                      
+error               0.933333      0.000418
+force_centroid      0.500000      0.004000
+random              0.916667      0.000537
+true                0.933333      0.000339
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.016s
+
+OK
+wrote reports/icml27/parallel_pairs_20261221/audit_time_reversal.csv rows 120
+COMPLETE time_reversal Tue Dec 22 00:07:37 UTC 2026

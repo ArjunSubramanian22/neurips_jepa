@@ -1,0 +1,11 @@
+[
+  {
+    "family": "vicreg_action",
+    "training_seed": 42,
+    "path": "outputs/mpm_high_runs/jepa_s42/last.pt",
+    "exists": true,
+    "problems": [],
+    "epoch": 200,
+    "status": "scored"
+  }
+]

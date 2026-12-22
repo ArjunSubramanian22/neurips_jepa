@@ -1,0 +1,16 @@
+name,status,epochs,snapshots,verified,nonfinite_validation
+vicreg_no_var_42,completed,200,6,6,38
+vicreg_no_cov_42,completed,200,6,6,46
+vicreg_inv_42,completed,200,6,6,36
+vicreg_42,completed,200,6,6,0
+mse_42,completed,200,6,6,0
+vicreg_no_var_43,completed,200,6,6,0
+vicreg_no_cov_43,completed,200,6,6,1
+vicreg_inv_43,completed,200,6,6,2
+vicreg_43,completed,200,6,6,0
+mse_43,completed,200,6,6,0
+vicreg_no_var_44,completed,200,6,6,0
+vicreg_no_cov_44,completed,200,6,6,0
+vicreg_inv_44,incomplete,142,4,4,0
+vicreg_44,queued,0,0,0,0
+mse_44,queued,0,0,0,0

@@ -12,9 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import torch
+
+from scripts.run_planning_benchmark import _encode, _success_distance
 from src.metrics.planning_benchmark import aggregate_controller, record_episode, select_planning_config
 from src.mpc import learned_propose, run_closed_loop
-from src.planning_tasks import SUCCESS_FRACTION
+from src.planning_tasks import SUCCESS_FRACTION, success_distance
 from tests.test_oracle_planner import LinearWorld
 
 
@@ -120,6 +123,29 @@ class PlanningBenchmarkTests(unittest.TestCase):
         ]
         chosen = choose_highlight(records, [0, 1], ["action", "other"])
         self.assertEqual(chosen["highlight"], "other")
+
+    def test_goal_encoding_uses_the_target_encoder(self) -> None:
+        class _Split(torch.nn.Module):
+            def encode(self, frames: torch.Tensor, *, target: bool = False) -> torch.Tensor:
+                value = 1.0 if target else 0.0
+                return torch.full((frames.shape[0], 3), value)
+
+        frame = np.zeros((3, 8, 8), dtype=np.uint8)
+        device = torch.device("cpu")
+        goal = _encode(_Split(), frame, device, target=True)
+        current = _encode(_Split(), frame, device, target=False)
+        self.assertTrue(np.allclose(goal, 1.0))
+        self.assertTrue(np.allclose(current, 0.0))
+
+    def test_success_threshold_comes_from_the_protocol(self) -> None:
+        self.assertAlmostEqual(success_distance(0.2, 0.25), 0.05)
+        self.assertAlmostEqual(
+            _success_distance({"success_fraction_of_initial": 0.5}, 0.2),
+            0.1,
+        )
+        with self.assertRaises(KeyError):
+            _success_distance({}, 0.2)
+        self.assertAlmostEqual(SUCCESS_FRACTION, 0.25)
 
     def test_action_moments_ignore_the_held_out_tail(self) -> None:
         from src.metrics.planning_benchmark import population_action_moments

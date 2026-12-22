@@ -1,0 +1,19 @@
+{
+  "role": "smoke",
+  "runs": [
+    {
+      "name": "direction_l1",
+      "seed": 42,
+      "lambda_dir": 1.0,
+      "lambda_mag": 0.0,
+      "epochs": 1,
+      "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/action_alignment_control_v1/smoke/direction_l1_s42/last.pt",
+      "best_val": 45.683484067563654,
+      "seconds": 59.14489037496969,
+      "cf_dir": 0.4680314084777126,
+      "cf_mag": 3.089978253753097,
+      "cf_n_valid": 127.84,
+      "cf_n_excluded": 0.017777777777777778
+    }
+  ]
+}

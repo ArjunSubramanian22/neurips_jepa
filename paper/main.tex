@@ -1,245 +1,219 @@
 \documentclass{article}
-
-% Official NeurIPS 2026 style (media.neurips.cc author kit, 2026-06-23).
-% CFP: double-blind, ``NeurIPS 2026 style''. Do not use neurips_workshop.sty
-% for the OpenReview PDF --- that file is a geometry stand-in only.
-\usepackage[dblblindworkshop]{neurips_2026}
+\usepackage[dblblindworkshop,preprint,nonanonymous]{neurips_2026}
 \workshoptitle{Physical World AI: Geometry, Characteristics, and Multimodal Sensing}
-
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{hyperref}
-\usepackage{url}
-\usepackage{booktabs}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{microtype}
-\usepackage{xcolor}
-\usepackage{graphicx}
-
-\title{Action-Conditioned Latent World Models\\
-for Synthetic Deformable-Object Dynamics}
-
-% Double-blind: neurips_2026.sty replaces this block with
-% ``Anonymous Author(s)'' when [final]/[preprint] are omitted.
-\author{Anonymous Authors}
-
-\date{}
-
+\usepackage{url,microtype,graphicx,booktabs,amsmath,amssymb,array,xcolor,float,needspace,hyperref}
+\graphicspath{{revised/}{revised/figures/}}
+\hypersetup{hidelinks,pdfauthor={Arjun Subramanian},pdftitle={Auditing Action Effects in Latent World Models: Visibility, Magnitude, and Direction}}
+\newcommand{\erank}{r_{\mathrm{eff}}}
+\newcommand{\vnmse}{\mathrm{VN\mbox{-}MSE}}
+\title{Auditing Action Effects in Latent World Models:\\Visibility, Magnitude, and Direction}
+\author{Arjun Subramanian\\
+Computer Science and Artificial Intelligence Laboratory (CSAIL)\\
+Massachusetts Institute of Technology\\
+\texttt{arjun\_s@mit.edu}}
 \begin{document}
-\input{generated/macros}
 \maketitle
-
 \begin{abstract}
-We study whether stiffness, elasticity, and deformability under contact are
-linearly readable from an action-conditioned latent world model of synthetic
-objects --- the workshop topic \emph{Physical Characteristics}. Observations
-come from an in-repo MLS-MPM renderer (\NEpisodes{} episodes, $T{=}$\EpisodeLength{},
-$\ImgSize\times\ImgSize$), not from captured video, and we do not claim results
-on PhysWorld or PhysTwin. The contribution is a controlled comparison: VICReg
-versus covariance-ablated / MSE-only / pixel-space alternatives, plus an
-action-conditioning knockout, against a particle-GNN baseline in the
-\emph{same} mass-spring simulator. On a scaled physics dump
-($n_{\mathrm{val}}{=}$\NValPhysics{}), contact-quadrant linear probes beat chance
-(\ProbeContactValMean{} vs.\ \ChanceContact{}) while stiffness class remains at
-chance (\ProbeStiffValMean{} vs.\ \ChanceStiffness{}), including an oracle probe
-on the EMA target. We report that limitation rather than a new SOTA number.
-Workshop ablations are a \textbf{\NSeeds{}-seed range} (seeds \TrainSeedYaml{}, \SeedB{}), not a
-mean\,$\pm$\,std over a full multi-seed grid.
+A world model can respond to an action without predicting its consequences correctly. We evaluate action interventions from an identical simulator state at four levels: physical motion, observation change, target-embedding displacement, and predicted displacement. In a weakly excited deformable-particle setting, 41.5\% of one-step shuffled-action pairs produce identical quantized observations despite nonzero particle motion; visible pairs still show weak predictor action response. A separate high-excitation campaign exposes a different failure: across five training seeds and 180 held-out episodes, open-loop VICReg-style prediction has directional cosine 0.618 at one step and 0.308 at ten, while its predicted-to-target norm ratio changes from 0.914 to 1.138. Response magnitude therefore conceals directional error. MSE prediction retains alignment in this setting; an RSSM comparison requires explicit controls for action-conditioned posterior targets. A five-seed MuJoCo arm study establishes a boundary: VICReg responses are already poorly aligned and much too large, rather than reproducing the particle pattern. Matched final-image candidate selection supplies a separate decision measurement, without establishing closed-loop control. These controlled results support auditing visibility, direction, and decision costs separately; they do not establish a universal objective ranking or an intrinsic limitation of JEPA.
 \end{abstract}
 
 \section{Introduction}
-Learned world models that forecast how a deformable object will respond to
-contact would be useful for manipulation, but the recent digital-twin literature
-is dominated by systems that start from \emph{real video} and an MPM-optimized
-twin~\citep{jiang2025phystwin,yang2025physworld}. This paper asks a narrower
-question on a fully synthetic stack: if we train an action-conditioned JEPA
-\citep{assran2023ijepa,bardes2024vjepa} with VICReg~\citep{bardes2022vicreg} on
-rendered MLS-MPM frames~\citep{hu2018mlsmpm}, which pieces of the objective and
-which form of action fusion actually matter, and what physical properties are
-linearly readable from the latent?
+A useful action-conditioned world model must distinguish what would happen under different controls. Small prediction error does not establish this ability: state persistence can make a future predictable without much use of the action, while a narrowly distributed representation can be easy to forecast. Conversely, a large response to an action can point in the wrong direction. These ambiguities matter when latent predictions become costs for choosing actions~\citep{hafner2019planet,assran2025vjepa2}.
 
-We do \textbf{not} claim to outperform PhysWorld or PhysTwin. Those methods
-operate in a different domain (real captures, reconstructed geometry, privileged
-particle twins). Our numbers are within-simulator. The empirical payload is
-(i)~a six-way baseline on a shared mass-spring split
-(Table~\ref{tab:baselines}), (ii)~a \NSeeds{}-seed VICReg vs MSE comparison on the
-physics dump (Table~\ref{tab:twoseed}; range, not a std),
-and (iii)~probe diagnostics, including an effective-rank
-participation ratio on $z_{\mathrm{target}}$
-(Section~\ref{sec:limitations}).
+We study these questions through exact simulator-state forks. Two copies of one physical state receive different controls, and the same contrast is measured through particles or object state, rendered observations, encoded targets, and model predictions. This reference prevents an ineffective intervention or an invisible physical change from being mislabeled a predictor failure. It also separates \emph{how much} a predictor responds from \emph{whether that response agrees with its target}.
 
-\section{Related work}
-\paragraph{JEPA and VICReg.}
-I-JEPA~\citep{assran2023ijepa} and V-JEPA~\citep{bardes2024vjepa} learn by
-predicting embeddings of a target view from a context view, with an EMA target
-encoder in the BYOL family~\citep{grill2020byol}. AC-JEPA instantiates that
-recipe on $(x_t,a_t)\mapsto z_{t+1}$. Collapse is regularized with
-VICReg~\citep{bardes2022vicreg}: invariance, a per-dimension variance hinge, and
-an off-diagonal covariance penalty, implemented in \texttt{src/losses.py}.
-
-\paragraph{Particle-graph world models.}
-DPI-Net~\citep{li2019dpinet} and GNS~\citep{sanchezgonzalez2020gns} propagate
-messages on particle graphs to predict the next state. Our particle-GNN baseline
-reuses the simulator's spring \texttt{\_edge\_list} and is scored in graph-readout
-space; it is a within-simulator relative of that family, not a reimplementation
-of those papers' datasets.
-
-\paragraph{Real-video digital twins (domain gap).}
-PhysTwin~\citep{jiang2025phystwin} reconstructs and resimulates deformables from
-sparse video with a physics-informed twin. PhysWorld~\citep{yang2025physworld}
-fits an MPM twin to real video, synthesizes demonstrations, and trains a GNN for
-real-time prediction. Both start from captured footage of a small number of
-objects. Our dump is synthetic RGB of disks/bars with three global Young's
-moduli, no camera, no residual physics mismatch. Table~\ref{tab:baselines} is
-therefore not a SOTA table against those systems.
-
-\section{Method}
-\paragraph{Architecture.}
-Following \texttt{src/models/ac\_jepa.py} and \texttt{ModelConfig}, AC-JEPA has
-three modules. An online encoder $f_\theta$ (ViT by default) maps a frame
-$x_t$ to $z_t$. An action-conditioned predictor $g_\phi$ maps $(z_t,a_t)$ to
-$\hat z_{t+1}$. A target encoder $f_{\bar\theta}$ is an EMA copy
-$\bar\theta \leftarrow \tau\bar\theta + (1-\tau)\theta$ with default
-$\tau{=}$\EmaTau{}; it produces the stop-gradient target $z_{t+1}=f_{\bar\theta}(x_{t+1})$.
-Only $f_\theta$ and $g_\phi$ receive gradients. Workshop YAML uses
-$\ImgSize\times\ImgSize$ frames, patch size \PatchSize{}, embedding width
-\ZTLatentDim{}, concat fusion, and $a_t\in\mathbb{R}^{\ActionDim{}}$
-(contact $xy$ + force $xy$). Setting \texttt{condition\_on\_action=False} drops
-$a_t$ so $g_\phi$ sees $z_t$ only (no-action ablation).
-
-\paragraph{Objectives.}
-\texttt{prediction\_objective} in \texttt{src/losses.py} implements four latent
-losses on $(\hat z_{t+1}, z_{t+1})$: (i)~full VICReg
-($\lambda{=}$\VicregSim{}, $\mu{=}$\VicregStd{}, $\nu{=}$\VicregCov{}, $\gamma{=}$\VicregGamma{});
-(ii)~Variant~A, \texttt{vicreg\_no\_cov}, invariance + variance only;
-(iii)~Variant~B, invariance MSE only;
-(iv)~optional smooth-$\ell_1$ / cosine stand-ins for the invariance term.
-Variant~C is a pixel-space autoencoder that decodes $g_\phi(z_t,a_t)$ to
-$\hat x_{t+1}$ rather than matching $z_{t+1}$. Open-loop evaluation applies the
-predictor for $k$ steps without replacing $\hat z$ by the true encoding.
-
-\section{Experiments}
-\paragraph{Data.}
-Prompt~1 writes \texttt{outputs/physics\_mpm/}: \NEpisodes{} episodes of length
-\EpisodeLength{}, $\ImgSize\times\ImgSize$ RGB, backend \texttt{\DumpBackend{}}
-MLS-MPM (not a Taichi install), dump seed \DumpSeed{}, geometries disk/bar,
-$E\in\{\StiffELow,\StiffEMid,\StiffEHigh\}$ with counts
-$\NStiffZero/\NStiffOne/\NStiffTwo$ (\texttt{outputs/dataset\_report.json}).
-The workshop split is $n_{\mathrm{train}}{=}$\NTrainPhysics{},
-$n_{\mathrm{val}}{=}$\NValPhysics{}. Prompt~4 baselines instead use an
-in-process mass-spring lattice
-($n_{\mathrm{train}}{=}$\BaselineNTrain{}, $n_{\mathrm{val}}{=}$\BaselineNVal{},
-\BaselineEpochs{} epochs, device \texttt{\BaselineDevice{}}).
-
-\paragraph{Within-simulator baselines.}
-Table~\ref{tab:baselines} is generated from
-\texttt{outputs/baseline\_comparison.csv} (no hand-copied cells). VICReg latent
-MSE at $k{=}1,5,10$ is $\BLVicregKOneMse$, $\BLVicregKFiveMse$,
-$\BLVicregKTenMse$. Dropping the action
-(\texttt{no\_action}) raises $k{=}5$ MSE from $\BLVicregKFiveMse$ to
-$\BLNoactKFiveMse$ on this split: the predictor uses $a_t$ when it is available.
-MSE-only records a much smaller latent MSE ($\BLMseKOneMse$ at $k{=}1$) --- as
-expected when the objective is pure invariance and is free to collapse
-directions VICReg would keep alive. The particle GNN's $k{=}1$ MSE
-($\BLGnnKOneMse$) is \emph{not} in the same space; we do not rank it against
-ViT latents. Stiffness probes on this split sit near chance for every method
-(e.g.\ VICReg $\BLVicregKOneStiff$\% vs.\ $\ChanceStiffnessPct$\%).
-
-\input{generated/baseline_table}
-
-\paragraph{Loss ablation (\NSeeds{}-seed range).}
-Table~\ref{tab:twoseed} is generated from \texttt{outputs/ablation\_twoseed.json}.
-Cells are mean\,$\pm$\,half-range over seeds \TrainSeedYaml{} and \SeedB{}, \textbf{not} a sample
-std. We did not run the originally planned multi-seed variant grid. Dummy 1-epoch lattice
-numbers are not used as workshop results.
-
-\input{generated/twoseed_table}
-
-\input{generated/effective_rank_experiment}
-
-\paragraph{Qualitative rollouts.}
-Figure~\ref{fig:rollouts} shows held-out MLS-MPM episodes at
-$k\in\{1,5,10\}$ for $E\in\{\StiffELow,\StiffEMid,\StiffEHigh\}$. VICReg columns
-use a \emph{post-hoc} frozen-latent pixel decoder that is not part of AC-JEPA;
-the Pixel-AE row is a short qualitative fit unless a finished
-\texttt{outputs/pixel\_ae/} checkpoint exists
-(\texttt{outputs/figures/README.txt}). Figure~\ref{fig:failure} is validation
-episode \FailureEpisode{}, the worst latent MSE at $k{=}10$
-(\FailureMseKten{}; $n_{\mathrm{val}}{=}$\NValPhysics{}).
+The submitted weak-excitation audit establishes observation loss and small predictor action responses. The completed high-excitation campaign lets us ask the stronger question that a magnitude-only audit leaves open. The resulting evidence supports three contributions:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item A controlled evaluation protocol that distinguishes physical effect, observation visibility, target response, predictor magnitude, and predictor direction, with explicit null-vector handling and episode-level aggregation.
+\item A five-seed, held-out particle result in which response magnitude remains near the target magnitude while open-loop directional alignment deteriorates. Fresh-trajectory controls show that closeness of the norm ratio to one can prefer a higher-error rollout.
+\item A boundary test on a rendered MuJoCo arm, plus candidate-selection and target-information audits that delimit what the latent measurements imply for decisions.
+\end{enumerate}
+These are diagnostic contributions. We neither introduce a new training algorithm nor claim that the observed pattern characterizes large pretrained JEPAs. An exploratory goal-equivalence study is reported separately in Appendix~\ref{app:goals}; its joint success criterion failed.
 
 \begin{figure}[t]
-  \centering
-  \begin{minipage}{0.32\linewidth}
-    \includegraphics[width=\linewidth]{../outputs/figures/rollout_comparison_1800.png}\\[-2pt]
-    {\scriptsize $E{=}\StiffELow$ (ep.\ \ShowcaseEpA{})}
-  \end{minipage}\hfill
-  \begin{minipage}{0.32\linewidth}
-    \includegraphics[width=\linewidth]{../outputs/figures/rollout_comparison_1801.png}\\[-2pt]
-    {\scriptsize $E{=}\StiffEMid$ (ep.\ \ShowcaseEpB{})}
-  \end{minipage}\hfill
-  \begin{minipage}{0.32\linewidth}
-    \includegraphics[width=\linewidth]{../outputs/figures/rollout_comparison_1802.png}\\[-2pt]
-    {\scriptsize $E{=}\StiffEHigh$ (ep.\ \ShowcaseEpC{})}
-  \end{minipage}
-  \caption{\protect\input{generated/rollout_caption}}
-  \label{fig:rollouts}
+\centering\includegraphics[width=\linewidth]{counterfactual_overview.pdf}
+\caption{\textbf{Trace the same intervention before interpreting a latent response.} A shared simulator state is forked under two controls. Physical changes can be hidden by rendering or encoding; a nonzero predicted change can have the wrong magnitude or direction. Downstream candidate selection is evaluated separately.}
+\label{fig:overview}
 \end{figure}
+
+\section{Related work and scope}
+\paragraph{Predictive representations and latent planning.}
+I-JEPA and V-JEPA learn by feature prediction~\citep{assran2023ijepa,bardes2024vjepa}; V-JEPA~2 includes action-conditioned planning~\citep{assran2025vjepa2}. VICReg regulates variance and covariance in non-contrastive learning~\citep{bardes2022vicreg}. Our implementation applies these penalties to a predictor and a detached EMA target; it is not a reproduction of the large video models. Terver et al.~\citep{terver2025planning} systematically study JEPA world-model design and planning. The general distinction between prediction quality and planning success is therefore established. Our focus is the measured path of a paired physical intervention and the distinction between magnitude and directional agreement.
+
+\paragraph{Physical information and interventions.}
+Particle simulators provide state-level supervision~\citep{sanchezgonzalez2020gns}, while PhysTwin and PhysWorld connect deformable dynamics to video~\citep{jiang2025phystwin,yang2025physworld}. Our density/velocity rasters are a more privileged sensory representation than ordinary camera RGB. PokeWorld explicitly compares physical information in observations, targets, and predictions~\citep{tan2026know}; failure of a latent probe must therefore be checked upstream. Do-JEPA trains on paired simulator interventions~\citep{resani2026dojepa}. We use interventions for evaluation and do not claim to originate paired-effect learning. Goal-conditioned abstraction also predates our exploratory goal-cost audit~\citep{hansenestruch2022bisimulation}. Recent planning-horizon results~\citep{alrasheed2026limits} further motivate separating a visual endpoint cost from dynamics extrapolation. None of these systems is evaluated as a new external baseline here.
+
+\section{Models, environments, and evidence sets}
+\label{sec:setup}
+\paragraph{Particle physics and sensory channels.}
+The NumPy simulator uses an MLS-MPM-style particle/grid update~\citep{hu2018mlsmpm} with a fixed-corotated stress expression. States include positions, velocities, affine velocity fields, deformation gradients, and material parameters. Disk and bar shapes have Young's modulus $E\in\{18,70,220\}$ in simulator units. An action $(c_x,c_y,f_x,f_y)$ distributes planar force through Gaussian weights normalized over particles. The actuator center changes the spatial allocation of force, rather than defining a hard contact or grasp. Observations are $3\times64\times64$ uint8 rasters of density and two velocity channels. Spatial rounding, velocity compression, and quantization can suppress a physical difference. These channels are \emph{not camera RGB}.
+
+The legacy regime uses action gain 55, damping parameter 0.08, and command hold 3. With eight simulation substeps per observation, its nominal velocity multiplier is $0.92^8=0.513$. The high-excitation regime uses gain 3200, damping 0.01, and hold 8, leaving the grid, image size, and normalized actuator form unchanged. These jointly changed settings are two regimes, not a randomized isolation of one excitation parameter.
+
+\paragraph{Predictive models.}
+The action-conditioned JEPA encoder $f_\theta$ maps a frame to a CLS latent. A residual-MLP predictor $g_\psi$ receives that latent and an embedded, training-normalized action. The EMA encoder $f_\xi$ supplies detached targets:
+\begin{equation}
+z_t=f_\theta(x_t),\quad z^-_{t+1}=\operatorname{sg}[f_\xi(x_{t+1})],\quad
+\hat z_{t+1}=g_\psi(z_t,\tilde a_t).
+\label{eq:model}
+\end{equation}
+Particle models use four encoder blocks, width 128, four attention heads, $8\times8$ patches, and a four-block predictor. EMA momentum is 0.996. The VICReg-style loss is $25\mathcal L_{\rm inv}+25\mathcal L_{\rm var}+\mathcal L_{\rm cov}$. Penalties are evaluated on both branches, but only the prediction branch receives their gradients. The MSE model uses invariance alone; a separately trained no-action model provides a structural action-input control. The recurrent state-space model (RSSM) supplies an additional learned-dynamics comparator, rather than a parameter-matched objective ablation.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Distinct evidence sets.} Episode indices are inclusive and local to each dataset. Seeds are training replicates, not additional independent episodes. Legacy diagnostics reuse validation. The later campaigns have separate test records.}
+\label{tab:evidence}
+\begin{tabular}{p{.18\linewidth}p{.25\linewidth}p{.43\linewidth}}
+\toprule
+Study & Split & Models and evaluation \\
+\midrule
+Legacy particles & train 0--1799; val 1800--1999 & Four VICReg action/no-action seed pairs; two MSE seeds. Final epoch-200 checkpoints. Exact one-step fork controls use two action seeds. \\
+High-excitation particles & train 0--1439; val 1440--1619; test 1620--1799 & Five seeds, four model families. Final checkpoints; horizons 1/5/10, six branch times. \\
+MuJoCo arm & train 0--479; val 480--599; test 600--719 & Five seeds, four families, 20 epochs. Validation-loss best and final checkpoints both retained. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Arm boundary study.}
+A two-link planar MuJoCo arm moves a free box under joint-position targets, observed by a fixed RGB camera. The joint intervention reflects each target through the center of its control range. Arm JEPA models use two encoder/predictor blocks of width 64; augmentation is disabled. The finger collides with the box, but the links are non-colliding. This is a simplified manipulation scene. The validation-selected and final checkpoints are both reported because validation loss and intervention metrics can disagree. The 120 test episodes were opened once after that policy was frozen.
+
+\paragraph{Provenance and analysis units.}
+Table~\ref{tab:evidence} prevents pooling historical and later runs. The legacy evaluation uses the original dump; an archived deterministic local replay reports zero differing values among 393,216,000 channel-pixels. This historical replay claim is distinct from the analysis performed for this revision. All new tables here are derived from saved measurements; no model was retrained and no sealed evaluation was rerun. The later particle tables use corrected physical-index files. Those files repair teacher-forced physical/raster columns at horizons 5/10; the corresponding latent columns were unaffected. Appendix~\ref{app:campaigns} specifies source paths and checkpoint policies.
+
+\section{Intervention measurements}
+\label{sec:protocol}
+For a state $s_t$ and two specified action sequences $a,a'$, restore the same simulator snapshot and roll out both branches. First measure physical endpoint displacement and raster MSE. Then form target and predicted contrasts, in a common within-checkpoint latent coordinate system,
+\begin{equation}
+\delta_h=z^-_{t+h}(a')-z^-_{t+h}(a),\qquad
+\hat\delta_h=\hat z_{t+h}(a')-\hat z_{t+h}(a).
+\end{equation}
+The particle high-excitation intervention reverses force components while retaining actuator center. Branch times are $t\in\{0,1,2,3,4,5\}$ and horizons are 1, 5, and 10. The legacy one-step shuffle uses an action from another validation episode at the same time, holds it to the end of the command block, and then resumes the recorded controls. These are different intervention distributions and are never pooled.
+
+\paragraph{Magnitude, direction, and normalized error.}
+For $\|\delta_h\|>\tau$ with $\tau=10^{-8}$, define the norm ratio $r$, cosine $c$, and normalized \emph{squared} vector error $e$:
+\begin{equation}
+ r=\frac{\|\hat\delta_h\|}{\|\delta_h\|},\qquad
+ c=\frac{\langle\hat\delta_h,\delta_h\rangle}{\|\hat\delta_h\|\|\delta_h\|},\qquad
+ e=\frac{\|\hat\delta_h-\delta_h\|^2}{\|\delta_h\|^2}.
+\label{eq:direction}
+\end{equation}
+Cosine is undefined if either norm is at or below $\tau$; a zero predicted response with a nonzero target has $r=0$ and $e=1$. Undefined cosine is never replaced by zero. For valid nonzero pairs,
+\begin{equation}
+ e=1+r^2-2rc=(rc-1)^2+r^2(1-c^2).
+\label{eq:decomposition}
+\end{equation}
+The parallel gain is $rc$; the second term is the squared orthogonal residual normalized by target energy. Thus $r=1$ is insufficient for accurate tracking. This is an elementary geometric identity, not a new representation-learning method. It holds per pair; multiplying separately aggregated medians does not reconstruct a median gain or error.
+
+The earlier response measure $D_{\rm pred}/D_{\rm tgt}$ divides mean-squared displacements and equals $r^2$ on a shared pair. Its reported median and conditioning rule differ from the later episode/seed aggregation. We label it a \emph{squared-response ratio} and do not equate its numerical value with $r$.
+
+\paragraph{Open loop and teacher forcing.}
+Open-loop JEPA starts from the observed branch state, then recursively feeds predicted latents to the predictor. Teacher forcing instead supplies each branch's actual preceding frame. At one step they agree; at longer horizons they answer different questions. A no-action model can respond under teacher forcing because the observed branch states already differ. Its \emph{same-state action contrast}, rather than that multi-step observed-state contrast, is the action-path null.
+
+For RSSM, the primary contrast uses the stochastic mean, excluding a deterministic component shared by the prior and posterior update. Its target posterior sees actions as well as images. High cosine against that target is therefore not directly comparable to agreement with an image-only EMA target. We include blank-image, cross-fork-image, and zero-action controls on validation.
+
+\paragraph{Aggregation and uncertainty.}
+For high-excitation particles we take the median across branch times within each episode, the median across episodes within each seed, then the median across the five seed estimates. We report individual seed results in the appendix; seed spreads are descriptive, not confidence intervals. Existing episode-bootstrap intervals are conditional on a checkpoint and do not measure training-seed uncertainty. Arm estimates take episode medians within each seed and then seed medians. Candidate-selection percentages instead average episode outcomes and then seeds. Goal-equivalence intervals resample complete initial states, with alternate goals and candidates kept inside each state. These estimands are distinct.
+
+\section{Results}
+\label{sec:results}
+\subsection{Weak excitation separates physical change from observable change}
+In 3,000 one-step legacy shuffled-action pairs from 200 validation episodes, median particle position RMS is $1.19\times10^{-5}$ simulator units, only $7.50\times10^{-4}$ pixels at the 63-pixel coordinate span. Yet 1,246 pairs (41.53\%) have nonzero particle differences and exactly identical uint8 rasters. Mean-action replacement yields 57.93\% identical pairs. These are small, physically real contrasts that the observation operator often erases.
+
+Observation loss does not explain every weak predictor response. Among 579 high-visibility pairs, the median squared-response ratio is 0.0051 and 0.0217 for seeds 42/43. Dividing each branch's contrast by its reference latent variance gives 0.0027 and 0.0116. A fixed isotropic state perturbation, with norm matched to the target displacement, produces median output changes 189.5 and 53.2 times the action-induced changes on the same subset. This demonstrates strong sensitivity to that tested state perturbation alongside weak action sensitivity. Because an isotropic latent perturbation can leave the data manifold, it does not isolate a unique mechanism or prove that the action path alone caused the attenuation.
 
 \begin{figure}[t]
-  \centering
-  \includegraphics[width=0.62\linewidth]{../outputs/figures/failure_case.png}
-  \caption{Episode \FailureEpisode{} ($E{=}\StiffEHigh$), worst val latent MSE at
-  $k{=}10$ (\FailureMseKten). Caption text is
-  \texttt{outputs/figures/failure\_case\_caption.txt}, grounded in
-  \texttt{probe\_diagnostics.json}: stiffness stays at chance, $z_{\mathrm{target}}$
-  is collapsed, contact probes beat chance. Not a contact-extrapolation story.}
-  \label{fig:failure}
+\centering\includegraphics[width=\linewidth]{visibility_action_control.pdf}
+\caption{\textbf{Legacy visible-pair controls.} The archived two-seed audit conditions on 579 high-visibility shuffled-action pairs. Raw and variance-normalized quantities use squared displacements; they are not the norm ratio $r$ in Eq.~\ref{eq:direction}. Matched state perturbations test another input direction and are not guaranteed to lie on the latent data manifold.}
+\label{fig:visibility}
 \end{figure}
 
-\section{Limitations}
+\subsection{High excitation reveals directional failure concealed by magnitude}
+The high-excitation held-out test makes the physical intervention substantially larger: median position RMS is 0.062 at ten steps. Table~\ref{tab:high} and Fig.~\ref{fig:high} show that a visible response can still be a poor prediction of the target contrast. VICReg cosine falls from 0.618 to 0.308 while its norm ratio changes from 0.914 to 1.138. All five VICReg seeds lose alignment between these horizons. MSE cosine rises from 0.727 to 0.810, with a ten-step ratio 0.954. This model-specific disagreement is more informative than a single pooled response score.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{High-excitation held-out particles, open loop.} Five training seeds, 180 episodes, six branch times. Values are medians of seed estimates; $c$ is cosine and $r$ is a norm ratio. RSSM targets receive true actions.}
+\label{tab:high}
+\begin{tabular}{lrrrr}
+\toprule
+Model & $c_1$ & $r_1$ & $c_{10}$ & $r_{10}$\\\midrule
+\csname @@input\endcsname revised/tables/high_test_rows.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{high_test_direction.pdf}
+\caption{\textbf{Magnitude and direction diverge in high-excitation VICReg.} Held-out test; thin lines are individual training seeds and thick lines are medians of seed estimates, not confidence bands. Every point first aggregates branch times within episodes. The action-conditioned RSSM posterior has different target information from the image-only JEPA target. No-action open-loop responses have ratio zero and undefined cosine and are omitted from these curves.}
+\label{fig:high}
+\end{figure}
+
+Validation agrees: VICReg cosine changes from 0.626 to 0.316 and ratios from 0.913 to 1.140. Legacy force reversals instead give cosines 0.073 to 0.016 and ratios 0.121 to 0.053. The near-unit-magnitude pattern is therefore specific to the high-excitation regime. Legacy one-step cosine is defined on only 141 of 180 episodes for each VICReg seed, illustrating why null counts matter.
+
+Teacher forcing raises ten-step VICReg test cosine to 0.936, but also gives the model true branch observations. It diagnoses a difference between recursive prediction and observed-state conditioning, rather than supplying a deployable correction. RSSM test cosine remains high (0.924 to 0.914), but validation target controls limit its interpretation: blanking images leaves one-step stochastic cosine high for all seeds, while zeroing target actions lowers it to approximately 0.15--0.35. At ten steps image information matters; a cross-fork image swap is not negative for every seed. The earlier small-sample claim of a universal sign reversal is withdrawn.
+
+\subsection{A norm ratio can favor a higher-error rollout}
+A separate analysis uses 24 newly simulated dump-seed-1 episodes, two training seeds, and two branch times, without reopening the campaign test sets. At ten steps, zeroing, reversing, or rotating forces yields VICReg open-loop median ratios closer to one than teacher forcing, even though teacher forcing has smaller normalized squared vector error and larger cosine. The frozen criterion requires a difference of at least 0.05 in absolute log-distance of the median ratio from one. Both seeds pass for all three interventions; halving the force does not, and MSE shows no such reversal.
+
+For example, under force reversal, seed 42 changes from open-loop $(c,r,e)=(0.361,1.170,1.48)$ to teacher-forced $(0.938,1.279,0.24)$. Seed 43 gives $(0.328,1.100,1.61)$ versus $(0.927,1.272,0.26)$. A rule based on $r\approx1$ prefers the higher-error condition. Equation~\ref{eq:decomposition} explains how an orthogonal component can replace a missing parallel response without shrinking the norm. These are separately aggregated statistics; the identity is verified per displacement pair, not by substituting the displayed medians. Appendix~\ref{app:decomposition} includes all intervention families and the identity null.
+
+\subsection{The arm establishes a boundary, rather than another copy of the pattern}
+On the 120 held-out arm episodes, reflected targets produce raster MSE above 0.01 in 84\% of episodes at one step and 82\% at ten. The object moves by more than $10^{-6}$ meters in 40\% and 72\%, respectively. Every episode has positive raster MSE, so small-image-change cases are not exact observation nulls. Arm motion can make an intervention visible before it moves the object.
+
+The no-action model has exactly zero predicted displacement for every seed, horizon, and checkpoint. VICReg's other behavior does not replicate the particle curve: its validation-selected checkpoint has nearly zero cosine and a norm ratio about 47--64 (Table~\ref{tab:arm}). It is already poorly aligned and over-responsive at one step. MSE's selected checkpoint has higher cosine at longer horizons but subunit ratios. Its final checkpoint instead has much larger norms, so retaining both checkpoint policies is consequential. The RSSM target retains its action-conditioning caveat. We interpret the arm as a demonstrated boundary of the high-excitation particle finding.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Arm test boundary.} Cosine / norm ratio for validation-loss-selected checkpoints, median across five seed medians, 120 episodes. Final-checkpoint results are preserved in the source summary, rather than selected away using the test.}
+\label{tab:arm}
+\begin{tabular}{lrrr}\toprule
+Model & H1 & H5 & H10\\\midrule
+\csname @@input\endcsname revised/tables/arm_test_rows.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Candidate selection requires matched goal information}
+On 24 high-excitation validation episodes, each model chooses among eight constant controls or sixteen action sequences. Every model receives the current observation, candidate controls, and the \emph{same final goal image}; RSSM receives neither the goal trajectory nor its generating actions. The goal-generating sequence is in the library, so a physical oracle recovers it exactly. Table~\ref{tab:planning} reports generating-sequence recovery, not task success under closed-loop execution.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Matched final-image candidate selection.} Top-1 (\%), mean across five seeds on the same 24 validation episodes. Uniform chance is 12.5\% / 6.25\% for the two libraries; finite-sample no-action results need not equal that expectation.}
+\label{tab:planning}
+\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{2}{c}{8 constant controls} & \multicolumn{2}{c}{16 sequences}\\
+Model & H5 & H10 & H5 & H10\\\midrule
+\csname @@input\endcsname revised/tables/matched_planning_rows.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+MSE reaches 99.2\% on the constant library at both horizons, with mean chosen-endpoint particle RMS approximately 0.0001 and 0.0003 simulator units. VICReg falls from 91.7\% to 75.8\%; on the sequence library it falls from 65.0\% to 36.7\%, while MSE reaches 82.5\% and 87.5\%. The constant library is not an endpoint near-tie: its minimum oracle margins are 0.0047 at five steps and 0.0162 at ten. The sixteen-sequence library is more crowded. Physical regret remains the relevant measure when multiple actions are task-equivalent.
+
+RSSM is near chance under this particular image-only goal encoding. An older score supplied it the goal-generating actions and trajectory and obtained 35.8\% / 42.5\% on the constant library. The matched scores are 15.0\% / 20.0\%. This correction establishes an information mismatch in the older comparison, not that RSSMs cannot plan. Its single-frame goal target is also different from the history-conditioned posterior used during training. Directional cosine against an action-informed posterior and ranking an image-only goal are therefore different tasks. The available experiments do not show that cosine predicts regret independently of model family, or that correcting the measured directional failure would improve control.
+
+\section{Interpretation and limitations}
 \label{sec:limitations}
-\paragraph{Probes.}
-Smoke-split probes in \texttt{outputs/metrics.json} use $n_{\mathrm{val}}{=}$\SmokeNVal{}
-and are underpowered (binomial SE $\approx \SmokeProbeSE{}$ at chance \ChanceStiffness{}). On the physics
-dump we do have a powered readout. Findings copied from
-\texttt{outputs/probe\_diagnostics.json}:
+\paragraph{A useful diagnostic must preserve its boundaries.}
+The legacy result warns that an action test can be physically effective yet visually invisible. High excitation removes much of that ambiguity and reveals the insufficiency of response magnitude. The arm verifies that the protocol can be applied elsewhere while rejecting the same qualitative failure pattern. These results support reporting the components separately, rather than a universal failure taxonomy with one success score. Thresholded labels are secondary to the continuous measurements and null counts.
 
-\input{generated/probe_findings}
+\paragraph{Representation and physical information.}
+Legacy MSE-only models have 8.36 times lower ten-step latent MSE than matched VICReg seeds, but the independently learned spaces are spectrally concentrated. VICReg is not immune: one target branch has effective rank about 2.1. Such comparisons do not place objectives on a common physical scale. Fixed stiffness probes also fail upstream: full-resolution float/uint8 rasters remain near the 33.5\% majority baseline, while mechanical-state readouts range from 28.5\% to 39.5\%. A privileged-material MLP reaches 100\%. This evidence prevents assigning the failure uniquely to the encoder; it does \emph{not} prove statistical non-identifiability or absence of recoverable information. Geometry and contact references, full spectral diagnostics, and readout settings are retained in the legacy appendix.
 
-Mean stiffness-class val acc is \ProbeStiffValMean{} vs.\ chance
-\ChanceStiffness{}; the EMA-target oracle is \ProbeStiffTargetMean{}; train acc
-is \ProbeStiffTrainMean{}; Young's-modulus regression $R^2$ averages
-\ProbeStiffValRTwo{}. Contact-quadrant val acc is \ProbeContactValMean{} vs.\
-chance \ChanceContact{}. $z_{\mathrm{target}}$ occupies a near-constant shell
-($\lVert z\rVert$ std \ZTNormStd{}; \ZTDimsBelowGamma{}/\ZTLatentDim{} dims below
-the VICReg $\gamma{=}$\VicregGamma{} hinge; hinge binding \texttt{\ZTHingeBinding{}}). We treat
-stiffness non-decodability as a limitation of this encoder, not a result to
-suppress. Probe numbers are from epoch \VicregCompletedEpochs{} of
-\WorkshopEpochs{} (git \texttt{\GitHead{}}).
-
-\paragraph{Effective rank.}
-\input{generated/effective_rank_finding}
-
-\paragraph{\NSeeds{}-seed ablation, not a multi-seed study.}
-Table~\ref{tab:twoseed} uses \NSeeds{} seeds. Half-range is not a confidence interval.
-The originally planned multi-seed variant grid was skipped for the archival deadline.
-
-\paragraph{Domain gap and scale.}
-PhysWorld and PhysTwin start from real video and a reconstructed MPM twin. We
-render \NEpisodes{} short ($T{=}$\EpisodeLength{}) synthetic clips at
-$\ImgSize\times\ImgSize$ with \NStiffClasses{} discrete global $E$ values. That is a different
-data regime in appearance, geometry, and parameter identification. Nothing here
-should be quoted as evidence on those benchmarks.
+\paragraph{Generality, selection, and decisions.}
+The particle sensor channels expose velocity directly; these findings cannot be reinterpreted as performance on camera images. Models are small, training objectives and architecture families are not universally matched, and only five training seeds support the later comparisons. Legacy validation was reused, and candidate ranking uses a 24-episode validation subset. The arm is low resolution, with simplified collisions and occasional loss of task-relevant bodies from view. Its checkpoint differences prevent a simple objective ranking. Neither real-video transfer nor matched closed-loop control is demonstrated. The exploratory object-goal penalty in Appendix~\ref{app:goals} is replicated, but a simple object crop removes it and the complementary arm-task gate fails. It therefore remains a bounded goal-cost diagnostic, not a validated new method or general benchmark.
 
 \section{Conclusion}
-AC-JEPA on synthetic deformables is a setting in which action conditioning
-changes latent rollout error on a shared mass-spring split, VICReg's extra
-terms do not automatically win latent MSE against a pure invariance baseline,
-and a scaled linear probe can read contact quadrant but not stiffness. Those
-are the claims this repository currently supports. They are not a SOTA result
-on real video.
+An action-conditioned response is useful evidence only after specifying the physical intervention, what the sensor reveals, what information the target receives, and how predictions are used. Here weak excitation can hide physical changes, stronger excitation exposes a magnitude--direction disagreement, and a second environment limits its generality. Candidate selection adds a separate decision check whose outcome depends on the goal encoding. Reporting these distinctions makes the existing evidence more informative without turning sensitivity, low latent error, or a single successful regime into a claim of physical understanding.
 
-\bibliography{references}
+\clearpage
 \bibliographystyle{plainnat}
-
+\bibliography{revised/references}
+\clearpage
+\appendix
+\input{revised/campaign_appendix.tex}
+\input{revised/appendix.tex}
+\clearpage
+\input{revised/checklist.tex}
 \end{document}

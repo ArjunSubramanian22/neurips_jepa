@@ -1,0 +1,13 @@
+{
+  "family": "force_reversal",
+  "environment_id": "mpm_high_excitation",
+  "command_hold": 8,
+  "action_gain": 3200.0,
+  "episodes": [
+    0,
+    1440
+  ],
+  "includes_validation": false,
+  "includes_test": false,
+  "n_pairs": 21600
+}

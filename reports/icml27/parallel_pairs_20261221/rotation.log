@@ -1,0 +1,56 @@
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.681s
+
+OK
+START generate rotation 20261222 Mon Dec 21 23:57:25 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/cache_20261222_n60.npz n 60 physical gap range 0.0015915913617733563 0.035194247419943876 pixel-identical 0
+START score rotation 20261222 jepa_s42 Mon Dec 21 23:57:51 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_jepa_s42.csv episodes 60 rows 600
+START score rotation 20261222 jepa_s43 Mon Dec 21 23:57:54 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_jepa_s43.csv episodes 60 rows 600
+START score rotation 20261222 jepa_s44 Mon Dec 21 23:57:57 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_jepa_s44.csv episodes 60 rows 600
+START score rotation 20261222 jepa_s45 Mon Dec 21 23:58:00 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_jepa_s45.csv episodes 60 rows 600
+START score rotation 20261222 jepa_s46 Mon Dec 21 23:58:02 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_jepa_s46.csv episodes 60 rows 600
+START score rotation 20261222 mse_s42 Mon Dec 21 23:58:08 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_mse_s42.csv episodes 60 rows 600
+START score rotation 20261222 mse_s43 Mon Dec 21 23:58:13 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_mse_s43.csv episodes 60 rows 600
+START score rotation 20261222 mse_s44 Mon Dec 21 23:58:17 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_mse_s44.csv episodes 60 rows 600
+START score rotation 20261222 mse_s45 Mon Dec 21 23:58:20 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_mse_s45.csv episodes 60 rows 600
+START score rotation 20261222 mse_s46 Mon Dec 21 23:58:24 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_mse_s46.csv episodes 60 rows 600
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_summary.csv rows 20
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261222_intervals.csv rows 40
+DONE summarize rotation 20261222 Mon Dec 21 23:58:29 UTC 2026
+START generate rotation 20261224 Mon Dec 21 23:58:29 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/cache_20261224_n120.npz n 120 physical gap range 0.0019774165789993403 0.04333514397532082 pixel-identical 0
+START score rotation 20261224 jepa_s42 Mon Dec 21 23:59:11 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_jepa_s42.csv episodes 120 rows 1200
+START score rotation 20261224 jepa_s43 Mon Dec 21 23:59:14 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_jepa_s43.csv episodes 120 rows 1200
+START score rotation 20261224 jepa_s44 Mon Dec 21 23:59:16 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_jepa_s44.csv episodes 120 rows 1200
+START score rotation 20261224 jepa_s45 Mon Dec 21 23:59:20 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_jepa_s45.csv episodes 120 rows 1200
+START score rotation 20261224 jepa_s46 Mon Dec 21 23:59:24 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_jepa_s46.csv episodes 120 rows 1200
+START score rotation 20261224 mse_s42 Mon Dec 21 23:59:29 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_mse_s42.csv episodes 120 rows 1200
+START score rotation 20261224 mse_s43 Mon Dec 21 23:59:32 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_mse_s43.csv episodes 120 rows 1200
+START score rotation 20261224 mse_s44 Mon Dec 21 23:59:35 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_mse_s44.csv episodes 120 rows 1200
+START score rotation 20261224 mse_s45 Mon Dec 21 23:59:38 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_mse_s45.csv episodes 120 rows 1200
+START score rotation 20261224 mse_s46 Mon Dec 21 23:59:41 UTC 2026
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_mse_s46.csv episodes 120 rows 1200
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_summary.csv rows 20
+wrote reports/icml27/parallel_pairs_20261221/rotation/20261224_intervals.csv rows 40
+DONE summarize rotation 20261224 Mon Dec 21 23:59:48 UTC 2026
+COMPLETE rotation Mon Dec 21 23:59:48 UTC 2026

@@ -1,0 +1,548 @@
+reports/icml27/push_evaluation_mlp_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.012322  0.250566  0.007206        0.5
+3  0.149546  0.395857  0.083689        0.5
+6  0.174496  0.584943  0.090445        0.5
+push mlp 19 10 0.10481273382902145
+push mlp 19 20 0.1136217936873436
+push mlp 19 30 0.10385885834693909
+reports/icml27/push_evaluation_mlp_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.006579  0.253188  0.003191        0.5
+3  0.135135  0.389282  0.077832        0.5
+6  0.173202  0.575904  0.088460        0.5
+push mlp 31 10 0.11761898547410965
+push mlp 31 20 0.10836773365736008
+push mlp 31 30 0.09930682927370071
+reports/icml27/push_evaluation_mlp_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.011314  0.251062  0.006051        0.5
+3  0.131497  0.389339  0.074765        0.5
+6  0.168797  0.561624  0.084554        0.5
+push mlp 43 10 0.12822872400283813
+push mlp 43 20 0.11958808451890945
+push mlp 43 30 0.10531681776046753
+reports/icml27/push_evaluation_mlp_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.024146  0.244914  0.012377        0.5
+3  0.133551  0.373921  0.075959        0.5
+6  0.165056  0.558533  0.080500        0.5
+push mlp 55 10 0.1207883358001709
+push mlp 55 20 0.09675846993923187
+push mlp 55 30 0.10538452118635178
+reports/icml27/push_evaluation_mlp_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.018778  0.250420  0.009575        0.5
+3  0.143336  0.380912  0.080367        0.5
+6  0.160114  0.568140  0.083051        0.5
+reports/icml27/push_evaluation_linear_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.088953  0.060914  0.051443        0.5
+3  0.203239  0.113685  0.130030        0.5
+6  0.227857  0.188364  0.124105        0.5
+push linear 19 10 0.1075490340590477
+push linear 19 20 0.12144192308187485
+push linear 19 30 0.11301091313362122
+reports/icml27/push_evaluation_linear_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.091983  0.060729  0.052874        0.5
+3  0.203384  0.112707  0.127522        0.5
+6  0.229856  0.187951  0.125425        0.5
+push linear 31 10 0.12137402594089508
+push linear 31 20 0.11545909941196442
+push linear 31 30 0.10656600445508957
+reports/icml27/push_evaluation_linear_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.088932  0.061452  0.051402        0.5
+3  0.196096  0.116029  0.125038        0.5
+6  0.230097  0.190439  0.124612        0.5
+push linear 43 10 0.13152474164962769
+push linear 43 20 0.126100093126297
+push linear 43 30 0.1135234534740448
+reports/icml27/push_evaluation_linear_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.089598  0.061045  0.053230        0.5
+3  0.200533  0.113750  0.126911        0.5
+6  0.225742  0.190695  0.124391        0.5
+push linear 55 10 0.12365911900997162
+push linear 55 20 0.10304293781518936
+push linear 55 30 0.1133018359541893
+reports/icml27/push_evaluation_linear_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.089456  0.060186  0.052927        0.5
+3  0.201903  0.112045  0.127243        0.5
+6  0.228305  0.188760  0.125183        0.5
+push multi 7 10 0.2984159588813782
+push multi 7 20 0.2922002077102661
+push multi 7 30 0.3209892511367798
+reports/icml27/push_evaluation_multi_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.032552  0.167213  0.017468        0.5
+3  0.208283  0.267188  0.121707        0.5
+6  0.226102  0.392183  0.112723        0.5
+push multi 19 10 0.30539727210998535
+push multi 19 20 0.32388317584991455
+push multi 19 30 0.2967471480369568
+reports/icml27/push_evaluation_multi_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.041171  0.171816  0.022929        0.5
+3  0.216719  0.271258  0.125210        0.5
+6  0.223227  0.392387  0.115679        0.5
+push multi 31 10 0.33205583691596985
+push multi 31 20 0.31566596031188965
+push multi 31 30 0.2845289409160614
+reports/icml27/push_evaluation_multi_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.040025  0.172396  0.023314        0.5
+3  0.200303  0.275474  0.120470        0.5
+6  0.224247  0.388223  0.114380        0.5
+push multi 43 10 0.3649729788303375
+push multi 43 20 0.34691616892814636
+push multi 43 30 0.2983066737651825
+reports/icml27/push_evaluation_multi_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.036915  0.163822  0.019834        0.5
+3  0.202955  0.258105  0.116711        0.5
+6  0.223683  0.376312  0.115691        0.5
+push multi 55 10 0.33454105257987976
+push multi 55 20 0.2781308591365814
+push multi 55 30 0.2993044853210449
+reports/icml27/push_evaluation_multi_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.035045  0.171147  0.019789        0.5
+3  0.213735  0.271350  0.124428        0.5
+6  0.216997  0.401722  0.114879        0.5
+push wide 7 10 0.09798480570316315
+push wide 7 20 0.09771111607551575
+push wide 7 30 0.10230204463005066
+reports/icml27/push_evaluation_wide_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.042452  0.314125  0.021097        0.5
+3  0.156264  0.475322  0.089293        0.5
+6  0.181793  0.691344  0.089218        0.5
+push wide 19 10 0.10155710577964783
+push wide 19 20 0.10869219899177551
+push wide 19 30 0.09674811363220215
+reports/icml27/push_evaluation_wide_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.038302  0.322439  0.020159        0.5
+3  0.165433  0.477766  0.098027        0.5
+6  0.189038  0.687253  0.101364        0.5
+push wide 31 10 0.11366943269968033
+push wide 31 20 0.1035984605550766
+push wide 31 30 0.09322498738765717
+reports/icml27/push_evaluation_wide_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.059890  0.310885  0.031307        0.5
+3  0.164425  0.472565  0.093562        0.5
+6  0.196061  0.685672  0.099985        0.5
+push wide 43 10 0.12445824593305588
+push wide 43 20 0.114931620657444
+push wide 43 30 0.09841064363718033
+reports/icml27/push_evaluation_wide_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.044893  0.316563  0.022130        0.5
+3  0.159922  0.475586  0.090874        0.5
+6  0.194375  0.698351  0.100853        0.5
+push wide 55 10 0.11710204184055328
+push wide 55 20 0.09240557998418808
+push wide 55 30 0.09814593195915222
+reports/icml27/push_evaluation_wide_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.043886  0.317329  0.024071        0.5
+3  0.154653  0.479645  0.088883        0.5
+6  0.174190  0.690980  0.090901        0.5
+push white 7 10 0.14435817301273346
+push white 7 20 0.1458776444196701
+push white 7 30 0.1520180106163025
+reports/icml27/push_evaluation_white_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.016061  0.229989 -0.000348        0.0
+3  0.065850  0.346980  0.072099        0.5
+6  0.105644  0.472646  0.074372        0.5
+push white 19 10 0.15082159638404846
+push white 19 20 0.15332937240600586
+push white 19 30 0.1415681391954422
+reports/icml27/push_evaluation_white_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.022582  0.240996  0.000913        0.0
+3  0.078597  0.361628  0.079887        0.5
+6  0.111696  0.481302  0.083512        0.5
+push white 31 10 0.15958698093891144
+push white 31 20 0.150495707988739
+push white 31 30 0.13985612988471985
+reports/icml27/push_evaluation_white_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.032367  0.232917 -0.003467        0.0
+3  0.079707  0.356755  0.065883        0.5
+6  0.108098  0.493326  0.080696        0.5
+push white 43 10 0.17068807780742645
+push white 43 20 0.16175633668899536
+push white 43 30 0.14569783210754395
+reports/icml27/push_evaluation_white_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.018471  0.230233 -0.002356        0.0
+3  0.063337  0.347223  0.075610        0.5
+6  0.107711  0.472625  0.089545        0.5
+push white 55 10 0.1671045571565628
+push white 55 20 0.13725894689559937
+push white 55 30 0.14418958127498627
+reports/icml27/push_evaluation_white_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.023884  0.234480 -0.001562        0.0
+3  0.066221  0.353350  0.064655        0.5
+6  0.105018  0.472968  0.077954        0.5
+push dim16 7 10 0.11596724390983582
+push dim16 7 20 0.11809857934713364
+push dim16 7 30 0.13368748128414154
+reports/icml27/push_evaluation_dim16_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.151483  0.326741  0.048159        0.5
+3  0.295920  0.491554  0.108439        0.5
+6  0.284616  0.739713  0.098471        0.5
+push dim16 19 10 0.11699045449495316
+push dim16 19 20 0.14484679698944092
+push dim16 19 30 0.1312018483877182
+reports/icml27/push_evaluation_dim16_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.148857  0.335050  0.049647        0.5
+3  0.288681  0.478163  0.108424        0.5
+6  0.277315  0.755578  0.100153        0.5
+push dim16 31 10 0.14911098778247833
+push dim16 31 20 0.1332545131444931
+push dim16 31 30 0.11743954569101334
+reports/icml27/push_evaluation_dim16_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.151346  0.331858  0.047953        0.5
+3  0.296165  0.475966  0.107781        0.5
+6  0.285769  0.728247  0.099066        0.5
+push dim16 43 10 0.16856569051742554
+push dim16 43 20 0.1531614512205124
+push dim16 43 30 0.1285470575094223
+reports/icml27/push_evaluation_dim16_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.141157  0.322749  0.046065        0.5
+3  0.270495  0.473929  0.100766        0.5
+6  0.267846  0.723693  0.090782        0.5
+push dim16 55 10 0.14822158217430115
+push dim16 55 20 0.11327765136957169
+push dim16 55 30 0.13156503438949585
+reports/icml27/push_evaluation_dim16_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.135285  0.305618  0.043863        0.5
+3  0.257288  0.471517  0.094721        0.5
+6  0.250617  0.744336  0.083082        0.5
+push weak 7 10 0.10196411609649658
+push weak 7 20 0.10391011834144592
+push weak 7 30 0.11162129044532776
+reports/icml27/push_evaluation_weak_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.052472  0.082320  0.028171        0.5
+3  0.221121  0.123494  0.131004        0.5
+6  0.242531  0.174696  0.123696        0.5
+push weak 19 10 0.10548987984657288
+push weak 19 20 0.11578008532524109
+push weak 19 30 0.10613451898097992
+reports/icml27/push_evaluation_weak_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.041720  0.089219  0.024107        0.5
+3  0.206026  0.134319  0.123399        0.5
+6  0.244559  0.188280  0.125166        0.5
+push weak 31 10 0.11872263997793198
+push weak 31 20 0.11103644967079163
+push weak 31 30 0.10127165913581848
+reports/icml27/push_evaluation_weak_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.046162  0.086910  0.026173        0.5
+3  0.203049  0.124654  0.119701        0.5
+6  0.249906  0.176161  0.125788        0.5
+push weak 43 10 0.12923161685466766
+push weak 43 20 0.12145040929317474
+push weak 43 30 0.10694868117570877
+reports/icml27/push_evaluation_weak_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.044112  0.085678  0.025662        0.5
+3  0.200788  0.127558  0.120103        0.5
+6  0.244195  0.178342  0.125719        0.5
+push weak 55 10 0.12166329473257065
+push weak 55 20 0.09807455539703369
+push weak 55 30 0.10708313435316086
+reports/icml27/push_evaluation_weak_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.044102  0.086829  0.025908        0.5
+3  0.218725  0.128073  0.129888        0.5
+6  0.241526  0.176974  0.128679        0.5
+reports/icml27/pend_clean_evaluation_mlp_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.699824  2.574697  0.672121        0.5
+3  0.458782  1.160459  0.455094        0.5
+6  0.533834  0.711572  0.526892        0.5
+pend_clean mlp 19 10 0.15677767992019653
+pend_clean mlp 19 20 0.1594935655593872
+pend_clean mlp 19 30 0.15615229308605194
+reports/icml27/pend_clean_evaluation_mlp_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.691013  2.560259  0.662770        0.5
+3  0.493926  1.157285  0.490053        0.5
+6  0.533381  0.710991  0.531375        0.5
+pend_clean mlp 31 10 0.17402106523513794
+pend_clean mlp 31 20 0.16244475543498993
+pend_clean mlp 31 30 0.15320760011672974
+reports/icml27/pend_clean_evaluation_mlp_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.698747  2.598258  0.674728        0.5
+3  0.454980  1.159217  0.443580        0.5
+6  0.545628  0.699582  0.543418        0.5
+pend_clean mlp 43 10 0.1615048348903656
+pend_clean mlp 43 20 0.14891844987869263
+pend_clean mlp 43 30 0.15433865785598755
+reports/icml27/pend_clean_evaluation_mlp_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.687244  2.597169  0.660851        0.5
+3  0.442330  1.170054  0.437546        0.5
+6  0.536113  0.710151  0.535069        0.5
+pend_clean mlp 55 10 0.17379730939865112
+pend_clean mlp 55 20 0.1554224193096161
+pend_clean mlp 55 30 0.14790228009223938
+reports/icml27/pend_clean_evaluation_mlp_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.698792  2.579067  0.673050        0.5
+3  0.449287  1.171019  0.447464        0.5
+6  0.553546  0.708772  0.550126        0.5
+reports/icml27/pend_clean_evaluation_linear_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.016030  0.163806 -0.015611        0.0
+3 -0.023790  0.086102 -0.023159        0.0
+6 -0.028814  0.067046 -0.028470        0.0
+pend_clean linear 19 10 0.19863176345825195
+pend_clean linear 19 20 0.19602662324905396
+pend_clean linear 19 30 0.1939321756362915
+reports/icml27/pend_clean_evaluation_linear_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.024996  0.164475 -0.024301        0.0
+3 -0.030762  0.085781 -0.030355        0.0
+6 -0.030972  0.066140 -0.030961        0.0
+pend_clean linear 31 10 0.22168555855751038
+pend_clean linear 31 20 0.19953139126300812
+pend_clean linear 31 30 0.18819659948349
+reports/icml27/pend_clean_evaluation_linear_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.016720  0.164434 -0.016253        0.0
+3 -0.019951  0.086380 -0.019782        0.0
+6 -0.028942  0.067225 -0.028880        0.0
+pend_clean linear 43 10 0.20910747349262238
+pend_clean linear 43 20 0.18159610033035278
+pend_clean linear 43 30 0.19214759767055511
+reports/icml27/pend_clean_evaluation_linear_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.017778  0.161608 -0.017082        0.0
+3 -0.023192  0.084467 -0.023089        0.0
+6 -0.024118  0.065295 -0.024061        0.0
+pend_clean linear 55 10 0.23128727078437805
+pend_clean linear 55 20 0.1954871118068695
+pend_clean linear 55 30 0.18666522204875946
+reports/icml27/pend_clean_evaluation_linear_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1 -0.020335  0.163963 -0.019611        0.0
+3 -0.023216  0.085851 -0.022999        0.0
+6 -0.025953  0.066399 -0.025947        0.0
+pend_clean multi 7 10 0.4514257609844208
+pend_clean multi 7 20 0.4376014471054077
+pend_clean multi 7 30 0.39456379413604736
+reports/icml27/pend_clean_evaluation_multi_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.707526  1.096099  0.691628        0.5
+3  0.671634  0.643022  0.665882        0.5
+6  0.557887  0.518492  0.554482        0.5
+pend_clean multi 19 10 0.4474184215068817
+pend_clean multi 19 20 0.42463451623916626
+pend_clean multi 19 30 0.3979005217552185
+reports/icml27/pend_clean_evaluation_multi_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.727257  1.126313  0.710920        0.5
+3  0.666375  0.654021  0.660715        0.5
+6  0.565648  0.519297  0.564258        0.5
+pend_clean multi 31 10 0.49198925495147705
+pend_clean multi 31 20 0.43557435274124146
+pend_clean multi 31 30 0.41704556345939636
+reports/icml27/pend_clean_evaluation_multi_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.729563  1.153414  0.713639        0.5
+3  0.669004  0.660653  0.662791        0.5
+6  0.550539  0.544775  0.548528        0.5
+pend_clean multi 43 10 0.47017860412597656
+pend_clean multi 43 20 0.44568830728530884
+pend_clean multi 43 30 0.41956695914268494
+reports/icml27/pend_clean_evaluation_multi_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.716125  1.115272  0.702794        0.5
+3  0.666282  0.644895  0.663066        0.5
+6  0.562363  0.508290  0.560600        0.5
+pend_clean multi 55 10 0.4896499812602997
+pend_clean multi 55 20 0.4292246103286743
+pend_clean multi 55 30 0.4009436368942261
+reports/icml27/pend_clean_evaluation_multi_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.725348  1.160908  0.707646        0.5
+3  0.658051  0.673253  0.655358        0.5
+6  0.567047  0.542503  0.566494        0.5
+pend_clean wide 7 10 0.1549399495124817
+pend_clean wide 7 20 0.1599128544330597
+pend_clean wide 7 30 0.15472662448883057
+reports/icml27/pend_clean_evaluation_wide_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.691414  2.651769  0.665940        0.5
+3  0.464163  1.180078  0.461729        0.5
+6  0.534689  0.714834  0.534482        0.5
+pend_clean wide 19 10 0.1529342085123062
+pend_clean wide 19 20 0.15765053033828735
+pend_clean wide 19 30 0.1560843586921692
+reports/icml27/pend_clean_evaluation_wide_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.680458  2.655301  0.652698        0.5
+3  0.471682  1.163256  0.461922        0.5
+6  0.551971  0.710439  0.551258        0.5
+pend_clean wide 31 10 0.16779299080371857
+pend_clean wide 31 20 0.1616028994321823
+pend_clean wide 31 30 0.15253961086273193
+reports/icml27/pend_clean_evaluation_wide_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.686033  2.663948  0.657644        0.5
+3  0.450415  1.179982  0.447970        0.5
+6  0.542162  0.722678  0.541100        0.5
+pend_clean wide 43 10 0.15271084010601044
+pend_clean wide 43 20 0.1481369137763977
+pend_clean wide 43 30 0.1550270915031433
+reports/icml27/pend_clean_evaluation_wide_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.681787  2.671204  0.654467        0.5
+3  0.421001  1.192896  0.415380        0.5
+6  0.540003  0.720672  0.535828        0.5
+pend_clean wide 55 10 0.16618242859840393
+pend_clean wide 55 20 0.15334028005599976
+pend_clean wide 55 30 0.14589762687683105
+reports/icml27/pend_clean_evaluation_wide_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.676571  2.690418  0.647928        0.5
+3  0.413110  1.192499  0.409994        0.5
+6  0.558484  0.728348  0.556131        0.5
+pend_clean white 7 10 0.42858225107192993
+pend_clean white 7 20 0.4162524938583374
+pend_clean white 7 30 0.3894732594490051
+reports/icml27/pend_clean_evaluation_white_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.183489  1.520340  0.591180        0.5
+3 -0.008023  0.522186  0.430962        0.5
+6  0.089478  0.390025  0.422855        0.5
+pend_clean white 19 10 0.4193030595779419
+pend_clean white 19 20 0.4153524339199066
+pend_clean white 19 30 0.403217077255249
+reports/icml27/pend_clean_evaluation_white_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.187497  1.539942  0.582913        0.5
+3  0.019129  0.518143  0.464684        0.5
+6  0.140347  0.406544  0.452921        0.5
+pend_clean white 31 10 0.4396754503250122
+pend_clean white 31 20 0.4145476222038269
+pend_clean white 31 30 0.3938957154750824
+reports/icml27/pend_clean_evaluation_white_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.180789  1.542981  0.572836        0.5
+3  0.004078  0.525733  0.422518        0.5
+6  0.117357  0.390046  0.421086        0.5
+pend_clean white 43 10 0.4421321749687195
+pend_clean white 43 20 0.4031308889389038
+pend_clean white 43 30 0.3992561101913452
+reports/icml27/pend_clean_evaluation_white_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.183388  1.537256  0.576120        0.5
+3 -0.007228  0.524812  0.421502        0.5
+6  0.099262  0.386518  0.402715        0.5
+pend_clean white 55 10 0.46068090200424194
+pend_clean white 55 20 0.4185522496700287
+pend_clean white 55 30 0.3958686888217926
+reports/icml27/pend_clean_evaluation_white_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.198695  1.501893  0.571887        0.5
+3  0.001641  0.501502  0.442938        0.5
+6  0.088190  0.367027  0.392522        0.5
+pend_clean dim16 7 10 0.2349986582994461
+pend_clean dim16 7 20 0.2449546605348587
+pend_clean dim16 7 30 0.23843669891357422
+reports/icml27/pend_clean_evaluation_dim16_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.863392  2.915494  0.538570        0.5
+3  0.753657  1.457867  0.483845        0.5
+6  0.692840  0.806885  0.562445        0.5
+pend_clean dim16 19 10 0.22894573211669922
+pend_clean dim16 19 20 0.23945696651935577
+pend_clean dim16 19 30 0.2379404753446579
+reports/icml27/pend_clean_evaluation_dim16_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.859934  2.906212  0.537912        0.5
+3  0.772826  1.463962  0.485755        0.5
+6  0.695244  0.814376  0.557487        0.5
+pend_clean dim16 31 10 0.2572488486766815
+pend_clean dim16 31 20 0.24461524188518524
+pend_clean dim16 31 30 0.23172108829021454
+reports/icml27/pend_clean_evaluation_dim16_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.862560  2.927595  0.533847        0.5
+3  0.753354  1.460045  0.483441        0.5
+6  0.696033  0.814803  0.558553        0.5
+pend_clean dim16 43 10 0.2311660200357437
+pend_clean dim16 43 20 0.21866001188755035
+pend_clean dim16 43 30 0.23528814315795898
+reports/icml27/pend_clean_evaluation_dim16_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.862636  2.934616  0.536809        0.5
+3  0.735669  1.480656  0.475574        0.5
+6  0.703042  0.827089  0.563467        0.5
+pend_clean dim16 55 10 0.24944162368774414
+pend_clean dim16 55 20 0.22974281013011932
+pend_clean dim16 55 30 0.22081589698791504
+reports/icml27/pend_clean_evaluation_dim16_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.862771  2.938258  0.534294        0.5
+3  0.754191  1.466027  0.475218        0.5
+6  0.700445  0.817009  0.567600        0.5
+pend_clean weak 7 10 0.18552181124687195
+pend_clean weak 7 20 0.18745332956314087
+pend_clean weak 7 30 0.16302579641342163
+reports/icml27/pend_clean_evaluation_weak_7.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.591297  1.531639  0.570028        0.5
+3  0.413611  0.760363  0.411790        0.5
+6  0.440216  0.507203  0.438744        0.5
+pend_clean weak 19 10 0.17744968831539154
+pend_clean weak 19 20 0.18940001726150513
+pend_clean weak 19 30 0.17288142442703247
+reports/icml27/pend_clean_evaluation_weak_19.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.590801  1.383069  0.564932        0.5
+3  0.424409  0.649547  0.418515        0.5
+6  0.487697  0.439278  0.485302        0.5
+pend_clean weak 31 10 0.20062388479709625
+pend_clean weak 31 20 0.19112837314605713
+pend_clean weak 31 30 0.16324587166309357
+reports/icml27/pend_clean_evaluation_weak_31.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.620553  1.416723  0.594345        0.5
+3  0.480680  0.638467  0.478244        0.5
+6  0.462050  0.431282  0.460782        0.5
+pend_clean weak 43 10 0.19006241858005524
+pend_clean weak 43 20 0.17689737677574158
+pend_clean weak 43 30 0.16651874780654907
+reports/icml27/pend_clean_evaluation_weak_43.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.611930  1.570765  0.587634        0.5
+3  0.408594  0.740189  0.403270        0.5
+6  0.471459  0.488079  0.469467        0.5
+pend_clean weak 55 10 0.20328722894191742
+pend_clean weak 55 20 0.1880599707365036
+pend_clean weak 55 30 0.16077478229999542
+reports/icml27/pend_clean_evaluation_weak_55.csv.gz         cos     ratio   rgb_cos  retrieval
+h                                         
+1  0.602016  1.570800  0.581927        0.5
+3  0.385071  0.721775  0.380916        0.5
+6  0.465589  0.476956  0.465161        0.5

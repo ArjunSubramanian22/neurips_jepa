@@ -11,6 +11,17 @@ SUCCESS_FRACTION = 0.25
 SCRIPTED_FORCE = 0.8
 
 
+def success_distance(initial_distance: float, fraction: float = SUCCESS_FRACTION) -> float:
+    """Distance at or below which a closed-loop episode counts as success."""
+    initial = float(initial_distance)
+    frac = float(fraction)
+    if not np.isfinite(initial) or initial < 0.0:
+        raise ValueError("initial_distance must be finite and >= 0.")
+    if not np.isfinite(frac) or not 0.0 <= frac <= 1.0:
+        raise ValueError("success fraction must lie in [0, 1].")
+    return frac * initial
+
+
 def principal_angle(points: Any) -> float:
     """Undirected angle of the leading principal axis."""
     cloud = np.asarray(points, dtype=np.float64)

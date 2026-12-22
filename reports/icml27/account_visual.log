@@ -1,0 +1,14 @@
+push_mlp {'primary': 3.96434, 'improve': -0.01453, 'accuracy': -0.00151, 'angle_harm': 0.09487, 'center_harm': 0.67451, 'total': 2.83522}
+push_linear {'primary': 2.49065, 'improve': -0.00455, 'accuracy': 0.01309, 'angle_harm': 0.17998, 'center_harm': 0.0002, 'total': 1.09289}
+push_multi {'primary': 2.92233, 'improve': -0.01758, 'accuracy': -0.00571, 'angle_harm': 0.13662, 'center_harm': 0.59551, 'total': 1.87062}
+push_wide {'primary': 4.49396, 'improve': -0.00767, 'accuracy': -0.00039, 'angle_harm': 0.0876, 'center_harm': 0.62456, 'total': 3.6689}
+push_white {'primary': 3.39201, 'improve': -0.02444, 'accuracy': -0.01392, 'angle_harm': 0.12466, 'center_harm': 0.73413, 'total': 2.17405}
+push_dim16 {'primary': 4.96336, 'improve': -0.0533, 'accuracy': 0.00872, 'angle_harm': 0.09819, 'center_harm': 0.48062, 'total': 4.9944}
+push_weak {'primary': 1.84595, 'improve': -0.0034, 'accuracy': 0.02842, 'angle_harm': 0.16362, 'center_harm': 0.45669, 'total': 1.10336}
+pend_clean_mlp {'primary': 0.60432, 'improve': -0.00306, 'accuracy': -0.02396, 'angle_harm': 0.39444, 'center_harm': 0.40694, 'total': 0.79703}
+pend_clean_linear {'primary': 0.22236, 'improve': 0.00394, 'accuracy': 0.12086, 'angle_harm': 0.40962, 'center_harm': 0.0, 'total': 0.99479}
+pend_clean_multi {'primary': 1.15109, 'improve': 0.01133, 'accuracy': 0.03537, 'angle_harm': 0.64335, 'center_harm': 0.44871, 'total': 0.71044}
+pend_clean_wide {'primary': 0.62618, 'improve': -0.00385, 'accuracy': -0.0347, 'angle_harm': 0.38413, 'center_harm': 0.39688, 'total': 0.8039}
+pend_clean_white {'primary': 1.452, 'improve': -0.0185, 'accuracy': -0.17748, 'angle_harm': 0.33636, 'center_harm': 0.54395, 'total': 1.06534}
+pend_clean_dim16 {'primary': 0.33697, 'improve': 0.01733, 'accuracy': 0.12485, 'angle_harm': 0.42768, 'center_harm': 0.35342, 'total': 0.65582}
+pend_clean_weak {'primary': 0.62825, 'improve': -0.00513, 'accuracy': -0.04745, 'angle_harm': 0.30218, 'center_harm': 0.43284, 'total': 0.82288}

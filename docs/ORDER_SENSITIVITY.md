@@ -1,0 +1,13 @@
+# Exploratory coalition-order sensitivity
+
+Status: diagnostic only. This reuses the existing temporal coalition tables; it is not an independent experiment, a causal ordering of repairs, or a novelty claim.
+
+For each complete valid (state, pair), the analysis takes the endpoint row at each prefix step. For each of the six fixed permutations of center, length and angle, it sums the signed marginal e(S plus i) - e(S) at that step. The allocations telescope to the full-minus-empty endpoint difference at each step; their sum across steps is checked. Averaging the six paths recovers the three-player Shapley allocation, not a new attribution rule. The permutation is an accounting convention held fixed across prefix steps, not a sequence of interventions in time.
+
+Pairwise ranks compare signed allocations, not magnitudes. For trajectory j, the tolerance is 1e-8 plus 0.05 times the L1 norm of its order-averaged signed component totals. A reversal requires some path difference above this threshold and another below its negative. Always-above and always-below require all six differences beyond the threshold; all remaining cases are ties or boundary cases. The 5% choice is exploratory, not calibrated or pre-registered.
+
+In the existing jepa_42 through jepa_46 tables, each file retained 191 complete valid keys. For length versus angle, reversal fractions were 0.5% to 5.2% and ties or boundary fractions 19.9% to 39.8%. For mse_42 through mse_46, center versus length had reversal fractions 1.0% to 3.7% and ties or boundary fractions 42.4% to 49.7%. These are descriptive ranges across files, not confidence intervals. A boundary case is not evidence of an actual reversal.
+
+The threshold changes interpretation: compare reports/icml27/order_rank_rtol05.txt with reports/icml27/order_rank_exploratory.txt (absolute tolerance only). Nonzero order spread reflects shared interaction terms in a coalition game; it does not establish physical causal priority, generalization, or benchmark significance. Signed comparisons can differ from rankings by absolute effect. Exclusions, shared evaluation states and dependence across checkpoints require explicit accounting before inference.
+
+Reproduce from the repository root: python3.13 -m unittest icml27.test_order_sensitivity -v; python3.13 -m icml27.order_rank --rtol 0.05 reports/icml27/temporal/*.csv.gz. The test suite covers additive and interacting games, rank partition, two-step closure and malformed tables. The integration checker icml27.check_order_parity passed for all ten jepa/mse seed 42-46 files (191 keys each; maximum absolute difference 1.78e-15). Evaluate independent states and tolerance sensitivity before using the observation in a paper.

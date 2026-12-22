@@ -1,0 +1,37 @@
+            cos   ratio     mag     nve     mse     mae  persistence  retrieval   joint  win  moving    null
+scale h                                                                                                     
+0.2   1  0.9546  0.9562  0.0438  0.0888  0.0380  0.1449       0.1826     1.0000  0.0000  1.0  0.1406  0.0000
+      2  0.9468  0.9629  0.0382  0.1042  0.0579  0.1762       0.3761     1.0000  0.0000  1.0  0.1797  0.0000
+      3  0.9330  0.9701  0.0422  0.1340  0.0751  0.1981       0.5203     1.0000  0.0000  1.0  0.2422  0.0000
+0.6   1  0.9476  0.9582  0.0418  0.1030  0.0487  0.1653       0.5081     1.0000  0.0000  1.0  0.2344  0.0000
+      2  0.9175  0.9816  0.0442  0.1662  0.0743  0.2013       0.5797     0.9688  0.0000  1.0  0.3125  0.0625
+      3  0.8588  0.9684  0.0842  0.2693  0.0968  0.2300       0.5368     0.8125  0.0353  1.0  0.3359  0.3359
+{'0.2': [np.float64(-0.019110196931579032), np.float64(-0.02763805136348128), np.float64(-0.010915510874751665)], '0.6': [np.float64(-0.1229897172821152), np.float64(-0.1702929915422923), np.float64(-0.08149101923018714)]}
+fresh jepa {'both': 0.5941, 'center': 0.3707, 'center_equal': 0.363, 'contrast': 0.5407, 'contrast_equal': 0.5399, 'open': 0.3467}
+cos contrast center [0.170011 0.154411 0.186861]
+cos contrast_equal center_equal [0.176947 0.161292 0.193906]
+nve contrast center [-1.716777 -1.878052 -1.572485]
+nve contrast_equal center_equal [-1.537721 -1.702194 -1.397451]
+mse contrast center [0.147578 0.125707 0.171326]
+mse contrast_equal center_equal [0.094879 0.075111 0.114664]
+fresh mse {'both': 0.8785, 'center': 0.8576, 'center_equal': 0.8576, 'contrast': 0.8764, 'contrast_equal': 0.8763, 'open': 0.853}
+cos contrast center [0.01878  0.015889 0.021853]
+cos contrast_equal center_equal [0.018681 0.015873 0.021688]
+nve contrast center [-0.037321 -0.043306 -0.031742]
+nve contrast_equal center_equal [-0.037312 -0.04307  -0.031909]
+mse contrast center [-0.000377 -0.002692  0.001818]
+mse contrast_equal center_equal [-0.000403 -0.002455  0.001608]
+geometry jepa {'angle_partial': 0.4024, 'contrast': 0.5407, 'direction': 0.5476, 'length': 0.3522, 'length_partial': 0.3522, 'open': 0.3467}
+cos direction length [0.195353 0.179023 0.211173]
+cos angle_partial length_partial [0.050205 0.041366 0.059965]
+nve direction length [-0.588671 -0.620314 -0.557569]
+nve angle_partial length_partial [-0.033691 -0.050759 -0.018576]
+mse direction length [-0.126882 -0.140136 -0.11406 ]
+mse angle_partial length_partial [-0.047011 -0.055674 -0.039283]
+geometry mse {'angle_partial': 0.8572, 'contrast': 0.8764, 'direction': 0.8763, 'length': 0.853, 'length_partial': 0.853, 'open': 0.853}
+cos direction length [0.023294 0.019821 0.027167]
+cos angle_partial length_partial [0.004193 0.003356 0.005163]
+nve direction length [-0.047551 -0.054996 -0.040929]
+nve angle_partial length_partial [-0.00962  -0.011773 -0.00778 ]
+mse direction length [-0.017449 -0.01994  -0.015174]
+mse angle_partial length_partial [-0.00293  -0.003584 -0.002354]

@@ -1,0 +1,14 @@
+generated 32
+generated 64
+generated 96
+generated 128
+reports/icml27/sign/jepa_42.csv.gz 768 1.0
+reports/icml27/sign/mse_42.csv.gz 768 1.0
+reports/icml27/sign/jepa_43.csv.gz 768 1.0
+reports/icml27/sign/mse_43.csv.gz 768 1.0
+reports/icml27/sign/jepa_44.csv.gz 768 1.0
+reports/icml27/sign/mse_44.csv.gz 768 1.0
+reports/icml27/sign/jepa_45.csv.gz 768 1.0
+reports/icml27/sign/mse_45.csv.gz 768 1.0
+reports/icml27/sign/jepa_46.csv.gz 768 1.0
+reports/icml27/sign/mse_46.csv.gz 768 1.0

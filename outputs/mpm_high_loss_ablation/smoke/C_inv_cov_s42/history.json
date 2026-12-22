@@ -1,0 +1,27 @@
+{
+  "run_name": "C_inv_cov_s42",
+  "epochs": 1,
+  "device": "mps",
+  "amp": true,
+  "seconds": 49.87948587490246,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.1818615249571978,
+      "train_invariance": 0.08664222027347596,
+      "train_variance": 1.849202914237976,
+      "train_covariance": 0.015805993943854613,
+      "train_lr": 0.00010005777777777785,
+      "train_grad_norm": 10.76349293920729,
+      "train_action_cond_grad_norm": 4.268089934984843,
+      "train_ema_param_l2": 1.0161775139458562,
+      "ema_param_l2": 0.993433158327099,
+      "val_loss": 0.18935408519374,
+      "val_invariance": 0.007570214588884954,
+      "val_variance": 1.946803390538251,
+      "val_covariance": 9.871966649640214e-05
+    }
+  ],
+  "best_val": 0.18935408519374,
+  "checkpoint": "/Users/Arjun/cursor/neurips_jepa/outputs/mpm_high_loss_ablation/smoke/C_inv_cov_s42/last.pt"
+}

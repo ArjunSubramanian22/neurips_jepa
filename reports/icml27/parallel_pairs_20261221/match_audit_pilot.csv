@@ -1,0 +1,7 @@
+source,metric,comparison,n,mean,lo,hi
+reports/icml27/parallel_pairs_20261221/match_reversal/20261222_jepa_s42.csv,match_credit,error-minus-true,60,-0.016666666666666666,-0.05,0.0
+reports/icml27/parallel_pairs_20261221/match_reversal/20261222_jepa_s42.csv,match_credit,error-minus-random,60,-0.0125,-0.04375,0.00625
+reports/icml27/parallel_pairs_20261221/match_reversal/20261222_jepa_s42.csv,match_credit,error-minus-force_centroid,60,0.03333333333333333,-0.03333333333333333,0.1
+reports/icml27/parallel_pairs_20261221/match_reversal/20261222_jepa_s42.csv,match_regret,error-minus-true,60,0.0008338992731683517,0.0,0.002501697819505055
+reports/icml27/parallel_pairs_20261221/match_reversal/20261222_jepa_s42.csv,match_regret,error-minus-random,60,0.0007000646131876686,-8.879175250391749e-05,0.002188985592066923
+reports/icml27/parallel_pairs_20261221/match_reversal/20261222_jepa_s42.csv,match_regret,error-minus-force_centroid,60,0.0005573899576344801,-0.0005428250369219226,0.0024675664151814604

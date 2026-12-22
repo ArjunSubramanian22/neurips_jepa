@@ -1,0 +1,9 @@
+episode,kind,draw,accuracy,regret,physical_gap,pixel_gap,response_norm,u_norm,margin0,margin1,cache,checkpoint,dump_seed,random_seed
+0,true,-1,1.0,0.0,0.02554868495468586,2263,0.0,0.0,0.20182824,0.123900175,reports/icml27/common_start/pilot2.npz,outputs/mpm_high_runs/jepa_s42/last.pt,2707,20261221
+1,true,-1,1.0,0.0,0.00841675038791904,2172,0.0,0.0,0.119773686,0.4429266,reports/icml27/common_start/pilot2.npz,outputs/mpm_high_runs/jepa_s42/last.pt,2707,20261221
+0,error,-1,1.0,0.0,0.02554868495468586,2263,5.2271404,8.751052,0.211362,0.03802216,reports/icml27/common_start/pilot2.npz,outputs/mpm_high_runs/jepa_s42/last.pt,2707,20261221
+1,error,-1,0.5,0.00420837519395952,0.00841675038791904,2172,5.006131,9.262328,-0.07953882,0.21017563,reports/icml27/common_start/pilot2.npz,outputs/mpm_high_runs/jepa_s42/last.pt,2707,20261221
+0,random,0,0.5,0.01277434247734293,0.02554868495468586,2263,5.149685,8.751052,0.242666,-0.057587862,reports/icml27/common_start/pilot2.npz,outputs/mpm_high_runs/jepa_s42/last.pt,2707,20261221
+1,random,0,1.0,0.0,0.00841675038791904,2172,6.6039443,9.262328,0.08469105,0.11706936,reports/icml27/common_start/pilot2.npz,outputs/mpm_high_runs/jepa_s42/last.pt,2707,20261221
+0,random,1,1.0,0.0,0.02554868495468586,2263,6.0356927,8.751052,0.17351556,0.025449634,reports/icml27/common_start/pilot2.npz,outputs/mpm_high_runs/jepa_s42/last.pt,2707,20261221
+1,random,1,0.5,0.00420837519395952,0.00841675038791904,2172,4.7718143,9.262328,-0.011158943,0.18010807,reports/icml27/common_start/pilot2.npz,outputs/mpm_high_runs/jepa_s42/last.pt,2707,20261221

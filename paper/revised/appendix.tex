@@ -1,0 +1,226 @@
+\section{Legacy simulator and observation operator}
+\label{app:simulator}
+The simulator maintains $(x_i,v_i,C_i,F_i,\mu_i,\lambda_i)$ for each particle; grid mass and momentum are rebuilt at every substep. Its elastic stress contribution is
+\begin{equation}
+ P_iF_i^\top=2\mu_i(F_i-R_i)F_i^\top+\lambda_i(J_i-1)J_iI,
+\end{equation}
+where $R_i$ is the polar rotation of $F_i$ and $J_i=\det(F_i)$. This is the fixed-corotated expression implemented in the source, even though older metadata calls the simulator Neo-Hookean. Singular values of $F$ are clipped to $[0.2,4]$, positions to $[0.02,0.98]$, and grid boundary velocities are zeroed.
+
+The grid has $32\times32$ cells, particle spacing is 0.026, and an observation step contains eight substeps of size $10^{-3}$. Gravity is zero and Poisson's ratio is 0.2. After grid-to-particle transfer, the actuator contribution is applied as
+\begin{equation}
+ v_i\leftarrow 0.92\left(v_i+\Delta t\,55\,w_i(c)\,f\right),\qquad
+ w_i(c)=\frac{\exp(-\|x_i-c\|^2/(2r^2+\epsilon))}{\sum_j\exp(-\|x_j-c\|^2/(2r^2+\epsilon))+\epsilon},
+\end{equation}
+with $r=0.10$ and $\epsilon=10^{-8}$. These are dimensionless simulator force commands; no real-world force calibration is implied. The weight normalization makes the total applied contribution nearly independent of actuator center, while $c$ changes its spatial distribution. A finite-difference audit on 16 validation states at $t=3$ gives median one-step RMS-position sensitivities of $1.48\times10^{-6}$, $0.91\times10^{-6}$, $2.36\times10^{-6}$, and $2.36\times10^{-6}$ for perturbations of $c_x,c_y,f_x,f_y$, respectively. After scaling by the training-set standard deviation of each action coordinate, typical force-coordinate effects are about twice the center-coordinate effects. The proximity diagnostic $\min_i\|x_i-c\|\leq2r$ is true for all 3,000 validation transitions, so it is not used to claim contact-stratified robustness.
+
+The $0.92$ multiplier is applied on each of eight substeps, giving a nominal $0.92^8=0.513$ velocity factor per observation in the absence of other updates. In a one-impulse-then-zero-action control on 16 validation states, the median RMS-velocity ratio at horizon 5 versus horizon 1 is 0.163 under the paper setting; reducing the damping parameter from 0.08 to 0.03 and 0.01 increases that ratio to 0.394 and 0.707. These controls characterize the environment and are not additional trained-model comparisons.
+
+Rendering rounds $(63x_i,63y_i)$ to pixel centers and adds local Gaussian splats with $\sigma=1.35$ pixels. Density is divided by its framewise maximum. Velocity channels use $0.5+0.5\tanh(v)$ after local density normalization. Values are clipped to $[0,1]$, multiplied by 255, and cast to uint8. Thus spatial rounding, velocity compression, and channel quantization can each hide small counterfactual changes. Framewise density normalization also removes absolute mass scale.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.77\linewidth]{figures/simulator_examples.pdf}
+\caption{\textbf{Density-channel examples from the recorded-action replay.} Episodes 1800--1805 at observation 12, covering both shapes and all three modulus values. These are simulator observations, not model reconstructions. The small source array is packaged so this figure regenerates without the full tensor.}
+\label{fig:examples}
+\end{figure}
+
+\section{Legacy training and reproducibility details}
+\label{app:repro}
+\begin{table}[H]
+\centering
+\caption{Corrected training configuration shared across the reported checkpoints. The no-action model replaces action fusion with a state-only projection.}
+\small
+\begin{tabular}{p{.38\linewidth}p{.54\linewidth}}
+\toprule
+Component & Configuration \\
+\midrule
+Encoder & ViT; 4 blocks; width 128; 4 heads; MLP ratio 2 \\
+Patches / representation & $8\times8$ patches; CLS token; latent width 128 \\
+Predictor & 4 residual-MLP blocks; width 128; MLP ratio 2 \\
+Action embedding & Width 64; concatenation fusion \\
+EMA & Momentum 0.996; updated each training step \\
+Dropout / stochastic depth & 0 / 0.05 \\
+Optimizer & AdamW; $\beta_1=0.9$, $\beta_2=0.999$; weight decay 0.05 \\
+Schedule & 200 epochs; 20 warmup; cosine; LR $2\times10^{-4}$ to $10^{-6}$ \\
+Batch / clipping & 128 / gradient norm 1.0 \\
+VICReg coefficients & Invariance 25; variance 25; covariance 1 \\
+Variance hinge & Target standard deviation 1; ridge $10^{-4}$ \\
+Data preprocessing & No random crop; jitter 0.4; blur probability 0.25; maximum blur $\sigma=2$ \\
+Model selection & Final epoch-200 \texttt{last.pt} for every comparison \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The variance hinge and covariance penalty are summed over prediction and stop-gradient target tensors. Their target-branch values contribute to the logged objective but not its gradient. This differs from jointly regularizing two trainable encoders and is relevant when interpreting spectral outcomes. Photometric transformations are temporally consistent, but applied to physical channels; the study does not establish that these are physically valid augmentations.
+
+Training occurred on an Apple Silicon MPS system with 8~GiB unified memory. The six newly completed 200-epoch jobs logged 2.60--2.73 hours each (approximately 16.0 accelerator-hours total). New checkpoint evaluation and fixed probes run on CPU with two PyTorch threads. The packaged run records contain evaluation durations and versions. Original environment records report Python 3.13.2, PyTorch 2.12.1, and NumPy 2.5.2; the replay evaluator records its Linux environment separately. Training and evaluation seeds are distinct: training uses 42--45, data initialization uses 0, and shuffling/probe initialization uses 0.
+
+The supplied legacy manuscript source archive includes model and simulator code, configs, the canonical validation-only evaluator, recorded actions and labels, cached counterfactual metrics, Phase-2 control outputs, and figure/table regeneration scripts, but omits the large observation tensor and checkpoints to keep the source package compact. A separate reproducibility artifact provides the original observation tensor,
+all ten final checkpoints, source code, cached metrics, manifests, and
+reproduction instructions at
+\url{https://osf.io/t432p/overview?view_only=c1c422ff37234321a89cee348dd381e8}. The artifact ZIP has SHA-256
+\begin{center}\footnotesize\texttt{7982e886e3d5a4bd92fb31feb52a13dc885042eaf405f245d727e9774b98de04}.\end{center}
+Thus exact checkpoint evaluation is available without retraining. Original project code in that artifact is released under the MIT License; the adapted MLS-MPM kernel retains the upstream MIT notice for the 88-line reference implementation associated with Hu et al.~\citep{hu2018mlsmpm}, as documented in the artifact's \texttt{THIRD\_PARTY\_LICENSES.md} and \texttt{LICENSE\_AUDIT.md}.
+
+\section{Data provenance and evaluation scope}
+\label{app:provenance}
+\paragraph{Original experiment.}
+The original observation array has recorded shape $(2000,16,3,64,64)$, type uint8, and SHA-256
+\begin{center}\footnotesize\texttt{ee3fe0fedfc65b690c5de5526a4a434a5dc3a44ee9f9064da7317b5f4cb0759f}.\end{center}
+The original simulator-fork CSVs are preserved unchanged. Their archive contains 54,600 physical rows, 109,200 target-latent rows, and 42,000 predictor rows across primary and secondary interventions. Keys are unique at their declared episode/time/intervention/horizon/checkpoint scope. There are 200 distinct validation episodes. A deterministic local replay using the original episode RNG and actions was run over all 2,000 episodes: 0 of 32,000 frames, 0 of 393,216,000 channel-pixel values, 0 episodes, and 0 actions differed from the original dump; the maximum uint8 difference was 0. This establishes local bitwise self-reproduction of the dump, not cross-platform identity.
+
+\paragraph{Earlier Linux recorded-action replay.}
+An earlier revision regenerated observations on Linux while fixing the supplied recorded actions. Its observation SHA-256 is
+\begin{center}\footnotesize\texttt{aedda53c0486f2dea3903d78bf360208e57040665defbeb00064180716485a7b}.\end{center}
+The original and Linux-replay action arrays share SHA-256
+\begin{center}\footnotesize\texttt{cde17f18b4c123086297a59eea465ed75730f2ea7751fe7e6c1d6ef5ea70f9d1}.\end{center}
+Geometry and stiffness label checksums also match. Because the Linux observation checksum differs, we do not call that replay byte-identical. It is retained only as a cross-platform consistency check; the final ten-checkpoint table and Phase-2 controls use the original dump.
+
+\begin{table}[H]
+\centering
+\caption{Cross-platform consistency checks between original cached metrics and the earlier Linux recorded-action replay. The local original-RNG replay is separately bitwise identical to the original dump.}
+\label{tab:consistency}
+\small
+\begin{tabular}{llrr}
+\toprule
+Metric & Seed & Original & Replay \\
+\midrule
+Mean $D_{\mathrm{pred}}\times10^6$ & 42 & 3.1832 & 3.1832 \\
+Mean $D_{\mathrm{pred}}\times10^6$ & 43 & 4.1197 & 4.1197 \\
+Mean recorded-future error & 42 & 0.07686 & 0.07686 \\
+Mean recorded-future error & 43 & 0.07025 & 0.07025 \\
+Predicted effective rank & 42 & 12.268 & 12.268 \\
+Predicted effective rank & 43 & 5.776 & 5.776 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Split correction.}
+The earlier evaluator computed rollout MSE over all 2,000 episodes while computing spectral metrics and probe accuracy on the 200-episode validation split. The canonical evaluator now restricts rollout error, variance normalization, and spectral measurements to episodes 1800--1999 of the original dump. It initializes forecasts from actual frame 0, uses 10 recorded controls, and evaluates target embeddings at future frames 1--10. All ten checkpoints use this identical protocol. Old pooled rollout errors and the legacy cropped objective comparison are superseded.
+
+\paragraph{Class counts and baselines.}
+Training geometry counts are 900/900 and validation counts are 101/99; stiffness counts are 600/600/600 and 67/67/66. For contact quadrants over forecast horizons 1--10, validation counts are 853/829/151/167. We choose each constant baseline from the training majority at that horizon, yielding validation accuracies $[36.5,36.5,36.5,41,41,41,42.5,42.5,42.5,41]\%$, or 40.1\% on average. Choosing the most frequent validation label after seeing validation labels would be a different procedure. Probe horizon accuracies share episodes and are not independent replications.
+
+\section{All corrected legacy checkpoint results}
+\label{app:fullresults}
+\begin{table}[H]
+\centering
+\caption{Every corrected epoch-200 checkpoint on the original validation dump. VN@10 denotes target-variance-normalized error. PredR@1 and TgtR@1 are horizon-1 effective ranks for prediction and EMA-target branches.}
+\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Seed & MSE@1 & MSE@5 & MSE@10 & VN@10 & PredR@1 & TgtR@1 \\
+\midrule
+\csname @@input\endcsname revised/tables/per_seed_rows_phase2.tex
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{Per-horizon effective rank for prediction (P) and EMA target (T). Pooled horizon rank is omitted here because it can inflate apparent diversity.}
+\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Model & Seed & P1 & T1 & P3 & T3 & P5 & T5 & P10 & T10 \\
+\midrule
+\csname @@input\endcsname revised/tables/rank_horizon_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{All corrected forecast probes and action interventions on the original validation dump. Accuracies are percentages averaged over horizons 1--10. The last column is the signed percentage change in one-step recorded-future error at command changes. No-action zeros are structural; exact machine values remain in the packaged CSV.}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Seed & Geometry & Stiffness & Contact & Shuffle change (\%) \\
+\midrule
+\csname @@input\endcsname revised/tables/probe_rows.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Additional original simulator counterfactuals}
+\label{app:secondary}
+The same-time shuffle preserves the per-time marginal action distribution while changing the source episode. Permutations use NumPy Generator seed $1009t$. A single fixed point is swapped with the first available other index; multiple fixed points are cyclically shifted. The normalized mean action is not a zero-force command: it is the four-dimensional training-split raw mean. Boundary results exclude $t=0$, which has no preceding command.
+
+\paragraph{Visibility-conditioned and state-sensitivity controls.}
+The high-visibility subset is the top third of nonzero one-step raster MSE values and contains 579 transitions. We normalize target and predictor contrasts by each branch's mean validation variance. For the state-sensitivity control, a fixed isotropic random direction (seed 0) perturbs $z_t$ with norm $\sqrt{dD_{\mathrm{tgt}}}$ while the action is held fixed. Table~\ref{tab:phase2cf} shows that variance normalization strengthens the response gap and that the predictor changes far more under matched state perturbations than under action replacement.
+\begin{table}[H]
+\centering
+\caption{Phase-2 action-sensitivity controls. Raw and VN are median $D_{\mathrm{pred}}/D_{\mathrm{tgt}}$ on high-visibility pairs. State/action ratios are medians for $D_{\mathrm{tgt}}>10^{-8}$ and high-visibility subsets.}
+\label{tab:phase2cf}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+Seed & $n_{vis}$ & $D_{tgt}$ & $D_{pred}$ & Raw & VN & State/action & State/action$_{vis}$ \\
+\midrule
+\csname @@input\endcsname revised/tables/phase2_counterfactual_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{All original one-step intervention families. Position and velocity columns are medians in simulator units. The first two rows are primary contrasts. Secondary force/contact perturbations are not pooled into the primary conclusions.}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Intervention & Pairs & RMS pos. $\times10^5$ & RMS vel. $\times10^3$ & Identical raster (\%) \\
+\midrule
+\csname @@input\endcsname revised/tables/secondary_rows.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+Secondary interventions reverse force, rotate it $90^\circ$ counterclockwise, scale it by 1.5, or shift $c_x$ by 0.10 with clipping to $[0.08,0.92]$. The snapshot and command-hold protocol is otherwise identical. These interventions probe a different action distribution and are reported as diagnostics. The per-transition target and predictor files include all families; figure and table regeneration do not require checkpoint inference.
+
+The response ratio uses the strict condition $D_{\mathrm{tgt},1}>10^{-8}$. Its valid sample sizes are 1,727 (seed 42) and 1,744 (seed 43), excluding 1,273 and 1,256 of 3,000 pairs. These exclusions are selected: 97.9\% of the seed-42 excluded pairs have identical rasters, whereas the included group has larger action distance and particle displacement. We therefore keep ratios secondary to unnormalized and visibility-conditioned contrasts. Conditional median raw ratios are 0.0165 and 0.0670. At horizons beyond one step, only physical and target-latent divergences were measured; no corresponding multi-step predictor response is claimed.
+
+For original counterfactual means, 5,000 percentile bootstrap resamples draw whole validation episodes with replacement (seed 0), retaining transitions within each episode. The statistic is the mean of per-episode means. These intervals describe episode-sampling uncertainty conditional on a checkpoint, not training-seed uncertainty. The seed-42 95\% interval for mean predictor contrast is $[3.03,3.34]\times10^{-6}$. The action-distance/physical-displacement Spearman correlation is $\rho=0.684$ with a 95\% episode-bootstrap interval $[0.659,0.707]$. Original all-transition changes in recorded-future error are $+0.015\%$ and $+0.013\%$ for seeds 42/43. Two-seed objective figures show the individual runs directly rather than treating their range as a confidence interval.
+
+\section{Exploratory stiffness and geometry controls}
+\label{app:probes}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/observability_probes.pdf}
+\caption{\textbf{Fixed readouts of observed EMA embeddings on the replay.} Individual conditions for corrected VICReg seeds 42/43. Dashed horizontal lines show $1/3$ uniform stiffness chance. Lines connect descriptive accuracies, not independent samples or temporal learning curves. No validation-based choice of a best time, probe, or history is used for a primary claim.}
+\label{fig:probecontrols}
+\end{figure}
+
+Both linear and MLP classifiers use seed 0, AdamW with learning rate $10^{-2}$ and weight decay $10^{-4}$, and 80 full-batch updates. The MLP is $d\to128\to C$ with ReLU. Single-frame times are $\{0,3,5,7,9,12,15\}$. Latent histories concatenate times 0/3 or 0/3/6, average all 16 embeddings, or concatenate $z_{15}$ with $z_{15}-z_0$. Raw frames are area-downsampled to $16\times16$; raw history concatenates times $\{0,3,6,9,12,15\}$. These analyses were executed during the revision using the fixed repository probe specification. They were not preregistered confirmatory tests.
+
+\begin{table}[H]
+\centering
+\caption{All probe-condition ranges. ``Conditions'' counts settings per task, including both model seeds where applicable. These ranges summarize the full packaged 120-row table, not error bars or confidence intervals.}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Input & Readout & Conditions & Stiffness (\%) & Geometry (\%) \\
+\midrule
+\csname @@input\endcsname revised/tables/observability_rows.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+The earlier $16\times16$ raw-history MLP's 50.5\% geometry accuracy is a failed positive control, so that particular negative stiffness result remains inconclusive. The new upstream hierarchy in Table~\ref{tab:stiffnesspositive} resolves the broader interpretation: full-resolution float and uint8 rasters remain essentially at the stiffness majority baseline while geometry is perfectly linear-decodable; mechanical $(x,v,C,F)$ readouts are unstable and never consistently separate the three stiffness classes; privileged material parameters yield 100\% stiffness with the MLP. The supported conclusion is failure of these fixed material readouts upstream as well as downstream of the encoder. This does not prove statistical non-identifiability or absence of recoverable information, and does not isolate encoder-specific information loss. Carefully designed material interventions and longer excitation remain necessary for a stronger material-grounding claim.
+
+\begin{table}[H]
+\centering
+\caption{Upstream positive controls for material identifiability. Ranges span fixed linear/MLP readouts and tested times/histories. The validation-majority stiffness baseline is 33.5\%. Privileged $(\mu,\lambda)$ contains the defining material parameters and is an oracle control.}
+\label{tab:stiffnesspositive}
+\small
+\begin{tabular}{lrr}
+\toprule
+Input & Stiffness (\%) & Geometry (\%) \\
+\midrule
+\csname @@input\endcsname revised/tables/stiffness_positive_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\section{Claim boundaries and broader impact}
+The legacy audit reports a diagnostic failure pattern within one implemented model family and simulator; the completed later campaigns are scoped separately in Appendix~\ref{app:campaigns}. It does not establish state-of-the-art physical simulation, intrinsic limitations of JEPA, causal identification of material parameters, or useful planning. In particular, a magnitude ratio does not verify response direction, and weak stiffness decoding does not prove absence of physical signal. The intended benefit is more rigorous evaluation of world-model claims; the main risk is overgeneralizing a small synthetic experiment to real physical intelligence. Explicit metric scope and preserved numerical provenance help limit that interpretation. The work uses synthetic data and no human-subject or private information.
