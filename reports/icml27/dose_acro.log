@@ -1,0 +1,12 @@
+reports/icml27/variance_transfer/acro_mlp_7_low.pt
+reports/icml27/variance_transfer/acro_mlp_7_mid.pt
+reports/icml27/variance_transfer/acro_mlp_19_low.pt
+reports/icml27/variance_transfer/acro_mlp_19_mid.pt
+reports/icml27/variance_transfer/acro_mlp_31_low.pt
+reports/icml27/variance_transfer/acro_mlp_31_mid.pt
+reports/icml27/variance_transfer/acro_gru_7_low.pt
+reports/icml27/variance_transfer/acro_gru_7_mid.pt
+reports/icml27/variance_transfer/acro_gru_19_low.pt
+reports/icml27/variance_transfer/acro_gru_19_mid.pt
+reports/icml27/variance_transfer/acro_gru_31_low.pt
+reports/icml27/variance_transfer/acro_gru_31_mid.pt

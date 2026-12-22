@@ -7,7 +7,7 @@ import pandas as pd
 import torch
 
 root = Path("reports/icml27/cross")
-heads = list(root.glob("head_*.pt"))
+heads = [p for p in root.glob("head_*.pt") if "_target_" not in p.name]
 assert len(heads) == 30
 for f in heads:
     ck = torch.load(f, map_location="cpu", weights_only=True)

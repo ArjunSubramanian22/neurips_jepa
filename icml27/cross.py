@@ -50,7 +50,9 @@ def run(seed):
         z = torch.load(path, weights_only=True)
         x = z[:, :-1].flatten(0, 1)
         y = z[:, 1:].flatten(0, 1)
-        for loss in EXTRA if "--terms" in sys.argv else FAMS:
+        losses = EXTRA if "--terms" in sys.argv else FAMS
+        sd = y.std(0)
+        for loss in ("target",) if "--target" in sys.argv else losses:
             dest = OUT / f"head_{enc}_{loss}_{seed}.pt"
             if dest.exists():
                 continue
@@ -66,7 +68,11 @@ def run(seed):
                 ).split(512):
                     pred = head(x[ids], a[ids])
                     obj = (
-                        prediction_objective(pred, y[ids], loss_type=loss)[0]
+                        prediction_objective(
+                            pred, y[ids], loss_type="vicreg_no_cov", gamma=sd
+                        )[0]
+                        if loss == "target"
+                        else prediction_objective(pred, y[ids], loss_type=loss)[0]
                         if loss != "mse"
                         else (pred - y[ids]).square().mean()
                     )

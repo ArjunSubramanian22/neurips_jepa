@@ -57,3 +57,7 @@ We then applied a [fixed-length right-angle turn](../icml27/turn.py) at step nin
 ## Reliability under partial observation
 
 [New transfer study](SELECTIVE_ACTION_RANKING.md). The same five standard MLPs per environment scored 256 additional reset groups each, with four possible targets per group. Agreement selects lower tip error on clean Pendulum entirely by task composition. With the central half of the input masked it accepts 2.9%. The same selected plans give different evidence for pusher and block position. The paired difference in proportional gains remains inconclusive. These results extend the evaluation to new states with known models.
+
+## Variance transfer and physical selection
+
+[Completed transfer study](../icml27/variance_transfer.md). The predicted direction of oracle correction harm failed to generalize. A fixed unit floor at equal weight to MSE worsened physical choices in all six primary visual settings on a fresh panel. Standardization attenuated the difference, and weaker penalties gave inconclusive effects. This is a conditional sensitivity finding. No closed-loop gain was demonstrated.

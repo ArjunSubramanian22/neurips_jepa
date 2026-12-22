@@ -31,3 +31,7 @@ The historical scan read and hashed files across the research tree and extracted
 ## Frozen predictor crossover, completed
 
 [Protocol and results](../icml27/cross.md) · [Factorial](../reports/icml27/cross/factorial.csv) · [Penalty controls](../reports/icml27/cross/terms.csv) · [Physical outcomes](../reports/icml27/cross/policy.csv). All 30 refits finished. Changing predictor loss induced harmful midpoint correction on both frozen representations. The diagnostic had mixed transfer and the non-oracle policy failed to outperform the ensemble. Mechanistic evidence is stronger. Practical superiority and independent architecture transfer remain unresolved.
+
+## Variance transfer and physical selection
+
+[Completed transfer study](../icml27/variance_transfer.md). The predicted direction of oracle correction harm failed to generalize. A fixed unit floor at equal weight to MSE worsened physical choices in all six primary visual settings on a fresh panel. Standardization attenuated the difference, and weaker penalties gave inconclusive effects. This is a conditional sensitivity finding. No closed-loop gain was demonstrated.

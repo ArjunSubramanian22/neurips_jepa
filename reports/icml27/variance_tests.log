@@ -1,0 +1,30 @@
+/Users/Arjun/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/py/m49c_2vs0tgg5v9tz3sq6rnr0000gp/T/matplotlib-n_r7nm72 because there was an issue with the default path ({configdir}); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/Arjun/.cache/fontconfig
+	/Users/Arjun/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/Arjun/.cache/fontconfig
+	/Users/Arjun/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/Arjun/.cache/fontconfig
+	/Users/Arjun/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/Arjun/.cache/fontconfig
+	/Users/Arjun/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+..../Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+...........
+----------------------------------------------------------------------
+Ran 15 tests in 0.739s
+
+OK
