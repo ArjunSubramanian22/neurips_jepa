@@ -26,3 +26,7 @@ The [claim matrix](NOVELTY_AUDIT.md) distinguishes an unperturbed path from a pa
 ## Judgment after the completed studies
 
 **Lean reject for main track.** The [matched training comparison](MECHANISM_ANALYSIS.md) isolates a penalty associated with harmful repair across three seeds in one recipe. [Selective ranking](SELECTIVE_ACTION_RANKING.md) tests an additional decision-level prediction on new starts. Its clean advantage can come entirely from easier goals. The bounded inference method fails, and disagreement fails to demonstrate an advantage over always using the ensemble. The code supports an evaluation contribution with specific limits. Direct continuation probes remain competitive, the released predictor shows a different pattern, and there is no new controller win.
+
+## Frozen predictor crossover, completed
+
+[Protocol and results](../icml27/cross.md) · [Factorial](../reports/icml27/cross/factorial.csv) · [Penalty controls](../reports/icml27/cross/terms.csv) · [Physical outcomes](../reports/icml27/cross/policy.csv). All 30 refits finished. Changing predictor loss induced harmful midpoint correction on both frozen representations. The diagnostic had mixed transfer and the non-oracle policy failed to outperform the ensemble. Mechanistic evidence is stronger. Practical superiority and independent architecture transfer remain unresolved.

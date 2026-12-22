@@ -27,3 +27,7 @@ The [WMHS adaptation](SELECTIVE_ACTION_RANKING.md) covers particle plans and two
 ## Audit scope
 
 The historical scan read and hashed files across the research tree and extracted metadata from 62 checkpoint configurations. Targeted review covered the active paper, historical claims, design notes, protocol split restrictions, training and inference paths, previous research audits, corrected branch tables, negative experiments, and planning records. A byte inventory is not a line-by-line scientific review of every file or independent retraining of every result. Historic high-excitation test metrics were recomputed from existing measurements, without unsealing more tests. The previous CVPR split was a protocol and the workshop draft used a different presentation. Neither establishes main-track readiness.
+
+## Frozen predictor crossover, completed
+
+[Protocol and results](../icml27/cross.md) · [Factorial](../reports/icml27/cross/factorial.csv) · [Penalty controls](../reports/icml27/cross/terms.csv) · [Physical outcomes](../reports/icml27/cross/policy.csv). All 30 refits finished. Changing predictor loss induced harmful midpoint correction on both frozen representations. The diagnostic had mixed transfer and the non-oracle policy failed to outperform the ensemble. Mechanistic evidence is stronger. Practical superiority and independent architecture transfer remain unresolved.

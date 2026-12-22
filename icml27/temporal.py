@@ -41,7 +41,7 @@ def record(ids,step,h,outputs,goal,valid,flip):
     return df
 
 def new_data(dump=3141,n=192):
-    assert (dump,n) in ((3141,192),(3182,128))
+    assert (dump,n) in ((3141,192),(3182,128),(9713,128))
     path=ROOT/f"temporal{dump}.npz"
     if not path.exists():
         spec=environment_from_dict(yaml.safe_load(Path("configs/environments/mpm_high_excitation.yaml").read_text()))

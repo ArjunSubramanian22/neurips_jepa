@@ -79,3 +79,7 @@ Completed runs are recorded below. The earlier status table is a launch record. 
 ## Cursor snapshot
 
 [Commit and run audit](CURSOR_RUN_AUDIT.md). Verified the 7046fcc snapshot against the earlier inventory, reconstructed 1,140 estimates and intervals, checked 29 module tests, and ran the contact-advection comparator on both panels. The larger contact test gives predicted-H5 MSE credit .927 versus .821 for the comparator, with the VICReg margin unresolved. No training was repeated.
+
+## Frozen predictor crossover, completed
+
+[Protocol and results](../icml27/cross.md) · [Factorial](../reports/icml27/cross/factorial.csv) · [Penalty controls](../reports/icml27/cross/terms.csv) · [Physical outcomes](../reports/icml27/cross/policy.csv). All 30 refits finished. Changing predictor loss induced harmful midpoint correction on both frozen representations. The diagnostic had mixed transfer and the non-oracle policy failed to outperform the ensemble. Mechanistic evidence is stronger. Practical superiority and independent architecture transfer remain unresolved.

@@ -1,0 +1,5 @@
+238 238
+('jepa', 'clean') {'base': 0.3312, 'gate': 0.33231, 'always': 0.35106, 'ensemble': 0.30268, 'margin': 0.3018, 'rank': 0.30022, 'both': 0.30122, 'full': 0.30458, 'applied': 0.05126, 'changed': 0.00504}
+('jepa', 'masked') {'base': 0.71054, 'gate': 0.71121, 'always': 0.71155, 'ensemble': 0.5392, 'margin': 0.54094, 'rank': 0.5392, 'both': 0.5392, 'full': 0.54015, 'applied': 0.35546, 'changed': 0.03025}
+('mse', 'clean') {'base': 0.29087, 'gate': 0.29087, 'always': 0.31316, 'ensemble': 0.26794, 'margin': 0.26767, 'rank': 0.26794, 'both': 0.26794, 'full': 0.26833, 'applied': 0.0, 'changed': 0.0}
+('mse', 'masked') {'base': 0.53553, 'gate': 0.53752, 'always': 0.54283, 'ensemble': 0.42519, 'margin': 0.43453, 'rank': 0.42519, 'both': 0.42519, 'full': 0.42327, 'applied': 0.16303, 'changed': 0.01429}
