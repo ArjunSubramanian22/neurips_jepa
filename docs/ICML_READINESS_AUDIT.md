@@ -1,5 +1,9 @@
 # ICML 2027 adversarial review
 
+## Harder Push-T and TwoRoom, 23 December 2026
+
+Assessment remains lean reject. The harder tests support model-dependent action sensitivity. Shared training orders, differences in token pooling and near-floor detour success limit causal interpretation. Consistent control harm and a useful planner repair remain unproven. [Protocol and estimates](../icml27/hard.md#results-23-december-2026)
+
 ## Closed-loop variance test, 23 December 2026
 
 The released-model evidence strengthens the prediction-error result. The main-track assessment remains lean reject. Planning harm failed to transfer consistently, both checkpoints share an encoder and task, and the retrospective action margin requires both models’ scores. There is no demonstrated prospective method advantage. [Protocol and estimates](../icml27/released.md#results-23-december-2026)

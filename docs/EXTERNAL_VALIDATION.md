@@ -1,5 +1,9 @@
 # External validation
 
+## Harder Push-T and TwoRoom, 23 December 2026
+
+The LeWM Push-T and TwoRoom checkpoints add a jointly trained ViT-Tiny family. On 64 shared harder Push-T goals the penalty changed 25 LeWM sequences, 7 DINO-WM sequences and 2 JEPA-WM sequences. The design does not isolate encoder identity. [Protocol and estimates](../icml27/hard.md#results-23-december-2026)
+
 ## Closed-loop variance test, 23 December 2026
 
 DINO-WM and JEPA-WM share DINOv2 and the same Push-T resets. They provide two checkpoint comparisons. The 768 goals per model form 96 clusters. Both primary paired intervals contain zero. [Protocol and estimates](../icml27/released.md#results-23-december-2026)

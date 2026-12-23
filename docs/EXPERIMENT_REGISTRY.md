@@ -1,5 +1,9 @@
 # ICML experiment registry
 
+## Harder Push-T and TwoRoom, 23 December 2026
+
+Completed and replayed 576 learned Push-T episodes, 384 paired TwoRoom episodes and 128 fresh detour follow-ups. Added LeWM with its learned ViT-Tiny encoder. [Raw arrays and analyses](../reports/icml27/hard/). [Protocol and estimates](../icml27/hard.md#results-23-december-2026)
+
 ## Closed-loop variance test, 23 December 2026
 
 Completed both released predictors, 48 training starts, 96 held-out starts each, four 24-update predictor fits and paired hidden-pusher controls on 32 overlapping starts. All decisions replayed. See [scores and outputs](../reports/icml27/released/) and [integrity checks](../reports/icml27/released_integrity.log). [Protocol and estimates](../icml27/released.md#results-23-december-2026)

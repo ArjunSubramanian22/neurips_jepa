@@ -1,0 +1,83 @@
+objc[5288]: Class SDLApplication is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234890) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac12c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDLAppDelegate is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e2348e0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1318). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDLTranslatorResponder is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234958) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1390). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDLMessageBoxPresenter is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234980) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac13b8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDL_cocoametalview is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e2349d0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1408). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDLOpenGLContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234a20) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1458). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDL_ShapeData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234a98) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac14d0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDL_CocoaClosure is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234ae8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1520). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDL_VideoData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234b38) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1570). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDL_WindowData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234b88) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac15c0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDLWindow is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234bb0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac15e8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class Cocoa_WindowListener is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234bd8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1610). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDLView is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234c50) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1688). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class METAL_RenderData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234cc8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1700). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class METAL_TextureData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234d18) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1750). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDL_RumbleMotor is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234d40) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac1778). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5288]: Class SDL_RumbleContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13e234d90) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13fac17c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+/private/tmp/icml27gym/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+lewm 96400 29.2 29.2
+lewm 96401 26.872 26.872
+lewm 96402 19.122 19.122
+lewm 96403 15.368 15.368
+lewm 96404 13.855 13.855
+lewm 96405 21.096 21.096
+lewm 96406 17.025 25.047
+lewm 96407 107.198 107.198
+lewm 96408 22.747 22.747
+lewm 96409 17.844 17.844
+lewm 96410 30.688 30.688
+lewm 96411 19.219 19.219
+lewm 96412 43.863 20.006
+lewm 96413 28.487 40.187
+lewm 96414 50.61 50.61
+lewm 96415 17.537 17.537
+lewm 96416 33.836 33.836
+lewm 96417 21.303 33.579
+lewm 96418 22.905 22.905
+lewm 96419 35.985 35.985
+lewm 96420 16.868 16.868
+lewm 96421 24.696 24.696
+lewm 96422 8.674 8.674
+lewm 96423 48.186 94.144
+lewm 96424 2.602 187.336
+lewm 96425 77.662 77.662
+lewm 96426 45.52 50.866
+lewm 96427 0.0 0.0
+lewm 96428 0.0 0.0
+lewm 96429 24.123 24.123
+lewm 96430 23.117 0.0
+lewm 96431 15.228 15.228
+lewm 96500 64.447 63.289
+lewm 96501 97.386 50.22
+lewm 96502 24.919 24.919
+lewm 96503 49.004 156.347
+lewm 96504 95.533 80.042
+lewm 96505 16.17 16.17
+lewm 96506 18.206 48.212
+lewm 96507 16.151 30.516
+lewm 96508 27.785 27.785
+lewm 96509 37.453 37.453
+lewm 96510 26.977 26.977
+lewm 96511 55.999 55.999
+lewm 96512 83.317 83.317
+lewm 96513 30.088 30.088
+lewm 96514 143.492 143.492
+lewm 96515 8.854 8.854
+lewm 96516 5.515 5.515
+lewm 96517 39.474 39.474
+lewm 96518 90.324 33.448
+lewm 96519 51.335 51.335
+lewm 96520 113.335 113.335
+lewm 96521 0.0 13.196
+lewm 96522 50.795 50.795
+lewm 96523 0.0 0.0
+lewm 96524 42.405 42.405
+lewm 96525 70.468 70.468
+lewm 96526 69.176 197.976
+lewm 96527 36.052 36.052
+lewm 96528 106.56 21.643
+lewm 96529 33.235 35.043
+lewm 96530 38.879 38.879
+lewm 96531 28.936 28.936

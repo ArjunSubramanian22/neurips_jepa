@@ -1,0 +1,16 @@
+task  metric      arm  horizon      ref  ref_horizon     mean  baseline   delta       lo      hi
+both  pixels released        1 released            3 123.1485  101.2791 21.8694   9.1367 34.2831
+both  pixels      mse        1      mse            3 127.7110  107.0196 20.6914   8.9505 32.8028
+both  pixels     unit        1     unit            3 121.8949   97.7771 24.1178  10.3543 37.8827
+both  pixels     unit        1      mse            1 121.8949  127.7110 -5.8161 -10.6681 -1.6944
+both  pixels     unit        3      mse            3  97.7771  107.0196 -9.2424 -21.0297  2.0497
+both success released        1 released            3   0.0469    0.1562 -0.1094  -0.1875 -0.0469
+both success      mse        1      mse            3   0.0000    0.1875 -0.1875  -0.2812 -0.1094
+both success     unit        1     unit            3   0.0156    0.2344 -0.2188  -0.3281 -0.1250
+both success     unit        1      mse            1   0.0156    0.0000  0.0156   0.0000  0.0469
+both success     unit        3      mse            3   0.2344    0.1875  0.0469  -0.0312  0.1250
+both returns released        1 released            3   0.7584    0.6707  0.0877   0.0300  0.1394
+both returns      mse        1      mse            3   0.8065    0.6639  0.1426   0.0929  0.1951
+both returns     unit        1     unit            3   0.8149    0.6542  0.1607   0.1090  0.2151
+both returns     unit        1      mse            1   0.8149    0.8065  0.0084  -0.0325  0.0505
+both returns     unit        3      mse            3   0.6542    0.6639 -0.0096  -0.0421  0.0192

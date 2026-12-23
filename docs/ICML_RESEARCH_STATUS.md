@@ -1,5 +1,9 @@
 # ICML 2027 research status
 
+## Harder Push-T and TwoRoom, 23 December 2026
+
+All harder planning runs and simulator checks finished. First-step prediction MSE increased in all four checkpoint comparisons. Planning-error effects varied. The exploratory TwoRoom improvement was unresolved on fresh detours. [Protocol and estimates](../icml27/hard.md#results-23-december-2026)
+
 ## Closed-loop variance test, 23 December 2026
 
 All released-model runs complete. Unit-weight variance regularization raised held-out one- and two-step MSE after predictor tuning. It changed one of 256 plans per tuned model, in opposite directions for physical error. [Protocol and estimates](../icml27/released.md#results-23-december-2026)
