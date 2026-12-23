@@ -1,5 +1,10 @@
 # ICML experiment registry
 
+## Large Reacher confirmation and visual layout repair
+
+Precision-only solved 263/512 fresh Reacher goals versus 245/512 for Graph Anchors. The paired difference was +3.52 points (95% CI [−0.78, +7.62], p = .120). On new doorway layouts, an image-derived free-space route restored success from 16/128 with frozen anytime to 128/128. Geometry-only matched the geometry-plus-anytime controller on success and mean steps. The matched near-crossing probe found 3/24 route-aligned decisions with model forecasts and 13/24 with simulator continuations. All 1,920 policy episodes replayed exactly. [Reacher results](ICML_REACHER_CONFIRMATION_RESULTS.md) · [Layout diagnosis and repair](ICML_LAYOUT_DIAGNOSIS_RESULTS.md)
+
+
 ## Pose forecasting on fresh control goals
 
 The locked pose-plus-anytime repair solved 62/128 Push-T goals against 51/128 for the earlier precision-regularized scorer. The paired interval included zero. It solved 60/128 Reacher goals against Graph Anchors' 68/128. All 2,048 episodes replayed exactly. [Protocol](ICML_PRECISION_CONTROL_PROTOCOL.md) · [Results](ICML_PRECISION_CONTROL_RESULTS.md)

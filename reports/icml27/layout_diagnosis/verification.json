@@ -1,0 +1,6 @@
+{
+  "goals": 128,
+  "episodes": 896,
+  "maximum_replay_error": 0.0,
+  "pretest_sha256": "bf6788396a9c0054b603384832657cd9729c7198158bd917899e5046e0b6c483"
+}
