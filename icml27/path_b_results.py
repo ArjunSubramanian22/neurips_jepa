@@ -111,7 +111,13 @@ def verify(name, replay, pilot):
                         cost[best],
                     ]
                 )
-    print(name, len(confidence), "episodes", states, "simulator-replayed commands")
+    print(
+        name,
+        len(confidence),
+        "episodes",
+        states,
+        "simulator-replayed commands" if replay else "trace-only validation",
+    )
     return confidence, rank
 
 
@@ -204,6 +210,47 @@ def rank_summary(ranks):
     ].mean().reset_index().to_csv(OUT / "rank_summary.csv", index=False)
 
 
+def trajectory_summary():
+    rows = []
+    for name, (_, seeds) in SPLITS.items():
+        for seed in seeds:
+            d = pd.read_csv(OUT / name / f"{seed}.csv")
+            paths = {a: g for a, g in d.groupby("arm")}
+            a, b = [paths[key].action.to_numpy() for key in HEADS]
+            n = min(len(a), len(b))
+            indices = np.flatnonzero(a[:n] != b[:n])
+            divergence = float(indices[0]) if len(indices) else np.nan
+            goal_side = {}
+            for key in ARMS:
+                coordinates = paths[key].state0.to_numpy()
+                side = np.where(seed % 2, 1, -1)
+                goal_side[key] = (
+                    int(((coordinates - 112) * side > 0).any())
+                    if name == "room"
+                    else np.nan
+                )
+                rows.append([name, seed, key, divergence, goal_side[key]])
+    table = pd.DataFrame(
+        rows,
+        columns=[
+            "environment",
+            "seed",
+            "arm",
+            "heads_first_divergence",
+            "crossed_wall_plane",
+        ],
+    )
+    table.to_csv(OUT / "trajectory_diagnostics.csv", index=False)
+    room = table.query("environment == 'room'").pivot(
+        index="seed", columns="arm", values="crossed_wall_plane"
+    )
+    print("Room wall-plane crossings", room.sum().astype(int).to_dict())
+    print(
+        "Room difference minus absolute crossing rate",
+        estimate(room.difference - room.absolute),
+    )
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--replay", action="store_true")
@@ -254,3 +301,4 @@ if __name__ == "__main__":
             rr.to_csv(OUT / "ranking.csv", index=False)
             summarize(episodes)
             rank_summary(rr)
+            trajectory_summary()

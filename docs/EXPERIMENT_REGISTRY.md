@@ -1,5 +1,9 @@
 # ICML experiment registry
 
+## Matched scoring objectives on fresh goals
+
+Path B tested two data-matched cost heads against tuned planners on 192 new goals. The difference head ranked initial TwoRoom candidates well and solved fewer goals than both the absolute-cost control and the best fixed policy. Simulator replay verified all 1,152 live policy episodes. [Protocol and results](PATH_B_RESULTS.md)
+
 ## Held-out retrieval diagnostic
 
 The path E diagnostic was fit on TwoRoom and LeWM Push-T and tested on 192 unseen goals across DINO-WM Push-T and Wall. Both transfer checks missed the fixed criterion. All 896 policy trajectories were replayed. [Protocol and results](PATH_E_RESULTS.md)
