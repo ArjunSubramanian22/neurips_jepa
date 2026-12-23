@@ -15,6 +15,9 @@
 # uses the same shorter schedule. This is not a claim about epoch 200.
 
 experiment_id: action_alignment_control_v1
+# Amendment, 23 December 2026: metadata only. Inherited split made explicit:
+# base_config mpm_high_jepa_v1 (fresh_pool_v2); train 0-1439, selection 1440-1455 = validation.
+split_version: fresh_pool_v2
 source_protocol: configs/experiments/action_alignment_v1.yaml
 base_config: configs/experiments/mpm_high_jepa_v1.yaml
 environment: configs/environments/mpm_high_excitation.yaml

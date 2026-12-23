@@ -9,8 +9,16 @@
 experiment_id: rgb_action_effect_pilot_v1
 select_on_test: false
 is_test_set: false
+# Amendment, 23 December 2026: metadata only, no change to the scored pilot.
+# The pilot reads two pools under their own split versions. Its MPM episodes
+# 1440-1443 are the first validation episodes of fresh_pool_v2 (train 0-1439,
+# val 1440-1619 of 1800). Its arm episodes 480-485 are the first validation
+# episodes of arm_campaign_v1 (train 0-479, val 480-599 of 720). The runner
+# hardcodes both versions when it takes train-prefix action moments.
+split_version: fresh_pool_v2+arm_campaign_v1
 
 mpm:
+  split_version: fresh_pool_v2
   environment: configs/environments/mpm_high_excitation.yaml
   dump: outputs/physics_mpm_high
   episodes: [1440, 1444]
@@ -30,6 +38,7 @@ mpm:
     camera_scale: 1.15
 
 arm:
+  split_version: arm_campaign_v1
   dataset: outputs/mujoco_arm_campaign
   episodes: [480, 486]
   horizons: [1, 10]
