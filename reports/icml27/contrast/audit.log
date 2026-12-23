@@ -1,0 +1,14 @@
+reports/icml27/contrast 160 2133
+reference  solved  wins  losses  exact_p
+   direct       0     7       0 0.015625
+ waypoint       5     2       0 0.500000
+corrected       7     0       0 1.000000
+     edge       4     5       2 0.453125
+empirical       6     5       4 1.000000
+reports/icml27/contrast/confirm 640 8465
+reference  solved  wins  losses  exact_p
+   direct       1    21       1 0.000011
+ waypoint      20     6       5 1.000000
+corrected      21     0       0 1.000000
+     edge      31    14      24 0.143307
+empirical      31    15      25 0.153860

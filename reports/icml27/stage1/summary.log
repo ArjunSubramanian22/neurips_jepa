@@ -1,0 +1,17 @@
+Released setting 43 50 ConfidenceInterval(low=np.float64(0.7381380628941446), high=np.float64(0.9304916657298371)) candidate sequences 540000
+Cost parity [6.103515625e-05] RGB MAE 6.297831632652844e-05 0.0001195790816326
+Mean initial distance 39.832334241867066 serial equivalent seconds 859.5935452025151
+room       arm  horizon  success      error  candidates  seconds
+empirical        3 0.041667 121.431879  320.000000 0.954597
+empirical        2 0.041667 128.253042  319.666667 0.678947
+empirical        1 0.000000 116.105983  112.000000 0.226213
+    model        2 0.041667 135.347229  315.666667 0.749976
+    model        3 0.041667 140.768981  313.666667 1.029791
+    model        1 0.000000 114.558645  112.000000 0.376056
+push       arm  horizon  success     error  candidates  seconds
+empirical        2 0.083333 93.222646      63.875 0.521000
+empirical        3 0.041667 79.800315     153.500 0.678614
+empirical        1 0.041667 81.673552      23.500 0.359506
+    model        3 0.083333 62.799725     152.000 0.611711
+    model        1 0.083333 74.004445      23.000 0.539329
+    model        2 0.041667 66.600425      64.750 0.446657

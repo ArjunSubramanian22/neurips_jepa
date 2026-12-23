@@ -1,0 +1,30 @@
+room tuning 97601
+room tuning 97602
+room tuning 97603
+room tuning 97604
+room tuning 97605
+room tuning 97606
+room tuning 97607
+room tuning 97608
+room tuning 97609
+room tuning 97610
+room tuning 97611
+room tuning 97612
+room tuning 97613
+room tuning 97614
+room tuning 97615
+room tuning 97616
+room tuning 97617
+room tuning 97618
+room tuning 97619
+room tuning 97620
+room tuning 97621
+room tuning 97622
+room tuning 97623
+      arm  horizon  success      error  candidates  seconds
+empirical        3 0.041667 121.431879  320.000000 0.954597
+empirical        2 0.041667 128.253042  319.666667 0.678947
+empirical        1 0.000000 116.105983  112.000000 0.226213
+    model        2 0.041667 135.347229  315.666667 0.749976
+    model        3 0.041667 140.768981  313.666667 1.029791
+    model        1 0.000000 114.558645  112.000000 0.376056

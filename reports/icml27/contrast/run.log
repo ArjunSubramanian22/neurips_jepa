@@ -1,0 +1,51 @@
+bank 32
+bank 64
+bank 96
+bank 128
+bank 160
+bank 192
+bank 224
+bank 256
+97100 [np.float64(125.0), np.float64(81.7), np.float64(81.7), np.float64(102.6), np.float64(102.6)]
+97101 [np.float64(167.1), np.float64(90.2), np.float64(90.2), np.float64(90.2), np.float64(90.2)]
+97102 [np.float64(94.2), np.float64(114.9), np.float64(3.5), np.float64(153.2), np.float64(153.2)]
+97103 [np.float64(172.4), np.float64(9.6), np.float64(9.6), np.float64(106.4), np.float64(106.4)]
+97104 [np.float64(100.0), np.float64(95.3), np.float64(95.3), np.float64(97.6), np.float64(97.6)]
+97105 [np.float64(73.1), np.float64(42.9), np.float64(42.9), np.float64(68.6), np.float64(68.6)]
+97106 [np.float64(73.0), np.float64(101.6), np.float64(101.6), np.float64(51.8), np.float64(1.4)]
+97107 [np.float64(127.9), np.float64(160.1), np.float64(160.1), np.float64(160.1), np.float64(164.0)]
+97108 [np.float64(107.5), np.float64(119.1), np.float64(119.1), np.float64(105.1), np.float64(105.1)]
+97109 [np.float64(140.8), np.float64(141.4), np.float64(141.4), np.float64(141.4), np.float64(147.2)]
+97110 [np.float64(156.8), np.float64(1.7), np.float64(0.0), np.float64(1.7), np.float64(1.7)]
+97111 [np.float64(168.3), np.float64(102.8), np.float64(102.8), np.float64(93.2), np.float64(93.2)]
+97112 [np.float64(68.3), np.float64(68.3), np.float64(68.3), np.float64(8.6), np.float64(8.6)]
+97113 [np.float64(156.2), np.float64(4.3), np.float64(4.3), np.float64(2.8), np.float64(2.8)]
+97114 [np.float64(100.0), np.float64(80.2), np.float64(80.2), np.float64(41.2), np.float64(41.2)]
+97115 [np.float64(128.1), np.float64(82.2), np.float64(82.2), np.float64(93.7), np.float64(93.7)]
+97116 [np.float64(80.2), np.float64(80.2), np.float64(12.2), np.float64(101.0), np.float64(101.0)]
+97117 [np.float64(111.8), np.float64(67.1), np.float64(67.1), np.float64(67.1), np.float64(67.1)]
+97118 [np.float64(109.5), np.float64(110.8), np.float64(110.8), np.float64(110.8), np.float64(110.8)]
+97119 [np.float64(100.0), np.float64(6.9), np.float64(6.9), np.float64(100.2), np.float64(100.2)]
+97120 [np.float64(100.0), np.float64(85.1), np.float64(85.1), np.float64(119.3), np.float64(82.1)]
+97121 [np.float64(127.9), np.float64(78.0), np.float64(78.0), np.float64(88.5), np.float64(88.5)]
+97122 [np.float64(152.0), np.float64(87.2), np.float64(87.2), np.float64(7.1), np.float64(7.1)]
+97123 [np.float64(165.3), np.float64(88.5), np.float64(88.5), np.float64(88.5), np.float64(88.5)]
+97124 [np.float64(164.3), np.float64(89.4), np.float64(89.4), np.float64(114.0), np.float64(7.5)]
+97125 [np.float64(79.1), np.float64(10.3), np.float64(10.3), np.float64(84.5), np.float64(84.5)]
+97126 [np.float64(125.0), np.float64(73.3), np.float64(73.3), np.float64(93.2), np.float64(93.2)]
+97127 [np.float64(93.9), np.float64(93.9), np.float64(93.9), np.float64(93.9), np.float64(93.9)]
+97128 [np.float64(73.4), np.float64(101.9), np.float64(101.9), np.float64(51.9), np.float64(52.4)]
+97129 [np.float64(174.6), np.float64(128.5), np.float64(128.5), np.float64(97.6), np.float64(97.6)]
+97130 [np.float64(110.8), np.float64(94.8), np.float64(111.8), np.float64(111.8), np.float64(111.8)]
+97131 [np.float64(87.0), np.float64(103.4), np.float64(87.0), np.float64(99.4), np.float64(99.4)]
+ metric reference  mean_reference  corrected_minus_reference         lo         hi
+success    direct        0.000000                   0.218750   0.093750   0.375000
+success  waypoint        0.156250                   0.062500   0.000000   0.156250
+success corrected        0.218750                   0.000000   0.000000   0.000000
+success      edge        0.125000                   0.093750  -0.062500   0.250000
+success empirical        0.187500                   0.031250  -0.156250   0.218750
+ pixels    direct      119.172103                 -43.694699 -61.507429 -26.684692
+ pixels  waypoint       81.119634                  -5.642230 -14.677992   0.532621
+ pixels corrected       75.477404                   0.000000   0.000000   0.000000
+ pixels      edge       85.848361                 -10.370957 -27.513067   5.007172
+ pixels empirical       80.097490                  -4.620086 -23.007169  13.015236

@@ -1,0 +1,6 @@
+reference,solved,wins,losses,exact_p
+direct,0,7,0,0.015625
+waypoint,5,2,0,0.5
+corrected,7,0,0,1.0
+edge,4,5,2,0.453125
+empirical,6,5,4,1.0
