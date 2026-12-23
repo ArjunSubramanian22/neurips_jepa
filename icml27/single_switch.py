@@ -263,7 +263,7 @@ def frozen_settings(folder, cal, name, domain, horizons):
 
 
 @torch.no_grad()
-def run(name, pilot):
+def run(name, pilot, start_at=None, end_before=None):
     cal, val = split(name, pilot)
     folder = OUT / name / "pilot" if pilot else OUT / name
     folder.mkdir(parents=True, exist_ok=True)
@@ -274,6 +274,10 @@ def run(name, pilot):
     model, thresholds = frozen_settings(folder, cal, name, domain, horizons)
     print(name, "frozen", thresholds, flush=True)
     for seed in val:
+        if start_at is not None and seed < start_at:
+            continue
+        if end_before is not None and seed >= end_before:
+            break
         path = folder / f"{seed}.csv"
         oracle_path = folder / f"{seed}_oracle.csv"
         if path.exists() and (pilot or oracle_path.exists()):
@@ -325,5 +329,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("name", choices=SPLITS)
     parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--start-at", type=int)
+    parser.add_argument("--end-before", type=int)
     args = parser.parse_args()
-    run(args.name, args.pilot)
+    run(args.name, args.pilot, args.start_at, args.end_before)

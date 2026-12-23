@@ -1,0 +1,138 @@
+objc[13517]: Class SDLApplication is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930890) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d2c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDLAppDelegate is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c9308e0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d318). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDLTranslatorResponder is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930958) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d390). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDLMessageBoxPresenter is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930980) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d3b8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDL_cocoametalview is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c9309d0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d408). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDLOpenGLContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930a20) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d458). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDL_ShapeData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930a98) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d4d0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDL_CocoaClosure is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930ae8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d520). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDL_VideoData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930b38) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d570). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDL_WindowData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930b88) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d5c0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDLWindow is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930bb0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d5e8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class Cocoa_WindowListener is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930bd8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d610). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDLView is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930c50) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d688). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class METAL_RenderData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930cc8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d700). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class METAL_TextureData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930d18) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d750). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDL_RumbleMotor is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930d40) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d778). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[13517]: Class SDL_RumbleContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x13c930d90) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x13e19d7c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+/private/tmp/icml27gym/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+push calibration 99300 6
+push calibration 99301 1
+push calibration 99302 5
+push calibration 99303 5
+push calibration 99304 5
+push calibration 99305 0
+push calibration 99306 4
+push calibration 99307 7
+push calibration 99308 3
+push calibration 99309 0
+push calibration 99310 1
+push calibration 99311 4
+push calibration 99312 5
+push calibration 99313 1
+push calibration 99314 7
+push calibration 99315 3
+push calibration 99316 6
+push calibration 99317 1
+push calibration 99318 3
+push calibration 99319 3
+push calibration 99320 3
+push calibration 99321 2
+push calibration 99322 3
+push calibration 99323 5
+push calibration 99324 1
+push calibration 99325 4
+push calibration 99326 0
+push calibration 99327 1
+push calibration 99328 4
+push calibration 99329 3
+push calibration 99330 4
+push calibration 99331 6
+push calibration 99332 7
+push calibration 99333 3
+push calibration 99334 3
+push calibration 99335 1
+push calibration 99336 2
+push calibration 99337 5
+push calibration 99338 3
+push calibration 99339 4
+push calibration 99340 3
+push calibration 99341 2
+push calibration 99342 4
+push calibration 99343 8
+push calibration 99344 4
+push calibration 99345 6
+push calibration 99346 2
+push calibration 99347 1
+push calibration 99348 2
+push calibration 99349 2
+push calibration 99350 1
+push calibration 99351 6
+push calibration 99352 3
+push calibration 99353 4
+push calibration 99354 7
+push calibration 99355 4
+push calibration 99356 5
+push calibration 99357 5
+push calibration 99358 2
+push calibration 99359 1
+push calibration 99360 2
+push calibration 99361 5
+push calibration 99362 7
+push calibration 99363 3
+push frozen {'elapsed': 1.0, 'model_margin': inf, 'bank_distance': inf}
+push assessment 99400 36.05 36.19 134.27 36.19 36.05 36.05 36.05 36.05
+push assessment 99401 23.54 66.42 8.47 60.9 23.54 23.54 23.54 23.54
+push assessment 99402 31.15 52.07 27.11 97.84 31.15 31.15 31.15 31.14
+push assessment 99403 20.85 65.1 1.23 39.58 20.85 20.85 20.85 20.85
+push assessment 99404 8.52 32.54 78.32 27.98 8.52 8.52 8.52 8.52
+push assessment 99405 25.68 42.65 145.42 48.52 25.68 25.68 25.68 25.68
+push assessment 99406 23.28 64.69 76.31 23.28 23.28 23.28 23.28 23.28
+push assessment 99407 37.44 107.45 76.95 121.94 37.44 37.44 37.44 37.44
+push assessment 99408 19.69 29.75 29.75 29.75 19.69 19.69 19.69 19.69
+push assessment 99409 69.32 32.71 59.19 36.18 69.32 69.32 69.32 69.32
+push assessment 99410 75.84 81.96 72.89 75.37 75.84 75.84 75.84 75.84
+push assessment 99411 61.38 105.49 116.73 25.85 61.38 61.38 61.38 61.38
+push assessment 99412 10.69 10.69 119.63 10.69 10.69 10.69 10.69 10.69
+push assessment 99413 6.88 50.51 105.44 30.66 6.88 6.88 6.88 6.88
+push assessment 99414 129.32 134.07 73.99 76.86 129.32 129.32 129.32 129.32
+push assessment 99415 79.33 72.84 135.25 173.71 79.33 79.33 79.33 79.33
+push assessment 99416 16.82 19.86 108.56 20.88 16.82 16.82 16.82 16.82
+push assessment 99417 20.52 61.53 59.35 99.86 20.52 20.52 20.52 20.52
+push assessment 99418 26.58 119.96 107.93 107.93 26.58 26.58 26.58 26.58
+push assessment 99419 26.03 0.89 0.89 26.03 26.03 26.03 26.03 26.03
+push assessment 99420 26.89 128.19 104.45 86.78 26.89 26.89 26.89 26.89
+push assessment 99421 68.21 109.85 92.98 22.96 68.21 68.21 68.21 83.22
+push assessment 99422 45.8 45.8 121.17 96.91 45.8 45.8 45.8 45.8
+push assessment 99423 30.03 35.79 12.96 35.79 30.03 30.03 30.03 31.74
+push assessment 99424 19.55 59.34 59.34 30.12 19.55 19.55 19.55 19.55
+push assessment 99425 42.47 42.47 44.49 42.47 42.47 42.47 42.47 42.47
+push assessment 99426 47.61 129.84 171.01 97.04 47.61 47.61 47.61 47.61
+push assessment 99427 7.03 50.81 29.06 32.47 7.03 7.03 7.03 7.03
+push assessment 99428 69.38 108.33 107.22 81.92 91.73 69.38 69.38 69.38
+push assessment 99429 157.68 141.67 152.7 157.68 199.76 157.68 157.68 157.68
+push assessment 99430 7.35 58.04 29.42 35.42 7.35 7.35 7.35 7.35
+push assessment 99431 14.56 123.64 95.75 19.75 14.56 14.56 14.56 14.56
+push assessment 99432 69.76 116.04 50.13 136.79 69.76 69.76 69.76 69.76
+push assessment 99433 12.87 109.13 114.01 20.42 12.87 12.87 12.87 12.87
+push assessment 99434 71.7 20.22 95.46 20.22 71.7 71.7 71.7 71.7
+push assessment 99435 105.2 101.19 95.7 95.7 105.2 105.2 105.2 105.2
+push assessment 99436 71.85 130.83 72.25 60.44 71.85 71.85 71.85 71.85
+push assessment 99437 34.07 30.09 90.33 27.13 34.07 34.07 34.07 34.07
+push assessment 99438 54.26 54.26 127.03 44.17 54.26 54.26 54.26 54.26
+push assessment 99439 21.42 50.29 154.6 50.29 21.42 21.42 21.42 21.42
+push assessment 99440 61.01 53.42 134.02 61.01 61.01 61.01 61.01 61.01
+push assessment 99441 26.71 133.9 62.96 27.28 26.71 26.71 26.71 26.71
+push assessment 99442 17.24 14.37 95.76 35.78 17.24 17.24 17.24 17.24
+push assessment 99443 55.33 49.82 14.55 33.39 55.33 55.33 55.33 55.33
+push assessment 99444 26.77 73.4 254.09 163.99 26.77 26.77 26.77 26.77
+push assessment 99445 7.77 82.63 58.68 100.59 7.77 7.77 7.77 7.77
+push assessment 99446 32.38 88.88 101.49 88.88 32.38 32.38 32.38 32.38
+push assessment 99447 33.58 65.76 65.76 135.9 33.58 33.58 33.58 33.58
+push assessment 99489 20.82 56.41 147.44 139.54 20.82 20.82 20.82 20.82
+push assessment 99491 83.59 48.09 22.83 101.07 71.87 83.59 83.59 83.59
+push assessment 99492 21.45 46.28 25.9 22.82 21.45 21.45 21.45 21.45
+push assessment 99493 41.11 41.11 71.53 41.11 41.11 41.11 41.11 41.11
+push assessment 99494 144.24 157.91 104.38 121.82 144.24 144.24 144.24 144.24
+push assessment 99495 7.12 119.21 106.62 112.72 7.12 7.12 7.12 7.12

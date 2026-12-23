@@ -11,3 +11,20 @@ Tune three simple single-switch control rules on the very same counterfactual br
 Calibration uses 64 fresh starts per environment. Use TwoRoom seeds 99000–99063 and Push-T seeds 99300–99363. Assessment uses 96 fresh development starts per environment, TwoRoom 99100–99195 and Push-T 99400–99495. The two mechanic checks immediately preceding each range are excluded. Seeds do not overlap earlier experiments. The unit for inference is a goal, with paired percentile intervals and exact two-sided McNemar tests. The split and rules are fixed before any assessment goal is scored. Save per-goal outcomes, action traces, fit coefficients, calibration branches and elapsed times. Shared inference caches make these times unsuitable as isolated controller benchmarks.
 
 **Advance only if the gate improves success by at least five percentage points over the strongest observed fixed policy and over the strongest observed simple trigger in each environment, with a positive paired 95% lower confidence bound against both within each environment.** This is a conservative development filter across four comparisons, not a confirmatory significance claim. If it fails, close path A at this iteration. Keep the results as development data. If it passes, commit the separate confirmation protocol before scoring fresh confirmation goals.
+
+## Completed results
+
+| Assessment | Calibrated gate | Best fixed | Best simple trigger | One-switch oracle |
+|---|---:|---:|---:|---:|
+| TwoRoom detours | 37/96 | 26/96, retrieval | 38/96, elapsed | 56/96 |
+| Push-T | 9/96 | 9/96, model | 9/96, all three tied | 12/96 |
+
+In TwoRoom the gate gained 11.46 percentage points over fixed retrieval with a paired 95% interval of [3.13, 19.79]. It lost 1.04 points to the elapsed-time trigger [−8.33, 6.25] and finished 7.91 px farther from the target on average [0.00, 16.11]. The gate switched 87 times, at a mean stage of 4.69. The elapsed rule switched 71 times, at a mean stage of 12.15. Stage zero is the first decision. In Push-T the gate switched 46 times and solved exactly the same nine goals as tuned world-model search. The oracle's improvement over the incumbent was 31.25 points in TwoRoom and 3.13 points in Push-T. That last result is conditional on this development draw and the restricted policies.
+
+The gate and trigger calibration in TwoRoom used 736 simulator branches and 11,013 commands including incumbent paths and prefix replays. Push-T used 223 branches and 2,261 commands. The model, bank and action proposals are unchanged across the switch controls. Per-goal timing includes shared cached inference and is unsuitable for deployment-latency comparisons. We audited 1,536 policy episodes and replayed 16,054 commands in the simulators. The audit reproduced fits, checked the first eligible switch against each recorded trace and verified that the Stage 3 policy endpoints match on four archived goals. All comparisons remain on LeWM in custom development tasks.
+
+**Decision. Close path A for this study.** The committed advance criterion failed against a simple trigger in TwoRoom and against both classes of controls in Push-T. No confirmatory goals were drawn. The oracle identifies room for better switch timing in TwoRoom. The elapsed trigger remains the strongest practical policy measured there.
+
+[Per-goal outcomes](../reports/icml27/single_switch/episodes.csv) · [Paired contrasts](../reports/icml27/single_switch/comparisons.csv) · [Advance checks](../reports/icml27/single_switch/advance.csv) · [Oracle](../reports/icml27/single_switch/oracle.csv)
+
+Run `python -m icml27.single_switch_results` in the configured simulator Python environment to regenerate the tables from saved per-goal traces. Pass `--replay` to repeat the independent simulator replay. The original smoke tests used two excluded starts per split and environment.

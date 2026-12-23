@@ -19,4 +19,4 @@ The crossover shows a goal-cost problem even with measured futures, but no three
 
 **Current verdict. Reject as a main-track methods submission on the completed evidence.** We have one encoder family in these experiments and a pilot benefit in one environment. Before confirmation, a five-point success effect needs a paired power calculation tied to observed discordance and planned multiplicity. The target is four suitable benchmarks and two encoder families with official baselines under shared budgets. The official writing and checks window is January 13–22 AOE. [Schedule](ICML_2027_SCHEDULE.md)
 
-Author decision required here. Stages 5–7 are pending. No confirmatory goals have been drawn.
+The author authorized A for one development iteration. The calibrated single switch solved 37/96 TwoRoom goals versus 38/96 for the elapsed rule. On Push-T it tied the tuned world model at 9/96. The development advance rule failed. The methods submission still lacks a gain over competitive controls. Stages 5–7 were not opened. [Completed iteration](SINGLE_SWITCH_DEVELOPMENT.md)

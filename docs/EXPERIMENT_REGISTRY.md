@@ -1,5 +1,9 @@
 # ICML experiment registry
 
+## Single-switch development decision, 23 December 2026
+
+One frozen iteration completed on 192 development goals. The gate beat fixed TwoRoom retrieval and fell one goal behind the elapsed trigger. It tied tuned model search in Push-T. Confirmation did not advance. [Protocol and results](SINGLE_SWITCH_DEVELOPMENT.md)
+
 ## Planning baseline and decision study, 23 December 2026
 
 Reproduced 43/50 released LeWM TwoRoom successes, audited the calibrated planning pilots, and completed the crossed proposal and scoring diagnosis on 64 paired development goals. The one-switch oracle identifies headroom in both tasks. The learned pilot improved TwoRoom and did not improve on the best Push-T policy. [Decision memo](DECISION.md) · [Reproduce tables](../icml27/staged_report.py)

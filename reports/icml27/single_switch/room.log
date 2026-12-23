@@ -1,0 +1,99 @@
+room calibration 99000 10
+room calibration 99001 13
+room calibration 99002 12
+room calibration 99003 9
+room calibration 99004 11
+room calibration 99005 14
+room calibration 99006 7
+room calibration 99007 14
+room calibration 99008 8
+room calibration 99009 13
+room calibration 99010 13
+room calibration 99011 12
+room calibration 99012 4
+room calibration 99013 14
+room calibration 99014 12
+room calibration 99015 13
+room calibration 99016 8
+room calibration 99017 14
+room calibration 99018 12
+room calibration 99019 11
+room calibration 99020 10
+room calibration 99021 6
+room calibration 99022 7
+room calibration 99023 14
+room calibration 99024 13
+room calibration 99025 8
+room calibration 99026 8
+room calibration 99027 14
+room calibration 99028 10
+room calibration 99029 11
+room calibration 99030 11
+room calibration 99031 14
+room calibration 99032 12
+room calibration 99033 13
+room calibration 99034 12
+room calibration 99035 13
+room calibration 99036 9
+room calibration 99037 13
+room calibration 99038 9
+room calibration 99039 14
+room calibration 99040 8
+room calibration 99041 12
+room calibration 99042 10
+room calibration 99043 11
+room calibration 99044 11
+room calibration 99045 14
+room calibration 99046 14
+room calibration 99047 13
+room calibration 99048 9
+room calibration 99049 14
+room calibration 99050 11
+room calibration 99051 14
+room calibration 99052 11
+room calibration 99053 12
+room calibration 99054 11
+room calibration 99055 14
+room calibration 99056 13
+room calibration 99057 14
+room calibration 99058 12
+room calibration 99059 13
+room calibration 99060 13
+room calibration 99061 10
+room calibration 99062 14
+room calibration 99063 13
+room frozen {'elapsed': 0.9230769230769231, 'model_margin': 1.0, 'bank_distance': 1.4461833238601685}
+room assessment 99100 102.21 96.57 101.5 96.57 96.57 96.57 96.57 76.29
+room assessment 99101 125.56 160.08 151.21 160.08 173.01 90.73 160.08 90.73
+room assessment 99102 84.6 28.29 167.17 84.6 11.75 11.75 28.29 13.25
+room assessment 99103 120.67 127.48 120.67 134.63 103.08 111.07 127.48 120.67
+room assessment 99104 166.13 108.28 143.63 108.28 89.1 89.1 108.28 108.28
+room assessment 99105 100.05 81.91 107.49 99.17 99.17 100.05 192.71 192.71
+room assessment 99106 123.38 113.88 110.7 113.88 93.42 186.21 113.88 186.21
+room assessment 99107 164.4 67.79 141.55 27.2 84.24 164.4 84.24 164.4
+room assessment 99108 5.74 7.24 149.86 7.24 7.24 7.24 7.24 7.24
+room assessment 99109 108.26 84.38 130.36 101.22 101.22 84.38 103.6 103.6
+room assessment 99110 7.27 14.23 67.52 105.35 14.23 12.73 14.23 14.23
+room assessment 99111 91.07 160.08 128.94 163.7 171.84 91.07 160.08 172.72
+room assessment 99112 74.95 51.95 105.43 101.97 10.91 14.09 51.95 10.91
+room assessment 99113 87.56 8.12 170.03 8.12 8.12 76.11 8.12 6.62
+room assessment 99114 154.18 89.01 1.36 54.69 77.77 89.01 89.01 75.01
+room assessment 99115 120.85 96.01 120.85 10.8 105.33 105.33 105.33 120.85
+room assessment 99116 75.38 82.13 70.02 86.04 75.48 75.38 4.98 4.98
+room assessment 99117 114.59 84.07 100.96 100.96 100.96 114.59 100.96 100.96
+room assessment 99118 160.56 2.06 82.06 85.78 2.06 2.06 2.06 3.56
+room assessment 99119 153.65 5.4 79.54 6.9 5.4 153.65 5.4 1.9
+room assessment 99120 161.19 96.63 192.49 86.38 91.18 17.78 96.63 91.18
+room assessment 99121 170.64 88.26 115.9 98.31 98.31 88.26 98.31 98.31
+room assessment 99122 174.7 113.71 0.0 72.23 91.92 68.71 113.71 68.71
+room assessment 99123 160.75 58.31 160.75 84.09 3.92 3.92 58.31 84.09
+room assessment 99138 90.14 39.18 171.16 88.76 5.17 163.38 39.18 6.67
+room assessment 99139 170.0 89.65 168.15 28.58 93.07 89.65 170.0 170.0
+room assessment 99140 155.16 5.37 153.13 55.57 5.37 5.37 5.37 5.37
+room assessment 99141 12.93 10.57 165.7 72.39 10.57 12.93 10.57 12.07
+room assessment 99142 77.1 7.07 154.16 77.1 7.07 3.75 7.07 5.57
+room assessment 99143 109.0 83.79 128.29 11.26 100.73 83.79 195.22 86.08
+room assessment 99144 179.1 2.62 121.92 105.26 2.62 2.62 10.88 10.88
+room assessment 99145 113.93 80.14 113.93 3.86 106.87 90.77 90.77 106.87
+room assessment 99146 66.5 66.5 65.06 66.5 66.5 66.5 66.5 66.5
+room assessment 99147 103.43 90.68 125.22 114.99 114.99 114.99 114.99 103.43

@@ -1,0 +1,5 @@
+room calibration 98998 5
+room calibration 98999 13
+room frozen {'elapsed': inf, 'model_margin': inf, 'bank_distance': inf}
+room assessment 99098 73.47 121.02 73.47 86.53 121.02 121.02 121.02 73.47
+room assessment 99099 155.26 58.95 74.73 78.8 58.95 58.95 58.95 155.26
