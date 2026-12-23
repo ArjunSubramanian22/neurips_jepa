@@ -1,0 +1,17 @@
+panel,arm,sum,size
+push,anytime,40,128
+push,graph,13,128
+push,pose,48,128
+push,pose_anytime,62,128
+push,pose_graph,50,128
+push,precision_only,46,128
+push,precision_reach,51,128
+push,reach,48,128
+reacher,anytime,55,128
+reacher,graph,68,128
+reacher,pose,58,128
+reacher,pose_anytime,60,128
+reacher,pose_graph,64,128
+reacher,precision_only,77,128
+reacher,precision_reach,57,128
+reacher,reach,58,128

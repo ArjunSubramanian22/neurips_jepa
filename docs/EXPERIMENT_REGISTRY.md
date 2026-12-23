@@ -1,5 +1,15 @@
 # ICML experiment registry
 
+## Pose forecasting on fresh control goals
+
+The locked pose-plus-anytime repair solved 62/128 Push-T goals against 51/128 for the earlier precision-regularized scorer. The paired interval included zero. It solved 60/128 Reacher goals against Graph Anchors' 68/128. All 2,048 episodes replayed exactly. [Protocol](ICML_PRECISION_CONTROL_PROTOCOL.md) · [Results](ICML_PRECISION_CONTROL_RESULTS.md)
+
+
+## Held-out doorway layouts
+
+The frozen anytime scorer solved 1/96 TwoRoom and 3/96 Wall goals across eight geometries withheld from the planner banks. The gains measured on fresh goals in fixed layouts did not transfer. All 960 policy episodes replayed exactly. [Protocol](ICML_HELDOUT_LAYOUTS_PROTOCOL.md) · [Results](ICML_HELDOUT_LAYOUTS_RESULTS.md)
+
+
 ## Navigation and Reacher follow-up
 
 The frozen anytime reachability repair improved pooled success by 4.69 points on 512 new goals. It tied the strongest navigation references at 128/128 in each panel and cut TwoRoom execution from 10.05 to 7.41 moves relative to retrieval. Graph Anchors still led the primary repair in Reacher. All 6,144 policy episodes replayed exactly. [Diagnostic and results](ICML_STAGE5_FOLLOWUP_RESULTS.md) · [Frozen protocol](ICML_STAGE5_FOLLOWUP_PROTOCOL.md) · [Raw outputs](../reports/icml27/stage5_followup/)

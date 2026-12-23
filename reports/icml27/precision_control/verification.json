@@ -1,0 +1,7 @@
+{
+  "goals": 256,
+  "verified_policy_episodes": 2048,
+  "maximum_replay_error": 0.0,
+  "last_saved_replay_utc": "2026-12-23T22:35:52.742687+00:00",
+  "pretest_sha256": "db65023685091a644edb66ddeb7f2bab5470211c10b32ccf1a9a9755db25bfb0"
+}
