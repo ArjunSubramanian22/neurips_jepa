@@ -1,0 +1,20 @@
+# Path C learned reachability cost
+
+## Frozen development comparison
+
+Fit a directed cost-to-go model on logged trajectories with hindsight goals. Use TwoRoom detours and hard Push-T with the goal pusher hidden. Retain the MSE-adapted pretrained LeWM checkpoints, observed feedback, five primitive steps per command, discrete action menus and the Path B candidate budgets and horizons.
+
+| Task | Training goals | Fresh evaluation goals |
+|---|---:|---:|
+| TwoRoom | 128, 114000–114127 | 96, 115000–115095 |
+| Push-T | 128, 116000–116127 | 96, 117000–117095 |
+
+Use the two preceding goal IDs for mechanic checks. Skip those goals from the analyzed split. Use one training schedule per task and freeze the fitted models before scoring any full evaluation goal.
+
+For each source goal, log a feasible witness, three fixed planner traces (tuned model, retrieval and frozen absolute-cost scorer), and four seeded one-action edits to the witness. Record reached states and commands. One-action edits execute their remaining original suffix. Use exact shared action prefixes as observation-tree nodes and the original goal plus distinct recorded terminal states as hindsight goals. For Push-T, rerender each recorded terminal with the pusher removed after the trajectory stops. For each node and goal, propagate the earliest observed hit from its descendants or record the length of the longest observed continuation as a censoring duration. Success uses the existing physical task criterion. Censoring means the goal did not occur on the recorded continuations during that window. The learned target is reachability supported by the logged outcomes.
+
+Train on both observed visual states and their corresponding imagined states from one to three commands earlier, as allowed by the planner horizon. At a given node use its actual command prefix to generate an imagined counterpart. The reachability head models a distribution over discrete remaining steps to hit plus a right tail. Observed hits use categorical likelihood. Censored states use the probability of hitting after the observed window. Minimize expected time truncated at the remaining budget by summing survival probabilities through that budget. Score each candidate at its imagined terminal state, using the remaining budget after executing it. This keeps the scoring location fixed across the learned and latent comparators. Both inputs are visual latents. True pose, witness actions and rollout labels are confined to offline training and evaluation.
+
+Compare with a temporal-distance head which predicts a scalar log time. It uses the same recorded hits, censoring, features, batches, shared trunk and update count. Hits use squared error and censored samples apply a one-sided loss below the observed lower bound. Both learned heads choose from the same candidate library as Path B's frozen absolute-cost scorer. Also evaluate the tuned model, tuned empirical search, graph/action retrieval and the previously tuned elapsed-time rule. The frozen absolute-cost scorer used different training labels and data. The two new heads isolate a distributional reachability cost versus a scalar temporal cost under equal data. These are custom discrete planning tasks. A learned temporal distance cost and offline graph goal estimates have close prior work. [Prior-work matrix](NOVELTY.md)
+
+The primary success comparisons are the reachability head against the frozen absolute-cost scorer and the strongest fixed baseline in each task. Choose the strongest fixed baseline by success, then mean physical error, then name. Report paired bootstrap 95% intervals, exact McNemar tests and Holm adjustment across four comparisons. A gain of at least five points with a positive paired lower bound against both primary references in each task is the development criterion. Report the temporal head and physical error as secondary controls. Report offline commands, labels, success and failure cases. The environment-specific fits and shared pretrained family limit the generality of this test.
