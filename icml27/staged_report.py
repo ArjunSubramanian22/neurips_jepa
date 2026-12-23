@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
 
-from icml27.planning_diagnosis import DIAGNOSIS, TUNING, analyze
+from icml27.planning_analysis import DIAGNOSIS, TUNING, analyze
 
 OUT = Path("reports/icml27")
 

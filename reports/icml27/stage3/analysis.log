@@ -1,0 +1,40 @@
+Released setting 43 50 ConfidenceInterval(low=np.float64(0.7381380628941446), high=np.float64(0.9304916657298371)) candidate sequences 540000
+Cost parity [6.103515625e-05] RGB MAE 6.297831632652844e-05 0.0001195790816326
+Mean initial distance 39.832334241867066 serial equivalent seconds 859.5935452025151
+room       arm  horizon  success      error  candidates  seconds
+empirical        3 0.041667 121.431879  320.000000 0.954597
+empirical        2 0.041667 128.253042  319.666667 0.678947
+empirical        1 0.000000 116.105983  112.000000 0.226213
+    model        2 0.041667 135.347229  315.666667 0.749976
+    model        3 0.041667 140.768981  313.666667 1.029791
+    model        1 0.000000 114.558645  112.000000 0.376056
+push       arm  horizon  success     error  candidates  seconds
+empirical        2 0.083333 93.222646      63.875 0.521000
+empirical        3 0.041667 79.800315     153.500 0.678614
+empirical        1 0.041667 81.673552      23.500 0.359506
+    model        3 0.083333 62.799725     152.000 0.611711
+    model        1 0.083333 74.004445      23.000 0.539329
+    model        2 0.041667 66.600425      64.750 0.446657
+room oracles {'model': 1, 'empirical': 2, 'retrieval': 6, 'per_goal': 8, 'single_switch': 21} best retrieval
+                model_regret  cost_regret
+horizon search
+1       3          13.030285    11.924947
+        8          19.182653    20.122046
+2       3          11.305834    11.884171
+        8          25.179635    23.355758
+        24         28.101661    28.749507
+3       3          11.850088    12.492410
+        8          21.828611    25.553058
+        24         29.605101    30.588379
+push oracles {'model': 3, 'empirical': 1, 'retrieval': 2, 'per_goal': 5, 'single_switch': 13} best model
+                model_regret  cost_regret
+horizon search
+1       3           4.142961     3.573412
+2       3           4.490250     4.575154
+        8           5.894139     6.624246
+        9           7.145154     8.020142
+3       3           4.862902     4.527169
+        8           7.046942     8.048771
+        24         11.202510    10.154540
+room pair verification {'model': 1, 'retrieval': 6, 'per_goal': 7, 'single_switch': 19} reference retrieval
+push pair verification {'model': 3, 'retrieval': 2, 'per_goal': 4, 'single_switch': 6} reference model

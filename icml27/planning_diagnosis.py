@@ -2,7 +2,6 @@
 
 import argparse
 from itertools import product
-from pathlib import Path
 from time import perf_counter
 
 import numpy as np
@@ -11,15 +10,10 @@ import torch
 
 from icml27.decision_calibration import OUT as CAL
 from icml27.decision_calibration import Domain, Trial, save_csv
-from icml27.hard_results import estimate
+from icml27.planning_analysis import DIAGNOSIS, ENVIRONMENTS, OUT, TUNING, analyze
 
-OUT = Path("reports/icml27")
-ENVIRONMENTS = ("room", "push")
 HORIZONS = (1, 2, 3)
 BUDGET = 24
-TUNING = {"room": range(97600, 97624), "push": range(98800, 98824)}
-DIAGNOSIS = {"room": range(97700, 97732), "push": range(98900, 98932)}
-PROPOSERS = ("model", "empirical", "random", "mixed")
 
 
 def sequences(moves, horizon, rng):
@@ -246,7 +240,7 @@ def rows_for(experiment, name, seed, prefix, horizon):
     )
 
 
-def switch_oracles(experiment, seed):
+def switch_oracles(experiment, seed, arms=("model", "empirical", "retrieval")):
     trial = experiment.trial
     horizons = pd.read_csv(
         OUT / "stage1" / "search" / trial.domain.name / "summary.csv"
@@ -263,7 +257,6 @@ def switch_oracles(experiment, seed):
             actions = list(prefix) + [row[0] for row in trace]
         return error, actions
 
-    arms = ("model", "empirical", "retrieval")
     records = {arm: rollout(arm) for arm in arms}
     best = min(entry[0] for entry in records.values())
     within = best
@@ -330,207 +323,38 @@ def diagnose(name, limit=None, start=None, stop=None):
         print(name, "diagnosis", seed, flush=True)
 
 
-def comparison_table(master):
-    result = []
-    for (name, seed, stage, h), g in master.groupby(
-        ["environment", "seed", "stage", "horizon"]
-    ):
-        k = min(8, max(2, len(g) // 2))
-        a = np.argsort(g.model.to_numpy(), kind="stable")
-        b = np.argsort(g.empirical.to_numpy(), kind="stable")
-        mix = list(dict.fromkeys(x for pair in zip(a, b) for x in pair))[:k]
-        pools = [a[:k], b[:k], list(range(k)), mix]
-        for proposal, indices in zip(PROPOSERS, pools):
-            bank = g.iloc[indices]
-            assert len(bank) == k
-            for scorer in (
-                "model",
-                "empirical",
-                "perfect_latent",
-                "physical",
-                "oracle",
-            ):
-                r = bank.loc[bank[scorer].idxmin()]
-                result.append(
-                    [
-                        name,
-                        seed,
-                        stage,
-                        h,
-                        proposal,
-                        scorer,
-                        k,
-                        int(bank.success.max()),
-                        int(r.success),
-                        r.oracle - bank.oracle.min(),
-                        r.oracle,
-                        r.density,
-                    ]
-                )
-    return pd.DataFrame(
-        result,
-        columns=[
-            "environment",
-            "seed",
-            "stage",
-            "horizon",
-            "proposal",
-            "scorer",
-            "count",
-            "has_success",
-            "selected_success",
-            "regret",
-            "error",
-            "density",
-        ],
-    )
-
-
-def analyze():
-    graphs = []
-    for name in ENVIRONMENTS:
-        folder = OUT / "stage3" / name
-        master = pd.concat(
-            [pd.read_csv(folder / f"{s}_candidates.csv") for s in DIAGNOSIS[name]],
-            ignore_index=True,
-        )
-        cross = comparison_table(master)
-        save_csv(folder / "crossover.csv", cross)
-        summary = (
-            cross.groupby(["stage", "horizon", "proposal", "scorer"])[
-                ["has_success", "selected_success", "regret", "error"]
-            ]
-            .mean()
-            .reset_index()
-        )
-        save_csv(folder / "crossover_summary.csv", summary)
-        oracles = pd.concat(
-            [pd.read_csv(folder / f"{s}_oracle.csv") for s in DIAGNOSIS[name]],
-            ignore_index=True,
-        )
-        y = oracles.drop(columns=["seed", "threshold"]).lt(oracles.threshold, axis=0)
-        idx = y[["model", "empirical", "retrieval"]].mean().idxmax()
-        print(name, "oracles", y.sum().to_dict(), "best", idx)
-        for kind in ["per_goal", "single_switch"]:
-            graphs.append(
-                [
-                    name,
-                    kind,
-                    idx,
-                    int(y[kind].sum()),
-                    int(y[idx].sum()),
-                    *estimate(y[kind].astype(float) - y[idx]),
-                ]
-            )
-        order = []
-        for (seed, stage, h), g in master.groupby(["seed", "stage", "horizon"]):
-            for n in sorted({min(3, len(g)), min(8, len(g)), len(g)}):
-                pool = g.head(n)
-                a = pool.loc[pool.model.idxmin()]
-                p = pool.loc[pool.perfect_latent.idxmin()]
-                b = pool.loc[pool.oracle.idxmin()]
-                order.append(
-                    [
-                        seed,
-                        stage,
-                        h,
-                        n,
-                        a.model,
-                        a.oracle,
-                        p.oracle,
-                        b.oracle,
-                        a.oracle - b.oracle,
-                        p.oracle - b.oracle,
-                        a.density,
-                    ]
-                )
-        z = pd.DataFrame(
-            order,
-            columns=[
-                "seed",
-                "stage",
-                "horizon",
-                "search",
-                "model_score",
-                "physical_model",
-                "physical_latent",
-                "physical_oracle",
-                "model_regret",
-                "cost_regret",
-                "density",
-            ],
-        )
-        save_csv(folder / "search_strength.csv", z)
-        z["dynamics_excess"] = z.model_regret - z.cost_regret
-        density_cut = z.drop_duplicates(["seed", "stage"]).density.median()
-        z["density_group"] = np.where(z.density > density_cut, "far", "near")
-        diagnostic = (
-            z.groupby(["horizon", "search", "density_group"])[
-                ["model_regret", "cost_regret", "dynamics_excess", "model_score"]
-            ]
-            .mean()
-            .reset_index()
-        )
-        save_csv(folder / "regret_by_density.csv", diagnostic)
-        progress = []
-        for (seed, stage, h), g in master.groupby(["seed", "stage", "horizon"]):
-            for scorer in ["model", "empirical", "perfect_latent"]:
-                pairs = np.triu_indices(len(g), k=1)
-                x, y = g[scorer].to_numpy(), g.physical.to_numpy()
-                criterion = np.sign(y[pairs[0]] - y[pairs[1]])
-                predicted = np.sign(x[pairs[0]] - x[pairs[1]])
-                valid = criterion != 0
-                accuracy = (
-                    (criterion == predicted)[valid].mean() if valid.any() else np.nan
-                )
-                progress.append(
-                    [
-                        seed,
-                        stage,
-                        h,
-                        scorer,
-                        int(valid.sum()),
-                        accuracy,
-                        float(g.density.iloc[0]),
-                    ]
-                )
+@torch.no_grad()
+def diagnose_pair(name, start, stop):
+    folder = OUT / "stage3" / name / "pair"
+    folder.mkdir(exist_ok=True)
+    domain = make_domain(name)
+    for seed in DIAGNOSIS[name]:
+        if seed < start or seed >= stop:
+            continue
+        path = folder / f"{seed}.csv"
+        if path.exists():
+            continue
+        row = switch_oracles(MatchedSearch(domain, seed), seed, ("model", "retrieval"))
         save_csv(
-            folder / "progress_ranking.csv",
+            path,
             pd.DataFrame(
-                progress,
+                [row],
                 columns=[
                     "seed",
-                    "stage",
-                    "horizon",
-                    "scorer",
-                    "pairs",
-                    "concordance",
-                    "density",
+                    "model",
+                    "retrieval",
+                    "per_goal",
+                    "single_switch",
+                    "threshold",
                 ],
             ),
         )
-        print(z.groupby(["horizon", "search"])[["model_regret", "cost_regret"]].mean())
-    save_csv(
-        OUT / "stage3" / "switch_oracles.csv",
-        pd.DataFrame(
-            graphs,
-            columns=[
-                "environment",
-                "oracle",
-                "reference",
-                "successes",
-                "reference_successes",
-                "delta",
-                "lo",
-                "hi",
-            ],
-        ),
-    )
+        print(name, "pair", seed, flush=True)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("experiment", choices=["tune", "diagnose", "analyze"])
+    cli.add_argument("experiment", choices=["tune", "diagnose", "analyze", "pair"])
     cli.add_argument("name", choices=ENVIRONMENTS, nargs="?")
     cli.add_argument("--limit", type=int)
     cli.add_argument("--start", type=int)
@@ -539,6 +363,8 @@ if __name__ == "__main__":
     torch.set_num_threads(2)
     if args.experiment == "analyze":
         analyze()
+    elif args.experiment == "pair":
+        diagnose_pair(args.name, args.start, args.stop)
     elif args.experiment == "diagnose":
         diagnose(args.name, args.limit, args.start, args.stop)
     else:

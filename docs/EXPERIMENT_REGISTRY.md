@@ -1,5 +1,9 @@
 # ICML experiment registry
 
+## Planning baseline and decision study, 23 December 2026
+
+Reproduced 43/50 released LeWM TwoRoom successes, audited the calibrated planning pilots, and completed the crossed proposal and scoring diagnosis on 64 paired development goals. The one-switch oracle identifies headroom in both tasks. The learned pilot improved TwoRoom and did not improve on the best Push-T policy. [Decision memo](DECISION.md) · [Reproduce tables](../icml27/staged_report.py)
+
 ## Harder Push-T and TwoRoom, 23 December 2026
 
 Completed and replayed 576 learned Push-T episodes, 384 paired TwoRoom episodes and 128 fresh detour follow-ups. Added LeWM with its learned ViT-Tiny encoder. [Raw arrays and analyses](../reports/icml27/hard/). [Protocol and estimates](../icml27/hard.md#results-23-december-2026)
