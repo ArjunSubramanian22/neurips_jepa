@@ -1,0 +1,18 @@
+action mean [ 0.00309341 -0.05298233] sd [0.8674758  0.86776555] data rows 920809
+0 58908 success 1 distance 15.2 seconds 10.96
+3 82490 success 0 distance 90.24 seconds 26.37
+6 118110 success 1 distance 12.76 seconds 12.75
+9 185614 success 1 distance 14.89 seconds 12.25
+12 326766 success 1 distance 14.59 seconds 11.5
+15 398925 success 1 distance 14.74 seconds 10.93
+18 410644 success 1 distance 15.91 seconds 12.08
+21 460975 success 1 distance 14.6 seconds 20.88
+24 502341 success 1 distance 15.67 seconds 13.24
+27 593044 success 1 distance 14.62 seconds 19.55
+30 642470 success 1 distance 14.39 seconds 16.25
+33 677771 success 1 distance 15.72 seconds 17.17
+36 712913 success 1 distance 15.78 seconds 15.9
+39 724096 success 1 distance 11.42 seconds 28.8
+42 773558 success 1 distance 13.5 seconds 12.31
+45 817965 success 1 distance 12.3 seconds 16.07
+48 893923 success 1 distance 15.53 seconds 16.82

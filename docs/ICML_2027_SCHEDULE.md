@@ -1,0 +1,5 @@
+# ICML 2027 schedule
+
+The official abstract deadline is **January 14, 2027 at 11:59 p.m. AOE**. The full paper deadline is **January 22 at 11:59 p.m. AOE**. Those correspond to January 15 and January 23 at 3:59 a.m. Pacific Standard Time. ICML suggests creating author OpenReview accounts by December 31 AOE. Submissions open January 8. [Official call](https://icml.cc/Conferences/2027/CallForPapers) · [Dates](https://icml.cc/Conferences/2027/Dates)
+
+Reserve January 13–22 AOE for writing, evidence checks, figure regeneration, anonymization and adversarial review. Freeze the experimental record by January 12 AOE. Finish the baseline reproduction, novelty audit and diagnostic crossover first. Pause at the paper-direction decision. If the evidence supports a direction and the author authorizes it, use December 24–January 4 for development and protocol preparation, and January 5–12 for confirmation. A benchmark or compute gap that makes that schedule impossible narrows the claim. No submission is part of this work.

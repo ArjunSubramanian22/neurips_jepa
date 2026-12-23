@@ -1,0 +1,2 @@
+trial,row,episode,initial_distance,step,ax,ay,distance,success,start_rgb_mae,cost_parity_max,candidate_scores,seconds
+25,510811,5552,1.9817266464233398,1,0.3290758728981018,-0.4157191216945648,2.7655961513519287,1,5.978954081632653e-05,,9000,19.550145582994446

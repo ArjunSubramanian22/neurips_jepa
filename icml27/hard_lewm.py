@@ -83,6 +83,7 @@ def setup(name="lewm"):
         emb = model.action_encoder(a.repeat(1, 1, 5))
         return model.predict(z[:, :, 0], emb)[:, -1:]
 
+    advance.world_model = model
     advance.predictor = nn.ModuleList(
         [model.predictor, model.pred_proj]
     ).requires_grad_(True)

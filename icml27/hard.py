@@ -26,9 +26,8 @@ def distance(s, t):
     return np.linalg.norm(marks(s) - marks(t), axis=-1).mean()
 
 
-def task(env, seed):
+def start_and_commands(env, seed):
     hidden = seed >= 96500 or seed == 96301
-    n = 8 if hidden else 6
     rng = np.random.default_rng(seed)
     angle = rng.uniform(-np.pi, np.pi)
     rot = rotation(angle)
@@ -50,6 +49,13 @@ def task(env, seed):
         cur, y = step_block(env, np.zeros(2))
         return o, cur, y
 
+    return reset, commands, rng, hidden
+
+
+def task(env, seed, *, require_visible_pusher=True):
+    reset, commands, rng, hidden = start_and_commands(env, seed)
+    n = 8 if hidden else 6
+
     def follow(ids):
         _, _, s = reset()
         for i in ids:
@@ -67,9 +73,12 @@ def task(env, seed):
         raise ValueError(seed)
     goal = o["visual"]
     if hidden:
-        env.space.remove(*list(env.agent.shapes))
+        shapes = list(env.agent.shapes)
+        env.space.remove(*shapes)
+        assert all(shape not in env.space.shapes for shape in shapes)
         goal = env._render_frame("rgb_array")
-        assert not np.array_equal(goal, o["visual"])
+        if require_visible_pusher:
+            assert not np.array_equal(goal, o["visual"])
     random = np.random.default_rng(seed + 100000).integers(3, size=n)
     return (
         reset,
