@@ -1,5 +1,10 @@
 # ICML experiment registry
 
+## Harder unseen maze scoring
+
+Across 240 goals on 12 fresh contact-sensitive layouts, point routing solved 84 and its anytime hybrid solved 89 (paired +2.08 points, 95% CI [−1.67, +5.83]). Clearance-aware routing and its anytime hybrid both solved the same 117 goals. Image-based routing with the known substep collision rule solved all 240. All 1,440 policy episodes replayed exactly. [Protocol](ICML_MAZE_SCORING_PROTOCOL.md) · [Results](ICML_MAZE_SCORING_RESULTS.md)
+
+
 ## Large Reacher confirmation and visual layout repair
 
 Precision-only solved 263/512 fresh Reacher goals versus 245/512 for Graph Anchors. The paired difference was +3.52 points (95% CI [−0.78, +7.62], p = .120). On new doorway layouts, an image-derived free-space route restored success from 16/128 with frozen anytime to 128/128. Geometry-only matched the geometry-plus-anytime controller on success and mean steps. The matched near-crossing probe found 3/24 route-aligned decisions with model forecasts and 13/24 with simulator continuations. All 1,920 policy episodes replayed exactly. [Reacher results](ICML_REACHER_CONFIRMATION_RESULTS.md) · [Layout diagnosis and repair](ICML_LAYOUT_DIAGNOSIS_RESULTS.md)

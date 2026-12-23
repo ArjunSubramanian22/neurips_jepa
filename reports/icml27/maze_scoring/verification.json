@@ -1,0 +1,7 @@
+{
+  "goals": 240,
+  "episodes": 1440,
+  "max_abs_error": 0.0,
+  "smoke_goals": 8,
+  "freeze_sha256": "3f2eefe945a30e5a913f40919163a95444d1de2c8e06b46966a9847126ca56e5"
+}
