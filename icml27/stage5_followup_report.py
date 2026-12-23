@@ -21,6 +21,7 @@ CHOICES = (
     "no_prior",
     "combined",
     "precision_only",
+    "precision_with_prior",
     "precision_reach",
     "precision_prior",
 )
@@ -145,16 +146,7 @@ def freeze():
         "analysis": digest(Path(__file__)),
         "devices": DEVICES,
         "chosen": chosen,
-        "repair_arms": sorted(
-            {
-                chosen,
-                "anytime",
-                "prior",
-                "combined",
-                "precision_reach",
-                "precision_prior",
-            }
-        ),
+        "repair_arms": CHOICES,
         "precision_fits": {p: digest(OUT / "fit" / f"{p}.pt") for p in PANELS},
         "seeds": {name: list(seeds(name, "test")) for name in PANELS},
         "development": digest(REPORT / "development_goals.csv"),

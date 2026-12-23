@@ -28,6 +28,7 @@ MECHANISMS = (
     "combined",
     "no_prior",
     "precision_only",
+    "precision_with_prior",
     "precision_reach",
     "precision_prior",
 )
@@ -180,6 +181,7 @@ class Comparison(Planner):
         )
         costs.update(
             precision_only=local_cost,
+            precision_with_prior=normalize(local_cost) - prior_bonus,
             precision_reach=calibrated,
             precision_prior=calibrated - (1 - local_weight) * prior_bonus,
         )
