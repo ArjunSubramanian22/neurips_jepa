@@ -1,0 +1,5 @@
+environment,oracle,reference,successes,reference_successes,delta,lo,hi
+room,per_goal,retrieval,7,6,0.03125,0.0,0.09375
+room,single_switch,retrieval,19,6,0.40625,0.25,0.5625
+push,per_goal,model,4,3,0.03125,0.0,0.09375
+push,single_switch,model,6,3,0.09375,0.0,0.18828124999998863
