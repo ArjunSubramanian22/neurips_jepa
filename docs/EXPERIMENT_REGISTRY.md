@@ -1,5 +1,10 @@
 # ICML experiment registry
 
+## Stage 5 reachability confirmation
+
+One locked test covered 1,280 fresh goals across TwoRoom, Push-T, Wall and Reacher with LeWM and DINO-WM. Reachability beat matched scalar temporal distance by 8.28 points overall (simultaneous 95% CI [5.39, 11.25]). Navigation produced most of the gain. Simpler policies led on both navigation panels and Graph Anchors led on Reacher. Independent simulator replay verified all 11,520 episodes. [Protocol](ICML_STAGE5_PROTOCOL.md) · [Results](ICML_STAGE5_RESULTS.md) · [Raw outputs](../reports/icml27/stage5/)
+
+
 ## Learned reachability on fresh goals
 
 On 192 fresh goals, learned reachability solved 83/96 TwoRoom detours and 32/96 hard Push-T goals, versus 24/96 and 10/96 for the frozen absolute scorer. The development criterion passed. The same-data temporal scorer achieved 74/96 and 31/96. All 1,344 live trajectories were verified. [Protocol and results](PATH_C_RESULTS.md)
