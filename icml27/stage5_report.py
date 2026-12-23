@@ -88,7 +88,9 @@ def freeze(data, report):
     shutil.copyfile(file, report / "freeze.json")
 
 
-def validate_trace(bench, case, seed, expected_arms=ARMS):
+def validate_trace(
+    bench, case, seed, expected_arms=ARMS, direct_arms=("bc", "retrieval")
+):
     from icml27.stage5 import budget, proposal
 
     task = bench.task(seed)
@@ -114,7 +116,7 @@ def validate_trace(bench, case, seed, expected_arms=ARMS):
             assert 0 <= act < len(task.commands)
             assert np.isfinite(seconds) and seconds >= 0
             expected = 0
-            if arm not in ("bc", "retrieval"):
+            if arm not in direct_arms:
                 ids = proposal(name, seed, len(task.commands), i)
                 expected = len(ids)
                 assert act in ids[:, 0].tolist()

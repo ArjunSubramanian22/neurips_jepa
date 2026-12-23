@@ -35,8 +35,10 @@ def config_index(panel, seed):
     return ((seed - seeds(panel).start) // 4) % 4
 
 
-def room_task(env, seed):
-    axis, door = CONFIG["room"][config_index("room", seed)]
+def room_task(env, seed, layout=None):
+    axis, door = (
+        CONFIG["room"][config_index("room", seed)] if layout is None else layout
+    )
     rng = np.random.default_rng(seed)
     direction = 1 if seed % 2 else -1
     side = 1 if door < 112 else -1
@@ -85,9 +87,9 @@ def room_task(env, seed):
     )
 
 
-def wall_task(bench, seed):
+def wall_task(bench, seed, layout=None):
     env = bench.env
-    x, door = CONFIG["wall"][config_index("wall", seed)]
+    x, door = CONFIG["wall"][config_index("wall", seed)] if layout is None else layout
     env.wall_x = torch.tensor(x)
     env.hole_y = torch.tensor(door)
     env.left_wall_x = env.wall_x - env.wall_config.wall_width // 2

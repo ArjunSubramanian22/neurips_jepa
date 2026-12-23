@@ -1,0 +1,14 @@
+{
+  "n": 512,
+  "precision_only": 263,
+  "graph_anchors": 245,
+  "precision_only_wins": 69,
+  "graph_only_wins": 51,
+  "difference_pp": 3.515625,
+  "ci95_pp": [
+    -0.78125,
+    7.6171875
+  ],
+  "p_exact": 0.12032782773865798,
+  "freeze_sha256": "f9b19cdc931b4a80d4d4ef3ac8f56e543eb22568a43210a48bf3140277d17acd"
+}
