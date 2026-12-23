@@ -1,0 +1,2 @@
+panel,seed,condition,threshold,model_error,retrieval_error,advantage,seconds,retrieval_support,model_support,model_margin,retrieval_margin,state_novelty,goal_novelty,goal_distance,rank_agreement
+push_lewm,101041,visible,10,31.466082666495822,31.466082666495822,0.0,0.19302037497982383,0.0,0.0,0.445156477409611,0.3041468218614708,0.6605018014644202,1.4441112986854379,1.083237621466949,1.0

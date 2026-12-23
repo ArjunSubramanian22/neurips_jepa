@@ -1,5 +1,9 @@
 # ICML experiment registry
 
+## Held-out retrieval diagnostic
+
+The path E diagnostic was fit on TwoRoom and LeWM Push-T and tested on 192 unseen goals across DINO-WM Push-T and Wall. Both transfer checks missed the fixed criterion. All 896 policy trajectories were replayed. [Protocol and results](PATH_E_RESULTS.md)
+
 ## Single-switch development decision, 23 December 2026
 
 One frozen iteration completed on 192 development goals. The gate beat fixed TwoRoom retrieval and fell one goal behind the elapsed trigger. It tied tuned model search in Push-T. Confirmation did not advance. [Protocol and results](SINGLE_SWITCH_DEVELOPMENT.md)

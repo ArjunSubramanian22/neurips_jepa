@@ -141,9 +141,26 @@ def evaluate():
     d = collect(TEST)
     for name, model in f["predictors"].items():
         d["score_" + name] = predict(d, model)
+    fitted = f["predictors"]["full"]
+    drift = []
+    for panel, group in d.groupby("panel"):
+        z = (group[fitted["features"]].to_numpy() - fitted["mean"]) / fitted["scale"]
+        for j, feature in enumerate(fitted["features"]):
+            drift.append(
+                [
+                    panel,
+                    feature,
+                    *np.quantile(z[:, j], [0.1, 0.5, 0.9]),
+                    float((abs(z[:, j]) > 5).mean()),
+                ]
+            )
+    pd.DataFrame(
+        drift, columns=["panel", "feature", "z10", "z50", "z90", "clipped_fraction"]
+    ).to_csv(OUT / "feature_shift.csv", index=False)
     d.to_csv(OUT / "heldout_predictions.csv", index=False)
     rows = []
     summaries = []
+    policy_contrasts = []
     for panel, group in d.groupby("panel"):
         use = group[group.decisive].reset_index(drop=True)
         y = use.retrieval_wins.to_numpy()
@@ -173,9 +190,10 @@ def evaluate():
             p_hat = use["score_" + name].to_numpy()
             estimate = auc(y, p_hat)
             draws = np.array([auc(y[ids], p_hat[ids]) for ids in bootstrap])
+            score = group["score_" + name]
             corr = (
-                spearmanr(group["score_" + name], group.advantage).statistic
-                if name != "prior"
+                spearmanr(score, group.advantage).statistic
+                if score.nunique() > 1
                 else np.nan
             )
             rows.append(
@@ -196,6 +214,33 @@ def evaluate():
                     float(np.mean((p_hat - y) ** 2)),
                     corr,
                     p if name == "full" else np.nan,
+                ]
+            )
+        for label, sample in [("all", group), *group.groupby("condition")]:
+            retrieval = sample.retrieval_error.lt(sample.threshold).to_numpy(dtype=int)
+            model = sample.model_error.lt(sample.threshold).to_numpy(dtype=int)
+            paired = retrieval - model
+            gen = np.random.default_rng(20261222)
+            by_condition = [
+                retrieval[ids] - model[ids]
+                for ids in sample.reset_index(drop=True)
+                .groupby("condition")
+                .indices.values()
+            ]
+            boot = np.hstack(
+                [gen.choice(s, size=(5000, len(s)), replace=True) for s in by_condition]
+            ).mean(1)
+            policy_contrasts.append(
+                [
+                    panel,
+                    label,
+                    len(sample),
+                    int(retrieval.sum()),
+                    int(model.sum()),
+                    paired.mean(),
+                    *intervals(boot),
+                    int((paired > 0).sum()),
+                    int((paired < 0).sum()),
                 ]
             )
         summaries.append(
@@ -252,6 +297,21 @@ def evaluate():
             "mean_retrieval_return_advantage",
         ],
     ).to_csv(OUT / "policies.csv", index=False)
+    pd.DataFrame(
+        policy_contrasts,
+        columns=[
+            "panel",
+            "condition",
+            "goals",
+            "retrieval_successes",
+            "model_successes",
+            "success_delta",
+            "lo",
+            "hi",
+            "retrieval_only",
+            "model_only",
+        ],
+    ).to_csv(OUT / "paired_policy_success.csv", index=False)
     print(out.round(5).to_string(index=False))
 
 

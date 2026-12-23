@@ -1,0 +1,11 @@
+    panel  predictor  goals  decisive  retrieval_wins  model_wins     auc  auc_lo  auc_hi  full_minus_ref_lo  full_minus_ref_hi   brier  spearman_all  p_permutation  p_holm passes
+push_dino       full     96        57              10          47 0.62979 0.42347 0.81818                NaN                NaN 0.25118       0.11561        0.10238 0.20476  False
+push_dino    support     96        57              10          47 0.45638 0.25162 0.66667           -0.07398            0.43397 0.16176      -0.00429            NaN     NaN    NaN
+push_dino    novelty     96        57              10          47 0.64894 0.43873 0.83797           -0.20409            0.15972 0.14607       0.09953            NaN     NaN    NaN
+push_dino difficulty     96        57              10          47 0.43723 0.27451 0.61915           -0.05995            0.43623 0.22301       0.09924            NaN     NaN    NaN
+push_dino      prior     96        57              10          47 0.50000 0.50000 0.50000           -0.07653            0.31818 0.15231           NaN            NaN     NaN    NaN
+wall_dino       full     96        21              20           1 0.25000 0.10000 0.40000                NaN                NaN 0.13578       0.01094        0.55309 0.55309  False
+wall_dino    support     96        21              20           1 0.50000 0.50000 0.50000           -0.40000           -0.10000 0.51172           NaN            NaN     NaN    NaN
+wall_dino    novelty     96        21              20           1 0.45000 0.25000 0.63158           -0.38889           -0.05000 0.44209       0.10553            NaN     NaN    NaN
+wall_dino difficulty     96        21              20           1 0.75000 0.75000 0.77778           -0.66667           -0.35000 0.46824      -0.07938            NaN     NaN    NaN
+wall_dino      prior     96        21              20           1 0.50000 0.50000 0.50000           -0.40000           -0.10000 0.52070           NaN            NaN     NaN    NaN

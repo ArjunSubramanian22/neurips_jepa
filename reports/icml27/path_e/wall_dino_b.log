@@ -1,0 +1,54 @@
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+wall_dino 103048 0.0 0.0 0.0
+wall_dino 103049 21.6333 21.6333 0.0
+wall_dino 103050 20.4531 26.4806 -0.0351
+wall_dino 103051 24.0 22.4775 0.0089
+wall_dino 103052 0.0 0.0 0.0
+wall_dino 103053 18.0 21.6333 -0.0278
+wall_dino 103054 20.9404 27.1361 -0.0346
+wall_dino 103055 24.0 26.0131 -0.0104
+wall_dino 103056 0.0 0.0 0.0
+wall_dino 103057 0.0 0.0 0.0
+wall_dino 103058 20.9118 26.6551 -0.0326
+wall_dino 103059 24.0 26.3668 -0.0121
+wall_dino 103060 0.0 0.0 0.0
+wall_dino 103061 0.0 0.0 0.0
+wall_dino 103062 24.0 4.1752 1.3608
+wall_dino 103063 24.0 21.29 0.0166
+wall_dino 103064 0.0 0.0 0.0
+wall_dino 103065 0.0 0.0 0.0
+wall_dino 103066 20.6436 3.8766 1.3582
+wall_dino 103067 20.9699 20.5848 0.0027
+wall_dino 103068 22.2265 0.0 1.8316
+wall_dino 103069 0.0 0.0 0.0
+wall_dino 103070 24.0 24.9238 -0.005
+wall_dino 103071 24.0 22.54 0.0085
+wall_dino 103072 0.0 0.0 0.0
+wall_dino 103073 0.0 0.0 0.0
+wall_dino 103074 21.9914 3.4147 1.3987
+wall_dino 103075 24.0 23.1498 0.0049
+wall_dino 103076 0.0 0.0 0.0
+wall_dino 103077 21.6333 0.0 1.8278
+wall_dino 103078 21.3623 17.5605 0.03
+wall_dino 103079 24.0 22.5865 0.0082
+wall_dino 103080 0.0 0.0 0.0
+wall_dino 103081 18.0 21.6333 -0.0278
+wall_dino 103082 24.0 28.9478 -0.0234
+wall_dino 103083 24.0 29.0885 -0.0239
+wall_dino 103084 0.0 0.0 0.0
+wall_dino 103085 21.6333 21.6333 0.0
+wall_dino 103086 24.0 25.6747 -0.0088
+wall_dino 103087 24.0 20.8009 0.02
+wall_dino 103088 0.0 0.0 0.0
+wall_dino 103089 21.6333 21.6333 0.0
+wall_dino 103090 20.1662 4.2853 1.3298
+wall_dino 103091 24.0 24.0 0.0
+wall_dino 103092 22.5289 0.0 1.8335
+wall_dino 103093 0.0 0.0 0.0
+wall_dino 103094 20.3504 26.0664 -0.0339
+wall_dino 103095 24.0 20.7101 0.0206

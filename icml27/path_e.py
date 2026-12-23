@@ -115,15 +115,31 @@ def push_episode(env, seed, far):
     )
 
 
-def wall_setup():
+def wall_environment():
     import torchvision.transforms.functional as transforms
-    from dinov2.hub.backbones import dinov2_vits14
 
     sys.path.insert(0, str(ref))
     from evals.simu_env_planning.envs.wall_gym_wrap import DEFAULT_CFG, DotWall
 
     env = DotWall(rng=np.random.default_rng(7), wall_config=DEFAULT_CFG, device="cpu")
     assert (int(env.wall_x), int(env.hole_y)) == (32, 30)
+
+    def observe(o):
+        rgb = (
+            transforms.resize(o["visual"], [224, 224])
+            .permute(1, 2, 0)
+            .contiguous()
+            .numpy()
+        )
+        return rgb, o["proprio"].numpy()
+
+    return env, observe
+
+
+def wall_setup():
+    from dinov2.hub.backbones import dinov2_vits14
+
+    env, observe = wall_environment()
     weights = torch.load(
         "/private/tmp/icml-wall.pth.tar", map_location="cpu", weights_only=True
     )
@@ -175,15 +191,6 @@ def wall_setup():
         h = torch.cat([x, a[:, :, None].expand(-1, -1, 256, -1)], -1)
         return predictor(h.flatten(1, 2))[:, -256:, :394]
 
-    def observe(o):
-        rgb = (
-            transforms.resize(o["visual"], [224, 224])
-            .permute(1, 2, 0)
-            .contiguous()
-            .numpy()
-        )
-        return rgb, o["proprio"].numpy()
-
     return env, encode, step, observe
 
 
@@ -231,7 +238,7 @@ def cost(x, y):
     return (x - y).square().mean((-1, -2))
 
 
-def color_index(seed):
+def is_far_goal(seed):
     return seed % 4 >= 2
 
 
@@ -264,7 +271,7 @@ class Evaluator:
         self.local_scale = pair.min(1).values.median().clamp_min(1e-8)
 
     def episode(self, seed):
-        far = color_index(seed)
+        far = is_far_goal(seed)
         if self.domain == "room":
             return room_episode(self.env, seed, far)
         if self.domain == "push":

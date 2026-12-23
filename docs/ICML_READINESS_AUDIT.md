@@ -1,5 +1,9 @@
 # ICML 2027 adversarial review
 
+## Held-out retrieval diagnostic
+
+The new held-out prediction test does not rescue the methods claim. Retrieval success reversed across the two tasks, while the frozen diagnostic failed to rank per-goal advantages reliably. The strongest defensible result is the failure of this specific source-trained diagnostic to transfer. The current paper still falls short of the main-track bar. [Protocol and results](PATH_E_RESULTS.md)
+
 ## Harder Push-T and TwoRoom, 23 December 2026
 
 Assessment remains lean reject. The harder tests support model-dependent action sensitivity. Shared training orders, differences in token pooling and near-floor detour success limit causal interpretation. Consistent control harm and a useful planner repair remain unproven. [Protocol and estimates](../icml27/hard.md#results-23-december-2026)

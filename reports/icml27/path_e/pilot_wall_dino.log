@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/Arjun/cursor/neurips_jepa/icml27/path_e.py", line 455, in <module>
+    run(args.panel, args.pilot, args.start, args.stop)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/Users/Arjun/cursor/neurips_jepa/icml27/path_e.py", line 401, in run
+    evaluator = Evaluator(name, OUT / name)
+  File "/Users/Arjun/cursor/neurips_jepa/icml27/path_e.py", line 244, in __init__
+    self.env, self.encode, self.step, self.observe = wall_setup()
+                                                     ~~~~~~~~~~^^
+  File "/Users/Arjun/cursor/neurips_jepa/icml27/path_e.py", line 123, in wall_setup
+    from evals.simu_env_planning.envs.wall_gym_wrap import DEFAULT_CFG, DotWall
+  File "/private/tmp/icml27ref/jepa-wms-main/evals/simu_env_planning/envs/wall_gym_wrap.py", line 12, in <module>
+    from .wall_env.envs.wall import DotWall, WallDatasetConfig
+  File "/private/tmp/icml27ref/jepa-wms-main/evals/simu_env_planning/envs/wall_env/envs/wall.py", line 13, in <module>
+    from ..data.wall import WallDatasetConfig
+  File "/private/tmp/icml27ref/jepa-wms-main/evals/simu_env_planning/envs/wall_env/data/wall.py", line 11, in <module>
+    from .single import DotDataset, DotDatasetConfig
+  File "/private/tmp/icml27ref/jepa-wms-main/evals/simu_env_planning/envs/wall_env/data/single.py", line 12, in <module>
+    from .configs import ConfigBase
+  File "/private/tmp/icml27ref/jepa-wms-main/evals/simu_env_planning/envs/wall_env/data/configs.py", line 11, in <module>
+    from omegaconf import OmegaConf
+ModuleNotFoundError: No module named 'omegaconf'
