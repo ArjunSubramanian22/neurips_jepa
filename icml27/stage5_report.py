@@ -88,7 +88,7 @@ def freeze(data, report):
     shutil.copyfile(file, report / "freeze.json")
 
 
-def validate_trace(bench, case, seed):
+def validate_trace(bench, case, seed, expected_arms=ARMS):
     from icml27.stage5 import budget, proposal
 
     task = bench.task(seed)
@@ -99,7 +99,7 @@ def validate_trace(bench, case, seed):
     threshold = THRESHOLD[name]
     cap = budget(name, seed)
     assert case["threshold"] == threshold and case["budget"] == cap
-    assert set(case["runs"]) == set(ARMS)
+    assert set(case["runs"]) == set(expected_arms)
     task.restart()
     witness_errors = [
         task.error(task.move(task.commands[action])[1], task.target)
