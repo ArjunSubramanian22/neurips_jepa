@@ -184,8 +184,8 @@ class Domain:
         return model_action, retrieval_action, features
 
 
-def fit(data):
-    x = data.loc[:, list(FEATURES)].to_numpy()
+def fit(data, features=FEATURES):
+    x = data.loc[:, list(features)].to_numpy()
     y = data.advantage.to_numpy()
     if not len(x):
         return None
