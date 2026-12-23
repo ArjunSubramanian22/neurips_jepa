@@ -1,0 +1,4 @@
+method,baseline,nominal_pp,shifted_pp,nominal_minus_shifted_pp,ci95_low,ci95_high
+pose_anytime,reach,7.03125,-1.5625,8.59375,-2.1484375,19.140625
+geometry,pose_anytime,37.5,28.125,9.375,-1.3671875,19.921875
+geometry_anytime,geometry,-5.46875,-6.8359375,1.3671875,-6.4453125,8.984375

@@ -1,5 +1,9 @@
 # ICML experiment registry
 
+## Push-T held-out geometry and contact dynamics
+
+On 640 fresh goals across five released Push-T simulator conditions (nominal T, L block, wide T, shifted center of gravity, damping), image-derived geometry with the nominal contact rule solved 240/512 shifted goals against 96/512 for the locked pose-plus-anytime scorer (+28.13 points, 95% CI [23.63, 32.62]). Adding frozen anytime scoring to geometry lowered success from 332/640 to 290/640 (−6.56 points, 95% CI [−9.69, −3.44]). Learned one-step forecast error rose from 13.0 px on nominal to 57.7 px on the L block; geometric error stayed at or below 6.6 px. A privileged oracle solved 466/640. All 5,120 policy episodes replayed exactly. [Protocol](ICML_CONTACT_SHIFT_PROTOCOL.md) · [Results](ICML_CONTACT_SHIFT_RESULTS.md)
+
 ## Harder unseen maze scoring
 
 Across 240 goals on 12 fresh contact-sensitive layouts, point routing solved 84 and its anytime hybrid solved 89 (paired +2.08 points, 95% CI [−1.67, +5.83]). Clearance-aware routing and its anytime hybrid both solved the same 117 goals. Image-based routing with the known substep collision rule solved all 240. All 1,440 policy episodes replayed exactly. [Protocol](ICML_MAZE_SCORING_PROTOCOL.md) · [Results](ICML_MAZE_SCORING_RESULTS.md)

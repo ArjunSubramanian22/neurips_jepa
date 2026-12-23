@@ -1,0 +1,9 @@
+arm,nominal,shape_L,shape_wide,cog,damping,shifted,total
+reach,35,25,19,30,30,104,139
+anytime,32,22,26,26,28,102,134
+precision_reach,45,32,23,30,31,116,161
+pose,40,26,18,27,34,105,145
+pose_anytime,44,23,18,20,35,96,140
+geometry,92,79,60,50,51,240,332
+geometry_anytime,85,67,51,42,45,205,290
+oracle,97,92,92,99,86,369,466
