@@ -37,6 +37,42 @@ def reacher():
     return ReacherDMControlWrapper(task="qpos_match", seed=42)
 
 
+def repair_wall_boundary(env):
+    """Resolve the native collision formula's undefined vertical border hit."""
+    native = env._calculate_next_position
+
+    def next_position(action):
+        position = native(action)
+        if torch.isfinite(position).all():
+            return position
+        x, y = env.dot_position
+        border = env.wall_config.border_wall_loc
+        edge = border - 1 if action[1] < 0 else env.img_size - border
+        next_y = y + 2 * action[1]
+        crosses = min(y, next_y) <= edge <= max(y, next_y)
+        if not (
+            action[0] == 0
+            and crosses
+            and torch.isnan(position[0])
+            and torch.isfinite(position[1])
+        ):
+            raise FloatingPointError(
+                f"Unexpected Wall transition: {env.dot_position}, {action}"
+            )
+        # A vertical segment has constant x. Keep the native tangential
+        # collision offset, clamp, and inward boundary margin.
+        lower = border - 1 if x < env.wall_x else env.right_wall_x
+        upper = env.left_wall_x if x < env.wall_x else env.img_size - border
+        contact_x = x + 0.5
+        if contact_x <= lower:
+            contact_x = torch.as_tensor(lower, dtype=x.dtype) + 0.3
+        elif contact_x >= upper:
+            contact_x = torch.as_tensor(upper, dtype=x.dtype) - 0.3
+        return torch.stack((contact_x, position[1]))
+
+    env._calculate_next_position = next_position
+
+
 class Benchmark:
     def __init__(self, name, load_model=True, device="cpu"):
         self.name = name
@@ -49,6 +85,7 @@ class Benchmark:
                 from icml27.path_e import wall_environment
 
                 self.env, self.observe = wall_environment()
+            repair_wall_boundary(self.env)
             generator = torch.Generator().manual_seed(390120)
             self.projection = torch.randn(1536, 192, generator=generator) / 192**0.5
         elif name == "reacher":

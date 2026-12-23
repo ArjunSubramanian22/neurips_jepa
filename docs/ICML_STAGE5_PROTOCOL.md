@@ -27,7 +27,7 @@ All MPC arms use the same seeded permutation of at most 24 candidate sequences, 
 
 | Arm | Scoring rule |
 |---|---|
-| Reachability | Stage C post-forecast CDF head with censoring likelihood, including a tail class. At each terminal forecast, minimize one plus predicted capped time using the remaining macro-action budget. |
+| Reachability | Stage C post-forecast CDF head with censoring likelihood, including a tail class. At each terminal forecast, minimize expected time capped at one plus the remaining macro-action budget. |
 | Temporal distance | Same observed and imagined rows, same normalized input, same trunk and optimizer. Predict log first-hit time with a one-sided censoring penalty. |
 | TRM | Li et al.'s pair features, two 256-wide SiLU layers and positive output, with smooth L1 over 100,000 sampled observed-trajectory pairs. Navigation and Reacher use temporal separation in wrapper steps divided by 224. Push-T uses the paper's pusher/block/angle state distance and the standardized, equal-weight native/learned cost hybrid. Push-T training pairs contain observed states while evaluation goal images omit the pusher. |
 | Graph Anchors | Published fixed anchor search and closest-approach objective using author code. Use directed logged temporal edges, ten nearest neighbors filtered by the median single-macro-action distance, span six and switch cost one on navigation/Reacher, span two and switch cost three on Push-T. Use the shared categorical feedback controller. |
@@ -50,3 +50,7 @@ Use 320 test goals in each panel, for 1,280 paired goals. For a 5-point differen
 Use 20,000 paired bootstrap resamples, stratified by panel for the pooled contrast, with fixed seed. Report 95% intervals and Bonferroni simultaneous intervals for the three pooled primary and twelve panel primary comparisons in their own families. Use exact McNemar/binomial tests with Holm adjustment within those two families. Secondary comparisons against the simple baselines and ablations are descriptive. Record individual goals, arms, executed actions, native error, success, candidate counts, timing and simulator replay. Report full study elapsed wall time, fit time and per-decision planning time separately. Per-method online timings amortize a shared cache, with arm order rotated by seed. They describe these runs and do not measure isolated deployment latency. Describe failed goals with final error and properties computed from actual traces.
 
 Regenerate the aggregate, paired, failure, and timing tables from the committed CSVs with `python3.13 -m icml27.stage5_report tables`.
+
+## Pretest simulator repair
+
+Wall source collection exposed a native collision error on exactly vertical moves crossing its horizontal outer boundary. The slope-based calculation produced an undefined horizontal intersection coordinate. The Stage 5 adapter uses the segment's constant x only when the native output is nonfinite in this case, then applies the native tangential offset and boundary margins. Other nonfinite transitions raise an error. Finite native transitions pass through unchanged. The 31 affected source records were retained separately and regenerated on their original seeds. No held-out goal was run before this repair. The test split, outcome, budget, planner rules and other panels' fits are unchanged.
