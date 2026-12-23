@@ -1,5 +1,9 @@
 # ICML 2027 adversarial review
 
+## Learned reachability on fresh goals
+
+Path C provides a positive method result on fresh goals in both tested settings. The same-data scalar temporal control captures much of the benefit. Position the gain as a case for offline temporal supervision until a separate confirmation establishes performance against published methods, on other models and benchmarks, and isolates what the distribution contributes. [Protocol and results](PATH_C_RESULTS.md)
+
 ## Matched scoring objectives on fresh goals
 
 The matched Path B test closed another methods direction. Training on differences yielded high initial geometric-cost ranking in TwoRoom, while absolute-cost scoring produced more successes. No competitive planning gain was established for the difference-trained scorer. [Protocol and results](PATH_B_RESULTS.md)

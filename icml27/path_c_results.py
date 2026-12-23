@@ -157,6 +157,33 @@ def summarize(d):
     pd.DataFrame(
         rows, columns=["reference", "crossings", "reachability_delta", "lo", "hi"]
     ).to_csv(OUT / "crossings.csv", index=False)
+    controls = []
+    for name, group in d.groupby("environment"):
+        wins = group.pivot(index="seed", columns="arm", values="success")
+        error = group.pivot(index="seed", columns="arm", values="error")
+        best = min(FIXED, key=lambda a: (-wins[a].sum(), error[a].mean(), a))
+        for ref in ("absolute", best):
+            controls.append(
+                [
+                    name,
+                    ref,
+                    int(wins.temporal.sum()),
+                    int(wins[ref].sum()),
+                    *estimate(wins.temporal - wins[ref]),
+                ]
+            )
+    pd.DataFrame(
+        controls,
+        columns=[
+            "environment",
+            "reference",
+            "temporal_successes",
+            "reference_successes",
+            "delta",
+            "lo",
+            "hi",
+        ],
+    ).to_csv(OUT / "temporal_control.csv", index=False)
     print("Advance criterion", bool(result[result.primary].passes.all()))
 
 

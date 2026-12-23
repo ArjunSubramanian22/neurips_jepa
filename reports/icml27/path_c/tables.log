@@ -1,0 +1,35 @@
+room 672 episodes 0 trace checks
+push 672 episodes 0 trace checks
+                         success           ... crossed
+                             sum     mean  ...     sum     mean
+environment arm                            ...
+push        absolute          10  0.10417  ...     0.0      NaN
+            elapsed            3  0.03125  ...     0.0      NaN
+            empirical          4  0.04167  ...     0.0      NaN
+            model              7  0.07292  ...     0.0      NaN
+            reachability      32  0.33333  ...     0.0      NaN
+            retrieval          3  0.03125  ...     0.0      NaN
+            temporal          31  0.32292  ...     0.0      NaN
+room        absolute          24  0.25000  ...    54.0  0.56250
+            elapsed           30  0.31250  ...    48.0  0.50000
+            empirical          6  0.06250  ...    18.0  0.18750
+            model              4  0.04167  ...     7.0  0.07292
+            reachability      83  0.86458  ...    92.0  0.95833
+            retrieval         19  0.19792  ...    34.0  0.35417
+            temporal          74  0.77083  ...    89.0  0.92708
+
+[14 rows x 12 columns]
+environment reference  goals  reachability_successes  reference_successes   delta       lo      hi  error_delta   error_lo   error_hi  wins  losses  p_exact  primary  p_holm passes
+       push     model     96                      32                    7 0.26042  0.15625 0.36458    -26.51499  -37.22211  -16.63680    28       3  0.00000     True 0.00001   True
+       push empirical     96                      32                    4 0.29167  0.19792 0.38542    -65.04181  -75.15336  -55.40462    29       1  0.00000    False     NaN    NaN
+       push retrieval     96                      32                    3 0.30208  0.21875 0.39583    -55.67490  -66.32821  -45.35522    29       0  0.00000    False     NaN    NaN
+       push   elapsed     96                      32                    3 0.30208  0.21875 0.39583    -55.70192  -66.38267  -45.35421    29       0  0.00000    False     NaN    NaN
+       push  absolute     96                      32                   10 0.22917  0.14583 0.32292    -26.29954  -35.04224  -17.86788    24       2  0.00001     True 0.00001   True
+       push  temporal     96                      32                   31 0.01042 -0.07292 0.10417     -6.48480  -14.51599    0.83188    10       9  1.00000    False     NaN    NaN
+       room     model     96                      83                    4 0.82292  0.75000 0.89583   -117.62244 -127.57608 -107.23713    79       0  0.00000    False     NaN    NaN
+       room empirical     96                      83                    6 0.80208  0.70833 0.88542   -108.62874 -119.87022  -96.44485    78       1  0.00000    False     NaN    NaN
+       room retrieval     96                      83                   19 0.66667  0.56250 0.76042    -58.40213  -68.02904  -48.56578    65       1  0.00000    False     NaN    NaN
+       room   elapsed     96                      83                   30 0.55208  0.43750 0.65625    -56.20133  -66.70614  -45.24650    56       3  0.00000     True 0.00000   True
+       room  absolute     96                      83                   24 0.61458  0.51042 0.71875    -46.94898  -55.63161  -37.78725    61       2  0.00000     True 0.00000   True
+       room  temporal     96                      83                   74 0.09375 -0.02083 0.20833     -7.02431  -16.01471    2.02235    19      10  0.13605    False     NaN    NaN
+Advance criterion True

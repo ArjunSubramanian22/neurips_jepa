@@ -1,0 +1,16 @@
+test_bootstrap (tests.test_hard.HardTests.test_bootstrap) ... ok
+test_cost_replay (tests.test_hard.HardTests.test_cost_replay) ... ok
+test_feasibility (tests.test_hard.HardTests.test_feasibility) ... ok
+test_landmarks (tests.test_hard.HardTests.test_landmarks) ... ok
+test_two_stage (tests.test_hard.HardTests.test_two_stage) ... ok
+test_history (tests.test_released.ReleasedTests.test_history) ... ok
+test_pairing (tests.test_released.ReleasedTests.test_pairing) ... ok
+test_pairs (tests.test_released.ReleasedTests.test_pairs) ... ok
+test_pusher_ignores_block (tests.test_released.ReleasedTests.test_pusher_ignores_block) ... ok
+test_spread_solution (tests.test_released.ReleasedTests.test_spread_solution) ... ok
+test_unchanged_proprio (tests.test_released.ReleasedTests.test_unchanged_proprio) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.199s
+
+OK

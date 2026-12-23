@@ -1,5 +1,9 @@
 # ICML experiment registry
 
+## Learned reachability on fresh goals
+
+On 192 fresh goals, learned reachability solved 83/96 TwoRoom detours and 32/96 hard Push-T goals, versus 24/96 and 10/96 for the frozen absolute scorer. The development criterion passed. The same-data temporal scorer achieved 74/96 and 31/96. All 1,344 live trajectories were verified. [Protocol and results](PATH_C_RESULTS.md)
+
 ## Matched scoring objectives on fresh goals
 
 Path B tested two data-matched cost heads against tuned planners on 192 new goals. The difference head ranked initial TwoRoom candidates well and solved fewer goals than both the absolute-cost control and the best fixed policy. Simulator replay verified all 1,152 live policy episodes. [Protocol and results](PATH_B_RESULTS.md)
