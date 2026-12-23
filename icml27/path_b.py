@@ -1,6 +1,7 @@
 """Train matched visual cost heads with absolute and within-state difference objectives."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -269,10 +270,23 @@ def collect(name, folder, pilot, start, stop):
 
 
 def fit(name, folder, pilot):
+    if (folder / "normalize.npz").exists():
+        raise FileExistsError(f"Already fitted: {folder}")
     training, _ = split(name, pilot)
     x, y, mask = [], [], []
+    ledger = []
     for seed in training:
-        with np.load(folder / f"{seed}_train.npz") as f:
+        path = folder / f"{seed}_train.npz"
+        with np.load(path) as f:
+            ledger.append(
+                [
+                    seed,
+                    len(f["x"]),
+                    int(f["mask"].sum()),
+                    int(f["commands"]),
+                    hashlib.sha256(path.read_bytes()).hexdigest(),
+                ]
+            )
             x.append(f["x"])
             y.append(f["y"])
             mask.append(f["mask"])
@@ -328,6 +342,12 @@ def fit(name, folder, pilot):
         folder / "training.csv",
         pd.DataFrame(stats, columns=["arm", "epoch", "objective", "loss"]),
     )
+    save_csv(
+        folder / "train_goals.csv",
+        pd.DataFrame(
+            ledger, columns=["seed", "groups", "labels", "commands", "sha256"]
+        ),
+    )
     print(
         name,
         len(training),
@@ -359,7 +379,9 @@ def heads(folder):
 
 @torch.no_grad()
 def assess(name, folder, pilot, start, stop):
-    _, seeds = split(name, pilot)
+    training, seeds = split(name, pilot)
+    with np.load(folder / "normalize.npz") as f:
+        np.testing.assert_array_equal(f["seeds"], list(training))
     domain = make_domain(name)
     torch.set_num_threads(2)
     trained = heads(folder)
