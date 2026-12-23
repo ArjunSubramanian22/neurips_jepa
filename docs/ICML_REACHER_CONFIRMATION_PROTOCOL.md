@@ -1,0 +1,5 @@
+# Reacher precision-only confirmation
+
+Compare the frozen precision-only scorer and official Graph Anchors scoring adaptation on fresh seeds 151000–151511. Neither fitted model, normalization, goal generator, action space, success threshold nor planning budget changes. Execute both methods on the same goals and proposal sets. The primary outcome is success by the ten-action budget under the original 0.05-radian joint threshold. The primary analysis is the paired success difference, two-sided exact McNemar test, and paired 95% bootstrap interval. Superiority requires a positive estimate, a positive lower endpoint and p below .05.
+
+Use 512 goals. The preceding exploratory comparison had 31 discordant pairs out of 128 and a 7.03-point effect. A paired normal approximation with discordance 0.242 and a 7-point target requires approximately 388 pairs for 80% power at two-sided alpha .05. Sampling 512 allows some increase in discordance. A 5-point effect is harder to resolve. There are no planned exclusions. Replay all executed actions and record exact physical success. The inference concerns fresh goals with these fixed policies and task geometry.
