@@ -1,0 +1,58 @@
+model        arm       ref      metric  resets     mean  baseline     delta        lo        hi  sd_delta  improved  worse
+ jepa       unit       mse pixel_error      96 1.102346  1.216993 -0.114647 -0.297602  0.016966  0.814536         5      2
+ jepa       unit       mse   angle_deg      96 1.585716  1.709085 -0.123369 -0.299091  0.016066  0.796640         5      2
+ jepa       unit       mse        miss      96 0.059896  0.063802 -0.003906 -0.010417  0.002604  0.033703         5      2
+ jepa        mse  released pixel_error      96 1.216993  1.217891 -0.000898 -0.143694  0.184236  0.819038         6      3
+ jepa        mse  released   angle_deg      96 1.709085  1.728951 -0.019865 -0.140550  0.096643  0.586130         5      4
+ jepa        mse  released        miss      96 0.063802  0.066406 -0.002604 -0.009115  0.003906  0.031305         4      2
+ jepa       unit  released pixel_error      96 1.102346  1.217891 -0.115545 -0.239563 -0.008911  0.585367         7      2
+ jepa       unit  released   angle_deg      96 1.585716  1.728951 -0.143234 -0.325147  0.005770  0.830756         7      2
+ jepa       unit  released        miss      96 0.059896  0.066406 -0.006510 -0.013021  0.000000  0.033294         6      1
+ jepa tuned_unit tuned_mse pixel_error      32 1.295600  1.247103  0.048497  0.000000  0.145490  0.274338         0      1
+ jepa tuned_unit tuned_mse   angle_deg      32 1.370162  1.321774  0.048388  0.000000  0.145165  0.273726         0      1
+ jepa tuned_unit tuned_mse        miss      32 0.058594  0.054688  0.003906  0.000000  0.011719  0.022097         0      1
+ jepa  tuned_mse  released pixel_error      32 1.247103  1.187915  0.059189 -0.318823  0.559465  1.338020         2      1
+ jepa  tuned_mse  released   angle_deg      32 1.321774  1.500322 -0.178548 -0.544682  0.055826  0.952532         2      1
+ jepa  tuned_mse  released        miss      32 0.054688  0.058594 -0.003906 -0.019531  0.007812  0.038683         2      1
+ jepa tuned_unit  released pixel_error      32 1.295600  1.187915  0.107685 -0.296650  0.622541  1.363683         2      2
+ jepa tuned_unit  released   angle_deg      32 1.370162  1.500322 -0.130159 -0.525808  0.133728  1.000040         2      2
+ jepa tuned_unit  released        miss      32 0.058594  0.058594  0.000000 -0.015625  0.015625  0.044901         2      2
+ jepa tuned_unit tuned_mse        mse1      32 0.106950  0.106224  0.000726  0.000591  0.000845  0.000372         2     30
+ jepa tuned_unit tuned_mse   response1      32 0.404895  0.403780  0.001115  0.000687  0.001530  0.001259         6     26
+ jepa tuned_unit tuned_mse        mse2      32 0.121381  0.120342  0.001039  0.000874  0.001195  0.000464         0     32
+ jepa tuned_unit tuned_mse   response2      32 0.433882  0.432101  0.001782  0.001082  0.002469  0.002022         6     26
+ dino       unit       mse pixel_error      96 1.356130  1.289706  0.066425 -0.031591  0.176462  0.520070         2      6
+ dino       unit       mse   angle_deg      96 2.036369  1.885913  0.150456 -0.007136  0.349226  0.906487         2      6
+ dino       unit       mse        miss      96 0.070312  0.065104  0.005208  0.000000  0.011719  0.030975         1      5
+ dino        mse  released pixel_error      96 1.289706  1.385627 -0.095922 -0.303366  0.068379  0.931637         7      3
+ dino        mse  released   angle_deg      96 1.885913  1.921618 -0.035705 -0.187557  0.148663  0.837897         7      3
+ dino        mse  released        miss      96 0.065104  0.069010 -0.003906 -0.011719  0.003906  0.038273         6      3
+ dino       unit  released pixel_error      96 1.356130  1.385627 -0.029497 -0.235729  0.145596  0.930539         5      5
+ dino       unit  released   angle_deg      96 2.036369  1.921618  0.114751 -0.089251  0.366875  1.142361         5      5
+ dino       unit  released        miss      96 0.070312  0.069010  0.001302 -0.005208  0.007812  0.033906         3      4
+ dino tuned_unit tuned_mse pixel_error      32 0.998420  1.079129 -0.080709 -0.242127  0.000000  0.456559         1      0
+ dino tuned_unit tuned_mse   angle_deg      32 1.466244  1.500117 -0.033873 -0.101619  0.000000  0.191615         1      0
+ dino tuned_unit tuned_mse        miss      32 0.054688  0.058594 -0.003906 -0.011719  0.000000  0.022097         1      0
+ dino  tuned_mse  released pixel_error      32 1.079129  1.026475  0.052654 -0.146395  0.282915  0.630632         2      2
+ dino  tuned_mse  released   angle_deg      32 1.500117  1.540314 -0.040197 -0.307114  0.226766  0.796508         2      2
+ dino  tuned_mse  released        miss      32 0.058594  0.054688  0.003906 -0.007812  0.015625  0.038683         1      2
+ dino tuned_unit  released pixel_error      32 0.998420  1.026475 -0.028055 -0.159685  0.112594  0.429622         2      1
+ dino tuned_unit  released   angle_deg      32 1.466244  1.540314 -0.074070 -0.310437  0.162512  0.769759         2      1
+ dino tuned_unit  released        miss      32 0.054688  0.054688  0.000000 -0.011719  0.011719  0.031750         1      1
+ dino tuned_unit tuned_mse        mse1      32 0.093755  0.092612  0.001143  0.000947  0.001327  0.000555         2     30
+ dino tuned_unit tuned_mse   response1      32 0.361289  0.358695  0.002594  0.001880  0.003341  0.002113         2     30
+ dino tuned_unit tuned_mse        mse2      32 0.108237  0.106858  0.001378  0.000772  0.001935  0.001721         5     27
+ dino tuned_unit tuned_mse   response2      32 0.392406  0.389371  0.003035 -0.000461  0.006539  0.010125        11     21
+model        arm       ref  goals  first_changed  sequence_changed  closer  farther
+ jepa       unit       mse    768              7                 7       5        2
+ jepa        mse  released    768              7                 9       6        3
+ jepa       unit  released    768              8                 9       7        2
+ jepa tuned_unit tuned_mse    256              1                 1       0        1
+ jepa  tuned_mse  released    256              3                 3       2        1
+ jepa tuned_unit  released    256              4                 4       2        2
+ dino       unit       mse    768              7                 8       2        6
+ dino        mse  released    768              9                10       7        3
+ dino       unit  released    768             10                10       5        5
+ dino tuned_unit tuned_mse    256              1                 1       1        0
+ dino  tuned_mse  released    256              4                 4       2        2
+ dino tuned_unit  released    256              3                 3       2        1

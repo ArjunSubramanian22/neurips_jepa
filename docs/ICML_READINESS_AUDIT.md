@@ -1,5 +1,9 @@
 # ICML 2027 adversarial review
 
+## Closed-loop variance test, 23 December 2026
+
+The released-model evidence strengthens the prediction-error result. The main-track assessment remains lean reject. Planning harm failed to transfer consistently, both checkpoints share an encoder and task, and the retrospective action margin requires both models’ scores. There is no demonstrated prospective method advantage. [Protocol and estimates](../icml27/released.md#results-23-december-2026)
+
 **Assessment on the evidence available so far: lean reject.** Stronger than the workshop framing, with a defensible negative result and a conditional propagation effect. I would still challenge the method's incremental value and transfer. This is a separate adversarial reading of the claims by the same research assistant. No independent human or external reviewer has endorsed it.
 
 ## Three strongest reasons for rejection

@@ -1,0 +1,169 @@
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+objc[3470]: Class SDLApplication is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5c890) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c92c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDLAppDelegate is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5c8e0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9318). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDLTranslatorResponder is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5c958) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9390). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDLMessageBoxPresenter is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5c980) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c93b8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDL_cocoametalview is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5c9d0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9408). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDLOpenGLContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5ca20) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9458). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDL_ShapeData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5ca98) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c94d0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDL_CocoaClosure is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5cae8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9520). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDL_VideoData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5cb38) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9570). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDL_WindowData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5cb88) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c95c0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDLWindow is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5cbb0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c95e8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class Cocoa_WindowListener is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5cbd8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9610). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDLView is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5cc50) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9688). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class METAL_RenderData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5ccc8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9700). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class METAL_TextureData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5cd18) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9750). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDL_RumbleMotor is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5cd40) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c9778). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3470]: Class SDL_RumbleContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x132a5cd90) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1343c97c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+/private/tmp/icml27gym/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+dino 95200 2.46193528175354 67.72633
+dino 95201 2.4500958919525146 61.402573
+dino 95202 2.452594757080078 61.128525
+dino 95203 2.4854249954223633 62.383472
+dino 95204 2.4814293384552 61.561226
+dino 95205 2.486872434616089 61.61635
+dino 95206 2.4710140228271484 69.61626
+dino 95207 2.4835784435272217 63.03836
+dino 95208 2.458775758743286 69.60788
+dino 95209 2.4683825969696045 67.53425
+dino 95210 2.4504759311676025 69.759735
+dino 95211 2.4638307094573975 70.22531
+dino 95212 2.4463188648223877 69.423515
+dino 95213 2.4507510662078857 60.43284
+dino 95214 2.4821794033050537 68.06382
+dino 95215 2.4606716632843018 60.719925
+dino 95216 2.4643149375915527 69.86114
+dino 95217 2.4610912799835205 69.96982
+dino 95218 2.48565673828125 69.99115
+dino 95219 2.47076416015625 69.839264
+dino 95220 2.472210645675659 68.25994
+dino 95221 2.449491024017334 69.49154
+dino 95222 2.4648244380950928 68.423965
+dino 95223 2.4466874599456787 60.444023
+dino 95224 2.457711696624756 61.302643
+dino 95225 2.4626104831695557 62.533463
+dino 95226 2.4668216705322266 62.57064
+dino 95227 2.4502947330474854 59.719025
+dino 95228 2.4550960063934326 62.551994
+dino 95229 2.4659347534179688 68.975464
+dino 95230 2.454873561859131 70.28705
+dino 95231 2.457674264907837 68.94931
+dino 95232 2.4863009452819824 64.77433
+dino 95233 2.463132858276367 62.27147
+dino 95234 2.4831647872924805 60.145565
+dino 95235 2.455392360687256 69.329994
+dino 95236 2.4503121376037598 60.52707
+dino 95237 2.4801406860351562 61.00212
+dino 95238 2.4709997177124023 64.48792
+dino 95239 2.44718337059021 60.139156
+dino 95240 2.483687162399292 63.953285
+dino 95241 2.4584081172943115 70.248505
+dino 95242 2.454759120941162 67.849594
+dino 95243 2.4502599239349365 69.89422
+dino 95244 2.453601360321045 70.20065
+dino 95245 2.4540815353393555 70.21461
+dino 95246 2.448521614074707 68.554276
+dino 95247 2.4627938270568848 70.20659
+dino 95248 2.4678094387054443 59.821884
+dino 95249 2.4520065784454346 68.94748
+dino 95250 2.4613373279571533 68.53006
+dino 95251 2.454538345336914 70.052025
+dino 95252 2.455502986907959 59.965446
+dino 95253 2.4654364585876465 60.816864
+dino 95254 2.4740190505981445 68.487724
+dino 95255 2.454425573348999 69.47545
+dino 95256 2.481809616088867 63.759468
+dino 95257 2.4579429626464844 69.994446
+dino 95258 2.4631474018096924 69.10895
+dino 95259 2.455162763595581 67.73152
+dino 95260 2.4709880352020264 69.73526
+dino 95261 2.48087477684021 69.642166
+dino 95262 2.4485208988189697 69.97433
+dino 95263 2.464167356491089 69.11442
+dino 95264 2.4662888050079346 60.748344
+dino 95265 2.486701726913452 69.81003
+dino 95266 2.470139503479004 62.695114
+dino 95267 2.459254503250122 63.042633
+dino 95268 2.457124948501587 59.709564
+dino 95269 2.455796241760254 70.1342
+dino 95270 2.44649600982666 63.395397
+dino 95271 2.455437660217285 67.677795
+dino 95272 2.452354907989502 69.952255
+dino 95273 2.461474657058716 64.49317
+dino 95274 2.479663133621216 62.373066
+dino 95275 2.472092866897583 62.69555
+dino 95276 2.4726576805114746 70.00038
+dino 95277 2.4845314025878906 68.88878
+dino 95278 2.4560556411743164 69.964005
+dino 95279 2.4628891944885254 59.756966
+dino 95280 2.461270809173584 69.47937
+dino 95281 2.474235773086548 59.717888
+dino 95282 2.4846456050872803 70.1374
+dino 95283 2.479332447052002 69.63614
+dino 95284 2.462439775466919 64.60974
+dino 95285 2.469782590866089 62.190468
+dino 95286 2.4676196575164795 69.92757
+dino 95287 2.4519107341766357 70.22785
+dino 95288 2.4836361408233643 69.772316
+dino 95289 2.4545769691467285 62.087456
+dino 95290 2.46621036529541 69.31714
+dino 95291 2.465109348297119 69.49301
+dino 95292 2.4763123989105225 69.18556
+dino 95293 2.456294298171997 69.76584
+dino 95294 2.4527645111083984 60.37269
+dino 95295 2.4628326892852783 70.16374
+dino 95296 2.459627628326416 70.19852
+dino 95297 2.472766399383545 69.09183
+dino 95298 2.4700422286987305 61.506104
+dino 95299 2.4847640991210938 68.44273
+dino 95300 2.459198474884033 68.44541
+dino 95301 2.455103874206543 61.401924
+dino 95302 2.4726123809814453 70.28708
+dino 95303 2.481905698776245 69.40509
+dino 95304 2.4621782302856445 69.96828
+dino 95305 2.4566829204559326 60.33802
+dino 95306 2.452147960662842 69.16033
+dino 95307 2.474151134490967 60.738735
+dino 95308 2.4494998455047607 70.287025
+dino 95309 2.4580609798431396 61.63826
+dino 95310 2.4563233852386475 60.456505
+dino 95311 2.4733657836914062 59.72165
+dino 95312 2.448528289794922 70.03346
+dino 95313 2.4453816413879395 60.875984
+dino 95314 2.4491114616394043 70.224236
+dino 95315 2.445086717605591 69.65262
+dino 95316 2.479390859603882 59.8621
+dino 95317 2.474632501602173 60.8236
+dino 95318 2.4666457176208496 60.328026
+dino 95319 2.4647207260131836 69.61311
+dino 95320 2.485452175140381 68.457275
+dino 95321 2.4797165393829346 62.06038
+dino 95322 2.4651618003845215 69.6615
+dino 95323 2.453972101211548 69.72796
+dino 95324 2.475800037384033 61.48849
+dino 95325 2.481049060821533 61.80965
+dino 95326 2.448833465576172 69.688965
+dino 95327 2.452502727508545 59.76865
+dino 95328 2.4499239921569824 69.864716
+dino 95329 2.46193265914917 64.764275
+dino 95330 2.4576408863067627 60.99665
+dino 95331 2.458134651184082 70.15439
+dino 95332 2.4498276710510254 69.89346
+dino 95333 2.4727165699005127 70.28838
+dino 95334 2.454343557357788 69.98807
+dino 95335 2.4429378509521484 61.585342
+dino 95336 2.4643921852111816 68.33907
+dino 95337 2.465932846069336 60.752617
+dino 95338 2.454002618789673 64.21287
+dino 95339 2.474273204803467 64.34322
+dino 95340 2.4506375789642334 61.43549
+dino 95341 2.450831413269043 70.288086
+dino 95342 2.45694637298584 62.795433
+dino 95343 2.4589412212371826 69.36511

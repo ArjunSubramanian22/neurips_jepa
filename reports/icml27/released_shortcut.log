@@ -1,0 +1,17 @@
+model              arm             ref metric  resets    mean  baseline    delta       lo      hi  sd_delta  improved  worse
+ jepa           pusher            jepa pixels      96 3.02945   1.21789  1.81156  1.47774 2.12136   1.64585        11     82
+ jepa jepa_unit_hidden jepa_mse_hidden pixels      32 3.14634   3.21614 -0.06980 -0.20940 0.00000   0.39486         1      0
+ jepa jepa_unit_hidden       jepa_unit pixels      32 3.14634   1.29560  1.85074  0.91820 3.07413   3.16146         1     19
+ jepa  jepa_mse_hidden        jepa_mse pixels      32 3.21614   1.24710  1.96903  0.95761 3.29465   3.42973         1     19
+ dino           pusher            dino pixels      96 3.02945   1.38563  1.64383  1.23536 2.01220   1.97790         9     83
+ dino dino_unit_hidden dino_mse_hidden pixels      32 2.26707   2.25071  0.01636 -0.20711 0.19393   0.58234         1      3
+ dino dino_unit_hidden       dino_unit pixels      32 2.26707   0.99842  1.26865  0.29230 2.42883   3.11310         3     18
+ dino  dino_mse_hidden        dino_mse pixels      32 2.25071   1.07913  1.17158  0.24718 2.23801   2.93626         3     18
+ jepa           pusher            jepa   miss      96 0.21094   0.06641  0.14453  0.12630 0.16276   0.09653         2     78
+ jepa jepa_unit_hidden jepa_mse_hidden   miss      32 0.11328   0.11719 -0.00391 -0.01172 0.00000   0.02210         1      0
+ jepa jepa_unit_hidden       jepa_unit   miss      32 0.11328   0.05859  0.05469  0.02734 0.08203   0.07737         1     14
+ jepa  jepa_mse_hidden        jepa_mse   miss      32 0.11719   0.05469  0.06250  0.03125 0.09375   0.08980         1     14
+ dino           pusher            dino   miss      96 0.21094   0.06901  0.14193  0.12109 0.16146   0.10516         3     77
+ dino dino_unit_hidden dino_mse_hidden   miss      32 0.09375   0.09375  0.00000 -0.01172 0.01172   0.03175         1      1
+ dino dino_unit_hidden       dino_unit   miss      32 0.09375   0.05469  0.03906  0.00000 0.07812   0.11639         2     11
+ dino  dino_mse_hidden        dino_mse   miss      32 0.09375   0.05859  0.03516 -0.00391 0.07422   0.11105         2     11

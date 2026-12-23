@@ -1,5 +1,9 @@
 # External validation
 
+## Closed-loop variance test, 23 December 2026
+
+DINO-WM and JEPA-WM share DINOv2 and the same Push-T resets. They provide two checkpoint comparisons. The 768 goals per model form 96 clusters. Both primary paired intervals contain zero. [Protocol and estimates](../icml27/released.md#results-23-december-2026)
+
 ## Released Push-T model
 
 The [adapter](../icml27/dino.py) loads the epoch-50 DINO-WM baseline from Meta's [JEPA-WMs](https://github.com/facebookresearch/jepa-wms/tree/13cf1d9c7e476f53c17714d2e0f1dc239a883ce0) and frozen DINOv2 ViT-S/14. The upstream simulator uses relative commands. We supply RGB at 224², position and velocity, normalization from its registry, and two context observations separated by five zero-control steps. Each branch repeats a random unit vector or its negative at a specified radius for three blocks of five commands. We predict visual patches and proprioceptive embeddings, feed back both and score visual patches alone. The simulator uses Gymnasium as a compatibility shim for gym. This is a custom intervention evaluation with the released predictor, not a reproduction of the paper's planning numbers. No image decoder was loaded.

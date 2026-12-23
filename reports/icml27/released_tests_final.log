@@ -1,0 +1,11 @@
+test_history (tests.test_released.ReleasedTests.test_history) ... ok
+test_pairing (tests.test_released.ReleasedTests.test_pairing) ... ok
+test_pairs (tests.test_released.ReleasedTests.test_pairs) ... ok
+test_pusher_ignores_block (tests.test_released.ReleasedTests.test_pusher_ignores_block) ... ok
+test_spread_solution (tests.test_released.ReleasedTests.test_spread_solution) ... ok
+test_unchanged_proprio (tests.test_released.ReleasedTests.test_unchanged_proprio) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.394s
+
+OK

@@ -1,0 +1,170 @@
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+objc[3469]: Class SDLApplication is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004890) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1368712c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDLAppDelegate is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x1350048e0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871318). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDLTranslatorResponder is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004958) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871390). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDLMessageBoxPresenter is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004980) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1368713b8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDL_cocoametalview is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x1350049d0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871408). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDLOpenGLContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004a20) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871458). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDL_ShapeData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004a98) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1368714d0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDL_CocoaClosure is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004ae8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871520). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDL_VideoData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004b38) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871570). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDL_WindowData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004b88) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1368715c0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDLWindow is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004bb0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1368715e8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class Cocoa_WindowListener is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004bd8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871610). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDLView is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004c50) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871688). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class METAL_RenderData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004cc8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871700). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class METAL_TextureData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004d18) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871750). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDL_RumbleMotor is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004d40) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x136871778). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[3469]: Class SDL_RumbleContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x135004d90) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1368717c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+/private/tmp/icml27gym/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+[INFO    ][2026-12-22 18:10:58][upstream            ][__init__                 ] 🔧 Initialized 6 AdaLN blocks (scale_factor=10)
+jepa 95200 2.5364761352539062 67.72633
+jepa 95201 2.5047409534454346 61.402573
+jepa 95202 2.516702651977539 61.128525
+jepa 95203 2.522921562194824 62.383472
+jepa 95204 2.5349538326263428 61.561226
+jepa 95205 2.5178558826446533 61.61635
+jepa 95206 2.5511634349823 69.61626
+jepa 95207 2.519667387008667 63.03836
+jepa 95208 2.5146095752716064 69.60788
+jepa 95209 2.5221993923187256 67.53425
+jepa 95210 2.5202274322509766 69.759735
+jepa 95211 2.5447893142700195 70.22531
+jepa 95212 2.5059010982513428 69.423515
+jepa 95213 2.5283455848693848 60.43284
+jepa 95214 2.5254135131835938 68.06382
+jepa 95215 2.542257308959961 60.719925
+jepa 95216 2.53867769241333 69.86114
+jepa 95217 2.521583080291748 69.96982
+jepa 95218 2.5247485637664795 69.99115
+jepa 95219 2.5272209644317627 69.839264
+jepa 95220 2.5341687202453613 68.25994
+jepa 95221 2.5261027812957764 69.49154
+jepa 95222 2.5397732257843018 68.423965
+jepa 95223 2.5135626792907715 60.444023
+jepa 95224 2.530409574508667 61.302643
+jepa 95225 2.5284900665283203 62.533463
+jepa 95226 2.5215022563934326 62.57064
+jepa 95227 2.5337297916412354 59.719025
+jepa 95228 2.5128602981567383 62.551994
+jepa 95229 2.518554449081421 68.975464
+jepa 95230 2.5199968814849854 70.28705
+jepa 95231 2.515184164047241 68.94931
+jepa 95232 2.53151798248291 64.77433
+jepa 95233 2.5156166553497314 62.27147
+jepa 95234 2.5445311069488525 60.145565
+jepa 95235 2.518747568130493 69.329994
+jepa 95236 2.5097122192382812 60.52707
+jepa 95237 2.538029193878174 61.00212
+jepa 95238 2.5269365310668945 64.48792
+jepa 95239 2.5025429725646973 60.139156
+jepa 95240 2.525193214416504 63.953285
+jepa 95241 2.524695873260498 70.248505
+jepa 95242 2.514552593231201 67.849594
+jepa 95243 2.5186352729797363 69.89422
+jepa 95244 2.5100395679473877 70.20065
+jepa 95245 2.527597188949585 70.21461
+jepa 95246 2.513209581375122 68.554276
+jepa 95247 2.537281036376953 70.20659
+jepa 95248 2.5485129356384277 59.821884
+jepa 95249 2.5200719833374023 68.94748
+jepa 95250 2.5248677730560303 68.53006
+jepa 95251 2.5251011848449707 70.052025
+jepa 95252 2.5208563804626465 59.965446
+jepa 95253 2.5466277599334717 60.816864
+jepa 95254 2.5465128421783447 68.487724
+jepa 95255 2.5188944339752197 69.47545
+jepa 95256 2.532106637954712 63.759468
+jepa 95257 2.529262065887451 69.994446
+jepa 95258 2.5188307762145996 69.10895
+jepa 95259 2.511012077331543 67.73152
+jepa 95260 2.5276126861572266 69.73526
+jepa 95261 2.536679983139038 69.642166
+jepa 95262 2.5179078578948975 69.97433
+jepa 95263 2.5150184631347656 69.11442
+jepa 95264 2.5384621620178223 60.748344
+jepa 95265 2.5345683097839355 69.81003
+jepa 95266 2.520350694656372 62.695114
+jepa 95267 2.5268056392669678 63.042633
+jepa 95268 2.518348455429077 59.709564
+jepa 95269 2.5142571926116943 70.1342
+jepa 95270 2.494856834411621 63.395397
+jepa 95271 2.515681028366089 67.677795
+jepa 95272 2.50504469871521 69.952255
+jepa 95273 2.526811361312866 64.49317
+jepa 95274 2.5425727367401123 62.373066
+jepa 95275 2.5399885177612305 62.69555
+jepa 95276 2.529590606689453 70.00038
+jepa 95277 2.518476724624634 68.88878
+jepa 95278 2.5196533203125 69.964005
+jepa 95279 2.5342459678649902 59.756966
+jepa 95280 2.532808303833008 69.47937
+jepa 95281 2.540706157684326 59.717888
+jepa 95282 2.526092767715454 70.1374
+jepa 95283 2.534166097640991 69.63614
+jepa 95284 2.5331950187683105 64.60974
+jepa 95285 2.534730911254883 62.190468
+jepa 95286 2.5224037170410156 69.92757
+jepa 95287 2.5152766704559326 70.22785
+jepa 95288 2.530877113342285 69.772316
+jepa 95289 2.529529094696045 62.087456
+jepa 95290 2.520223379135132 69.31714
+jepa 95291 2.5335700511932373 69.49301
+jepa 95292 2.5339157581329346 69.18556
+jepa 95293 2.519186496734619 69.76584
+jepa 95294 2.518444299697876 60.37269
+jepa 95295 2.5256874561309814 70.16374
+jepa 95296 2.521763801574707 70.19852
+jepa 95297 2.517627000808716 69.09183
+jepa 95298 2.530761241912842 61.506104
+jepa 95299 2.532438039779663 68.44273
+jepa 95300 2.512075185775757 68.44541
+jepa 95301 2.5105741024017334 61.401924
+jepa 95302 2.5307860374450684 70.28708
+jepa 95303 2.5306880474090576 69.40509
+jepa 95304 2.537576913833618 69.96828
+jepa 95305 2.5437142848968506 60.33802
+jepa 95306 2.525975465774536 69.16033
+jepa 95307 2.541173219680786 60.738735
+jepa 95308 2.5098588466644287 70.287025
+jepa 95309 2.5154812335968018 61.63826
+jepa 95310 2.5323047637939453 60.456505
+jepa 95311 2.5429527759552 59.72165
+jepa 95312 2.527611494064331 70.03346
+jepa 95313 2.5191869735717773 60.875984
+jepa 95314 2.511568069458008 70.224236
+jepa 95315 2.50675106048584 69.65262
+jepa 95316 2.5229902267456055 59.8621
+jepa 95317 2.514049768447876 60.8236
+jepa 95318 2.5205838680267334 60.328026
+jepa 95319 2.552626848220825 69.61311
+jepa 95320 2.5319862365722656 68.457275
+jepa 95321 2.5167343616485596 62.06038
+jepa 95322 2.5438318252563477 69.6615
+jepa 95323 2.517415761947632 69.72796
+jepa 95324 2.5431246757507324 61.48849
+jepa 95325 2.5346598625183105 61.80965
+jepa 95326 2.509695529937744 69.688965
+jepa 95327 2.5194778442382812 59.76865
+jepa 95328 2.5130505561828613 69.864716
+jepa 95329 2.5289738178253174 64.764275
+jepa 95330 2.5161149501800537 60.99665
+jepa 95331 2.532266855239868 70.15439
+jepa 95332 2.5299174785614014 69.89346
+jepa 95333 2.5286202430725098 70.28838
+jepa 95334 2.5171473026275635 69.98807
+jepa 95335 2.5091135501861572 61.585342
+jepa 95336 2.533281087875366 68.33907
+jepa 95337 2.5257339477539062 60.752617
+jepa 95338 2.517658233642578 64.21287
+jepa 95339 2.5218944549560547 64.34322
+jepa 95340 2.5278775691986084 61.43549
+jepa 95341 2.5216100215911865 70.288086
+jepa 95342 2.529134511947632 62.795433
+jepa 95343 2.520266056060791 69.36511

@@ -1,5 +1,9 @@
 # ICML experiment registry
 
+## Closed-loop variance test, 23 December 2026
+
+Completed both released predictors, 48 training starts, 96 held-out starts each, four 24-update predictor fits and paired hidden-pusher controls on 32 overlapping starts. All decisions replayed. See [scores and outputs](../reports/icml27/released/) and [integrity checks](../reports/icml27/released_integrity.log). [Protocol and estimates](../icml27/released.md#results-23-december-2026)
+
 ## Final run status, 22 December 2026
 
 **Completed.** All 15 matched runs, 3,000 epochs and 90 verified checkpoints. No training, analysis or monitoring jobs remain queued. Earlier running labels below describe prior snapshots. [Trajectory contrasts](../reports/icml27/learning/paired_effects.csv) · [CPU verification](../reports/icml27/learning/cpu_validation.csv) · [Integrity manifest](../reports/icml27/final_manifest.json).

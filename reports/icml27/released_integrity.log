@@ -1,0 +1,3 @@
+dino initial MSE and hinge [0.10938678 0.01958973] final 8 mean hinge 0.019294336438178964 0.015176907996647011
+jepa initial MSE and hinge [0.10204214 0.03068593] final 8 mean hinge 0.029826794052496487 0.026428597047924936
+292 model-reset pairs with all patches, matching states and commands

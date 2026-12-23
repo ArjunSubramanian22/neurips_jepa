@@ -1,0 +1,13 @@
+model,arm,ref,goals,first_changed,sequence_changed,closer,farther
+jepa,unit,mse,768,7,7,5,2
+jepa,mse,released,768,7,9,6,3
+jepa,unit,released,768,8,9,7,2
+jepa,tuned_unit,tuned_mse,256,1,1,0,1
+jepa,tuned_mse,released,256,3,3,2,1
+jepa,tuned_unit,released,256,4,4,2,2
+dino,unit,mse,768,7,8,2,6
+dino,mse,released,768,9,10,7,3
+dino,unit,released,768,10,10,5,5
+dino,tuned_unit,tuned_mse,256,1,1,1,0
+dino,tuned_mse,released,256,4,4,2,2
+dino,tuned_unit,released,256,3,3,2,1

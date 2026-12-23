@@ -1,5 +1,9 @@
 # ICML 2027 research status
 
+## Closed-loop variance test, 23 December 2026
+
+All released-model runs complete. Unit-weight variance regularization raised held-out one- and two-step MSE after predictor tuning. It changed one of 256 plans per tuned model, in opposite directions for physical error. [Protocol and estimates](../icml27/released.md#results-23-december-2026)
+
 **22 December 2026. All 15 runs finished and all 90 milestones passed CPU verification.** [Research registry](EXPERIMENT_REGISTRY.md) · [Current training queue](../reports/icml27/queue.json) · [Verification counts](../reports/icml27/learning/status.json) · [Readiness](ICML_READINESS_AUDIT.md)
 
 The clearest finding is a cancellation effect. Shared prediction error can suppress excess action response magnitude. Correcting that error at step five raised terminal normalized squared response error on every one of 128 new particle starts in each of five historical VICReg seeds. It gave a small mean improvement for MSE. A signed decomposition identifies where the difference enters. The [closest paper](NOVELTY_AUDIT.md) already analyzes intermediate perturbations, cancellation, matched controls and candidate rankings. The case for novelty rests on exact temporal accounting and evidence of its limits.
