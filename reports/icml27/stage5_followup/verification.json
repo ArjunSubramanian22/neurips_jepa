@@ -1,0 +1,10 @@
+{
+  "fresh_goals": 512,
+  "policy_episodes": 6144,
+  "maximum_replay_error": 0,
+  "assessment_seconds": 238.50891304016113,
+  "through_replay_seconds": 351.7322425842285,
+  "started_utc": "2026-12-23T21:30:07.956455+00:00",
+  "completed_utc": "2026-12-23T21:35:59.688698+00:00",
+  "pretest_sha256": "7c312912927bb29be6ce4c69be86188e0fa3e2ea043fb2fdb1c15b6b05f66859"
+}

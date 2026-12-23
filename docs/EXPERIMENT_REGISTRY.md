@@ -1,5 +1,10 @@
 # ICML experiment registry
 
+## Navigation and Reacher follow-up
+
+The frozen anytime reachability repair improved pooled success by 4.69 points on 512 new goals. It tied the strongest navigation references at 128/128 in each panel and cut TwoRoom execution from 10.05 to 7.41 moves relative to retrieval. Graph Anchors still led the primary repair in Reacher. All 6,144 policy episodes replayed exactly. [Diagnostic and results](ICML_STAGE5_FOLLOWUP_RESULTS.md) · [Frozen protocol](ICML_STAGE5_FOLLOWUP_PROTOCOL.md) · [Raw outputs](../reports/icml27/stage5_followup/)
+
+
 ## Stage 5 reachability confirmation
 
 One locked test covered 1,280 fresh goals across TwoRoom, Push-T, Wall and Reacher with LeWM and DINO-WM. Reachability beat matched scalar temporal distance by 8.28 points overall (simultaneous 95% CI [5.39, 11.25]). Navigation produced most of the gain. Simpler policies led on both navigation panels and Graph Anchors led on Reacher. Independent simulator replay verified all 11,520 episodes. [Protocol](ICML_STAGE5_PROTOCOL.md) · [Results](ICML_STAGE5_RESULTS.md) · [Raw outputs](../reports/icml27/stage5/)
