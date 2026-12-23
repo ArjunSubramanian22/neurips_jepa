@@ -1,0 +1,8 @@
+wall_dino 192 replayed policy trajectories 1682 verified commands
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+wall_dino initial features, choices and outcomes match on 2 goals

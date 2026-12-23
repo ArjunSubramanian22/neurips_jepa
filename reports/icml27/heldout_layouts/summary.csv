@@ -1,0 +1,11 @@
+panel,arm,sum,size
+room,anytime,1,96
+room,bc,0,96
+room,graph,4,96
+room,reach,6,96
+room,retrieval,0,96
+wall,anytime,3,96
+wall,bc,17,96
+wall,graph,12,96
+wall,reach,3,96
+wall,retrieval,9,96

@@ -26,8 +26,9 @@ def distance(s, t):
     return np.linalg.norm(marks(s) - marks(t), axis=-1).mean()
 
 
-def start_and_commands(env, seed):
-    hidden = seed >= 96500 or seed == 96301
+def start_and_commands(env, seed, *, hidden=None):
+    if hidden is None:
+        hidden = seed >= 96500 or seed == 96301
     rng = np.random.default_rng(seed)
     angle = rng.uniform(-np.pi, np.pi)
     rot = rotation(angle)
@@ -52,8 +53,8 @@ def start_and_commands(env, seed):
     return reset, commands, rng, hidden
 
 
-def task(env, seed, *, require_visible_pusher=True):
-    reset, commands, rng, hidden = start_and_commands(env, seed)
+def task(env, seed, *, require_visible_pusher=True, hidden=None):
+    reset, commands, rng, hidden = start_and_commands(env, seed, hidden=hidden)
     n = 8 if hidden else 6
 
     def follow(ids):

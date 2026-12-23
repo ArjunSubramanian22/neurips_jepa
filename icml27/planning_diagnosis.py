@@ -92,6 +92,15 @@ class MatchedSearch:
         empirical = self.measured_memory(state, ids)
         return [mean_square(z[:, -1], goal).numpy() for z in (model, empirical)]
 
+    def search(self, obs, horizon, seed, stage):
+        h = min(horizon, self.trial.budget - stage)
+        rng = np.random.default_rng(np.random.SeedSequence([seed, stage, h, 2027]))
+        ids = sequences(len(self.trial.commands), h, rng)
+        key = (obs.tobytes(), h, stage)
+        if key not in self.cache:
+            self.cache[key] = self.scores(obs, ids)
+        return ids, self.cache[key]
+
     def fixed_policy(self, name, horizon, seed, prefix=()):
         trial = self.trial
         obs = trial.restart()
@@ -100,13 +109,8 @@ class MatchedSearch:
         for a in prefix:
             obs, _ = trial.step(a)
         for t in range(len(prefix), trial.budget):
-            h = min(horizon, trial.budget - t)
-            rng = np.random.default_rng(np.random.SeedSequence([seed, t, h, 2027]))
-            ids = sequences(len(trial.commands), h, rng)
-            key = (obs.tobytes(), h, t)
-            if key not in self.cache:
-                self.cache[key] = self.scores(obs, ids)
-            i = self.cache[key][int(name == "empirical")].argmin()
+            ids, costs = self.search(obs, horizon, seed, t)
+            i = costs[int(name == "empirical")].argmin()
             total += len(ids)
             a = int(ids[i, 0])
             moves.append(a)

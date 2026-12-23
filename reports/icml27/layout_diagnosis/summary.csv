@@ -1,0 +1,15 @@
+panel,arm,goals,successes,mean_steps,mean_candidates
+room,anytime,64,7,13.640625,312.875
+room,bc,64,2,13.75,0.0
+room,geometry,64,64,5.0,0.0
+room,geometry_anytime,64,64,5.0,120.0
+room,graph,64,2,13.96875,319.5
+room,reach,64,6,13.890625,318.125
+room,retrieval,64,1,13.9375,0.0
+wall,anytime,64,9,9.765625,39.0625
+wall,bc,64,24,9.09375,0.0
+wall,geometry,64,64,6.5,0.0
+wall,geometry_anytime,64,64,6.5,26.0
+wall,graph,64,2,9.890625,39.5625
+wall,reach,64,9,9.765625,39.0625
+wall,retrieval,64,35,8.65625,0.0

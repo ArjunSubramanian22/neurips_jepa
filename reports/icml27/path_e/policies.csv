@@ -1,0 +1,3 @@
+panel,goals,model_successes,retrieval_successes,mean_model_error_over_threshold,mean_retrieval_error_over_threshold,mean_retrieval_return_advantage
+push_dino,96,18,7,5.110246134278028,7.8055153931069405,-0.23206177518540236
+wall_dino,96,29,48,3.4499745694575488,2.7395093711438,0.3179690787128982

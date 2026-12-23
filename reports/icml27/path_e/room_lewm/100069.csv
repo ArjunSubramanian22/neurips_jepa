@@ -1,0 +1,2 @@
+panel,seed,condition,threshold,model_error,retrieval_error,advantage,seconds,retrieval_support,model_support,model_margin,retrieval_margin,state_novelty,goal_novelty,goal_distance,rank_agreement
+room_lewm,100069,near,16,79.19750213623047,79.19750213623047,0.0,0.06347537506371737,0.0,0.0,0.17003505001987781,0.06585313858616658,0.07575431374204408,1.6123966923929418,0.9997252263776306,0.7857142857142857

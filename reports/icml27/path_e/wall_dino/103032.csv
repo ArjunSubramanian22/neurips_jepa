@@ -1,0 +1,2 @@
+panel,seed,condition,threshold,model_error,retrieval_error,advantage,seconds,retrieval_support,model_support,model_margin,retrieval_margin,state_novelty,goal_novelty,goal_distance,rank_agreement
+wall_dino,103032,near,4.5,15.474080085754395,0.0,1.7747080225632308,3.4640927499858662,0.0,0.0,0.5651655545963136,0.5676056923108198,0.006053872643171492,0.2085823014130424,3.9523558178183307,1.0

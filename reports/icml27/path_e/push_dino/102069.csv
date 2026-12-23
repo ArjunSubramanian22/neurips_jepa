@@ -1,0 +1,2 @@
+panel,seed,condition,threshold,model_error,retrieval_error,advantage,seconds,retrieval_support,model_support,model_margin,retrieval_margin,state_novelty,goal_novelty,goal_distance,rank_agreement
+push_dino,102069,visible,10,103.14796792835902,123.33290176217986,-0.01337960341082517,4.093525708070956,1.0,0.42173143338073543,0.42173143338073543,0.4195539753549154,0.7710552704707648,0.5547529145399628,2.7957660898867496,-0.3333333333333333

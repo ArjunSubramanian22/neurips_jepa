@@ -1,0 +1,7 @@
+environment,group,reference,gate_successes,reference_successes,delta,lo,hi,passes
+push,fixed,model,9,9,0.0,0.0,0.0,False
+push,trigger,elapsed,9,9,0.0,0.0,0.0,False
+push,trigger,model_margin,9,9,0.0,0.0,0.0,False
+push,trigger,bank_distance,9,9,0.0,0.0,0.0,False
+room,fixed,retrieval,37,26,0.11458333333333333,0.03125,0.19791666666666666,True
+room,trigger,elapsed,37,38,-0.010416666666666666,-0.08333333333333333,0.0625,False

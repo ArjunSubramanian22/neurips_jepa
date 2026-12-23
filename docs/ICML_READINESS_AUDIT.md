@@ -1,5 +1,17 @@
 # ICML 2027 adversarial review
 
+## Learned reachability on fresh goals
+
+Path C provides a positive method result on fresh goals in both tested settings. The same-data scalar temporal control captures much of the benefit. Position the gain as a case for offline temporal supervision until a separate confirmation establishes performance against published methods, on other models and benchmarks, and isolates what the distribution contributes. [Protocol and results](PATH_C_RESULTS.md)
+
+## Matched scoring objectives on fresh goals
+
+The matched Path B test closed another methods direction. Training on differences yielded high initial geometric-cost ranking in TwoRoom, while absolute-cost scoring produced more successes. No competitive planning gain was established for the difference-trained scorer. [Protocol and results](PATH_B_RESULTS.md)
+
+## Held-out retrieval diagnostic
+
+The new held-out prediction test does not rescue the methods claim. Retrieval success reversed across the two tasks, while the frozen diagnostic failed to rank per-goal advantages reliably. The strongest defensible result is the failure of this specific source-trained diagnostic to transfer. The current paper still falls short of the main-track bar. [Protocol and results](PATH_E_RESULTS.md)
+
 ## Harder Push-T and TwoRoom, 23 December 2026
 
 Assessment remains lean reject. The harder tests support model-dependent action sensitivity. Shared training orders, differences in token pooling and near-floor detour success limit causal interpretation. Consistent control harm and a useful planner repair remain unproven. [Protocol and estimates](../icml27/hard.md#results-23-december-2026)

@@ -1,0 +1,5 @@
+panel,probe,witness_present,witness_match_forecast,witness_match_simulator,counterfactual_action_change,predicted_route_action,simulator_route_action,witness_route_action,route_exists
+room,near_crossing,12,2,6,10,2,7,6,12
+room,root,12,3,1,8,3,3,6,12
+wall,near_crossing,12,1,6,8,1,6,12,12
+wall,root,12,2,6,6,5,7,12,12

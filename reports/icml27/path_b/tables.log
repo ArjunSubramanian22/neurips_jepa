@@ -1,0 +1,15 @@
+room 576 episodes 0 trace-only validation
+push 576 episodes 0 trace-only validation
+environment reference  goals  difference_successes  reference_successes    delta       lo       hi  error_delta  error_lo  error_hi  wins  losses  p_exact  primary  p_holm passes
+       push     model     96                    11                   13 -0.02083 -0.09375  0.05208     -7.85207 -17.78709   1.60866     5       7  0.77441     True  0.8479  False
+       push empirical     96                    11                    5  0.06250 -0.02083  0.14583    -33.31701 -43.53551 -23.44561    11       5  0.21011    False     NaN    NaN
+       push retrieval     96                    11                    9  0.02083 -0.03125  0.08333    -28.92100 -37.87147 -19.90787     5       3  0.72656    False     NaN    NaN
+       push   elapsed     96                    11                    9  0.02083 -0.03125  0.08333    -29.05450 -38.31225 -19.92028     5       3  0.72656    False     NaN    NaN
+       push  absolute     96                    11                   15 -0.04167 -0.11458  0.03125      2.85726  -4.13298   9.25908     5       9  0.42395     True  0.8479  False
+       room     model     96                    15                    4  0.11458  0.03125  0.19792    -46.81275 -58.17461 -35.69691    14       3  0.01273    False     NaN    NaN
+       room empirical     96                    15                    4  0.11458  0.03125  0.20833    -50.06701 -61.93555 -38.67926    15       4  0.01921    False     NaN    NaN
+       room retrieval     96                    15                   21 -0.06250 -0.16667  0.04167     -0.16814  -9.90791   9.68049    11      17  0.34493    False     NaN    NaN
+       room   elapsed     96                    15                   29 -0.14583 -0.25000 -0.04167     -1.40728 -11.29536   8.45376     8      22  0.01612     True  0.0509  False
+       room  absolute     96                    15                   26 -0.11458 -0.19792 -0.04167     13.15725   6.81692  20.08702     3      14  0.01273     True  0.0509  False
+Room wall-plane crossings {'absolute': 53, 'difference': 35, 'elapsed': 41, 'empirical': 22, 'model': 10, 'retrieval': 35}
+Room difference minus absolute crossing rate (np.float64(-0.1875), np.float64(-0.2708333333333333), np.float64(-0.10416666666666667))

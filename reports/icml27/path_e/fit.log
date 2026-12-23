@@ -1,0 +1,2 @@
+source fit {'size': {'push_lewm': 61, 'room_lewm': 26}, 'sum': {'push_lewm': 18, 'room_lewm': 6}}
+fit sha256 75c741a53f29ef60f17f8588ac32851d4dd56278b2d1760fe5b433c83017069d

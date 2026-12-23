@@ -1,0 +1,5 @@
+# Reacher precision-only confirmation
+
+On 512 fresh Reacher goals, the frozen precision-only scorer solved **263/512 (51.37%)**, and Graph Anchors solved **245/512 (47.85%)**. Precision-only won 69 discordant cases and Graph Anchors won 51. The paired estimate was **+3.52 percentage points** (95% CI [−0.78, +7.62], exact paired p = .120). The earlier point estimate of +7.03 points shrank on the larger split. The result leaves room for a modest gain and does not meet the prespecified superiority criterion.
+
+Median best joint error was 0.0487 radians for precision-only and 0.0536 radians for Graph Anchors, around the 0.05-radian success threshold. All 1,024 episodes replayed exactly. The experiment measures new goals for two frozen policies in one task setting. [Frozen protocol](ICML_REACHER_CONFIRMATION_PROTOCOL.md) · [Paired result](../reports/icml27/reacher_confirmation/paired.json) · [Raw goals](../reports/icml27/reacher_confirmation/goals.csv) · [Replay](../reports/icml27/reacher_confirmation/replay.json)

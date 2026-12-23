@@ -1,0 +1,73 @@
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/private/tmp/icml27ref/dinov2-main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+objc[17565]: Class SDLApplication is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28890) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1287452c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDLAppDelegate is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d288e0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745318). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDLTranslatorResponder is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28958) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745390). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDLMessageBoxPresenter is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28980) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1287453b8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDL_cocoametalview is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d289d0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745408). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDLOpenGLContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28a20) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745458). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDL_ShapeData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28a98) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1287454d0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDL_CocoaClosure is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28ae8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745520). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDL_VideoData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28b38) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745570). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDL_WindowData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28b88) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1287455c0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDLWindow is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28bb0) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1287455e8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class Cocoa_WindowListener is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28bd8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745610). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDLView is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28c50) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745688). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class METAL_RenderData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28cc8) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745700). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class METAL_TextureData is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28d18) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745750). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDL_RumbleMotor is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28d40) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x128745778). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[17565]: Class SDL_RumbleContext is implemented in both /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/cv2/.dylibs/libSDL2-2.0.0.dylib (0x126d28d90) and /private/tmp/icml27gym/pygame/.dylibs/libSDL2-2.0.0.dylib (0x1287457c8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+/private/tmp/icml27gym/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+push_dino 102048 16.49 15.4644 0.0152
+push_dino 102049 7.3639 96.2288 -1.4818
+push_dino 102050 42.3179 25.4271 0.0911
+push_dino 102051 26.2039 133.9846 -0.2068
+push_dino 102052 121.3377 151.3425 -0.0142
+push_dino 102053 118.2754 5.4367 1.5699
+push_dino 102054 40.3266 108.4422 -0.1143
+push_dino 102055 98.3416 89.6831 0.008
+push_dino 102056 125.6611 54.6292 0.081
+push_dino 102057 111.5077 82.8933 0.0254
+push_dino 102058 7.3635 91.9755 -1.4779
+push_dino 102059 27.8128 51.5894 -0.1021
+push_dino 102060 31.0084 36.6964 -0.0297
+push_dino 102061 12.3379 101.8492 -0.3583
+push_dino 102062 24.9978 29.9192 -0.0352
+push_dino 102063 47.9323 79.5964 -0.061
+push_dino 102064 1.1743 9.2668 -0.3759
+push_dino 102065 27.8743 111.5738 -0.1818
+push_dino 102066 72.0782 110.6122 -0.0389
+push_dino 102067 119.9092 138.8094 -0.0098
+push_dino 102068 41.9963 76.4302 -0.0766
+push_dino 102069 103.148 123.3329 -0.0134
+push_dino 102070 1.007 1.007 0.0
+push_dino 102071 71.7584 181.3845 -0.0701
+push_dino 102072 15.8777 78.215 -0.2731
+push_dino 102073 67.5795 102.3908 -0.0399
+push_dino 102074 15.8098 31.78 -0.1481
+push_dino 102075 44.244 170.0124 -0.1288
+push_dino 102076 36.3537 96.9483 -0.1222
+push_dino 102077 136.2678 124.3769 0.006
+push_dino 102078 4.8204 4.8204 0.0
+push_dino 102079 64.5961 53.2507 0.024
+push_dino 102080 3.6481 38.1245 -1.5249
+push_dino 102081 30.2137 44.245 -0.0643
+push_dino 102082 29.9907 56.4373 -0.0995
+push_dino 102083 1.0903 87.9512 -1.7996
+push_dino 102084 110.2516 37.6402 0.1267
+push_dino 102085 121.4676 121.1179 0.0002
+push_dino 102086 105.7526 101.9305 0.0029
+push_dino 102087 9.7042 58.0019 -1.3605
+push_dino 102088 13.9273 31.1661 -0.175
+push_dino 102089 132.3728 23.4996 0.2283
+push_dino 102090 63.8401 59.9684 0.0075
+push_dino 102091 95.408 95.408 0.0
+push_dino 102092 106.3575 86.5262 0.0177
+push_dino 102093 8.375 74.2918 -1.4256
+push_dino 102094 57.7801 74.3999 -0.0291
+push_dino 102095 0.9782 7.4108 -0.3365

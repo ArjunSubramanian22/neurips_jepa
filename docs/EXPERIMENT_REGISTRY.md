@@ -1,5 +1,51 @@
 # ICML experiment registry
 
+## Harder unseen maze scoring
+
+Across 240 goals on 12 fresh contact-sensitive layouts, point routing solved 84 and its anytime hybrid solved 89 (paired +2.08 points, 95% CI [−1.67, +5.83]). Clearance-aware routing and its anytime hybrid both solved the same 117 goals. Image-based routing with the known substep collision rule solved all 240. All 1,440 policy episodes replayed exactly. [Protocol](ICML_MAZE_SCORING_PROTOCOL.md) · [Results](ICML_MAZE_SCORING_RESULTS.md)
+
+
+## Large Reacher confirmation and visual layout repair
+
+Precision-only solved 263/512 fresh Reacher goals versus 245/512 for Graph Anchors. The paired difference was +3.52 points (95% CI [−0.78, +7.62], p = .120). On new doorway layouts, an image-derived free-space route restored success from 16/128 with frozen anytime to 128/128. Geometry-only matched the geometry-plus-anytime controller on success and mean steps. The matched near-crossing probe found 3/24 route-aligned decisions with model forecasts and 13/24 with simulator continuations. All 1,920 policy episodes replayed exactly. [Reacher results](ICML_REACHER_CONFIRMATION_RESULTS.md) · [Layout diagnosis and repair](ICML_LAYOUT_DIAGNOSIS_RESULTS.md)
+
+
+## Pose forecasting on fresh control goals
+
+The locked pose-plus-anytime repair solved 62/128 Push-T goals against 51/128 for the earlier precision-regularized scorer. The paired interval included zero. It solved 60/128 Reacher goals against Graph Anchors' 68/128. All 2,048 episodes replayed exactly. [Protocol](ICML_PRECISION_CONTROL_PROTOCOL.md) · [Results](ICML_PRECISION_CONTROL_RESULTS.md)
+
+
+## Held-out doorway layouts
+
+The frozen anytime scorer solved 1/96 TwoRoom and 3/96 Wall goals across eight geometries withheld from the planner banks. The gains measured on fresh goals in fixed layouts did not transfer. All 960 policy episodes replayed exactly. [Protocol](ICML_HELDOUT_LAYOUTS_PROTOCOL.md) · [Results](ICML_HELDOUT_LAYOUTS_RESULTS.md)
+
+
+## Navigation and Reacher follow-up
+
+The frozen anytime reachability repair improved pooled success by 4.69 points on 512 new goals. It tied the strongest navigation references at 128/128 in each panel and cut TwoRoom execution from 10.05 to 7.41 moves relative to retrieval. Graph Anchors still led the primary repair in Reacher. All 6,144 policy episodes replayed exactly. [Diagnostic and results](ICML_STAGE5_FOLLOWUP_RESULTS.md) · [Frozen protocol](ICML_STAGE5_FOLLOWUP_PROTOCOL.md) · [Raw outputs](../reports/icml27/stage5_followup/)
+
+
+## Stage 5 reachability confirmation
+
+One locked test covered 1,280 fresh goals across TwoRoom, Push-T, Wall and Reacher with LeWM and DINO-WM. Reachability beat matched scalar temporal distance by 8.28 points overall (simultaneous 95% CI [5.39, 11.25]). Navigation produced most of the gain. Simpler policies led on both navigation panels and Graph Anchors led on Reacher. Independent simulator replay verified all 11,520 episodes. [Protocol](ICML_STAGE5_PROTOCOL.md) · [Results](ICML_STAGE5_RESULTS.md) · [Raw outputs](../reports/icml27/stage5/)
+
+
+## Learned reachability on fresh goals
+
+On 192 fresh goals, learned reachability solved 83/96 TwoRoom detours and 32/96 hard Push-T goals, versus 24/96 and 10/96 for the frozen absolute scorer. The development criterion passed. The same-data temporal scorer achieved 74/96 and 31/96. All 1,344 live trajectories were verified. [Protocol and results](PATH_C_RESULTS.md)
+
+## Matched scoring objectives on fresh goals
+
+Path B tested two data-matched cost heads against tuned planners on 192 new goals. The difference head ranked initial TwoRoom candidates well and solved fewer goals than both the absolute-cost control and the best fixed policy. Simulator replay verified all 1,152 live policy episodes. [Protocol and results](PATH_B_RESULTS.md)
+
+## Held-out retrieval diagnostic
+
+The path E diagnostic was fit on TwoRoom and LeWM Push-T and tested on 192 unseen goals across DINO-WM Push-T and Wall. Both transfer checks missed the fixed criterion. All 896 policy trajectories were replayed. [Protocol and results](PATH_E_RESULTS.md)
+
+## Single-switch development decision, 23 December 2026
+
+One frozen iteration completed on 192 development goals. The gate beat fixed TwoRoom retrieval and fell one goal behind the elapsed trigger. It tied tuned model search in Push-T. Confirmation did not advance. [Protocol and results](SINGLE_SWITCH_DEVELOPMENT.md)
+
 ## Planning baseline and decision study, 23 December 2026
 
 Reproduced 43/50 released LeWM TwoRoom successes, audited the calibrated planning pilots, and completed the crossed proposal and scoring diagnosis on 64 paired development goals. The one-switch oracle identifies headroom in both tasks. The learned pilot improved TwoRoom and did not improve on the best Push-T policy. [Decision memo](DECISION.md) · [Reproduce tables](../icml27/staged_report.py)
