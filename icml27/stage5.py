@@ -1,7 +1,6 @@
 """Frozen-data collection, matched planner fitting, and paired Stage 5 assessment."""
 
 import argparse
-import hashlib
 import json
 import os
 from functools import cache
@@ -15,45 +14,24 @@ from torch.nn import functional as F
 
 from icml27.path_c import feature, loss_for, net
 from icml27.planning_diagnosis import sequences
-from icml27.stage5_domains import BUDGET, HORIZON, THRESHOLD, Benchmark
-
-PANELS = ("room", "push", "wall", "reacher")
-ARMS = (
-    "reach",
-    "temporal",
-    "trm",
-    "graph",
-    "raw",
-    "bc",
-    "retrieval",
-    "observed",
-    "uncensored",
+from icml27.stage5_domains import Benchmark
+from icml27.stage5_protocol import (
+    ARMS,
+    BUDGET,
+    HORIZON,
+    PANELS,
+    SEED,
+    THRESHOLD,
+    digest,
+    split,
+    wall_device,
+    write_json,
 )
-PRIMARY = ("temporal", "trm", "graph")
+
 GRAPH_SOURCE = Path(
     "/private/tmp/icml27ref/graph-anchors-main/graph_anchors/paa_cost.py"
 )
 GRAPH_SHA = "17e90d6a76ce624c9c449b32542af6687c66d933449dec2fb0bd2aa6c961af83"
-SEED = 27122027
-
-
-def split(name, pilot=False):
-    offset = 1000 * PANELS.index(name)
-    train, test = 120000 + offset, 124000 + offset
-    if pilot:
-        return range(train - 2, train), range(test - 2, test)
-    return range(train, train + 128), range(test, test + 320)
-
-
-def write_json(path, value):
-    tmp = path.with_name(path.name + f".{os.getpid()}.partial")
-    tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
-    tmp.replace(path)
-
-
-def digest(path):
-    with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def budget(name, seed):
@@ -491,13 +469,16 @@ class Fitted:
 
 
 @torch.inference_mode()
-def assess(bench, folder, seeds, pilot):
+def assess(bench, folder, seeds, pilot, device="cpu"):
     if not pilot:
         lock = json.loads((folder.parent / "freeze.json").read_text())
         if lock["fits"][bench.name] != digest(folder / "fit.json"):
             raise ValueError("Confirmation requires the pretest locked fit")
         if lock["protocol"] != digest(Path("docs/ICML_STAGE5_PROTOCOL.md")):
             raise ValueError("Protocol changed after pretest freeze")
+        for path, checksum in lock["code"].items():
+            if digest(Path(path)) != checksum:
+                raise ValueError(f"Frozen inference code mismatch: {path}")
     scorers = Fitted(folder, bench.name, pilot)
     for seed in seeds:
         target = folder / f"{seed}_eval.json"
@@ -515,6 +496,7 @@ def assess(bench, folder, seeds, pilot):
             {
                 "seed": seed,
                 "panel": bench.name,
+                "backend": device,
                 "target": task.target.tolist(),
                 "start": task.start.tolist(),
                 "budget": budget(bench.name, seed),
@@ -533,6 +515,7 @@ def main():
     parser.add_argument("panel", choices=PANELS)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--wall-device", default="cpu", choices=("cpu", "mps"))
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--stride", type=int, default=1)
     args = parser.parse_args()
@@ -540,12 +523,15 @@ def main():
     out = args.out / args.panel
     out.mkdir(parents=True, exist_ok=True)
     training, testing = split(args.panel, args.pilot)
+    device = args.wall_device if args.panel == "wall" else "cpu"
     if args.operation == "fit":
         fit(args.panel, out, args.pilot)
     else:
-        bench = Benchmark(args.panel)
+        bench = Benchmark(args.panel, device=device)
         if args.operation == "test":
-            assess(bench, out, testing[args.offset :: args.stride], args.pilot)
+            if args.panel == "wall" and not args.pilot:
+                testing = [seed for seed in testing if wall_device(seed) == device]
+            assess(bench, out, testing[args.offset :: args.stride], args.pilot, device)
         else:
             for seed in training[args.offset :: args.stride]:
                 file = out / f"{seed}_data.npz"

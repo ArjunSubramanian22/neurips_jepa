@@ -136,7 +136,7 @@ def wall_environment():
     return env, observe
 
 
-def wall_setup():
+def wall_setup(device="cpu"):
     from dinov2.hub.backbones import dinov2_vits14
 
     env, observe = wall_environment()
@@ -147,7 +147,7 @@ def wall_setup():
     encoder.load_state_dict(
         torch.load("/private/tmp/icml27-enc.pt", weights_only=True), strict=True
     )
-    encoder.eval()
+    encoder.to(device).eval()
     predictor = module("app/plan_common/models/vit.py").ViTPredictor(
         num_patches=256,
         num_frames=4,
@@ -161,35 +161,40 @@ def wall_setup():
         {k.removeprefix("module."): v for k, v in weights["predictor"].items()},
         strict=True,
     )
-    predictor.eval()
+    predictor.to(device).eval()
+    linear_weights = {
+        key: (
+            weights[key + "_encoder"]["module.patch_embed.weight"][:, :, 0].to(device),
+            weights[key + "_encoder"]["module.patch_embed.bias"].to(device),
+        )
+        for key in ("action", "proprio")
+    }
 
     def linear(x, key):
-        state = weights[key + "_encoder"]
-        return torch.nn.functional.linear(
-            x,
-            state["module.patch_embed.weight"][:, :, 0],
-            state["module.patch_embed.bias"],
-        )
+        return torch.nn.functional.linear(x.to(device), *linear_weights[key])
 
     def encode(images, states):
         pixels = torch.tensor(images).permute(0, 3, 1, 2).float() / 127.5 - 1
         z = torch.cat(
-            [encoder.forward_features(x)["x_norm_patchtokens"] for x in pixels.split(8)]
+            [
+                encoder.forward_features(x.to(device))["x_norm_patchtokens"]
+                for x in pixels.split(8)
+            ]
         )
         p = linear(
             (torch.tensor(states).float() - torch.tensor([31.894510, 31.814020]))
             / torch.tensor([17.663523, 17.275167]),
             "proprio",
         )
-        return torch.cat([z, p[:, None].expand(-1, 256, -1)], -1)
+        return torch.cat([z, p[:, None].expand(-1, 256, -1)], -1).cpu()
 
     def step(x, a):
         a = (a - torch.tensor([-0.005564616, 0.013197819])) / torch.tensor(
             [0.7523329, 0.7466898]
         )
         a = linear(a.repeat(1, 1, 5), "action")
-        h = torch.cat([x, a[:, :, None].expand(-1, -1, 256, -1)], -1)
-        return predictor(h.flatten(1, 2))[:, -256:, :394]
+        h = torch.cat([x.to(device), a[:, :, None].expand(-1, -1, 256, -1)], -1)
+        return predictor(h.flatten(1, 2))[:, -256:, :394].cpu()
 
     return env, encode, step, observe
 

@@ -14,10 +14,6 @@ from icml27.hard_room import MOVES, TwoRoomEnv, layout
 from icml27.path_e import wall_episode, wall_setup
 from icml27.released import CACHE
 
-BUDGET = {"room": 14, "push": 8, "wall": 13, "reacher": 10}
-HORIZON = {"room": 2, "push": 3, "wall": 1, "reacher": 2}
-THRESHOLD = {"room": 16.0, "push": 10.0, "wall": 4.5, "reacher": 0.05}
-
 
 @dataclass
 class Task:
@@ -42,11 +38,13 @@ def reacher():
 
 
 class Benchmark:
-    def __init__(self, name, load_model=True):
+    def __init__(self, name, load_model=True, device="cpu"):
         self.name = name
         if name == "wall":
             if load_model:
-                self.env, self.encode, self.advance, self.observe = wall_setup()
+                self.env, self.encode, self.advance, self.observe = wall_setup(
+                    device=device
+                )
             else:
                 from icml27.path_e import wall_environment
 
