@@ -327,7 +327,10 @@ if __name__ == "__main__":
     import argparse
 
     p = argparse.ArgumentParser()
-    p.add_argument("op", choices=("paired", "probe", "dynerr", "plan", "swap", "longenc"))
+    p.add_argument("op", choices=("paired", "probe", "dynerr", "plan", "swap", "longenc", "rchain"))
+    p.add_argument("--rtag", default="tv1")
+    p.add_argument("--cells", default="")
+    p.add_argument("--goalsets", default="val")
     p.add_argument("--env", default="e3b")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--seeds", default="0,1")
@@ -356,6 +359,9 @@ if __name__ == "__main__":
         plan_eval(a.env, a.seed, dr, hr, a.cell, a.goals, a.device)
     elif a.op == "swap":
         swap_cell(a.env, a.seed, a.cell, a.arms, a.goals, a.only, a.limit, device=a.device, tag=a.tag)
+    elif a.op == "rchain":
+        cells = [tuple(int(x) if x.isdigit() else x for x in c.split(",")) for c in a.cells.split(";")]
+        r_chain(a.env, a.seed, a.rtag, cells, tuple(a.goalsets.split(",")))
     else:
         longenc(a.env, a.k, a.seed)
 
@@ -431,3 +437,94 @@ def random_floor(env, goals="val", seed=None, repeats=4, rng_seed=0):
         f.write(json.dumps(out) + "\n")
     print(json.dumps(out), flush=True)
     return out
+
+
+# ------------------------------------------------------------ repaired loss (docs/ICML_DIVERSITY_E2_REPAIR.md)
+
+REPAIR = {"tv1": dict(time_var=1.0, time_margin=0.5), "tv3": dict(time_var=3.0, time_margin=0.5),
+          "tv3idm": dict(time_var=3.0, time_margin=0.5, idm=1.0)}
+MIX = "p5"  # dynamics data: layout 0 plus 5% of episodes spread over training layouts 1..63
+
+
+def r_enc(e, k, s, tag):
+    return f"{e}_enc_K{k}_s{s}_{tag}"
+
+
+def r_dyn(e, ke, kd, s, tag):
+    return f"{e}_dyn_E{ke}{tag}_D{kd}_s{s}"
+
+
+def r_cst(e, ke, kc, s, tag):
+    return f"{e}_cost_E{ke}{tag}_C{kc}_s{s}"
+
+
+def mix_dataset(e, s):
+    """D_1 with 5% diverse dynamics data: 9,500 episodes on training layout 0 and 500 spread over
+    layouts 1..63 of replicate s (fixed total 10,000)."""
+    from icml27.diversity import data
+
+    tr = pools.splits(e)[f"train_s{s}"]
+    rest = [EPISODES_MIX // 63 + (i < EPISODES_MIX % 63) for i in range(63)]
+    specs = [(tr[0][1].to_dict(), pools.EPISODES - EPISODES_MIX)] + [(u.to_dict(), n) for (_, u), n in zip(tr[1:], rest)]
+    name = f"{e}_K1{MIX}_s{s}"
+    data.build(name, e, specs, seed=pools.BASE[e] + 950 + s, size=64)
+    return name
+
+
+EPISODES_MIX = 500
+
+
+def dataset_for(e, s, k):
+    return mix_dataset(e, s) if k == "1" + MIX else pools.dataset_name(e, s, int(k))
+
+
+def r_chain(e, s, tag, cells, goalsets=("val",)):
+    """Train what the cells need on the repaired encoders, then plan each cell on each goal set.
+    cells: iterable of (ke, kd, kc); kd may be '1p5' (the 5%-mix dynamics data)."""
+    from icml27.diversity.cost import fit_temporal
+    from icml27.diversity.train import train
+
+    for ke in sorted({c[0] for c in cells}):
+        train(r_enc(e, ke, s, tag), pools.dataset_name(e, s, ke), pilot.STEPS, seed=s, **REPAIR[tag])
+    for ke, kd in sorted({(c[0], str(c[1])) for c in cells}):
+        train(r_dyn(e, ke, kd, s, tag), dataset_for(e, s, kd), pilot.STEPS, seed=s, frozen_encoder=r_enc(e, ke, s, tag))
+    for ke, kc in sorted({(c[0], c[2]) for c in cells}):
+        fit_temporal(r_cst(e, ke, kc, s, tag), r_enc(e, ke, s, tag), pools.dataset_name(e, s, kc), seed=s, **pilot.COST)
+    for c in cells:
+        for g in goalsets:
+            plan_eval(e, s, r_dyn(e, c[0], str(c[1]), s, tag), r_cst(e, c[0], c[2], s, tag),
+                      f"R{tag}_E{c[0]}_D{c[1]}_C{c[2]}", g)
+
+
+def content_runs(env, runs, probes=("val", "tr1_s0"), device="cpu"):
+    """encoder_content for arbitrary encoder runs (replicate 0 probe sets)."""
+    from icml27.diversity import cost as costs
+    from icml27.diversity import data, swap
+
+    res = []
+    for run in runs:
+        model, _ = costs.load_world_model(run, device)
+        for probe in probes:
+            pr = data.Episodes(probe_dataset(env, probe))
+            n = pr.meta["episodes"]
+            z = costs.encode_episodes(model, pr, range(n), device).double().numpy()
+            total = ((z - z.reshape(-1, z.shape[-1]).mean(0)) ** 2).sum(-1).mean()
+            within = ((z - z.mean(1, keepdims=True)) ** 2).sum(-1).mean()
+            y = swap.state_features(env, np.asarray(pr.states))
+            u = pr.units
+            tr = np.isin(u, np.unique(u)[::2]) if len(np.unique(u)) > 1 else np.arange(n) % 2 == 0
+            xa, ya = z[tr].reshape(-1, z.shape[-1]), y[tr].reshape(-1, y.shape[-1])
+            xb, yb = z[~tr].reshape(-1, z.shape[-1]), y[~tr].reshape(-1, y.shape[-1])
+            mu = xa.mean(0)
+            A = np.c_[xa - mu, np.ones(len(xa))]
+            w = np.linalg.solve(A.T @ A + 1e-2 * np.eye(A.shape[1]), A.T @ ya)
+            pred = np.c_[xb - mu, np.ones(len(xb))] @ w
+            r2 = 1 - ((pred - yb) ** 2).sum(0) / ((yb - yb.mean(0)) ** 2).sum(0)
+            r = {"env": env, "run": run, "probe": probe, "latent_var": float(total),
+                 "within_episode_share": float(within / max(total, 1e-12)), "state_probe_r2": r2.tolist()}
+            print(json.dumps(r), flush=True)
+            res.append(r)
+    with open(OUT / "content_summary.jsonl", "a") as f:
+        for r in res:
+            f.write(json.dumps(r) + "\n")
+    return res
