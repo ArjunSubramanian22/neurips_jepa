@@ -1,5 +1,9 @@
 # ICML experiment registry
 
+## Component-level diversity, Phase 0 (in progress)
+
+Native LeWM TwoRoom reproduced at 162/200 on fresh rows. Privileged ceilings passed on all three new environments (E1 91/91, E2 25/25, E3 55/60). Single-layout M1 planning passed on E2 (52/64) but missed the G0 targets on E1 (121/192 against 70%) and E3 at 64 px (13/96 against 50%). The DINO-WM Wall reproduction and the 96-pixel E3 pilot are running. PLDM awaits download approval. [Protocol](ICML_DIVERSITY_PHASE0_PROTOCOL.md) · [Results](ICML_DIVERSITY_PHASE0_RESULTS.md) · [Novelty notes](ICML_DIVERSITY_NOVELTY.md) · [Claims](ICML_DIVERSITY_CLAIMS.md)
+
 ## Push-T held-out geometry and contact dynamics
 
 On 640 fresh goals across five released Push-T simulator conditions (nominal T, L block, wide T, shifted center of gravity, damping), image-derived geometry with the nominal contact rule solved 240/512 shifted goals against 96/512 for the locked pose-plus-anytime scorer (+28.13 points, 95% CI [23.63, 32.62]). Adding frozen anytime scoring to geometry lowered success from 332/640 to 290/640 (−6.56 points, 95% CI [−9.69, −3.44]). Learned one-step forecast error rose from 13.0 px on nominal to 57.7 px on the L block; geometric error stayed at or below 6.6 px. A privileged oracle solved 466/640. All 5,120 policy episodes replayed exactly. [Protocol](ICML_CONTACT_SHIFT_PROTOCOL.md) · [Results](ICML_CONTACT_SHIFT_RESULTS.md)

@@ -8,6 +8,9 @@
 # This file does not re-read that test.
 
 experiment_id: loss_ablation_v1
+# Amendment, 23 December 2026: metadata only. Inherited split made explicit:
+# base_config mpm_high_jepa_v1 (fresh_pool_v2); validation episodes 1440-1455.
+split_version: fresh_pool_v2
 base_config: configs/experiments/mpm_high_jepa_v1.yaml
 output_root: outputs/mpm_high_loss_ablation
 select_on_test: false

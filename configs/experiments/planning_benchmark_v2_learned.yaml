@@ -6,6 +6,9 @@
 # That choice had oracle success 0 on development. It is not reopened here.
 
 experiment_id: planning_benchmark_v2_learned
+# Amendment, 23 December 2026: metadata only. Inherited split made explicit:
+# parent planning_benchmark_v2 declares fresh_pool_v2; split_role validation.
+split_version: fresh_pool_v2
 parent_protocol: configs/experiments/planning_benchmark_v2.yaml
 freeze: experiments/runs/planning_benchmark_v2/cem_freeze.json
 split_role: validation

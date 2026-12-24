@@ -1,0 +1,65 @@
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Submission (anonymous) mode. Camera-ready would use [accepted].
+\usepackage{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage[textsize=tiny]{todonotes}
+
+% Every number in the paper comes from generated macro files written by scripts
+% from raw results (see README.md). Do not type numbers by hand.
+\IfFileExists{numbers.tex}{\input{numbers.tex}}{}
+
+\icmltitlerunning{Which Component Needs Diverse Data?}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Which Component of a Latent World-Model Planner Needs Diverse Training Layouts?}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anonymous@example.com}
+  \icmlkeywords{world models, planning, generalization, JEPA}
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/discussion}
+
+\section*{AI Disclosure Statement}
+\input{sections/ai_disclosure}
+
+\section*{Impact Statement}
+This paper presents work whose goal is to advance the field of machine
+learning. There are many potential societal consequences of our work, none of
+which we feel must be specifically highlighted here.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/appendix}
+
+\end{document}
