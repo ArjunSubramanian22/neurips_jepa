@@ -325,49 +325,6 @@ def longenc(env, k, seed, factor=3):
     plan_eval(env, seed, name, head, f"J{k}x{factor}", "tr64" if k == 64 else ("tr1" if k == 1 else "tr64"))
 
 
-if __name__ == "__main__":
-    import argparse
-
-    p = argparse.ArgumentParser()
-    p.add_argument("op", choices=("paired", "probe", "dynerr", "plan", "swap", "longenc", "rchain"))
-    p.add_argument("--rtag", default="tv1")
-    p.add_argument("--cells", default="")
-    p.add_argument("--goalsets", default="val")
-    p.add_argument("--env", default="e3b")
-    p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--seeds", default="0,1")
-    p.add_argument("--a")
-    p.add_argument("--b")
-    p.add_argument("--cell")
-    p.add_argument("--goals", default="val")
-    p.add_argument("--arms", default="LL,TL,LP,TP")
-    p.add_argument("--only")
-    p.add_argument("--limit", type=int, default=0)
-    p.add_argument("--k", type=int, default=64)
-    p.add_argument("--probes")
-    p.add_argument("--device", default="mps")
-    p.add_argument("--tag", default="")
-    a = p.parse_args()
-    seeds = tuple(int(x) for x in a.seeds.split(","))
-    if a.op == "paired":
-        print(json.dumps(paired(a.env, a.a, a.b, seeds), indent=1))
-    elif a.op == "probe":
-        for name in (a.probes or "val,tr1_s0,tr1_s1,tr64_s0,tr64_s1").split(","):
-            print(probe_dataset(a.env, name))
-    elif a.op == "dynerr":
-        print(dynerr_grid(a.env, seeds, a.probes.split(",") if a.probes else None, a.device))
-    elif a.op == "plan":
-        dr, hr = resolve(a.env, a.seed, a.cell)
-        plan_eval(a.env, a.seed, dr, hr, a.cell, a.goals, a.device)
-    elif a.op == "swap":
-        swap_cell(a.env, a.seed, a.cell, a.arms, a.goals, a.only, a.limit, device=a.device, tag=a.tag)
-    elif a.op == "rchain":
-        cells = [tuple(int(x) if x.isdigit() else x for x in c.split(",")) for c in a.cells.split(";")]
-        r_chain(a.env, a.seed, a.rtag, cells, tuple(a.goalsets.split(",")))
-    else:
-        longenc(a.env, a.k, a.seed)
-
-
 # ------------------------------------------------------------ encoder content
 
 
@@ -541,3 +498,46 @@ def content_runs(env, runs, probes=("val", "tr1_s0"), device="cpu"):
         for r in res:
             f.write(json.dumps(r) + "\n")
     return res
+
+
+if __name__ == "__main__":
+    import argparse
+
+    p = argparse.ArgumentParser()
+    p.add_argument("op", choices=("paired", "probe", "dynerr", "plan", "swap", "longenc", "rchain"))
+    p.add_argument("--rtag", default="tv1")
+    p.add_argument("--cells", default="")
+    p.add_argument("--goalsets", default="val")
+    p.add_argument("--env", default="e3b")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--seeds", default="0,1")
+    p.add_argument("--a")
+    p.add_argument("--b")
+    p.add_argument("--cell")
+    p.add_argument("--goals", default="val")
+    p.add_argument("--arms", default="LL,TL,LP,TP")
+    p.add_argument("--only")
+    p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--k", type=int, default=64)
+    p.add_argument("--probes")
+    p.add_argument("--device", default="mps")
+    p.add_argument("--tag", default="")
+    a = p.parse_args()
+    seeds = tuple(int(x) for x in a.seeds.split(","))
+    if a.op == "paired":
+        print(json.dumps(paired(a.env, a.a, a.b, seeds), indent=1))
+    elif a.op == "probe":
+        for name in (a.probes or "val,tr1_s0,tr1_s1,tr64_s0,tr64_s1").split(","):
+            print(probe_dataset(a.env, name))
+    elif a.op == "dynerr":
+        print(dynerr_grid(a.env, seeds, a.probes.split(",") if a.probes else None, a.device))
+    elif a.op == "plan":
+        dr, hr = resolve(a.env, a.seed, a.cell)
+        plan_eval(a.env, a.seed, dr, hr, a.cell, a.goals, a.device)
+    elif a.op == "swap":
+        swap_cell(a.env, a.seed, a.cell, a.arms, a.goals, a.only, a.limit, device=a.device, tag=a.tag)
+    elif a.op == "rchain":
+        cells = [tuple(int(x) if x.isdigit() else x for x in c.split(",")) for c in a.cells.split(";")]
+        r_chain(a.env, a.seed, a.rtag, cells, tuple(a.goalsets.split(",")))
+    else:
+        longenc(a.env, a.k, a.seed)
