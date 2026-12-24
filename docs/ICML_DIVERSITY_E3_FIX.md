@@ -1,6 +1,6 @@
 # E3 fix: diagnosis, pre-listed fixes, selection rule
 
-Written 24 December 2026, about 01:40 CST, before any E3b model was trained.
+Written 24 December 2026, about 01:10 CST, before any E3b model was trained.
 
 ## Starting point
 
