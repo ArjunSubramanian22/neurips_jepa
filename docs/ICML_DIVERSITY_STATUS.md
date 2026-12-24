@@ -4,6 +4,17 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
+### Theory track (24 December 2026, from 17:15 CST; user request)
+
+- **Constraints:** CPU only, one process at a time, no queue changes, no frozen-rule edits.
+- **Docs:** `docs/ICML_DIVERSITY_THEORY.md` (results) and `docs/ICML_DIVERSITY_THEORY_PREREG.md` (frozen at e17bd9e before measuring).
+- **Results so far:**
+  - U on the E3b pilot checkpoints: T1 PASS, T2 PASS (ρ 0.76, 0.70), but the margins are small. τ = 0.00045.
+  - Seed-0 TL swap: change in the gap +28.1 [+10.4, +45.8].
+- **Pending:**
+  - The seed-1 swaps (081), then theory doc section 5.
+  - T3: compute U for each step-4 repaired encoder before its planning output is opened. Use `coverage.measure(env, enc_run, dyn_run)` with `explore.r_enc` / `r_dyn` names.
+
 ### Latest (24 December 2026, 16:30 CST): resume here
 
 **Pilot finished at 16:09. G1 = STOP**, applied exactly as written. Criterion 1 fails in both environments: E2 −6.2, E3b +5.2, against +15. Full per-replicate record: `docs/ICML_DIVERSITY_PILOT_RESULT.md`.
