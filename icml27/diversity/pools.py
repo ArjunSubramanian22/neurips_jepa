@@ -29,7 +29,7 @@ def _key(env_name, unit):
         return (unit.axis, unit.center, unit.thickness, tuple(unit.doors))
     if env_name in ("e2", "e2r4"):
         return unit.key()
-    return unit.cells
+    return unit.cells  # e3 and e3b: shape identity (e3b only rescales the cell)
 
 
 def _sampler(env_name, extrap=False):
@@ -47,10 +47,14 @@ def _sampler(env_name, extrap=False):
                 if e2.connected(cells == 0):
                     return e2.Maze(tuple(tuple(int(c) for c in r) for r in cells))
         return maze
+    if env_name == "e3b":
+        base = _sampler("e3", extrap)
+        return lambda s: e3.Shape(base(s).cells, cell=40.0)
     return (lambda s: e3.sample_shape(s, size=9)) if extrap else e3.sample_shape
 
 
-BASE = {"e1": 310000, "e2": 320000, "e3": 340000}
+# E3b reuses E3's shape seeds: the shapes are the same polyominoes at Push-T scale.
+BASE = {"e1": 310000, "e2": 320000, "e3": 340000, "e3b": 340000}
 
 
 def development_keys(env_name):
@@ -58,7 +62,8 @@ def development_keys(env_name):
     env = envs.get(env_name)
     keys = {_key(env_name, env.NOMINAL)}
     dev = {"e1": range(309000, 309100), "e2": list(range(319900, 320000)) + list(range(318000, 318800)),
-           "e3": list(range(339900, 339920)) + [339990]}[env_name]  # E3: ceiling shapes and the smoke shape
+           "e3": list(range(339900, 339920)) + [339990],
+           "e3b": list(range(339900, 339920)) + [339990]}[env_name]  # E3: ceiling shapes and the smoke shape
     samp = _sampler(env_name)
     keys |= {_key(env_name, samp(s)) for s in dev}
     return keys

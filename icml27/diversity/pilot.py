@@ -25,12 +25,13 @@ from icml27.diversity import pools
 
 OUT = Path("reports/icml27/diversity/pilot")
 STEPS = 20000
-COST = dict(episodes=0, steps=18000, pairs_mode="uniform", target="log")  # set from the E1 fix choice
+COST = dict(episodes=0, steps=18000, pairs_mode="uniform", target="linear")  # E1 fix F2 (docs/ICML_DIVERSITY_E1_FIX.md)
+ITERATIONS = 10  # reduced planner 300/10/30 (docs/ICML_DIVERSITY_PLANNER_BUDGET.md)
 CELLS = [(1, 1, 1), (8, 8, 8), (64, 64, 64), (64, 1, 1), (1, 64, 1), (1, 1, 64), (1, 64, 64), (64, 1, 64),
          (64, 64, 1)]
 GOALS_PER_UNIT = 6
-GOAL_SEED = {"e1": 316900, "e2": 326900, "e3": 346900}
-CEM_SEED = {"e1": 316950, "e2": 326950, "e3": 346950}
+GOAL_SEED = {"e1": 316900, "e2": 326900, "e3": 346900, "e3b": 346700}
+CEM_SEED = {"e1": 316950, "e2": 326950, "e3": 346950, "e3b": 346750}
 
 
 def enc(e, k, s):
@@ -91,7 +92,7 @@ def val_goals(e):
     return rows
 
 
-def evaluate(e, s, cell, device="mps", iterations=30, samples=300, horizon=5, tag=""):
+def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horizon=5, tag=""):
     """cell: (ke, kd, kc) or ('J', k)."""
     from icml27.diversity import cost as costs
     from icml27.diversity import data, envs, plan
@@ -150,7 +151,7 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--k", default="1")
     p.add_argument("--cell", default="1,1,1")
-    p.add_argument("--iterations", type=int, default=30)
+    p.add_argument("--iterations", type=int, default=ITERATIONS)
     a = p.parse_args()
     if a.op == "encoder":
         train_encoder(a.env, int(a.k), a.seed)
