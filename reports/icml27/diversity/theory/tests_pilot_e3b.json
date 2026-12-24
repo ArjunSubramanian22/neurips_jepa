@@ -1,0 +1,22 @@
+{
+ "T1": {
+  "0": {
+   "T1a_harm_order": true,
+   "T1b_rescue_order": true,
+   "T1c_asymmetry": true
+  },
+  "1": {
+   "T1a_harm_order": true,
+   "T1b_rescue_order": true,
+   "T1c_asymmetry": true
+  },
+  "pass": true
+ },
+ "T2": {
+  "n": 10,
+  "spearman_all": 0.7575757575757575,
+  "spearman_seed1": 0.7,
+  "pass": true
+ },
+ "tau": 0.00045184792027161283
+}
