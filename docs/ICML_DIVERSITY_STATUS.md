@@ -4,7 +4,20 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (24 December 2026, 14:00 CST): resume here
+### Latest (24 December 2026, 16:30 CST): resume here
+
+**Pilot finished at 16:09. G1 = STOP**, applied exactly as written. Criterion 1 fails in both environments: E2 −6.2, E3b +5.2, against +15. Full per-replicate record: `docs/ICML_DIVERSITY_PILOT_RESULT.md`.
+- **Mismatch (exploratory):** E3b E64_D1_C1 − E1_D1_C1 repeats in replicate 1.
+  - r1: −21.9 [−36.5, −8.3]; r0: −19.8 [−34.4, −5.2].
+  - Rescue at C64 repeats (+16.7 r1). Rescue at C1 does not (+3.1, CI includes 0).
+- **Flag:** the E2 K = 64 encoders collapse within each layout, which the frozen exclusion check (overall std) does not detect. Nothing was excluded.
+- **Queue:**
+  - 080 (E3b TL swaps r0) is running. Next: 079 (dynerr r0+r1, encoder content r0+r1), 081 (TL swaps r1), then 085 (E2 repair, step 3).
+- **Next:**
+  - After 085, apply U1–U3, choose a setting, then queue step 4.
+  - The user said to continue repairs and step 4 without waiting. No confirmatory runs.
+
+### Earlier (24 December 2026, 14:00 CST)
 
 **User decision (24 Dec, about 13:50).**
 - Collapse is dropped as a contribution and cited as known (Sobal et al. 2022; PLDM App. D.1.2, verified from the PDF, p. 20).
