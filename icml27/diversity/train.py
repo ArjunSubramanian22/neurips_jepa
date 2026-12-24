@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from icml27.diversity.data import Episodes
-from icml27.diversity.model import WorldModel
+from icml27.diversity.data import FRAMESKIP, LENGTH, STEPS, Episodes
+from icml27.diversity.model import HISTORY, WorldModel
 
 RUNS = Path("/Users/Arjun/icml27_durable/runs")
 
@@ -18,6 +18,45 @@ def atomic_save(obj, path):
     tmp = path.with_suffix(path.suffix + ".tmp")
     torch.save(obj, tmp)
     tmp.replace(path)
+
+
+@torch.no_grad()
+def cached_latents(encoder_run, dataset, model, data, device, chunk=64):
+    """Latents of every frame of `dataset` under a frozen encoder (eval mode), cached as
+    float16 at runs/<encoder_run>/latents_<dataset>.npy and shared by every predictor
+    and cost trained on that encoder and dataset."""
+    path = RUNS / encoder_run / f"latents_{dataset}.npy"
+    if path.exists():
+        return np.load(path, mmap_mode="r")
+    model.encoder.eval(), model.projector.eval()
+    e = data.pixels.shape[0]
+    tmp = path.with_suffix(".tmp.npy")
+    out = np.lib.format.open_memmap(tmp, mode="w+", dtype=np.float16, shape=(e, LENGTH + 1, 192))
+    for lo in range(0, e, chunk):
+        pix = torch.from_numpy(np.ascontiguousarray(data.pixels[lo : lo + chunk])).to(device)
+        out[lo : lo + chunk] = model.encode(pix).half().cpu().numpy()
+    out.flush()
+    del out
+    tmp.replace(path)
+    return np.load(path, mmap_mode="r")
+
+
+def sample_latents(lat, data, rng, batch, episodes):
+    """Same index draw as Episodes.sample, returning cached latents instead of pixels."""
+    span = FRAMESKIP * (STEPS - 1)
+    ep = rng.choice(episodes, size=batch)
+    t = rng.integers(0, LENGTH - span - FRAMESKIP + 1, size=batch)
+    frames = t[:, None] + FRAMESKIP * np.arange(STEPS)
+    z = np.asarray(lat[ep[:, None], frames], np.float32)
+    act = np.empty((batch, STEPS, FRAMESKIP * data.actions.shape[-1]), np.float32)
+    for i in range(batch):
+        act[i] = data.normalize(data.actions[ep[i], t[i] : t[i] + FRAMESKIP * STEPS]).reshape(STEPS, -1)
+    return torch.from_numpy(z), torch.from_numpy(act)
+
+
+def latent_loss(model, z, actions):
+    pred = model.predict(z[:, :HISTORY], model.action_encoder(actions)[:, :HISTORY])
+    return (pred - z[:, 1:]).square().mean()
 
 
 def split_episodes(n, seed, val_fraction=0.05):
@@ -47,6 +86,7 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
             for prm in m.parameters():
                 prm.requires_grad_(False)
         reg_weight = 0.0
+        lat = cached_latents(frozen_encoder, dataset, model, data, device)
     opt = torch.optim.AdamW([q for q in model.parameters() if q.requires_grad], lr=lr, weight_decay=1e-3)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / warmup) * 0.5 * (1 + np.cos(np.pi * min(s, steps) / steps)))
@@ -65,15 +105,22 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
     (out / "config.json").write_text(json.dumps(config, indent=1))
     log = (out / "log.jsonl").open("a")
     val_rng = np.random.default_rng(12345)
-    val_batches = [data.sample(val_rng, batch, val_ep) for _ in range(8)]
+    if frozen_encoder:
+        val_batches = [sample_latents(lat, data, val_rng, batch, val_ep) for _ in range(8)]
+    else:
+        val_batches = [data.sample(val_rng, batch, val_ep) for _ in range(8)]
     last_save, tick, retried = time.time(), time.time(), False
     step = start
     while step < steps:
         model.train()
         if frozen_encoder:
             model.encoder.eval(), model.projector.eval()
-        pix, act = data.sample(rng, batch, train_ep)
-        loss, pred, reg = model.loss(pix.to(device), act.to(device), weight=reg_weight)
+            zb, act = sample_latents(lat, data, rng, batch, train_ep)
+            loss = latent_loss(model, zb.to(device), act.to(device))
+            pred, reg = loss.detach(), torch.zeros(())
+        else:
+            pix, act = data.sample(rng, batch, train_ep)
+            loss, pred, reg = model.loss(pix.to(device), act.to(device), weight=reg_weight)
         if not torch.isfinite(loss):
             if retried:
                 raise FloatingPointError(f"{name}: nonfinite loss at step {step} after a retry")
@@ -99,6 +146,10 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
             with torch.no_grad():
                 vals, stds = [], []
                 for vp, va in val_batches:
+                    if frozen_encoder:
+                        vals.append(latent_loss(model, vp.to(device), va.to(device)).item())
+                        stds.append(vp.flatten(0, 1).std(0).mean().item())
+                        continue
                     _, vpred, _ = model.loss(vp.to(device), va.to(device))
                     vals.append(vpred.item())
                     stds.append(model.encode(vp.to(device)).flatten(0, 1).std(0).mean().item())

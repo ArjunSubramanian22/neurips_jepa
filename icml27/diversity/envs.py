@@ -28,12 +28,16 @@ class E1:
 
     @classmethod
     def render_many(cls, units, positions):
-        out = []
-        for u, p in zip(units, positions):
+        positions = np.asarray(positions, np.float64).reshape(len(units), -1)[:, :2]
+        out = np.empty((len(units), e1.IMAGE, e1.IMAGE, 3), np.uint8)
+        groups = {}
+        for i, u in enumerate(units):
+            groups.setdefault(u, []).append(i)
+        for u, idx in groups.items():
             if u not in cls._backs:
                 cls._backs[u] = e1.background(u)
-            out.append(e1.render(cls._backs[u], np.asarray(p)[None])[0])
-        return np.stack(out)
+            out[idx] = e1.render(cls._backs[u], positions[idx])
+        return out
 
     @staticmethod
     def step(unit, pos, action):

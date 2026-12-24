@@ -4,7 +4,7 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-**Stage 1: close G0 (due 27 December).** Last update: 23 December 2026, 22:30 CST.
+**Stage 1: close G0 (due 27 December).** Last update: 23 December 2026, 23:25 CST.
 
 ## Infrastructure
 
@@ -23,10 +23,12 @@ This file is the resume point after any interruption. Update it at every decisio
 | Read 2612.07580, 2502.14819, 2611.17529 in full (+2610.05550, 2606.32026) | done. None makes our claim; AdaJEPA is closest |
 | E1 swap diagnosis on 71 failed development goals (arms LL/TL/LP/TP) | running |
 | E1: pre-list at most 4 fixes, choose on development goals, freeze, retest on ≥192 fresh goals (seed 313000) | waiting on the swaps |
-| E3: finish the 96-px run, evaluate both costs; swaps if still failing | training, step 9k/20k |
-| Reduced planner against 300/30/30 on the same goals (95% CI within 2 points) | not started |
+| E2: D4RL velocity clip added (bug fix); rebuild data, model and head, re-evaluate | queued (job 012) |
+| E3: finish the 96-px run, evaluate both costs; swaps if still failing | training, step 13.8k/20k |
+| Reduced planner against 300/30/30 on the same goals (95% CI within 2 points) | E1 reduced done (285/384); E1 full running; E2 arms wait for the rebuild |
 | DINO-WM Wall reproduction | paused, 1/96 |
-| PLDM reproduction on our E2 generator | not started |
+| PLDM reproduction on our E2 generator | port done (parameter counts match); data built; random baseline done; training infeasible at the released 10 epochs (≈5 s/step on a shared GPU, 14 s/step on CPU). See `docs/ICML_DIVERSITY_PLDM.md` |
+| Stage 2 prep: layout pools and splits (`pools.py`), frozen-encoder staged training (`train.py --frozen-encoder`) | done, committed |
 
 ## Results so far
 
@@ -40,6 +42,9 @@ The single-layout G0 attempt is detailed in `docs/ICML_DIVERSITY_PHASE0_RESULTS.
 
 ## Decisions
 
+- **23 Dec:** E2 bug fix. D4RL clips qvel to ±5 before each frame-skip step, and our E2 did not. Pre-fix E2 outputs moved to `reports/.../phase0/obsolete_preclip/`; E2 is rebuilt and re-gated. A budget-protocol amendment was logged before any E2 budget result.
+- **23 Dec:** finding. Under PLDM's released protocol (200 steps × action repeat 4), uniformly random actions reach the goal in 97.5–99.5% of held-out trials on our generator. PLDM's layout-generalization numbers therefore cannot separate methods at that budget, and we keep E2 at a 50-step D4RL budget with random success reported.
+- **23 Dec:** the machine has 24 GB, and the GPU sits at 99% with 4 jobs. Parallel jobs share fixed GPU throughput. Measured: the E1 reduced planner (300/10/30) took 57 min for 384 goals while sharing the GPU with 3 other jobs.
 - **23 Dec:** the 192 E1 home goals (seed 312000) and the 96 E3 home goals (seed 342000) are now development goals. Retests use fresh seeds: E1 313000, E2 323000, E3 343000.
 - **23 Dec:** E2 stays on our generator, whose differences from PLDM are documented. E2 already passed, and changing the generator would reopen it.
 
