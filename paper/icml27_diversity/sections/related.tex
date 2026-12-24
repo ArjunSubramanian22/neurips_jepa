@@ -1,1 +1,27 @@
-% related: not written yet. Results-dependent text waits for frozen results.
+% DRAFT (Stage 2). Claims about cited work are taken from docs/ICML_DIVERSITY_NOVELTY.md
+% and must be re-checked against each paper (docs/ICML_DIVERSITY_CITATIONS.md).
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Layout diversity for latent planners.}
+PLDM \citep{sobal2025pldm} trains a latent-dynamics planner on reward-free PointMaze data from 5 to 40 layouts at a fixed one million transitions, and finds that it transfers to held-out layouts from as few as five.
+AdaJEPA \citep{wang2026adajepa} shows that, at a fixed number of trajectories, training on four object shapes beats training on one for unseen shapes, and that the module worth adapting at test time depends on the kind of shift.
+Both vary diversity for the whole model.
+We ask the next question: \emph{which} learned part needs the diverse data, and whether that can be predicted before collecting it.
+
+\paragraph{Which component fails.}
+Several recent analyses locate failures of latent planners in one component at fixed checkpoints.
+The goal cost is identified as the limit in \citet{singh2026objective}, \citet{li2026trm} and \citet{sakib2026graphanchors};
+\citet{min2026lowerror} separate representation, dynamics and decision errors in released checkpoints with oracle substitution;
+\citet{alrasheed2026limits} relate planning limits to the encoder, predictor capacity and objective;
+and \citet{wasinger2026detection} diagnose test-time shifts by ranking executed plans in the target simulator, then adapt one module at a time.
+None of these varies the training data per component, and the diagnostics that need the target simulator cannot be used to decide what data to collect.
+Our oracle substitution follows the same logic as these analyses but asks whether it agrees with a training-time intervention.
+
+\paragraph{Goal costs.}
+Latent L2 to the goal embedding is the default cost of JEPA world-model planners \citep{maes2026lewm,zhou2024dinowm,terver2025jepawms}.
+Learned temporal-distance and reachability costs \citep{li2026trm,sakib2026graphanchors,mylonas2026goalcosts} replace it.
+We treat the cost as a third trainable component with its own training data.
+
+\paragraph{Models and benchmarks.}
+Our model follows LeWM \citep{maes2026lewm}, trained end to end from pixels with the SIGReg regulariser of LeJEPA \citep{balestriero2025lejepa}; our point-mass maze follows the D4RL PointMaze dynamics \citep{fu2020d4rl} with PLDM-style layouts.
