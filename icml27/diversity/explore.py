@@ -87,6 +87,8 @@ def probe_specs(env, name):
         return [(tr[0][1].to_dict(), 64)]
     if kind == "tr64":
         return [(u.to_dict(), 8) for _, u in tr[8:24]]
+    if kind == "tr8":
+        return [(u.to_dict(), 8) for _, u in tr[0:8]]
     raise ValueError(name)
 
 
@@ -94,7 +96,7 @@ def probe_dataset(env, name):
     from icml27.diversity import data
 
     ds = f"{env}_probe_{name}"
-    salt = {"val": 0, "tr1_s0": 1, "tr1_s1": 2, "tr64_s0": 3, "tr64_s1": 4}[name]
+    salt = {"val": 0, "tr1_s0": 1, "tr1_s1": 2, "tr64_s0": 3, "tr64_s1": 4, "tr8_s0": 5, "tr8_s1": 6}[name]
     data.build(ds, env, probe_specs(env, name), seed=PROBE_SEED[env] + salt, size=64, workers=6)
     return ds
 
@@ -192,13 +194,13 @@ def goal_set(env, name, seed=None):
         return pilot.val_goals(env)
     cache = OUT / env / f"goals_{name}_s{seed}.json"
     tr = pools.splits(env)[f"train_s{seed}"]
-    units = [tr[0]] if name == "tr1" else tr[8:24]
+    units = {"tr1": tr[0:1], "tr8": tr[0:8], "tr64": tr[8:24]}[name]
     if cache.exists():
         raw = json.loads(cache.read_text())
         return [(r[0], r[1], units[r[0]][1], np.array(r[2]), np.array(r[3]), r[4], r[5]) for r in raw]
     e = envs.get(env)
-    rng = np.random.default_rng(TRGOAL_SEED[env] + 10 * seed + (name == "tr64"))
-    per = 48 if name == "tr1" else 3
+    rng = np.random.default_rng(TRGOAL_SEED[env] + 10 * seed + {"tr1": 0, "tr64": 1, "tr8": 2}[name])
+    per = {"tr1": 48, "tr8": 6, "tr64": 3}[name]
     rows = []
     for ui, (useed, unit) in enumerate(units):
         for st, g, d, k in e.goals(unit, per, rng):
