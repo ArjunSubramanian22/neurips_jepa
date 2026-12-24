@@ -72,6 +72,8 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
     with the prediction loss only (SIGReg on fixed latents is constant)."""
     out = RUNS / name
     out.mkdir(parents=True, exist_ok=True)
+    if (out / "DONE").exists() and (out / "final.pt").exists():
+        return out
     data = Episodes(dataset)
     train_ep, val_ep = split_episodes(data.meta["episodes"], seed)
     torch.manual_seed(seed)

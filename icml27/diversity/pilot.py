@@ -137,6 +137,20 @@ def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horiz
     return out
 
 
+def chain(e, ke, s):
+    """Everything that hangs off encoder K_E = ke for replicate s, in dependency order:
+    the encoder, its dynamics and costs, then its cells and the joint reference."""
+    cells = [c for c in CELLS if c[0] == ke]
+    train_encoder(e, ke, s)
+    for kd in sorted({c[1] for c in cells}):
+        train_dynamics(e, ke, kd, s)
+    for kc in sorted({c[2] for c in cells}):
+        train_cost(e, ke, kc, s)
+    for c in cells:
+        evaluate(e, s, c)
+    evaluate(e, s, ("J", ke))
+
+
 def parse_cell(text):
     if text.startswith("J"):
         return ("J", int(text[1:]))
@@ -147,7 +161,7 @@ if __name__ == "__main__":
     import argparse
 
     p = argparse.ArgumentParser()
-    p.add_argument("op", choices=("encoder", "dynamics", "cost", "eval", "plan"))
+    p.add_argument("op", choices=("encoder", "dynamics", "cost", "eval", "plan", "chain"))
     p.add_argument("--env", default="e1")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--k", default="1")
@@ -162,6 +176,8 @@ if __name__ == "__main__":
     elif a.op == "cost":
         ke, kc = (int(x) for x in a.k.split(","))
         train_cost(a.env, ke, kc, a.seed)
+    elif a.op == "chain":
+        chain(a.env, int(a.k), a.seed)
     elif a.op == "eval":
         evaluate(a.env, a.seed, parse_cell(a.cell), iterations=a.iterations)
     else:
