@@ -37,7 +37,7 @@ def state_features(env_name, states):
     s = np.asarray(states, np.float64)
     if env_name == "e1":
         return s[..., :2]
-    if env_name == "e3":
+    if env_name in ("e3", "e3b"):
         return np.concatenate([s[..., 2:4], np.cos(s[..., 4:5]), np.sin(s[..., 4:5])], -1)
     return s[..., :2]
 

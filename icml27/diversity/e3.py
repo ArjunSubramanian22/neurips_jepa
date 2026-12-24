@@ -70,14 +70,18 @@ def sample_shape(seed, size=None, sizes=(4, 5, 6, 7, 8)):
 @dataclass(frozen=True)
 class Shape:
     cells: tuple
+    cell: float = CELL  # side of one square in world pixels; E3 v1 uses 24, E3b (Push-T proportions) 40
 
     def to_dict(self):
-        return {"cells": [list(c) for c in self.cells]}
+        d = {"cells": [list(c) for c in self.cells]}
+        if self.cell != CELL:
+            d["cell"] = self.cell
+        return d
 
     @property
     def local(self):
         """Cell centers in the body frame (centroid at origin), pixels."""
-        c = (np.array(self.cells, float) + 0.5) * CELL
+        c = (np.array(self.cells, float) + 0.5) * self.cell
         return c - c.mean(0)
 
     @property
@@ -118,7 +122,7 @@ class Sim:
             self.space.add(pymunk.Segment(self.space.static_body, a, b, 2))
         self.agent = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
         self.space.add(self.agent, pymunk.Circle(self.agent, PUSHER))
-        h = CELL / 2
+        h = shape.cell / 2
         boxes = [[(x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y + h)] for x, y in shape.local]
         polys = [pymunk.Poly(None, b) for b in boxes]
         moment = sum(pymunk.moment_for_poly(1.0 / len(boxes), b) for b in boxes)
@@ -168,7 +172,7 @@ def render(shape, state, size=64, pusher=True, ss=4):
     img = np.full((s, s, 3), 255, np.uint8)
     c, si = np.cos(state[4]), np.sin(state[4])
     rot = np.array([[c, -si], [si, c]])
-    h = CELL / 2
+    h = shape.cell / 2
     for x, y in shape.local:
         sq = np.array([(x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y + h)]) @ rot.T + state[2:4]
         cv2.fillPoly(img, [np.rint(sq * k).astype(np.int32)], (119, 136, 153))
@@ -183,7 +187,7 @@ def render(shape, state, size=64, pusher=True, ss=4):
 def initial_state(shape, rng):
     angle = rng.uniform(-np.pi, np.pi)
     pos = rng.uniform(180, 332, 2)
-    extent = np.abs(shape.local).max() + CELL
+    extent = np.abs(shape.local).max() + shape.cell
     for _ in range(100):
         p = pos + rng.uniform(-1, 1, 2) * (extent + 40)
         if np.linalg.norm(p - pos) > extent * 0.8 + PUSHER:
@@ -199,7 +203,7 @@ def scripted_policy(sim, rng, state_t):
         cell = sim.shape.local[rng.integers(len(sim.shape.local))]
         direction = rng.normal(size=2)
         direction /= np.linalg.norm(direction)
-        contact = np.array(sim.block.position) + np.array([[c, -si], [si, c]]) @ cell - direction * (CELL + PUSHER + 5)
+        contact = np.array(sim.block.position) + np.array([[c, -si], [si, c]]) @ cell - direction * (sim.shape.cell + PUSHER + 5)
         target, steps = (contact, direction), int(rng.integers(6, 14))
     contact, direction = target
     pos = np.array(sim.agent.position)

@@ -177,7 +177,22 @@ class E3:
         return e3.goals(unit, count, rng)
 
 
-REGISTRY = {"e1": E1, "e2": E2, "e2r4": E2R4, "e3": E3}
+class E3B(E3):
+    """E3 at Push-T proportions: cell 40 px, so the T pentomino spans 120 px of the
+    512 px arena, as Push-T's T does (pusher radius 15 in both). Physics, actions,
+    tolerances (20 px, 20 deg) and budget are unchanged from E3 v1."""
+
+    name = "e3b"
+    CELL = 40.0
+    NOMINAL = e3.Shape(E3.NOMINAL.cells, cell=40.0)
+    _sims = {}
+
+    @staticmethod
+    def unit_from_spec(spec):
+        return e3.Shape(tuple(tuple(c) for c in spec["cells"]), cell=float(spec.get("cell", 40.0)))
+
+
+REGISTRY = {"e1": E1, "e2": E2, "e2r4": E2R4, "e3": E3, "e3b": E3B}
 
 
 def get(name):

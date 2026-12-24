@@ -20,7 +20,7 @@ def build_home(env_name, size=64):
 
     env = envs.get(env_name)
     name = f"{env_name}_nominal_1m" + ("" if size == 64 else f"_{size}")
-    meta = data.build(name, env_name, [(env.NOMINAL.to_dict(), 10000)], seed={"e2": 321000, "e3": 341000}[env_name], size=size)
+    meta = data.build(name, env_name, [(env.NOMINAL.to_dict(), 10000)], seed={"e2": 321000, "e3": 341000, "e3b": 341500}[env_name], size=size)
     print(name, meta["episodes"], meta["action_mean"], meta["action_std"])
 
 
@@ -69,7 +69,7 @@ def home_eval(run, goals=192, seed=None, device="mps", iterations=30, samples=30
     env = envs.get(d.meta["env"])
     if hasattr(env, "SIZE"):
         env.SIZE = d.meta["size"]
-    seed = seed if seed is not None else {"e1": 312000, "e2": 322000, "e3": 342000}[env.name]
+    seed = seed if seed is not None else {"e1": 312000, "e2": 322000, "e3": 342000, "e3b": 342500}[env.name]
     rng = np.random.default_rng(seed)
     unit = env.NOMINAL
     pairs = env.goals(unit, goals, rng)
