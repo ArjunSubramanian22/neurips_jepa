@@ -102,3 +102,13 @@ The corrected diagnosis is that the v1 latents are nearly insensitive to block r
 - **Reported on the same goals:**
   - The other cost.
   - The chosen cost with the reduced planner 300/10/30.
+
+## E3 v1 swap record (32 failed development goals, 96-px model, temporal cost)
+
+| Arm | LL | TL | LP | TP |
+|---|---|---|---|---|
+| Success | 4/32 | 7/32 | 4/32 | queued (job 090) |
+
+- **TL:** true dynamics adds only 3 goals.
+- **LP:** not interpretable, as stated in advance. Its probe gives R² < 0 on orientation, so the "privileged" cost cannot see rotation either.
+- **Overall:** this fits an encoder bottleneck. Even with true rollouts, the encoded final frames hardly distinguish rotations, matching the 60–75× lower rotation sensitivity measured above.

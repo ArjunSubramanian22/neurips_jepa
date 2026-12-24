@@ -98,3 +98,10 @@ F3 also failed to lower open-loop validation error: block-5 error went from 0.01
   - the cost saturation;
   - the planner-budget effect;
   - the failed gate.
+
+**Secondary arms** on the same 192 fresh goals:
+
+| Configuration | Success | Note |
+|---|---|---|
+| Original head, 300/30/30 | 115/192 (59.9%) | F2 gained +6.2 points on fresh goals |
+| F2, 300/10/30 | pending | |

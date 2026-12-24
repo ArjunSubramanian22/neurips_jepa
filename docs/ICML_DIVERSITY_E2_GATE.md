@@ -23,3 +23,10 @@
   - The pass rule was a point estimate of at least 70%. Its lower bound is below 70%, which is reported as stated.
   - By stratum: 0.58 (3–4 cells) and 0.84 (5–6 cells). Random actions: 12.0%.
 - **Secondary arms** (original head; F2 at 300/10/30) are reported when they finish.
+
+**Secondary arms** on the same 192 fresh goals:
+
+| Configuration | Success | Note |
+|---|---|---|
+| Original head, 300/30/30 | 141/192 (73.4%) | F2 is 2.1 points lower on E2 |
+| F2, 300/10/30 | pending | |
