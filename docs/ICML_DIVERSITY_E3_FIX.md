@@ -112,3 +112,12 @@ The corrected diagnosis is that the v1 latents are nearly insensitive to block r
 - **TL:** true dynamics adds only 3 goals.
 - **LP:** not interpretable, as stated in advance. Its probe gives R² < 0 on orientation, so the "privileged" cost cannot see rotation either.
 - **Overall:** this fits an encoder bottleneck. Even with true rollouts, the encoded final frames hardly distinguish rotations, matching the 60–75× lower rotation sensitivity measured above.
+
+## E3b cost choice and frozen retest (24 December, 06:25 CST)
+
+- **F2 head on development goals:** 82/96 (85.4%; strata 0.84 / 0.81 / 0.91), against 70/96 for latent L2. The retest therefore uses the F2 head.
+- **Model:** e3b_home_conv_s0 (sha256 prefix 2b980ee685f82ce2).
+- **Cost:** e3b_home_temporal_F2 (sha256 prefix 7a5c47e64d84107a).
+- **Goals:** 192 fresh goals at seed 343500. CEM 300/30/30, horizon 5, context 2.
+- **Pass:** at least 96/192.
+- **Reported on the same goals:** latent L2 at 300/30/30, and F2 at 300/10/30.

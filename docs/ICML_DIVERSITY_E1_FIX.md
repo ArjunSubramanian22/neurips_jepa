@@ -104,4 +104,4 @@ F3 also failed to lower open-loop validation error: block-5 error went from 0.01
 | Configuration | Success | Note |
 |---|---|---|
 | Original head, 300/30/30 | 115/192 (59.9%) | F2 gained +6.2 points on fresh goals |
-| F2, 300/10/30 | pending | |
+| F2, 300/10/30 | 144/192 (75.0%) | the planner later stages use; the pre-registered primary (300/30/30) decides G0, so E1 still fails |

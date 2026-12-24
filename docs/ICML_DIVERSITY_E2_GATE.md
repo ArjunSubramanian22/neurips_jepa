@@ -29,4 +29,4 @@
 | Configuration | Success | Note |
 |---|---|---|
 | Original head, 300/30/30 | 141/192 (73.4%) | F2 is 2.1 points lower on E2 |
-| F2, 300/10/30 | pending | |
+| F2, 300/10/30 | 142/192 (74.0%) | |
