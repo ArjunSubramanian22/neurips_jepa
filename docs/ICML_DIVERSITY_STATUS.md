@@ -4,7 +4,7 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-**Stage 1: close G0 (due 27 December).** Last update: 24 December 2026, 00:45 CST.
+**Stage 1: close G0 (due 27 December).** Last update: 24 December 2026, 00:57 CST.
 
 ## Infrastructure
 
@@ -24,8 +24,8 @@ This file is the resume point after any interruption. Update it at every decisio
 | E1 swap diagnosis on 71 failed development goals (arms LL/TL/LP/TP) | done: LL 18, TL 30, LP 41, TP 57. Cost is the main bottleneck, on long goals |
 | E1: pre-list at most 4 fixes, choose on development goals, freeze, retest on ≥192 fresh goals (seed 313000) | fixes F1–F4 pre-listed and committed (`docs/ICML_DIVERSITY_E1_FIX.md`); dev evaluations queued (jobs 015–018) |
 | E2: D4RL velocity clip added (bug fix); rebuild data, model and head, re-evaluate | queued (job 012) |
-| E3: finish the 96-px run, evaluate both costs; swaps if still failing | training, step 13.8k/20k |
-| Reduced planner against 300/30/30 on the same goals (95% CI within 2 points) | E1 reduced done (285/384); E1 full running; E2 arms wait for the rebuild |
+| E3: finish the 96-px run, evaluate both costs; swaps if still failing | trained. Latent cost 14/96 (14.6%; 64 px gave 12/96). Temporal cost running |
+| Reduced planner against 300/30/30 on the same goals (95% CI within 2 points) | E1: reduced 285/384 (74.2%) against full 242/384 (63.0%), so the reduced planner is 11 points better (paired CI pending E2). E2 arms wait for the rebuild |
 | DINO-WM Wall reproduction | paused, 1/96 |
 | PLDM reproduction on our E2 generator | port done (parameter counts match); data built; random baseline done; training infeasible at the released 10 epochs (≈5 s/step on a shared GPU, 14 s/step on CPU). See `docs/ICML_DIVERSITY_PLDM.md` |
 | Stage 2 prep: layout pools and splits (`pools.py`), frozen-encoder staged training (`train.py --frozen-encoder`) | done, committed |
@@ -42,6 +42,7 @@ The single-layout G0 attempt is detailed in `docs/ICML_DIVERSITY_PHASE0_RESULTS.
 
 ## Decisions
 
+- **24 Dec, observation:** on E1, more CEM iterations hurt (63.0% at 30, 74.2% at 10). This is consistent with the planner exploiting errors in the learned cost. It goes in the paper as a planner-budget ablation, not a tuning choice; the frozen budget rule decides.
 - **23 Dec:** E2 bug fix. D4RL clips qvel to ±5 before each frame-skip step, and our E2 did not. Pre-fix E2 outputs moved to `reports/.../phase0/obsolete_preclip/`; E2 is rebuilt and re-gated. A budget-protocol amendment was logged before any E2 budget result.
 - **23 Dec:** finding. Under PLDM's released protocol (200 steps × action repeat 4), uniformly random actions reach the goal in 97.5–99.5% of held-out trials on our generator. PLDM's layout-generalization numbers therefore cannot separate methods at that budget, and we keep E2 at a 50-step D4RL budget with random success reported.
 - **23 Dec:** the machine has 24 GB, and the GPU sits at 99% with 4 jobs. Parallel jobs share fixed GPU throughput. Measured: the E1 reduced planner (300/10/30) took 57 min for 384 goals while sharing the GPU with 3 other jobs.
