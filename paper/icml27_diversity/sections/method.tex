@@ -1,0 +1,39 @@
+% DRAFT (Stage 2). Design constants only; no results.
+\section{Crossing the components of a latent planner}
+\label{sec:method}
+
+\paragraph{Planner.}
+We study a goal-conditioned latent planner with three learned parts:
+an encoder $f_\theta$ that maps an image to a latent $z$;
+a dynamics model $g_\phi$ that predicts the next latent from a short latent history and an action block;
+and a goal cost $c_\psi(z, z_g)$ that scores how far a predicted latent is from the goal's latent.
+At each decision the planner samples action sequences, rolls them out with $g_\phi$ from the encoded current observation,
+scores the final predicted latent with $c_\psi$, and executes the first action block of the best sequence (cross-entropy method with receding-horizon replanning).
+Our model (M1) follows LeWM: a convolutional encoder trained jointly with a causal transformer predictor on next-latent prediction plus the SIGReg regulariser, at $64\times64$ pixels.
+The goal cost is a temporal-distance head: an MLP on $[z, z_g, z-z_g, |z-z_g|]$ regressing the step separation between two frames of the same logged episode with a $0.2$-quantile loss.
+
+\paragraph{Diversity as a per-component factor.}
+Let $\mathcal{D}_K$ be a training set of fixed size (here $10^6$ transitions from the environment's logging policy) spread evenly over $K$ distinct layouts.
+Only the number of distinct layouts changes with $K$; the number of transitions and optimizer steps each part receives does not.
+We give each part its own $K$:
+$K_E$ for the encoder, $K_D$ for the dynamics model and $K_C$ for the goal cost.
+
+\paragraph{Staged training makes the crossing valid.}
+(1) Train the encoder with a temporary predictor on $\mathcal{D}_{K_E}$ and freeze it.
+(2) Train a fresh dynamics model on frozen latents of $\mathcal{D}_{K_D}$.
+(3) Train the goal cost on frozen \emph{real} latents of $\mathcal{D}_{K_C}$; imagined latents would leak $K_D$ into the cost factor.
+Because dynamics and cost read the encoder's latents, both are retrained for every encoder.
+A contrast that diversifies the encoder therefore measures the value of a more diverse representation \emph{with the other parts refit to it on their own data}.
+The temporary predictor of step (1) gives the ordinary end-to-end model at matched $K$, which shows whether staging itself drives any result.
+
+\paragraph{Estimands.}
+For component $X\in\{E,D,C\}$ the \emph{floor contrast} raises only $K_X$ from $1$ to $64$ with the others at $1$;
+the \emph{ceiling contrast} lowers only $K_X$ from $64$ to $1$ with the others at $64$.
+Their average is the component's effect in the one-at-a-time design; the full factorial over $K\in\{1,8,64\}^3$ gives main effects and interactions.
+The unit of replication is a training replicate (a new initialization \emph{and} a new nested draw of training layouts) and a held-out layout; goals are nested within layouts.
+Uncertainty comes from a hierarchical paired bootstrap over replicates, layouts and goals.
+
+\paragraph{Oracle substitution.}
+Independently of the factorial, we replace one learned part at a time with a privileged counterpart on the same goals and candidate budget:
+true simulator rollouts re-encoded by the learned encoder (dynamics headroom), and a privileged shortest-path cost read from a probe of the latent (cost headroom).
+We then ask whether the component with the largest substitution gain is the one whose diversity matters most.
