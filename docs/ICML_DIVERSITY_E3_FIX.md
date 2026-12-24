@@ -121,3 +121,10 @@ The corrected diagnosis is that the v1 latents are nearly insensitive to block r
 - **Goals:** 192 fresh goals at seed 343500. CEM 300/30/30, horizon 5, context 2.
 - **Pass:** at least 96/192.
 - **Reported on the same goals:** latent L2 at 300/30/30, and F2 at 300/10/30.
+
+## Retest result (24 December, 06:55 CST): E3b PASSES G0
+
+- **Primary** (F2 head, 300/30/30, 192 fresh goals at seed 343500): **169/192 = 88.0%**, Wilson 95% interval [82.7, 91.9].
+  - By stratum: 0.91 / 0.91 / 0.83. Random actions: 0.5%.
+- **Secondary arms** (latent L2; F2 at 300/10/30) are reported when they finish.
+- **E3 v1** (cell 24) remains reported as a G0 failure at 64 and 96 px.

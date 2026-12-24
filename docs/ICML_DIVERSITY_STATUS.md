@@ -4,7 +4,15 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-**Stage 1: close G0 (due 27 December).** Last update: 24 December 2026, 05:30 CST.
+**Stage 2: pilot (due 31 December).** Stage 1 closed on 24 December at 07:00 CST. Last update: 24 December 2026, 07:00 CST.
+
+**G0 outcome:**
+- E1 fails its retest (127/192 against a bar of 134).
+- E2 passes (137/192, 71.4%).
+- E3b passes (169/192, 88.0%).
+- E3 v1 fails.
+
+The program continues with E2 and E3b.
 
 ## Infrastructure
 
@@ -24,7 +32,7 @@ This file is the resume point after any interruption. Update it at every decisio
 | E1 swap diagnosis on 71 failed development goals (arms LL/TL/LP/TP) | done: LL 18, TL 30, LP 41, TP 57. Cost is the main bottleneck, on long goals |
 | E1: pre-list at most 4 fixes, choose on development goals, freeze, retest on ≥192 fresh goals (seed 313000) | **FAIL.** Dev: F1 125, F2 138, F3 109, F4 55 (/192); F2 chosen. Fresh retest: 127/192 (66.1%, CI 59.2–72.5) against a bar of 134. E1 leaves the main program |
 | E2: D4RL velocity clip added (bug fix); rebuild data, model and head, re-evaluate | **PASS.** Fresh retest with the F2 head: 137/192 (71.4%, CI 64.6–77.3) |
-| E3: finish the 96-px run, evaluate both costs; swaps if still failing | 96 px fails: latent 14/96, temporal 11/96. Probes show the latents lack block orientation (R² ≈ 0) because the block is tiny in the frame. Fix pre-registered as E3b (Push-T proportions, cell 40; ceiling 56/60) in `docs/ICML_DIVERSITY_E3_FIX.md`; job 013 is building and training it. v1 swaps queued for the record (job 045) |
+| E3: finish the 96-px run, evaluate both costs; swaps if still failing | **E3 v1 FAILS; E3b PASSES** (retest 169/192, 88.0%, CI 82.7–91.9). 96 px fails: latent 14/96, temporal 11/96. Probes show the latents lack block orientation (R² ≈ 0) because the block is tiny in the frame. Fix pre-registered as E3b (Push-T proportions, cell 40; ceiling 56/60) in `docs/ICML_DIVERSITY_E3_FIX.md`; job 013 is building and training it. v1 swaps queued for the record (job 045) |
 | Reduced planner against 300/30/30 on the same goals (95% CI within 2 points) | **Use reduced (300/10/30).** Pooled +5.6 points, CI [+2.9, +8.3] |
 | DINO-WM Wall reproduction | paused, 1/96 |
 | PLDM reproduction on our E2 generator | port done (parameter counts match); data built; random baseline done; training infeasible at the released 10 epochs (≈5 s/step on a shared GPU, 14 s/step on CPU). See `docs/ICML_DIVERSITY_PLDM.md` |
@@ -52,11 +60,12 @@ The single-layout G0 attempt is detailed in `docs/ICML_DIVERSITY_PHASE0_RESULTS.
 
 ## Next step
 
-1. When jobs 015–018 finish, apply the selection rule in the E1 fix doc and record the choice.
-2. Freeze the choice and queue the E1 retest on seed 313000, with the baseline on the same goals.
-3. Apply the chosen fix to E2 (rebuilt) and E3-96, then re-gate them.
-4. Run the budget analysis once 020 and the E2 budget arms finish.
+1. **Stage 2 pilot.** E2 and E3b chains are queued (jobs 060/061, one per encoder K and replicate), following `docs/ICML_DIVERSITY_PILOT_PROTOCOL.md`. When all 24 cell evaluations per environment exist, run `python3.13 -m icml27.diversity.pilot_analysis --forecast-hours H` and judge G1.
+2. **Paper.** Write the intro, related work (drafted) and method (drafted) in `paper/icml27_diversity/`.
+3. **Pending human decision:** install a TeX engine to compile the paper. This is a new download, so it needs approval.
 
 ## Time forecast
 
-See the Phase 0 results doc. About 5–8 machine-days if the reduced planner qualifies; 22 days remain until 14 January.
+- **Pilot:** about 4–5 wall-clock hours per environment and replicate with 3 GPU slots, so it should finish around 25–26 December.
+- **Stage 3 factorial:** sized by the pilot's power analysis. At most 300 machine-hours in total.
+- **Remaining deadlines:** Jan 7 (main experiments), Jan 10 (prediction), Jan 14 (abstract), Jan 22 (paper).
