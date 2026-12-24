@@ -4,7 +4,7 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-**Stage 1: close G0 (due 27 December).** Last update: 23 December 2026, 23:25 CST.
+**Stage 1: close G0 (due 27 December).** Last update: 24 December 2026, 00:45 CST.
 
 ## Infrastructure
 
@@ -21,8 +21,8 @@ This file is the resume point after any interruption. Update it at every decisio
 |---|---|
 | Download PLDM code, record commit, read it | done (notes in the novelty doc) |
 | Read 2612.07580, 2502.14819, 2611.17529 in full (+2610.05550, 2606.32026) | done. None makes our claim; AdaJEPA is closest |
-| E1 swap diagnosis on 71 failed development goals (arms LL/TL/LP/TP) | running |
-| E1: pre-list at most 4 fixes, choose on development goals, freeze, retest on ≥192 fresh goals (seed 313000) | waiting on the swaps |
+| E1 swap diagnosis on 71 failed development goals (arms LL/TL/LP/TP) | done: LL 18, TL 30, LP 41, TP 57. Cost is the main bottleneck, on long goals |
+| E1: pre-list at most 4 fixes, choose on development goals, freeze, retest on ≥192 fresh goals (seed 313000) | fixes F1–F4 pre-listed and committed (`docs/ICML_DIVERSITY_E1_FIX.md`); dev evaluations queued (jobs 015–018) |
 | E2: D4RL velocity clip added (bug fix); rebuild data, model and head, re-evaluate | queued (job 012) |
 | E3: finish the 96-px run, evaluate both costs; swaps if still failing | training, step 13.8k/20k |
 | Reduced planner against 300/30/30 on the same goals (95% CI within 2 points) | E1 reduced done (285/384); E1 full running; E2 arms wait for the rebuild |
@@ -50,7 +50,10 @@ The single-layout G0 attempt is detailed in `docs/ICML_DIVERSITY_PHASE0_RESULTS.
 
 ## Next step
 
-Read the swap results. Write `docs/ICML_DIVERSITY_E1_FIX.md` with the diagnosis and at most 4 fixes, then choose among them on development goals.
+1. When jobs 015–018 finish, apply the selection rule in the E1 fix doc and record the choice.
+2. Freeze the choice and queue the E1 retest on seed 313000, with the baseline on the same goals.
+3. Apply the chosen fix to E2 (rebuilt) and E3-96, then re-gate them.
+4. Run the budget analysis once 020 and the E2 budget arms finish.
 
 ## Time forecast
 
