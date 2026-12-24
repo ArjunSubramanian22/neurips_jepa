@@ -4,7 +4,7 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-**Stage 1: close G0 (due 27 December).** Last update: 24 December 2026, 00:57 CST.
+**Stage 1: close G0 (due 27 December).** Last update: 24 December 2026, 02:35 CST.
 
 ## Infrastructure
 
@@ -22,9 +22,9 @@ This file is the resume point after any interruption. Update it at every decisio
 | Download PLDM code, record commit, read it | done (notes in the novelty doc) |
 | Read 2612.07580, 2502.14819, 2611.17529 in full (+2610.05550, 2606.32026) | done. None makes our claim; AdaJEPA is closest |
 | E1 swap diagnosis on 71 failed development goals (arms LL/TL/LP/TP) | done: LL 18, TL 30, LP 41, TP 57. Cost is the main bottleneck, on long goals |
-| E1: pre-list at most 4 fixes, choose on development goals, freeze, retest on ≥192 fresh goals (seed 313000) | fixes F1–F4 pre-listed and committed (`docs/ICML_DIVERSITY_E1_FIX.md`); dev evaluations queued (jobs 015–018) |
-| E2: D4RL velocity clip added (bug fix); rebuild data, model and head, re-evaluate | queued (job 012) |
-| E3: finish the 96-px run, evaluate both costs; swaps if still failing | trained. Latent cost 14/96 (14.6%; 64 px gave 12/96). Temporal cost running |
+| E1: pre-list at most 4 fixes, choose on development goals, freeze, retest on ≥192 fresh goals (seed 313000) | fixes F1–F4 pre-listed and committed (`docs/ICML_DIVERSITY_E1_FIX.md`). Dev results: F1 125/192, F2 138/192 (71.9%); F3 and F4 running |
+| E2: D4RL velocity clip added (bug fix); rebuild data, model and head, re-evaluate | rebuilt. Dev: latent 48/64, temporal 52/64 (81%). Budget arms running. Fresh-goal retest after the cost-fix choice |
+| E3: finish the 96-px run, evaluate both costs; swaps if still failing | 96 px fails: latent 14/96, temporal 11/96. Probes show the latents lack block orientation (R² ≈ 0) because the block is tiny in the frame. Fix pre-registered as E3b (Push-T proportions, cell 40; ceiling 56/60) in `docs/ICML_DIVERSITY_E3_FIX.md`; job 013 is building and training it. v1 swaps queued for the record (job 045) |
 | Reduced planner against 300/30/30 on the same goals (95% CI within 2 points) | E1: reduced 285/384 (74.2%) against full 242/384 (63.0%), so the reduced planner is 11 points better (paired CI pending E2). E2 arms wait for the rebuild |
 | DINO-WM Wall reproduction | paused, 1/96 |
 | PLDM reproduction on our E2 generator | port done (parameter counts match); data built; random baseline done; training infeasible at the released 10 epochs (≈5 s/step on a shared GPU, 14 s/step on CPU). See `docs/ICML_DIVERSITY_PLDM.md` |
