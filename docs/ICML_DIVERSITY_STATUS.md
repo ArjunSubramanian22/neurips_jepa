@@ -4,15 +4,40 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-**Stage 2: pilot (due 31 December).** Stage 1 closed on 24 December at 07:00 CST. Last update: 24 December 2026, 07:00 CST.
+### Latest (24 December 2026, 14:00 CST): resume here
 
-**G0 outcome:**
-- E1 fails its retest (127/192 against a bar of 134).
-- E2 passes (137/192, 71.4%).
-- E3b passes (169/192, 88.0%).
-- E3 v1 fails.
+**User decision (24 Dec, about 13:50).**
+- Collapse is dropped as a contribution and cited as known (Sobal et al. 2022; PLDM App. D.1.2, verified from the PDF, p. 20).
+- No "two ways" paper. The mismatch is the only main-track candidate.
+- Order of work:
+  1. Finish the pilot, apply G1 as written and report each seed; run the E3b replicate-1 mismatch checks, including the TL swaps.
+  2. Verify the PLDM ablation table (done).
+  3. Repair E2 with PLDM's across-time variance term (IDM only if needed); at most 3 settings, cutoffs fixed first.
+  4. With the repaired loss, run E1_D1_C1, E64_D1_C1, E1_D64_C1 and E64_D64_C1 on E2 and E3b, one development seed each.
+  5. Answer the reviewer objection (size, invisible on training layouts, offline predictor, cheap remedy).
+- Decide by 28 December:
+  - **GO** (update the draft protocol to the repaired loss and show it to the user before freezing) if the mismatch repeats in E3b replicate 1 AND survives the repaired loss in E3b and E2.
+  - **Workshop or later conference** if it holds in E3b only.
+  - **Stop the January main-track plan** if it vanishes.
+- Steps 3–4 have a budget of about one day of queue time. No confirmatory run before the user replies.
 
-The program continues with E2 and E3b.
+**State.**
+- **Pilot:** replicate 1 is running (061_*), with the last cells expected around 16:30. Then run `python3.13 -m icml27.diversity.pilot_analysis --forecast-hours H` and apply G1 exactly.
+  - Replicate 0 already fails criterion 1 in both environments (E2 +1.3, E3b +10.4, against +15), which points to STOP.
+- **E3b replicate-1 checks:**
+  - TL swaps: queue jobs 080 (replicate 0) and 081 (replicate 1).
+  - Also run `explore paired` for replicate 1 and `explore dynerr --env e3b --seeds 0,1`.
+- **E2 repair:** the plan, settings (tv1, tv3; tv3idm as fallback), cutoffs U1–U3 and step 4–5 criteria are in `docs/ICML_DIVERSITY_E2_REPAIR.md`, committed before training.
+  - Queue jobs 085_x_e2_repair_{tv1,tv3}_{K1,K64}_s0.
+  - Baseline for U2: job 067 (E1_D1_C1 on the tr1 goals).
+- **After 085:**
+  - Run `content_runs` on the repaired K = 64 encoders, apply U1–U3, and choose a setting.
+  - Then queue step 4 (`explore rchain`) for E2 and E3b with the chosen tag, plus the `1p5` mix cell for step 5.
+- **Deferred** (`queue/deferred/`): 090 (E3 v1 TP), 065 (collapse 3× longer), 088 (baseline E2 swaps).
+- **Records:**
+  - Exploratory record: `docs/ICML_DIVERSITY_PILOT_EXPLORATORY.md`.
+  - Prior work: `docs/ICML_DIVERSITY_PRIOR_MISMATCH.md` and `docs/ICML_DIVERSITY_PRIOR_COLLAPSE.md`.
+  - Draft protocol (not frozen): `docs/ICML_DIVERSITY_MISMATCH_PROTOCOL_DRAFT.md`.
 
 ## Infrastructure
 

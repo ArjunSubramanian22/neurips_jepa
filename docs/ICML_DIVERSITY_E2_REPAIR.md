@@ -1,0 +1,121 @@
+# E2 repair and mismatch challenge (exploratory, development data; cutoffs fixed before training)
+
+Written 24 December 2026, before any repaired model was trained. Development data only: replicate-0 pools (`{env}_K{k}_s0`), the pilot's validation goals, and the exploratory probe and goal sets. Not confirmatory. Code: `icml27/diversity/train.py` (`time_var`, `time_margin`, `idm`) and `icml27/diversity/explore.py` (`REPAIR`, `r_chain`, `content_runs`, `mix_dataset`).
+
+The collapse itself is a known failure: Sobal et al. 2022 (arXiv 2211.10831), fixed by PLDM's across-time variance term (arXiv 2502.14819, App. D.1.1–D.1.2, verified from the PDF, p. 20). Here it is used only as a tool.
+
+## Repaired loss
+
+The LeWM loss is unchanged (prediction MSE + 0.09 × SIGReg), plus PLDM's across-time variance hinge:
+
+> L_tv = w · mean_{b,j} relu(m − sqrt(Var_t z_{b,t,j} + 1e-4))
+
+Var_t is taken over the 4 frames of each training sequence (t, t+5, t+10, t+15).
+
+**Margin m = 0.5**, fixed from measurements of existing encoders before any repaired training. The table shows the mean per-dimension std within a 4-frame window, and the hinge at m = 0.5:
+
+| Encoder | Window std | Hinge at 0.5 |
+|---|---|---|
+| E2 K = 1, on its own layout | 0.72 | 0.055 (nearly inactive) |
+| E2 K = 64 (collapsed) | 0.01 | 0.49 (maximal) |
+| E3b, all K | ≈ 0.44 | ≈ 0.14 |
+
+**Settings.** At most 3; the same loss for K = 1 and K = 64:
+
+| Tag | Weight w | IDM | When |
+|---|---|---|---|
+| tv1 | 1 | none | first |
+| tv3 | 3 (about PLDM's ratio of variance-across-time to prediction weight) | none | first |
+| tv3idm | 3 | MLP on (z_t, z_{t+1}) → 5-step action block, weight 1 | only if neither tv1 nor tv3 passes |
+
+## Usability cutoffs for E2 (all must hold, replicate 0)
+
+**U1. The K = 64 encoder keeps the ball.** On the `val` probe set (16 unseen layouts):
+- within-episode share of latent variance ≥ 0.30;
+- ball-position ridge-probe R² ≥ 0.80 on both coordinates, fit on half the layouts and scored on the other half.
+
+For reference: the baseline K = 64 scores 3e-5 with strongly negative R², and the baseline K = 8 scores 0.58 with R² 0.96 / 0.88.
+
+**U2. K = 1 still plans on its own layout.** Cell (1, 1, 1) on the 32 `tr1` goals must score both:
+- ≥ 60% success;
+- no more than 10 points below the baseline (1, 1, 1) on the same goals (job 067).
+
+**U3. The all-64 cell beats random actions on unseen layouts.** Cell (64, 64, 64) on the 76 validation goals must score both:
+- ≥ 25% success;
+- a Wilson 95% lower bound above 9.9%, the random-action floor measured on these goals.
+
+**Selection.**
+- If more than one setting passes, choose the one with the highest (64, 64, 64) validation success; a tie goes to the smaller weight.
+- If none passes, run tv3idm once.
+- If tv3idm also fails, E2 is unusable, and the mismatch question rests on E3b only.
+
+## Step 4: does the mismatch survive the repaired loss?
+
+**Amended 24 December 2026, 13:45 CST, at the user's instruction, before any step 4 model was trained.** The pilot, G1 and U1–U3 are unchanged.
+
+With the chosen setting, train cells (1, 1, 1), (64, 1, 1), (1, 64, 1) and (64, 64, 1) on E2 and on E3b, replicate 0 (one development seed). Evaluate them on the validation goals. The narrow level N is 1, except in E2 under the floor rule below.
+
+**Reported in every environment, all as paired differences on the same goals with 95% CIs** (bootstrap over units, then goals within units). The rescue alone does not support the claim that a diverse encoder hurts.
+
+| Quantity | Definition |
+|---|---|
+| Harm | S(64, N, 1) − S(N, N, 1) |
+| Rescue | S(64, 64, 1) − S(64, N, 1) |
+| Interaction | [S(64, 64, 1) − S(N, 64, 1)] − [S(64, N, 1) − S(N, N, 1)] |
+
+**Decision on the harm, per environment:**
+- **SURVIVES:** harm ≤ −7 points and the CI upper bound < 0.
+- **VANISHES:** the CI excludes a harm of 7 points or more (lower bound > −7).
+- **INCONCLUSIVE:** anything else. The affected cells get a second development seed (replicate 1), and both seeds are reported. Inconclusive is never read as a pass.
+
+**E2 floor rule.** E2 can test the harm only if the narrow baseline S(N, N, 1), under the repaired loss and on the 76 validation goals, beats the random-action floor (9.9%) by at least 15 points, i.e. S ≥ 24.9%.
+- If the narrow baseline at N = 1 fails this, E2 is reported as "untestable for harm at N = 1", not as "mismatch vanished". The one fix below is then applied.
+- If the narrow baseline still fails after the fix, E2 is "untestable for harm" and the question rests on E3b.
+
+**The one fix, chosen on development data: N = 8 as the narrow level in E2.**
+- Every E2 cell becomes (8, 8, 1), (64, 8, 1), (8, 64, 1) and (64, 64, 1), with the same loss, steps, goals and planner.
+- Basis, from pilot E2 rows (old loss, validation goals), with the random floor split by stratum (goals 3–4 cells apart / 5–6 / 7+): 15.6 / 7.8 / 0%.
+
+  | Cell | Seed 0 | Seed 1 | By stratum, seed 0 / seed 1 |
+  |---|---|---|---|
+  | E1_D1_C1 | 6.6% | 21.1% | 9 / 6 / 0 and 25 / 25 / 0 |
+  | E8_D8_C8 | 23.7% | 21.1% | 38 / 19 / 0 and 31 / 19 / 0 |
+
+- The alternative, closer goals, was rejected because random success rises with them: on 3–4-cell goals the K = 1 cell scores 9 and 25% against 15.6% for random actions. A K = 1 encoder does not transfer to unseen mazes at any distance.
+- **Added time:** one repaired K = 8 encoder (about 100 minutes, in parallel with other jobs); dynamics (8, 8), (64, 8) and (8, 64); cost (8, 1); four evaluations. About 2 hours of wall time.
+
+## Step 5: what the result adds beyond "narrow dynamics fails on unfamiliar latents"
+
+All exploratory, on replicate 0 with the chosen loss, in each environment where the harm is testable:
+
+1. **Size:** the harm, rescue and interaction above, in points and relative to S(N, N, 1).
+2. **Invisible on training layouts:**
+   - Cells (N, N, 1) and (64, N, 1) on goals drawn on the narrow layouts: the `tr1` goals for N = 1. For N = 8, new goals on training layouts 0–7 are drawn in the same way.
+   - The same comparison of rollout error on the matching probe set.
+3. **Offline predictor:**
+   - The relative 5-block rollout error on held-out probe layouts (`dynerr`, `val`) for every dynamics run.
+   - Does the ratio (E64, D_N) / (E_N, D_N) predict the sign and size of the harm across environments, seeds and losses?
+   - Its rank correlation with success, over all dynamics runs, is reported.
+4. **Cheap remedy, control fixed now:**
+   - Dynamics data D_Np5: 5% of the episodes (500) replace narrow episodes. The narrow layouts keep 9,500 episodes, split evenly as in D_N, at the same total of 10,000 episodes and the same 20,000 steps.
+   - The 500 come only from training layouts 24–63 of the replicate (12 or 13 each). Never from the narrow layouts, never from layouts 8–23 (used as the `tr64` evaluation goals and probes), and never from any validation or test layout.
+   - Cell (64, Np5, 1) is compared with (64, N, 1) and (64, 64, 1). The remedy "works" if it recovers at least half the gap from (64, N, 1) to (64, 64, 1).
+
+## Correction (item 5 of the 24 December amendment)
+
+Rechecked against the PLDM PDF, arXiv 2502.14819v4, p. 20, App. D.1.2. The column order is Two-Rooms, then Diverse Maze.
+- Removing time-similarity (δ) gives 71.0 on Two-Rooms and **95.6** on Diverse Maze. It barely matters on the diverse maze.
+- The terms that matter most on Diverse Maze are covariance (β, 7.8) and variance (α, 11.4).
+- Any statement that time-similarity matters most on the diverse maze is wrong. The table in `docs/ICML_DIVERSITY_PRIOR_COLLAPSE.md` matches the PDF.
+
+## Forecast
+
+**Encoders:** E2 needs 4 (tv1 and tv3 × K = 1 and 64), plus up to 2 for tv3idm. E3b needs 2.
+
+**Dynamics, costs and evaluations:** minutes to tens of minutes each.
+
+**Total** (plus about 2 hours if the E2 N = 8 fix is needed): about 8 encoder trainings at about 100 minutes each with 3 shared slots. That is about 5–6 hours of wall time, plus about 3 hours of dynamics, cost, evaluation and mix-dataset builds. Overall about one day of queue time, behind the pilot and the E3b replicate-1 checks.
+
+## Results
+
+Not run yet.

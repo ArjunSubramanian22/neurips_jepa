@@ -66,10 +66,17 @@ def split_episodes(n, seed, val_fraction=0.05):
 
 
 def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, device="mps",
-          eval_every=1000, save_minutes=10.0, warmup=500, frozen_encoder=None):
+          eval_every=1000, save_minutes=10.0, warmup=500, frozen_encoder=None, time_var=0.0, time_margin=0.5,
+          idm=0.0):
     """frozen_encoder: run name whose encoder and projector are loaded and frozen; the
     action encoder, predictor and pred_proj are then trained from scratch on `dataset`
-    with the prediction loss only (SIGReg on fixed latents is constant)."""
+    with the prediction loss only (SIGReg on fixed latents is constant).
+
+    time_var, time_margin: PLDM's across-time variance term (arXiv 2502.14819, App. D.1.1),
+    weight * mean over samples and dims of relu(margin - sqrt(Var_t(z) + 1e-4)), computed over
+    the 4 frames of each training sequence. idm: weight of an inverse-dynamics MLP that predicts
+    the 5-step action block between consecutive frames from (z_t, z_{t+1}); its head is saved
+    separately (idm.pt) so final.pt loads into the plain WorldModel. Both default to 0 (off)."""
     out = RUNS / name
     out.mkdir(parents=True, exist_ok=True)
     if (out / "DONE").exists() and (out / "final.pt").exists():
@@ -89,7 +96,15 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
                 prm.requires_grad_(False)
         reg_weight = 0.0
         lat = cached_latents(frozen_encoder, dataset, model, data, device)
-    opt = torch.optim.AdamW([q for q in model.parameters() if q.requires_grad], lr=lr, weight_decay=1e-3)
+    idm_head = None
+    if idm and not frozen_encoder:
+        from torch import nn
+
+        d = model.projector(model.encoder(torch.zeros(2, 3, data.meta["size"], data.meta["size"], device=device))).shape[-1]
+        idm_head = nn.Sequential(nn.Linear(2 * d, 512), nn.GELU(), nn.Linear(512, 512), nn.GELU(),
+                                 nn.Linear(512, 5 * data.meta["action_dim"])).to(device)
+    params = [q for q in model.parameters() if q.requires_grad] + (list(idm_head.parameters()) if idm_head else [])
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=1e-3)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / warmup) * 0.5 * (1 + np.cos(np.pi * min(s, steps) / steps)))
     state_path = out / "state.pt"
@@ -98,12 +113,14 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
         ck = torch.load(state_path, map_location=device, weights_only=False)
         model.load_state_dict(ck["model"]), opt.load_state_dict(ck["opt"]), sched.load_state_dict(ck["sched"])
         start, rng_state = ck["step"], ck["rng"]
+        if idm_head is not None:
+            idm_head.load_state_dict(ck["idm"])
     rng = np.random.default_rng(seed + 1)
     if rng_state is not None:
         rng.bit_generator.state = rng_state
     config = dict(name=name, dataset=dataset, steps=steps, encoder=encoder, lr=lr, batch=batch,
                   seed=seed, device=device, train_episodes=len(train_ep), val_episodes=len(val_ep),
-                  frozen_encoder=frozen_encoder)
+                  frozen_encoder=frozen_encoder, time_var=time_var, time_margin=time_margin, idm=idm)
     (out / "config.json").write_text(json.dumps(config, indent=1))
     log = (out / "log.jsonl").open("a")
     val_rng = np.random.default_rng(12345)
@@ -122,7 +139,15 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
             pred, reg = loss.detach(), torch.zeros(())
         else:
             pix, act = data.sample(rng, batch, train_ep)
-            loss, pred, reg = model.loss(pix.to(device), act.to(device), weight=reg_weight)
+            if time_var or idm_head is not None:
+                loss, pred, reg, z = model.loss(pix.to(device), act.to(device), weight=reg_weight, return_z=True)
+                if time_var:
+                    loss = loss + time_var * torch.relu(time_margin - torch.sqrt(z.var(1) + 1e-4)).mean()
+                if idm_head is not None:
+                    a = act.to(device)[:, :-1]
+                    loss = loss + idm * (idm_head(torch.cat([z[:, :-1], z[:, 1:]], -1)) - a).square().mean()
+            else:
+                loss, pred, reg = model.loss(pix.to(device), act.to(device), weight=reg_weight)
         if not torch.isfinite(loss):
             if retried:
                 raise FloatingPointError(f"{name}: nonfinite loss at step {step} after a retry")
@@ -134,7 +159,7 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
             continue
         opt.zero_grad(set_to_none=True)
         loss.backward()
-        torch.nn.utils.clip_grad_norm_([q for q in model.parameters() if q.requires_grad], 1.0)
+        torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step(), sched.step()
         step += 1
         if step % 100 == 0:
@@ -162,9 +187,12 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
                 raise FloatingPointError(f"{name}: collapsed latents at step {step}")
         if time.time() - last_save > save_minutes * 60 or step == steps or step % eval_every == 0:
             atomic_save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(),
-                         "step": step, "rng": rng.bit_generator.state}, state_path)
+                         "step": step, "rng": rng.bit_generator.state,
+                         **({"idm": idm_head.state_dict()} if idm_head is not None else {})}, state_path)
             last_save = time.time()
     atomic_save({"model": model.state_dict(), "config": config}, out / "final.pt")
+    if idm_head is not None:
+        atomic_save({"idm": idm_head.state_dict()}, out / "idm.pt")
     (out / "DONE").write_text(time.strftime("%Y-%m-%dT%H:%M:%S"))
     return out
 
@@ -248,6 +276,8 @@ def finetune_rollout(name, base_run, steps=5000, lr=1e-4, horizon=5, batch=128, 
     config = dict(bcfg, name=name, finetune_from=base_run, finetune_steps=steps, finetune_lr=lr,
                   finetune_horizon=horizon, finetune_seed=seed)
     atomic_save({"model": model.state_dict(), "config": config}, out / "final.pt")
+    if idm_head is not None:
+        atomic_save({"idm": idm_head.state_dict()}, out / "idm.pt")
     (out / "config.json").write_text(json.dumps(config, indent=1))
     (out / "DONE").write_text(time.strftime("%Y-%m-%dT%H:%M:%S"))
     return out

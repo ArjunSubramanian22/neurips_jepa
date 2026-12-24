@@ -82,12 +82,14 @@ class WorldModel(nn.Module):
         p = self.predictor(z, a)
         return self.pred_proj(p.flatten(0, 1)).view_as(p)
 
-    def loss(self, images, actions, weight=0.09):
+    def loss(self, images, actions, weight=0.09, return_z=False):
         z = self.encode(images)
         act = self.action_encoder(actions)
         pred = self.predict(z[:, :HISTORY], act[:, :HISTORY])
         pred_loss = (pred - z[:, 1:]).square().mean()
         reg = self.sigreg(z.transpose(0, 1))
+        if return_z:
+            return pred_loss + weight * reg, pred_loss.detach(), reg.detach(), z
         return pred_loss + weight * reg, pred_loss.detach(), reg.detach()
 
     @torch.no_grad()

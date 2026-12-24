@@ -87,6 +87,8 @@ def probe_specs(env, name):
         return [(tr[0][1].to_dict(), 64)]
     if kind == "tr64":
         return [(u.to_dict(), 8) for _, u in tr[8:24]]
+    if kind == "tr8":
+        return [(u.to_dict(), 8) for _, u in tr[0:8]]
     raise ValueError(name)
 
 
@@ -94,7 +96,7 @@ def probe_dataset(env, name):
     from icml27.diversity import data
 
     ds = f"{env}_probe_{name}"
-    salt = {"val": 0, "tr1_s0": 1, "tr1_s1": 2, "tr64_s0": 3, "tr64_s1": 4}[name]
+    salt = {"val": 0, "tr1_s0": 1, "tr1_s1": 2, "tr64_s0": 3, "tr64_s1": 4, "tr8_s0": 5, "tr8_s1": 6}[name]
     data.build(ds, env, probe_specs(env, name), seed=PROBE_SEED[env] + salt, size=64, workers=6)
     return ds
 
@@ -192,13 +194,13 @@ def goal_set(env, name, seed=None):
         return pilot.val_goals(env)
     cache = OUT / env / f"goals_{name}_s{seed}.json"
     tr = pools.splits(env)[f"train_s{seed}"]
-    units = [tr[0]] if name == "tr1" else tr[8:24]
+    units = {"tr1": tr[0:1], "tr8": tr[0:8], "tr64": tr[8:24]}[name]
     if cache.exists():
         raw = json.loads(cache.read_text())
         return [(r[0], r[1], units[r[0]][1], np.array(r[2]), np.array(r[3]), r[4], r[5]) for r in raw]
     e = envs.get(env)
-    rng = np.random.default_rng(TRGOAL_SEED[env] + 10 * seed + (name == "tr64"))
-    per = 48 if name == "tr1" else 3
+    rng = np.random.default_rng(TRGOAL_SEED[env] + 10 * seed + {"tr1": 0, "tr64": 1, "tr8": 2}[name])
+    per = {"tr1": 48, "tr8": 6, "tr64": 3}[name]
     rows = []
     for ui, (useed, unit) in enumerate(units):
         for st, g, d, k in e.goals(unit, per, rng):
@@ -327,7 +329,10 @@ if __name__ == "__main__":
     import argparse
 
     p = argparse.ArgumentParser()
-    p.add_argument("op", choices=("paired", "probe", "dynerr", "plan", "swap", "longenc"))
+    p.add_argument("op", choices=("paired", "probe", "dynerr", "plan", "swap", "longenc", "rchain"))
+    p.add_argument("--rtag", default="tv1")
+    p.add_argument("--cells", default="")
+    p.add_argument("--goalsets", default="val")
     p.add_argument("--env", default="e3b")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--seeds", default="0,1")
@@ -356,6 +361,9 @@ if __name__ == "__main__":
         plan_eval(a.env, a.seed, dr, hr, a.cell, a.goals, a.device)
     elif a.op == "swap":
         swap_cell(a.env, a.seed, a.cell, a.arms, a.goals, a.only, a.limit, device=a.device, tag=a.tag)
+    elif a.op == "rchain":
+        cells = [tuple(int(x) if x.isdigit() else x for x in c.split(",")) for c in a.cells.split(";")]
+        r_chain(a.env, a.seed, a.rtag, cells, tuple(a.goalsets.split(",")))
     else:
         longenc(a.env, a.k, a.seed)
 
@@ -401,4 +409,135 @@ def encoder_content(env, seeds=(0, 1), device="cpu"):
                 res.append(r)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"encoder_content_{env}.json").write_text(json.dumps(res, indent=1))
+    return res
+
+
+def random_floor(env, goals="val", seed=None, repeats=4, rng_seed=0):
+    """Random-action success (uniform actions in [-1, 1] for the budget) on a goal set: the
+    floor named in the pilot protocol. `repeats` independent action draws per goal."""
+    from icml27.diversity import envs
+
+    e = envs.get(env)
+    gs = goal_set(env, goals, seed)
+    rng = np.random.default_rng(rng_seed)
+    rows = []
+    for i, g in enumerate(gs):
+        hits = 0
+        for _ in range(repeats):
+            st = np.asarray(g[3], np.float64)
+            for t in range(e.BUDGET):
+                st = e.step(g[2], st, rng.uniform(-1, 1, e.ACTION_DIM))
+                if e.success(st, g[4], g[2]):
+                    hits += 1
+                    break
+        rows.append({"goal_index": i, "unit": g[0], "rate": hits / repeats})
+    per_unit = [np.mean([r["rate"] for r in rows if r["unit"] == u]) for u in sorted({r["unit"] for r in rows})]
+    out = {"op": "random_floor", "env": env, "goals": goals, "seed": seed, "n": len(rows), "repeats": repeats,
+           "rate": float(np.mean(per_unit))}
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / "summary.jsonl", "a") as f:
+        f.write(json.dumps(out) + "\n")
+    print(json.dumps(out), flush=True)
+    return out
+
+
+# ------------------------------------------------------------ repaired loss (docs/ICML_DIVERSITY_E2_REPAIR.md)
+
+REPAIR = {"tv1": dict(time_var=1.0, time_margin=0.5), "tv3": dict(time_var=3.0, time_margin=0.5),
+          "tv3idm": dict(time_var=3.0, time_margin=0.5, idm=1.0)}
+MIX = "p5"  # narrow dynamics data with 5% of episodes replaced by episodes from training layouts 24..63
+
+
+def r_enc(e, k, s, tag):
+    return f"{e}_enc_K{k}_s{s}_{tag}"
+
+
+def r_dyn(e, ke, kd, s, tag):
+    return f"{e}_dyn_E{ke}{tag}_D{kd}_s{s}"
+
+
+def r_cst(e, ke, kc, s, tag):
+    return f"{e}_cost_E{ke}{tag}_C{kc}_s{s}"
+
+
+MIX_LAYOUTS = range(24, 64)  # remedy layouts: training layouts 24..63 only (never layout 0..7, the narrow
+# set, nor 8..23, which serve as the tr64 evaluation goals/probes); fixed before any remedy run
+EPISODES_MIX = 500
+
+
+def mix_dataset(e, s, k=1):
+    """Narrow dynamics data with 5% diverse episodes REPLACING narrow ones: the K-layout narrow
+    set gets 9,500 episodes (split evenly over its K layouts as in D_K) and 500 go to training
+    layouts 24..63 of replicate s (12 or 13 each). Total 10,000 episodes, as for every D_K."""
+    from icml27.diversity import data
+
+    tr = pools.splits(e)[f"train_s{s}"]
+    narrow = pools.EPISODES - EPISODES_MIX
+    nper = [narrow // k + (i < narrow % k) for i in range(k)]
+    m = len(MIX_LAYOUTS)
+    mper = [EPISODES_MIX // m + (i < EPISODES_MIX % m) for i in range(m)]
+    specs = [(tr[i][1].to_dict(), n) for i, n in enumerate(nper)] + \
+            [(tr[j][1].to_dict(), n) for j, n in zip(MIX_LAYOUTS, mper)]
+    assert sum(n for _, n in specs) == pools.EPISODES
+    name = f"{e}_K{k}{MIX}_s{s}"
+    data.build(name, e, specs, seed=pools.BASE[e] + 950 + 10 * s + k, size=64)
+    return name
+
+
+def dataset_for(e, s, k):
+    k = str(k)
+    if k.endswith(MIX):
+        return mix_dataset(e, s, int(k[: -len(MIX)]))
+    return pools.dataset_name(e, s, int(k))
+
+
+def r_chain(e, s, tag, cells, goalsets=("val",)):
+    """Train what the cells need on the repaired encoders, then plan each cell on each goal set.
+    cells: iterable of (ke, kd, kc); kd may be '1p5' (the 5%-mix dynamics data)."""
+    from icml27.diversity.cost import fit_temporal
+    from icml27.diversity.train import train
+
+    for ke in sorted({c[0] for c in cells}):
+        train(r_enc(e, ke, s, tag), pools.dataset_name(e, s, ke), pilot.STEPS, seed=s, **REPAIR[tag])
+    for ke, kd in sorted({(c[0], str(c[1])) for c in cells}):
+        train(r_dyn(e, ke, kd, s, tag), dataset_for(e, s, kd), pilot.STEPS, seed=s, frozen_encoder=r_enc(e, ke, s, tag))
+    for ke, kc in sorted({(c[0], c[2]) for c in cells}):
+        fit_temporal(r_cst(e, ke, kc, s, tag), r_enc(e, ke, s, tag), pools.dataset_name(e, s, kc), seed=s, **pilot.COST)
+    for c in cells:
+        for g in goalsets:
+            plan_eval(e, s, r_dyn(e, c[0], str(c[1]), s, tag), r_cst(e, c[0], c[2], s, tag),
+                      f"R{tag}_E{c[0]}_D{c[1]}_C{c[2]}", g)
+
+
+def content_runs(env, runs, probes=("val", "tr1_s0"), device="cpu"):
+    """encoder_content for arbitrary encoder runs (replicate 0 probe sets)."""
+    from icml27.diversity import cost as costs
+    from icml27.diversity import data, swap
+
+    res = []
+    for run in runs:
+        model, _ = costs.load_world_model(run, device)
+        for probe in probes:
+            pr = data.Episodes(probe_dataset(env, probe))
+            n = pr.meta["episodes"]
+            z = costs.encode_episodes(model, pr, range(n), device).double().numpy()
+            total = ((z - z.reshape(-1, z.shape[-1]).mean(0)) ** 2).sum(-1).mean()
+            within = ((z - z.mean(1, keepdims=True)) ** 2).sum(-1).mean()
+            y = swap.state_features(env, np.asarray(pr.states))
+            u = pr.units
+            tr = np.isin(u, np.unique(u)[::2]) if len(np.unique(u)) > 1 else np.arange(n) % 2 == 0
+            xa, ya = z[tr].reshape(-1, z.shape[-1]), y[tr].reshape(-1, y.shape[-1])
+            xb, yb = z[~tr].reshape(-1, z.shape[-1]), y[~tr].reshape(-1, y.shape[-1])
+            mu = xa.mean(0)
+            A = np.c_[xa - mu, np.ones(len(xa))]
+            w = np.linalg.solve(A.T @ A + 1e-2 * np.eye(A.shape[1]), A.T @ ya)
+            pred = np.c_[xb - mu, np.ones(len(xb))] @ w
+            r2 = 1 - ((pred - yb) ** 2).sum(0) / ((yb - yb.mean(0)) ** 2).sum(0)
+            r = {"env": env, "run": run, "probe": probe, "latent_var": float(total),
+                 "within_episode_share": float(within / max(total, 1e-12)), "state_probe_r2": r2.tolist()}
+            print(json.dumps(r), flush=True)
+            res.append(r)
+    with open(OUT / "content_summary.jsonl", "a") as f:
+        for r in res:
+            f.write(json.dumps(r) + "\n")
     return res
