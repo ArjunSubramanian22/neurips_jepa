@@ -167,10 +167,95 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
     return out
 
 
+def finetune_rollout(name, base_run, steps=5000, lr=1e-4, horizon=5, batch=128, seed=0, device="mps"):
+    """E1 fix F3: fine-tune the predictor of `base_run` (encoder and projector frozen,
+    cached latents) with an open-loop loss over `horizon` predicted blocks after
+    HISTORY observed frames, the way CEM uses it."""
+    out = RUNS / name
+    out.mkdir(parents=True, exist_ok=True)
+    if (out / "DONE").exists():
+        return out
+    base = torch.load(RUNS / base_run / "final.pt", map_location=device, weights_only=False)
+    bcfg = base["config"]
+    data = Episodes(bcfg["dataset"])
+    train_ep, val_ep = split_episodes(data.meta["episodes"], bcfg["seed"])
+    torch.manual_seed(seed)
+    model = WorldModel(bcfg["encoder"], size=data.meta["size"], action_dim=5 * data.meta["action_dim"]).to(device)
+    model.load_state_dict(base["model"])
+    encoder_run = bcfg.get("frozen_encoder") or base_run
+    lat = cached_latents(encoder_run, bcfg["dataset"], model, data, device)
+    for m in (model.encoder, model.projector):
+        for q in m.parameters():
+            q.requires_grad_(False)
+    params = [q for q in model.parameters() if q.requires_grad]
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=1e-3)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
+    n_frames = HISTORY + horizon
+    span = FRAMESKIP * (n_frames - 1)
+    width = FRAMESKIP * data.actions.shape[-1]
+
+    def sample(rng, b, eps):
+        ep = rng.choice(eps, size=b)
+        t = rng.integers(0, LENGTH - span - FRAMESKIP + 1, size=b)
+        frames = t[:, None] + FRAMESKIP * np.arange(n_frames)
+        z = np.asarray(lat[ep[:, None], frames], np.float32)
+        act = np.empty((b, n_frames, width), np.float32)
+        for i in range(b):
+            act[i] = data.normalize(data.actions[ep[i], t[i] : t[i] + FRAMESKIP * n_frames]).reshape(n_frames, -1)
+        return torch.from_numpy(z).to(device), torch.from_numpy(act).to(device)
+
+    def rollout_loss(z, act):
+        emb = model.action_encoder(act)
+        hist, losses = z[:, :HISTORY], []
+        for j in range(horizon):
+            k = HISTORY - 1 + j
+            x = model.predict(hist[:, -HISTORY:], emb[:, k - HISTORY + 1 : k + 1])[:, -1:]
+            losses.append((x[:, 0] - z[:, k + 1]).square().mean())
+            hist = torch.cat([hist, x], 1)
+        return torch.stack(losses)
+
+    rng = np.random.default_rng(seed + 7)
+    vrng = np.random.default_rng(12345)
+    val = [sample(vrng, batch, val_ep) for _ in range(8)]
+    log = (out / "log.jsonl").open("w")
+
+    def validate(step):
+        model.eval()
+        with torch.no_grad():
+            v = torch.stack([rollout_loss(*b) for b in val]).mean(0).cpu().numpy()
+        model.train()
+        model.encoder.eval(), model.projector.eval()
+        log.write(json.dumps({"step": step, "val_by_block": [round(float(x), 5) for x in v]}) + "\n")
+        log.flush()
+
+    model.train()
+    model.encoder.eval(), model.projector.eval()
+    validate(0)
+    t0 = time.time()
+    for step in range(1, steps + 1):
+        loss = rollout_loss(*sample(rng, batch, train_ep)).mean()
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(params, 1.0)
+        opt.step(), sched.step()
+        if not torch.isfinite(loss):
+            raise FloatingPointError(f"{name}: nonfinite loss at step {step}")
+        if step % 500 == 0 or step == steps:
+            log.write(json.dumps({"step": step, "loss": loss.item(), "sec": time.time() - t0}) + "\n")
+            validate(step)
+    config = dict(bcfg, name=name, finetune_from=base_run, finetune_steps=steps, finetune_lr=lr,
+                  finetune_horizon=horizon, finetune_seed=seed)
+    atomic_save({"model": model.state_dict(), "config": config}, out / "final.pt")
+    (out / "config.json").write_text(json.dumps(config, indent=1))
+    (out / "DONE").write_text(time.strftime("%Y-%m-%dT%H:%M:%S"))
+    return out
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("name")
-    p.add_argument("dataset")
+    p.add_argument("dataset", nargs="?", default="")
+    p.add_argument("--finetune-rollout", default=None, help="base run for E1 fix F3")
     p.add_argument("--steps", type=int, default=20000)
     p.add_argument("--encoder", default="conv")
     p.add_argument("--lr", type=float, default=3e-4)
@@ -179,4 +264,7 @@ if __name__ == "__main__":
     p.add_argument("--device", default="mps")
     p.add_argument("--frozen-encoder", default=None)
     a = p.parse_args()
+    if a.finetune_rollout:
+        finetune_rollout(a.name, a.finetune_rollout, steps=a.steps if a.steps != 20000 else 5000)
+        raise SystemExit
     train(a.name, a.dataset, a.steps, a.encoder, a.lr, a.batch, a.seed, a.device, frozen_encoder=a.frozen_encoder)

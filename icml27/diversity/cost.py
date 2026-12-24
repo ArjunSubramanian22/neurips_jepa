@@ -53,7 +53,11 @@ def encode_episodes(model, ds, episodes, device, batch=1024):
     return lat
 
 
-def fit_temporal(name, wm_run, dataset, episodes=3000, steps=6000, batch=4096, seed=0, device="mps"):
+def fit_temporal(name, wm_run, dataset, episodes=3000, steps=6000, batch=4096, seed=0, device="mps",
+                 pairs_mode="log", target="log"):
+    """pairs_mode: 'log' samples the separation k log-uniformly (original), 'uniform'
+    samples it uniformly on [0, L - t1] (E1 fix F1). target: 'log' regresses log1p(k)
+    (original), 'linear' regresses k / L (E1 fix F2). episodes <= 0 means all training episodes."""
     out = RUNS / name
     out.mkdir(parents=True, exist_ok=True)
     if (out / "DONE").exists():
@@ -62,7 +66,8 @@ def fit_temporal(name, wm_run, dataset, episodes=3000, steps=6000, batch=4096, s
     ds = data.Episodes(dataset)
     train_eps, val_eps = split_episodes(ds.meta["episodes"], seed)
     rng = np.random.default_rng(seed)
-    pick = np.sort(rng.choice(train_eps, min(episodes, len(train_eps)), replace=False))
+    n_pick = len(train_eps) if episodes <= 0 else min(episodes, len(train_eps))
+    pick = np.sort(rng.choice(train_eps, n_pick, replace=False))
     vpick = val_eps[: max(1, episodes // 20)]
     t0 = time.time()
     lat, vlat = encode_episodes(model, ds, pick, device), encode_episodes(model, ds, vpick, device)
@@ -81,9 +86,13 @@ def fit_temporal(name, wm_run, dataset, episodes=3000, steps=6000, batch=4096, s
         e = torch.randint(len(src), (n,), generator=g)
         t1 = torch.randint(L + 1, (n,), generator=g)
         room = (L - t1).float()
-        k = torch.floor(torch.exp(torch.rand(n, generator=g) * torch.log1p(room))) - 1
+        if pairs_mode == "uniform":
+            k = torch.floor(torch.rand(n, generator=g) * (room + 1))
+        else:
+            k = torch.floor(torch.exp(torch.rand(n, generator=g) * torch.log1p(room))) - 1
         k = k.clamp(min=0).minimum(room).long()
-        return src[e, t1].float(), src[e, t1 + k].float(), torch.log1p(k.float()).to(device)
+        y = k.float() / L if target == "linear" else torch.log1p(k.float())
+        return src[e, t1].float(), src[e, t1 + k].float(), y.to(device)
 
     def qloss(pred, y):
         r = y - pred
@@ -106,7 +115,7 @@ def fit_temporal(name, wm_run, dataset, episodes=3000, steps=6000, batch=4096, s
             log.write(json.dumps({"step": step, "loss": loss.item(), "val_loss": vl, "val_corr": rho}) + "\n")
             log.flush()
     cfg = {"wm_run": wm_run, "dataset": dataset, "episodes": int(len(pick)), "steps": steps, "batch": batch,
-           "seed": seed, "tau": TAU, "encode_seconds": encode_seconds, "seconds": time.time() - t0}
+           "seed": seed, "tau": TAU, "pairs_mode": pairs_mode, "target": target, "encode_seconds": encode_seconds, "seconds": time.time() - t0}
     atomic_save({"head": head.state_dict(), "config": cfg}, out / "final.pt")
     (out / "config.json").write_text(json.dumps(cfg, indent=1))
     (out / "DONE").write_text("")
@@ -138,5 +147,7 @@ if __name__ == "__main__":
     p.add_argument("dataset")
     p.add_argument("--episodes", type=int, default=3000)
     p.add_argument("--steps", type=int, default=6000)
+    p.add_argument("--pairs", default="log", choices=("log", "uniform"))
+    p.add_argument("--target", default="log", choices=("log", "linear"))
     a = p.parse_args()
-    fit_temporal(a.name, a.wm_run, a.dataset, a.episodes, a.steps)
+    fit_temporal(a.name, a.wm_run, a.dataset, a.episodes, a.steps, pairs_mode=a.pairs, target=a.target)

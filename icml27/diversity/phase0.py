@@ -55,7 +55,7 @@ def bench(dataset, encoder, steps=200, batch=128, device="mps"):
 
 
 def home_eval(run, goals=192, seed=None, device="mps", iterations=30, samples=300, cost="latent", tag="",
-              context=2):
+              context=2, horizon=5):
     """Unseen start-goal pairs in the training unit."""
     from pathlib import Path
 
@@ -84,7 +84,7 @@ def home_eval(run, goals=192, seed=None, device="mps", iterations=30, samples=30
         cost_fn = costs.temporal_cost(costs.load_temporal(cost, device))
     t0 = time.time()
     res = plan.run_episodes(model, env, units, [p[0] for p in pairs], [p[1] for p in pairs], env.BUDGET,
-                            d.mean, d.std, plan.CEM(samples=samples, iterations=iterations), cost_fn,
+                            d.mean, d.std, plan.CEM(samples=samples, iterations=iterations, horizon=horizon), cost_fn,
                             device=device, seed=seed, context=context)
     seconds = time.time() - t0
     rr = np.random.default_rng(seed + 1)
@@ -107,7 +107,7 @@ def home_eval(run, goals=192, seed=None, device="mps", iterations=30, samples=30
     strata = np.array([r["stratum"] for r in rows])
     summary = {"run": run, "cost": cost, "env": env.name, "goals": len(rows), "success": int(succ.sum()), "rate": float(succ.mean()),
                "by_stratum": [float(succ[strata == k].mean()) for k in range(3)], "random": float(np.mean(random_ok)),
-               "seconds": seconds, "iterations": iterations, "samples": samples, "context": context, "seed": seed, "tag": tag,
+               "seconds": seconds, "iterations": iterations, "samples": samples, "context": context, "seed": seed, "tag": tag, "horizon": horizon,
                "env_steps": int(sum(r["steps"] for r in rows))}
     print(json.dumps(summary))
     with open(Path("reports/icml27/diversity/phase0") / "home_summary.jsonl", "a") as f:
@@ -127,6 +127,7 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=None)
     p.add_argument("--tag", default="")
     p.add_argument("--samples", type=int, default=300)
+    p.add_argument("--horizon", type=int, default=5)
     p.add_argument("--dataset", default="e1_nominal_1m")
     p.add_argument("--encoder", default="conv")
     p.add_argument("--steps", type=int, default=200)
@@ -137,6 +138,6 @@ if __name__ == "__main__":
         build_home(a.env, a.size)
     elif a.op == "home-eval":
         home_eval(a.run, a.goals, seed=a.seed, iterations=a.iterations, samples=a.samples, cost=a.cost,
-                  context=a.context, tag=a.tag)
+                  context=a.context, tag=a.tag, horizon=a.horizon)
     else:
         bench(a.dataset, a.encoder, a.steps)
