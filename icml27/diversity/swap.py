@@ -24,7 +24,7 @@ import numpy as np
 import torch
 
 from icml27.diversity import cost as costs
-from icml27.diversity import data, e1, e3, envs
+from icml27.diversity import data, e1, e2, e3, envs
 from icml27.diversity.train import RUNS, split_episodes
 
 OUT = Path("reports/icml27/diversity/phase0/swaps")
@@ -84,6 +84,28 @@ class E1Field:
         return self.dist[idx[..., 0], idx[..., 1]]
 
 
+class E2Field:
+    """True shortest-path distance to an E2 goal (e2.Geodesic), vectorized over positions."""
+
+    def __init__(self, maze, goal):
+        g = e2.Geodesic(maze, np.asarray(goal)[:2])
+        finite = np.isfinite(g.dist)
+        self.dist = np.where(finite, g.dist, g.dist[finite].max() + 1.0)
+        self.x0, self.n = g.xs[0], len(g.xs)
+
+    def __call__(self, pos):
+        idx = np.clip(np.rint((np.asarray(pos)[..., :2] - self.x0) / e2.FINE), 0, self.n - 1).astype(int)
+        return self.dist[idx[..., 0], idx[..., 1]]
+
+
+def privileged_fields(env, unit, targets):
+    if env.name == "e1":
+        return [E1Field(unit, t) for t in targets]
+    if env.name in ("e2", "e2r4"):
+        return [E2Field(unit, t) for t in targets]
+    return [e3_pose_cost(t, unit.symmetry) for t in targets]
+
+
 def e3_pose_cost(goal, symmetry):
     period = 2 * np.pi / symmetry
 
@@ -135,10 +157,7 @@ def run_arm(arm, model, env, unit, pairs, budget, ds, head, probe, device, seed,
         pos = np.array([np.asarray(p[0], np.float64) for p in chunk])
         tgt = np.array([np.asarray(p[1], np.float64) for p in chunk])
         gz = model.encode(torch.from_numpy(env.render_many([unit] * n, tgt))[:, None].to(device))[:, 0]
-        if env.name == "e1":
-            fields = [E1Field(unit, t) for t in tgt]
-        else:
-            fields = [e3_pose_cost(t, unit.symmetry) for t in tgt]
+        fields = privileged_fields(env, unit, tgt)
         done = np.zeros(n, bool)
         steps = np.zeros(n, int)
         traces = [[] for _ in range(n)]
@@ -174,7 +193,7 @@ def run_arm(arm, model, env, unit, pairs, budget, ds, head, probe, device, seed,
                         zf = torch.cat([model.encode(x)[:, 0] for x in img.split(2400)])
                         c = head(zf, gz[index]) if head is not None else (zf - gz[index]).square().sum(-1)
                     else:
-                        feat = final if env.name == "e1" else state_features("e3", final)
+                        feat = state_features(env.name, final)
                         c = torch.tensor(np.concatenate([fields[i](feat[idx_np == i]) for i in range(n)]),
                                          device=device, dtype=torch.float32)
                 c = c.view(n, samples)
