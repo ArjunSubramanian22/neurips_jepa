@@ -53,7 +53,7 @@ This is a corollary of Sobal et al. 2022 applied to a 2026 recipe. It could supp
 
 ## Must re-verify before any citation
 
-- PLDM's Appendix D.1.2 table values, which came from a summary.
+- PLDM's Appendix D.1.2 table: VERIFIED from the PDF (arXiv 2502.14819v4, p. 20) on 24 Dec. The rows match the summary exactly: full objective 98.0/98.7; α = 0: 13.4/11.4; β = 0: 29.2/7.8; δ = 0: 71.0/95.6; ω = 0: 98.0/75.5 (Two-Rooms / Diverse Maze with 5 maps). Note (D.1.4): PLDM's Diverse PointMaze encoder is spatial (16×26×26) and appends velocity planes; it is a different architecture from ours.
 - LeJEPA §4 onward.
 - LeWM §4.3 onward.
 - A keyword search of arXiv and OpenReview; the fetch agent had no search engine.
