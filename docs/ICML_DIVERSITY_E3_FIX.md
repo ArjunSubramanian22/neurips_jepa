@@ -93,3 +93,12 @@ The corrected diagnosis is that the v1 latents are nearly insensitive to block r
 - Of the 51 goals needing more than 20° of rotation, 84% succeed with the temporal head.
 - H1 reaches 50%, so H2 is not run.
 - The temporal head in the E1-chosen configuration is evaluated once E1's choice is final. The retest then uses the better cost on development goals.
+
+## Frozen retest rule for E3b (24 December, 05:00 CST, before the F2 head exists)
+
+- **Head:** `e3b_home_temporal_F2` is trained in the E1-chosen configuration and evaluated on the same 96 development goals.
+- **Cost for the retest:** whichever of latent L2 (70/96) and the F2 head scores higher on development goals. Ties go to F2.
+- **Retest:** 192 fresh goals at seed 343500, CEM 300/30/30. Pass: at least 50%.
+- **Reported on the same goals:**
+  - The other cost.
+  - The chosen cost with the reduced planner 300/10/30.
