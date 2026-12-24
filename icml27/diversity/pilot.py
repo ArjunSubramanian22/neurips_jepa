@@ -119,9 +119,10 @@ def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horiz
                             plan.CEM(samples=samples, iterations=iterations, horizon=horizon),
                             costs.temporal_cost(costs.load_temporal(head, device)), device=device,
                             seed=CEM_SEED[e], context=2)
-    rows = [{"env": e, "seed": s, "cell": label, "unit": g[0], "unit_seed": g[1], "difficulty": g[5],
-             "stratum": g[6], "start": np.asarray(g[3]).tolist(), "target": np.asarray(g[4]).tolist(), **r}
-            for g, r in zip(goals, res)]
+    rows = [{"env": e, "seed": s, "cell": label, "goal_index": i, "unit": g[0], "unit_seed": g[1],
+             "difficulty": g[5], "stratum": g[6], "start": np.asarray(g[3]).tolist(),
+             "target": np.asarray(g[4]).tolist(), **r}
+            for i, (g, r) in enumerate(zip(goals, res))]
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".tmp")
     tmp.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
