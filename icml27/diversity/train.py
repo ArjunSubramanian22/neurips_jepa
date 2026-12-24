@@ -27,14 +27,27 @@ def split_episodes(n, seed, val_fraction=0.05):
 
 
 def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, device="mps",
-          eval_every=1000, save_minutes=10.0, warmup=500):
+          eval_every=1000, save_minutes=10.0, warmup=500, frozen_encoder=None):
+    """frozen_encoder: run name whose encoder and projector are loaded and frozen; the
+    action encoder, predictor and pred_proj are then trained from scratch on `dataset`
+    with the prediction loss only (SIGReg on fixed latents is constant)."""
     out = RUNS / name
     out.mkdir(parents=True, exist_ok=True)
     data = Episodes(dataset)
     train_ep, val_ep = split_episodes(data.meta["episodes"], seed)
     torch.manual_seed(seed)
     model = WorldModel(encoder, size=data.meta["size"], action_dim=5 * data.meta["action_dim"]).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-3)
+    reg_weight = 0.09
+    if frozen_encoder:
+        src = torch.load(RUNS / frozen_encoder / "final.pt", map_location=device, weights_only=False)
+        keep = {k: v for k, v in src["model"].items() if k.startswith(("encoder.", "projector."))}
+        missing = model.load_state_dict(keep, strict=False)
+        assert not missing.unexpected_keys
+        for m in (model.encoder, model.projector):
+            for prm in m.parameters():
+                prm.requires_grad_(False)
+        reg_weight = 0.0
+    opt = torch.optim.AdamW([q for q in model.parameters() if q.requires_grad], lr=lr, weight_decay=1e-3)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / warmup) * 0.5 * (1 + np.cos(np.pi * min(s, steps) / steps)))
     state_path = out / "state.pt"
@@ -47,7 +60,8 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
     if rng_state is not None:
         rng.bit_generator.state = rng_state
     config = dict(name=name, dataset=dataset, steps=steps, encoder=encoder, lr=lr, batch=batch,
-                  seed=seed, device=device, train_episodes=len(train_ep), val_episodes=len(val_ep))
+                  seed=seed, device=device, train_episodes=len(train_ep), val_episodes=len(val_ep),
+                  frozen_encoder=frozen_encoder)
     (out / "config.json").write_text(json.dumps(config, indent=1))
     log = (out / "log.jsonl").open("a")
     val_rng = np.random.default_rng(12345)
@@ -56,8 +70,10 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
     step = start
     while step < steps:
         model.train()
+        if frozen_encoder:
+            model.encoder.eval(), model.projector.eval()
         pix, act = data.sample(rng, batch, train_ep)
-        loss, pred, reg = model.loss(pix.to(device), act.to(device))
+        loss, pred, reg = model.loss(pix.to(device), act.to(device), weight=reg_weight)
         if not torch.isfinite(loss):
             if retried:
                 raise FloatingPointError(f"{name}: nonfinite loss at step {step} after a retry")
@@ -69,7 +85,7 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
             continue
         opt.zero_grad(set_to_none=True)
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        torch.nn.utils.clip_grad_norm_([q for q in model.parameters() if q.requires_grad], 1.0)
         opt.step(), sched.step()
         step += 1
         if step % 100 == 0:
@@ -110,5 +126,6 @@ if __name__ == "__main__":
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--device", default="mps")
+    p.add_argument("--frozen-encoder", default=None)
     a = p.parse_args()
-    train(a.name, a.dataset, a.steps, a.encoder, a.lr, a.batch, a.seed, a.device)
+    train(a.name, a.dataset, a.steps, a.encoder, a.lr, a.batch, a.seed, a.device, frozen_encoder=a.frozen_encoder)
