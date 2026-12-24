@@ -112,6 +112,24 @@ class E2:
         return e2.goals(unit, count, rng)
 
 
+class E2R4(E2):
+    """E2 with PLDM's step: action repeat 4 (20 MuJoCo substeps per step)."""
+
+    name = "e2r4"
+    _sims = {}
+    BUDGET = 200
+
+    @staticmethod
+    def collect(unit, episodes, length, rng, size=64):
+        return e2.collect(unit, episodes, length, rng, size, substeps=4 * e2.SUBSTEPS)
+
+    @classmethod
+    def sim(cls, unit):
+        if unit not in cls._sims:
+            cls._sims[unit] = e2.Sim(unit, substeps=4 * e2.SUBSTEPS)
+        return cls._sims[unit]
+
+
 class E3:
     name = "e3"
     ACTION_DIM = 2
@@ -155,7 +173,7 @@ class E3:
         return e3.goals(unit, count, rng)
 
 
-REGISTRY = {"e1": E1, "e2": E2, "e3": E3}
+REGISTRY = {"e1": E1, "e2": E2, "e2r4": E2R4, "e3": E3}
 
 
 def get(name):

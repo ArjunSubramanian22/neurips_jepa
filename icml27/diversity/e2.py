@@ -17,6 +17,7 @@ import numpy as np
 
 INTERIOR = 4
 SIZE = INTERIOR + 2
+D4RL_FRAME_SKIP = 5
 SUBSTEPS = 5  # one D4RL step (frame_skip 5); a 5-step action block ~ one PLDM step (repeat 4)
 FIRST_SEED = 320000
 SUCCESS = 0.5  # half a cell, in maze units; fixed before any result
@@ -136,8 +137,9 @@ def xml(maze):
 class Sim:
     """One maze: physics plus a 64-pixel top-down renderer."""
 
-    def __init__(self, maze, render=True):
+    def __init__(self, maze, render=True, substeps=SUBSTEPS):
         self.maze = maze
+        self.substeps = substeps
         self.model = mujoco.MjModel.from_xml_string(xml(maze))
         self.data = mujoco.MjData(self.model)
         self.renderer = mujoco.Renderer(self.model, IMAGE, IMAGE) if render else None
@@ -149,7 +151,10 @@ class Sim:
 
     def step(self, action):
         self.data.ctrl[:] = np.clip(action, -1, 1)
-        mujoco.mj_step(self.model, self.data, nstep=SUBSTEPS)
+        for _ in range(self.substeps // D4RL_FRAME_SKIP):
+            # D4RL MazeEnv.step clips velocity to [-5, 5] before every frame-skip-5 step.
+            self.data.qvel[:] = np.clip(self.data.qvel, -5.0, 5.0)
+            mujoco.mj_step(self.model, self.data, nstep=D4RL_FRAME_SKIP)
         mujoco.mj_forward(self.model, self.data)  # refresh kinematics so images match qpos
         return np.r_[self.data.qpos, self.data.qvel].copy()
 
@@ -174,9 +179,9 @@ def cell_of(qpos):
     return int(np.floor(qpos[0] + BODY_OFFSET - 0.5)), int(np.floor(qpos[1] + BODY_OFFSET - 0.5))
 
 
-def collect(maze, episodes, length, rng, size=IMAGE):
+def collect(maze, episodes, length, rng, size=IMAGE, substeps=SUBSTEPS):
     """Random-action episodes from random open cells with small random velocity (PLDM)."""
-    sim = Sim(maze)
+    sim = Sim(maze, substeps=substeps)
     cells = sim.free_cells()
     states = np.empty((episodes, length + 1, 4), np.float32)
     actions = rng.uniform(-1, 1, size=(episodes, length, 2)).astype(np.float32)

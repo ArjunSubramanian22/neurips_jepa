@@ -21,3 +21,7 @@ Both arms plan on identical goals with an identical CEM noise seed.
 **Limitation stated in advance.** One model per environment, so the interval covers goals but not training seeds. The decision concerns the planner, not the model.
 
 **Analysis.** `python3.13 -m icml27.diversity.budget` writes `reports/icml27/diversity/phase0/budget_decision.json`.
+
+## Amendment, 23 December, before any budget result
+
+E2 was missing D4RL's velocity clip (qvel clipped to ±5 before every frame-skip-5 step). The E2 nominal data and model were rebuilt with the clip. The E2 arms run on the rebuilt `e2_home_conv_s0` with the same goals, seeds and rule. No E2 budget result had been produced before the change.
