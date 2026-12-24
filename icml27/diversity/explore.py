@@ -443,7 +443,7 @@ def random_floor(env, goals="val", seed=None, repeats=4, rng_seed=0):
 
 REPAIR = {"tv1": dict(time_var=1.0, time_margin=0.5), "tv3": dict(time_var=3.0, time_margin=0.5),
           "tv3idm": dict(time_var=3.0, time_margin=0.5, idm=1.0)}
-MIX = "p5"  # dynamics data: layout 0 plus 5% of episodes spread over training layouts 1..63
+MIX = "p5"  # narrow dynamics data with 5% of episodes replaced by episodes from training layouts 24..63
 
 
 def r_enc(e, k, s, tag):
@@ -458,24 +458,35 @@ def r_cst(e, ke, kc, s, tag):
     return f"{e}_cost_E{ke}{tag}_C{kc}_s{s}"
 
 
-def mix_dataset(e, s):
-    """D_1 with 5% diverse dynamics data: 9,500 episodes on training layout 0 and 500 spread over
-    layouts 1..63 of replicate s (fixed total 10,000)."""
-    from icml27.diversity import data
-
-    tr = pools.splits(e)[f"train_s{s}"]
-    rest = [EPISODES_MIX // 63 + (i < EPISODES_MIX % 63) for i in range(63)]
-    specs = [(tr[0][1].to_dict(), pools.EPISODES - EPISODES_MIX)] + [(u.to_dict(), n) for (_, u), n in zip(tr[1:], rest)]
-    name = f"{e}_K1{MIX}_s{s}"
-    data.build(name, e, specs, seed=pools.BASE[e] + 950 + s, size=64)
-    return name
-
-
+MIX_LAYOUTS = range(24, 64)  # remedy layouts: training layouts 24..63 only (never layout 0..7, the narrow
+# set, nor 8..23, which serve as the tr64 evaluation goals/probes); fixed before any remedy run
 EPISODES_MIX = 500
 
 
+def mix_dataset(e, s, k=1):
+    """Narrow dynamics data with 5% diverse episodes REPLACING narrow ones: the K-layout narrow
+    set gets 9,500 episodes (split evenly over its K layouts as in D_K) and 500 go to training
+    layouts 24..63 of replicate s (12 or 13 each). Total 10,000 episodes, as for every D_K."""
+    from icml27.diversity import data
+
+    tr = pools.splits(e)[f"train_s{s}"]
+    narrow = pools.EPISODES - EPISODES_MIX
+    nper = [narrow // k + (i < narrow % k) for i in range(k)]
+    m = len(MIX_LAYOUTS)
+    mper = [EPISODES_MIX // m + (i < EPISODES_MIX % m) for i in range(m)]
+    specs = [(tr[i][1].to_dict(), n) for i, n in enumerate(nper)] + \
+            [(tr[j][1].to_dict(), n) for j, n in zip(MIX_LAYOUTS, mper)]
+    assert sum(n for _, n in specs) == pools.EPISODES
+    name = f"{e}_K{k}{MIX}_s{s}"
+    data.build(name, e, specs, seed=pools.BASE[e] + 950 + 10 * s + k, size=64)
+    return name
+
+
 def dataset_for(e, s, k):
-    return mix_dataset(e, s) if k == "1" + MIX else pools.dataset_name(e, s, int(k))
+    k = str(k)
+    if k.endswith(MIX):
+        return mix_dataset(e, s, int(k[: -len(MIX)]))
+    return pools.dataset_name(e, s, int(k))
 
 
 def r_chain(e, s, tag, cells, goalsets=("val",)):

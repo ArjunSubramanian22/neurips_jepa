@@ -51,31 +51,62 @@ For reference: the baseline K = 64 scores 3e-5 with strongly negative R², and t
 
 ## Step 4: does the mismatch survive the repaired loss?
 
-With the chosen setting, train cells (1, 1, 1), (64, 1, 1), (1, 64, 1) and (64, 64, 1) on E2 and on E3b, replicate 0 (one development seed each). Evaluate them on the validation goals.
+**Amended 24 December 2026, 13:45 CST, at the user's instruction, before any step 4 model was trained.** The pilot, G1 and U1–U3 are unchanged.
 
-- **Mismatch** Δ_mis = S(64, 1, 1) − S(1, 1, 1), as a paired difference on the same goals. The 95% CI is a bootstrap over units, then goals.
-- **SURVIVES** in an environment if Δ_mis ≤ −7 points and the CI upper bound is below 0.
-- **VANISHES** if Δ_mis > −3 points.
-- Anything else is **UNCLEAR**.
-- Also reported: the interaction [S(64, 64, 1) − S(1, 64, 1)] − Δ_mis.
+With the chosen setting, train cells (1, 1, 1), (64, 1, 1), (1, 64, 1) and (64, 64, 1) on E2 and on E3b, replicate 0 (one development seed). Evaluate them on the validation goals. The narrow level N is 1, except in E2 under the floor rule below.
+
+**Reported in every environment, all as paired differences on the same goals with 95% CIs** (bootstrap over units, then goals within units). The rescue alone does not support the claim that a diverse encoder hurts.
+
+| Quantity | Definition |
+|---|---|
+| Harm | S(64, N, 1) − S(N, N, 1) |
+| Rescue | S(64, 64, 1) − S(64, N, 1) |
+| Interaction | [S(64, 64, 1) − S(N, 64, 1)] − [S(64, N, 1) − S(N, N, 1)] |
+
+**Decision on the harm, per environment:**
+- **SURVIVES:** harm ≤ −7 points and the CI upper bound < 0.
+- **VANISHES:** the CI excludes a harm of 7 points or more (lower bound > −7).
+- **INCONCLUSIVE:** anything else. The affected cells get a second development seed (replicate 1), and both seeds are reported. Inconclusive is never read as a pass.
+
+**E2 floor rule.** E2 can test the harm only if the narrow baseline S(N, N, 1), under the repaired loss and on the 76 validation goals, beats the random-action floor (9.9%) by at least 15 points, i.e. S ≥ 24.9%.
+- If the narrow baseline at N = 1 fails this, E2 is reported as "untestable for harm at N = 1", not as "mismatch vanished". The one fix below is then applied.
+- If the narrow baseline still fails after the fix, E2 is "untestable for harm" and the question rests on E3b.
+
+**The one fix, chosen on development data: N = 8 as the narrow level in E2.**
+- Every E2 cell becomes (8, 8, 1), (64, 8, 1), (8, 64, 1) and (64, 64, 1), with the same loss, steps, goals and planner.
+- Basis, from pilot E2 rows (old loss, validation goals), with the random floor split by stratum (goals 3–4 cells apart / 5–6 / 7+): 15.6 / 7.8 / 0%.
+
+  | Cell | Seed 0 | Seed 1 | By stratum, seed 0 / seed 1 |
+  |---|---|---|---|
+  | E1_D1_C1 | 6.6% | 21.1% | 9 / 6 / 0 and 25 / 25 / 0 |
+  | E8_D8_C8 | 23.7% | 21.1% | 38 / 19 / 0 and 31 / 19 / 0 |
+
+- The alternative, closer goals, was rejected because random success rises with them: on 3–4-cell goals the K = 1 cell scores 9 and 25% against 15.6% for random actions. A K = 1 encoder does not transfer to unseen mazes at any distance.
+- **Added time:** one repaired K = 8 encoder (about 100 minutes, in parallel with other jobs); dynamics (8, 8), (64, 8) and (8, 64); cost (8, 1); four evaluations. About 2 hours of wall time.
 
 ## Step 5: what the result adds beyond "narrow dynamics fails on unfamiliar latents"
 
-All of these are exploratory, on replicate 0 with the chosen loss, in both environments.
+All exploratory, on replicate 0 with the chosen loss, in each environment where the harm is testable:
 
-1. **Size.** Δ_mis in points and relative to S(1, 1, 1), next to the gain from diversifying dynamics.
-2. **Invisible on training layouts.**
-   - Cells (1, 1, 1) and (64, 1, 1) on the 32–48 `tr1` goals, which are D1's own layout.
-   - The same comparison of rollout error on the `tr1_s0` probe set.
-   - Prediction: no planning difference on training layouts, so the harm cannot be seen during training.
-3. **Offline predictor.**
+1. **Size:** the harm, rescue and interaction above, in points and relative to S(N, N, 1).
+2. **Invisible on training layouts:**
+   - Cells (N, N, 1) and (64, N, 1) on goals drawn on the narrow layouts: the `tr1` goals for N = 1. For N = 8, new goals on training layouts 0–7 are drawn in the same way.
+   - The same comparison of rollout error on the matching probe set.
+3. **Offline predictor:**
    - The relative 5-block rollout error on held-out probe layouts (`dynerr`, `val`) for every dynamics run.
-   - The question is whether its ratio (E64, D1) / (E1, D1) predicts the sign and size of Δ_mis across environments, seeds and losses.
+   - Does the ratio (E64, D_N) / (E_N, D_N) predict the sign and size of the harm across environments, seeds and losses?
    - Its rank correlation with success, over all dynamics runs, is reported.
-4. **Cheap remedy.**
-   - Dynamics data D_1p5: 9,500 episodes on layout 0 plus 500 spread over training layouts 1–63, at the same total of 10,000.
-   - Cell (64, 1p5, 1) is compared with (64, 1, 1) and (64, 64, 1).
-   - A remedy "works" if it recovers at least half the gap from (64, 1, 1) to (64, 64, 1).
+4. **Cheap remedy, control fixed now:**
+   - Dynamics data D_Np5: 5% of the episodes (500) replace narrow episodes. The narrow layouts keep 9,500 episodes, split evenly as in D_N, at the same total of 10,000 episodes and the same 20,000 steps.
+   - The 500 come only from training layouts 24–63 of the replicate (12 or 13 each). Never from the narrow layouts, never from layouts 8–23 (used as the `tr64` evaluation goals and probes), and never from any validation or test layout.
+   - Cell (64, Np5, 1) is compared with (64, N, 1) and (64, 64, 1). The remedy "works" if it recovers at least half the gap from (64, N, 1) to (64, 64, 1).
+
+## Correction (item 5 of the 24 December amendment)
+
+Rechecked against the PLDM PDF, arXiv 2502.14819v4, p. 20, App. D.1.2. The column order is Two-Rooms, then Diverse Maze.
+- Removing time-similarity (δ) gives 71.0 on Two-Rooms and **95.6** on Diverse Maze. It barely matters on the diverse maze.
+- The terms that matter most on Diverse Maze are covariance (β, 7.8) and variance (α, 11.4).
+- Any statement that time-similarity matters most on the diverse maze is wrong. The table in `docs/ICML_DIVERSITY_PRIOR_COLLAPSE.md` matches the PDF.
 
 ## Forecast
 
@@ -83,7 +114,7 @@ All of these are exploratory, on replicate 0 with the chosen loss, in both envir
 
 **Dynamics, costs and evaluations:** minutes to tens of minutes each.
 
-**Total:** about 8 encoder trainings at about 100 minutes each with 3 shared slots. That is about 5–6 hours of wall time, plus about 3 hours of dynamics, cost, evaluation and mix-dataset builds. Overall about one day of queue time, behind the pilot and the E3b replicate-1 checks.
+**Total** (plus about 2 hours if the E2 N = 8 fix is needed): about 8 encoder trainings at about 100 minutes each with 3 shared slots. That is about 5–6 hours of wall time, plus about 3 hours of dynamics, cost, evaluation and mix-dataset builds. Overall about one day of queue time, behind the pilot and the E3b replicate-1 checks.
 
 ## Results
 
