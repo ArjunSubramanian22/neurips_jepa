@@ -16,3 +16,10 @@
   - F2 with the reduced planner 300/10/30.
   - Random-action success.
 - **One run each, no reruns.**
+
+## Result (24 December, 05:25 CST): E2 PASSES G0
+
+- **Primary** (F2 head, CEM 300/30/30, seed 323000): **137/192 = 71.4%**, Wilson 95% interval [64.6, 77.3].
+  - The pass rule was a point estimate of at least 70%. Its lower bound is below 70%, which is reported as stated.
+  - By stratum: 0.58 (3–4 cells) and 0.84 (5–6 cells). Random actions: 12.0%.
+- **Secondary arms** (original head; F2 at 300/10/30) are reported when they finish.

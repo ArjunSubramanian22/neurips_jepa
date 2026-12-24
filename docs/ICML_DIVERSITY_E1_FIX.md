@@ -86,3 +86,15 @@ F3 also failed to lower open-loop validation error: block-5 error went from 0.01
   - The original head with 300/30/30 (old pipeline).
   - F2 with the reduced planner 300/10/30, which later stages use per the budget decision.
 - **One run each, no reruns.**
+
+## Retest result (24 December, 05:25 CST): E1 FAILS G0
+
+- **Primary** (F2 head, CEM 300/30/30, 192 fresh goals at seed 313000): **127/192 = 66.1%**, Wilson 95% interval [59.2, 72.5]. The pass bar was 134/192 (70%), so **E1 fails G0**.
+  - By stratum: short 0.80, medium 0.66, long 0.53. Random actions: 0.5%.
+  - On development goals the same configuration scored 138/192 (71.9%). The 5.8-point drop on fresh goals is consistent with selection on development goals plus sampling noise.
+- **Secondary arms** on the same goals (original head at 300/30/30; F2 at 300/10/30) are reported below when they finish. They cannot change the outcome.
+- **Consequence**, per the user's rule ("If E1 still fails, continue only with environments that passed"): E1 leaves the main program. Its results so far are kept and reported as a negative result:
+  - the swap diagnosis;
+  - the cost saturation;
+  - the planner-budget effect;
+  - the failed gate.

@@ -4,7 +4,7 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-**Stage 1: close G0 (due 27 December).** Last update: 24 December 2026, 02:35 CST.
+**Stage 1: close G0 (due 27 December).** Last update: 24 December 2026, 05:30 CST.
 
 ## Infrastructure
 
@@ -22,10 +22,10 @@ This file is the resume point after any interruption. Update it at every decisio
 | Download PLDM code, record commit, read it | done (notes in the novelty doc) |
 | Read 2612.07580, 2502.14819, 2611.17529 in full (+2610.05550, 2606.32026) | done. None makes our claim; AdaJEPA is closest |
 | E1 swap diagnosis on 71 failed development goals (arms LL/TL/LP/TP) | done: LL 18, TL 30, LP 41, TP 57. Cost is the main bottleneck, on long goals |
-| E1: pre-list at most 4 fixes, choose on development goals, freeze, retest on ≥192 fresh goals (seed 313000) | fixes F1–F4 pre-listed and committed (`docs/ICML_DIVERSITY_E1_FIX.md`). Dev results: F1 125/192, F2 138/192 (71.9%); F3 and F4 running |
-| E2: D4RL velocity clip added (bug fix); rebuild data, model and head, re-evaluate | rebuilt. Dev: latent 48/64, temporal 52/64 (81%). Budget arms running. Fresh-goal retest after the cost-fix choice |
+| E1: pre-list at most 4 fixes, choose on development goals, freeze, retest on ≥192 fresh goals (seed 313000) | **FAIL.** Dev: F1 125, F2 138, F3 109, F4 55 (/192); F2 chosen. Fresh retest: 127/192 (66.1%, CI 59.2–72.5) against a bar of 134. E1 leaves the main program |
+| E2: D4RL velocity clip added (bug fix); rebuild data, model and head, re-evaluate | **PASS.** Fresh retest with the F2 head: 137/192 (71.4%, CI 64.6–77.3) |
 | E3: finish the 96-px run, evaluate both costs; swaps if still failing | 96 px fails: latent 14/96, temporal 11/96. Probes show the latents lack block orientation (R² ≈ 0) because the block is tiny in the frame. Fix pre-registered as E3b (Push-T proportions, cell 40; ceiling 56/60) in `docs/ICML_DIVERSITY_E3_FIX.md`; job 013 is building and training it. v1 swaps queued for the record (job 045) |
-| Reduced planner against 300/30/30 on the same goals (95% CI within 2 points) | E1: reduced 285/384 (74.2%) against full 242/384 (63.0%), so the reduced planner is 11 points better (paired CI pending E2). E2 arms wait for the rebuild |
+| Reduced planner against 300/30/30 on the same goals (95% CI within 2 points) | **Use reduced (300/10/30).** Pooled +5.6 points, CI [+2.9, +8.3] |
 | DINO-WM Wall reproduction | paused, 1/96 |
 | PLDM reproduction on our E2 generator | port done (parameter counts match); data built; random baseline done; training infeasible at the released 10 epochs (≈5 s/step on a shared GPU, 14 s/step on CPU). See `docs/ICML_DIVERSITY_PLDM.md` |
 | Stage 2 prep: layout pools and splits (`pools.py`), frozen-encoder staged training (`train.py --frozen-encoder`) | done, committed |
@@ -42,6 +42,7 @@ The single-layout G0 attempt is detailed in `docs/ICML_DIVERSITY_PHASE0_RESULTS.
 
 ## Decisions
 
+- **24 Dec, 05:30:** E1 failed its G0 retest. Per the rule, the program continues with the environments that pass: E2 passed; E3b's dev evaluation and retest are pending. If E3b fails, fewer than two environments pass and the program stops to ask the user.
 - **24 Dec, observation:** on E1, more CEM iterations hurt (63.0% at 30, 74.2% at 10). This is consistent with the planner exploiting errors in the learned cost. It goes in the paper as a planner-budget ablation, not a tuning choice; the frozen budget rule decides.
 - **23 Dec:** E2 bug fix. D4RL clips qvel to ±5 before each frame-skip step, and our E2 did not. Pre-fix E2 outputs moved to `reports/.../phase0/obsolete_preclip/`; E2 is rebuilt and re-gated. A budget-protocol amendment was logged before any E2 budget result.
 - **23 Dec:** finding. Under PLDM's released protocol (200 steps × action repeat 4), uniformly random actions reach the goal in 97.5–99.5% of held-out trials on our generator. PLDM's layout-generalization numbers therefore cannot separate methods at that budget, and we keep E2 at a 50-step D4RL budget with random success reported.
