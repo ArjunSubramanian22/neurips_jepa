@@ -62,6 +62,27 @@ Each fix is a change to the general M1 pipeline. The chosen fix becomes the defa
 - **Pass:** at least 70% success (134/192). The Wilson 95% interval is reported with it.
 - The development baseline is also evaluated on the same 192 fresh goals, so old and new results are reported side by side.
 
-## Results
+## Development results (192 goals, seed 312000, CEM 300/30/30)
 
-Not run yet.
+| Config | Success | Short / medium / long | vs baseline |
+|---|---|---|---:|
+| Baseline (original head) | 121/192 (63.0%) | 0.89 / 0.61 / 0.39 | — |
+| F1: uniform k, all episodes, 18k steps | 125/192 (65.1%) | 0.84 / 0.61 / 0.50 | +2.1 |
+| **F2: F1 + linear target** | **138/192 (71.9%)** | 0.86 / 0.77 / 0.53 | **+8.9** |
+| F3: rollout fine-tune of the predictor | 109/192 (56.8%) | 0.88 / 0.50 / 0.33 | −6.3 |
+| F4: CEM horizon 10 | 55/192 (28.6%) | 0.47 / 0.30 / 0.09 | −32.8 |
+
+**Choice: F2.** F3 does not improve by 3 points or more, so no combination is evaluated. F2 becomes the default goal-cost configuration of the M1 pipeline for every environment: `--episodes 0 --steps 18000 --pairs uniform --target linear`.
+
+F3 also failed to lower open-loop validation error: block-5 error went from 0.0112 to 0.0108, and block-1 error rose from 0.0026 to 0.0033. F4's collapse suggests that a longer horizon compounds model error under this cost.
+
+## Frozen retest (24 December, 04:55 CST)
+
+- **Model:** `e1_home_conv_s0` (final.pt sha256 prefix ed802a059e1d7185).
+- **Cost:** `e1_home_temporal_F2` (final.pt sha256 prefix 2bad9d9df6e26a10).
+- **Goals:** 192 fresh goals at seed 313000, never used before. CEM seed equals the goal seed, as in home-eval.
+- **Primary:** CEM 300/30/30, horizon 5, context 2, the configuration selected on development goals. Pass: at least 134/192 (70%), with a Wilson 95% interval.
+- **Reported alongside, on the same goals:**
+  - The original head with 300/30/30 (old pipeline).
+  - F2 with the reduced planner 300/10/30, which later stages use per the budget decision.
+- **One run each, no reruns.**
