@@ -402,3 +402,32 @@ def encoder_content(env, seeds=(0, 1), device="cpu"):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"encoder_content_{env}.json").write_text(json.dumps(res, indent=1))
     return res
+
+
+def random_floor(env, goals="val", seed=None, repeats=4, rng_seed=0):
+    """Random-action success (uniform actions in [-1, 1] for the budget) on a goal set: the
+    floor named in the pilot protocol. `repeats` independent action draws per goal."""
+    from icml27.diversity import envs
+
+    e = envs.get(env)
+    gs = goal_set(env, goals, seed)
+    rng = np.random.default_rng(rng_seed)
+    rows = []
+    for i, g in enumerate(gs):
+        hits = 0
+        for _ in range(repeats):
+            st = np.asarray(g[3], np.float64)
+            for t in range(e.BUDGET):
+                st = e.step(g[2], st, rng.uniform(-1, 1, e.ACTION_DIM))
+                if e.success(st, g[4], g[2]):
+                    hits += 1
+                    break
+        rows.append({"goal_index": i, "unit": g[0], "rate": hits / repeats})
+    per_unit = [np.mean([r["rate"] for r in rows if r["unit"] == u]) for u in sorted({r["unit"] for r in rows})]
+    out = {"op": "random_floor", "env": env, "goals": goals, "seed": seed, "n": len(rows), "repeats": repeats,
+           "rate": float(np.mean(per_unit))}
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / "summary.jsonl", "a") as f:
+        f.write(json.dumps(out) + "\n")
+    print(json.dumps(out), flush=True)
+    return out

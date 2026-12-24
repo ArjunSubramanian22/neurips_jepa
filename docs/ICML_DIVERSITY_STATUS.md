@@ -4,6 +4,28 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
+### Latest (24 December 2026, 13:40 CST): resume here
+
+**Pilot (frozen).**
+- Replicate 0 is complete for E2 and E3b. Replicate 1 is running in the queue (jobs 061_*), with the last cells expected around 16:30.
+- G1 has not been applied yet. When all 24 replicate-1 jsonl files exist, run `python3.13 -m icml27.diversity.pilot_analysis --forecast-hours H`, apply the rule in `docs/ICML_DIVERSITY_PILOT_PROTOCOL.md` exactly, and report each seed separately.
+- Replicate 0 alone fails criterion 1 in both environments: ceiling minus floor is E2 +1.3 and E3b +10.4, against a bar of +15. That points to STOP.
+
+**Exploratory work** (development data only), recorded in `docs/ICML_DIVERSITY_PILOT_EXPLORATORY.md`; code in `icml27/diversity/explore.py`.
+- **E3b mismatch, replicate 0, paired 95% CIs:**
+  - E64_D1_C1 − E1_D1_C1 = −19.8 [−34.4, −5.2].
+  - E64_D64_C64 − E64_D1_C64 = +29.2 [+13.5, +44.8].
+  - Dynamics error: (E64, D1) has rollout error equal to (E1, D1) on D1's own layout, but higher on unseen layouts (rel 0.20 vs 0.12).
+  - Seed-1 checks are queued as jobs 080 and 081 (TL swaps), and dynerr runs once seed 1 exists.
+- **E2:**
+  - The K = 64 encoder collapses to layout identity in replicate 0: within-episode share 3e-5, val_pred 1e-4.
+  - Replicate 1 is heading the same way: pred 0.0026 at step 9.8k.
+  - The random-action floor is 9.9% on validation goals (E3b: 0%).
+- **Collapse track halted (24 Dec, 13:40).** Novelty check: the mechanism is published (Sobal et al. 2022, arXiv 2211.10831), and PLDM's loss already includes and ablates the fix: a variance-across-time term plus IDM. See `docs/ICML_DIVERSITY_PRIOR_COLLAPSE.md`. Job 065 (3× longer K = 64) is deferred to `queue/deferred/`. Steps 2–5 of the collapse plan have not run; waiting for the user.
+- **Mismatch protocol:** a draft is in `docs/ICML_DIVERSITY_MISMATCH_PROTOCOL_DRAFT.md`. It is NOT frozen and NOT launched. No confirmatory run starts until the user replies.
+- **Queue order:** pilot 061, then E2 training-layout planning 067, then E3b TL swaps 080 and 081, then E2 swaps 088. Jobs 090 and 065 are deferred.
+
+
 **Stage 2: pilot (due 31 December).** Stage 1 closed on 24 December at 07:00 CST. Last update: 24 December 2026, 07:00 CST.
 
 **G0 outcome:**
