@@ -1,0 +1,67 @@
+# E1 fix: diagnosis, pre-listed fixes, selection rule
+
+Written 24 December 2026, 00:20 CST, after the swap diagnosis and before any fix was implemented or evaluated.
+
+## Starting point
+
+On the 192 E1 development home goals (seed 312000, CEM 300/30/30, context 2), M1 with the temporal-head cost succeeds on 121/192 (63.0%). The target is 70%.
+
+## Swap diagnosis (71 failed development goals, CEM seed 315000)
+
+Arms:
+- **LL:** learned dynamics, learned cost.
+- **TL:** true simulator rollouts, learned cost on the encoded true final frame.
+- **LP:** learned dynamics, geodesic cost on the ridge-probed state (probe R² 0.998).
+- **TP:** true dynamics, true geodesic cost.
+
+| Arm | Short (7) | Medium (25) | Long (39) | Total |
+|---|---:|---:|---:|---:|
+| LL | 4 | 10 | 4 | 18/71 (25%) |
+| TL | 6 | 17 | 7 | 30/71 (42%) |
+| LP | 6 | 18 | 17 | 41/71 (58%) |
+| TP | 7 | 22 | 28 | 57/71 (80%) |
+
+- LL re-solves 18 goals by replanning noise alone. This is the floor against which the other arms are compared.
+- The cost is the larger bottleneck: +23 goals from LP, against +12 from TL. The two gains roughly add (+39 from TP).
+- The cost's failure sits in the long stratum. LP raises long-stratum success from 4 to 17, while TL raises it only from 4 to 7.
+
+**Cost ranking check** (600 fresh pairs, seed 777; Spearman ρ between head output and true geodesic):
+
+| | Short | Medium | Long | All |
+|---|---:|---:|---:|---:|
+| Temporal head | 0.92 | 0.84 | **0.24** | 0.91 |
+| Euclidean distance (reference) | 0.96 | 0.48 | −0.20 | 0.63 |
+| Latent L2 | | | | 0.15 |
+
+The head saturates: its mean predicted separation is 48 steps at a 159 px geodesic and 64 steps at 239 px. Two training choices plausibly cause this:
+1. Separations k are sampled log-uniformly, so pairs with k > 50 are rare.
+2. The target log1p(k) compresses long separations.
+
+## Pre-listed fixes (at most 4; no others will be tried)
+
+Each fix is a change to the general M1 pipeline. The chosen fix becomes the default for every environment, so E2 and E3 are re-gated with it; it is not an E1-only setting.
+
+| Id | Component | Change | Cost |
+|---|---|---|---|
+| F1 | Cost | Temporal head on all training episodes (not 3,000), 18,000 steps (not 6,000), separation k sampled uniformly on [0, 100 − t] (not log-uniformly). Target and loss unchanged. | minutes |
+| F2 | Cost | F1, plus regress k/100 directly (linear target) with the same 0.2-quantile loss, instead of log1p(k). Planning uses the head output as the cost, as before. | minutes |
+| F3 | Dynamics | Fine-tune the M1 predictor (encoder frozen, cached latents) for 5,000 steps with an open-loop loss over 5 predicted blocks after 3 observed frames, matching how CEM uses it. lr 1e-4, otherwise as training. | under 1 GPU-hour |
+| F4 | Planner | CEM horizon 10 blocks (not 5), same samples, iterations and elites. | twice the planning compute |
+
+## Selection rule (fixed now)
+
+- **Goals:** every fix is evaluated on the same 192 development goals (seed 312000) with the home-eval CEM seed, paired with the 121/192 baseline. These goals are development data; none is a test goal.
+- **Choice:** the configuration with the highest development success among F1–F4, ties broken by lower compute.
+- **One combination allowed:** if the best cost fix (F1 or F2) and F3 each improve on the baseline by at least 3 points, the combination "best cost fix + F3" is also evaluated, and it is chosen if it beats the best single fix.
+- **No rescue:** if no configuration beats 121/192, E1 is reported as failing G0 with its current pipeline, and the program continues only with environments that passed. At least two are required.
+
+## Confirmatory retest (once)
+
+- The chosen configuration is frozen in a commit (code, hashes, goal seed) before the run.
+- It is evaluated on 192 fresh goals at seed 313000, never used before. CEM seed: the home-eval default.
+- **Pass:** at least 70% success (134/192). The Wilson 95% interval is reported with it.
+- The development baseline is also evaluated on the same 192 fresh goals, so old and new results are reported side by side.
+
+## Results
+
+Not run yet.
