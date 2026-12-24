@@ -107,7 +107,7 @@ def home_eval(run, goals=192, seed=None, device="mps", iterations=30, samples=30
     strata = np.array([r["stratum"] for r in rows])
     summary = {"run": run, "cost": cost, "env": env.name, "goals": len(rows), "success": int(succ.sum()), "rate": float(succ.mean()),
                "by_stratum": [float(succ[strata == k].mean()) for k in range(3)], "random": float(np.mean(random_ok)),
-               "seconds": seconds, "iterations": iterations, "samples": samples, "context": context,
+               "seconds": seconds, "iterations": iterations, "samples": samples, "context": context, "seed": seed, "tag": tag,
                "env_steps": int(sum(r["steps"] for r in rows))}
     print(json.dumps(summary))
     with open(Path("reports/icml27/diversity/phase0") / "home_summary.jsonl", "a") as f:
@@ -124,6 +124,8 @@ if __name__ == "__main__":
     p.add_argument("--iterations", type=int, default=30)
     p.add_argument("--cost", default="latent")
     p.add_argument("--context", type=int, default=2)
+    p.add_argument("--seed", type=int, default=None)
+    p.add_argument("--tag", default="")
     p.add_argument("--samples", type=int, default=300)
     p.add_argument("--dataset", default="e1_nominal_1m")
     p.add_argument("--encoder", default="conv")
@@ -134,6 +136,7 @@ if __name__ == "__main__":
     elif a.op == "build-home":
         build_home(a.env, a.size)
     elif a.op == "home-eval":
-        home_eval(a.run, a.goals, iterations=a.iterations, samples=a.samples, cost=a.cost, context=a.context)
+        home_eval(a.run, a.goals, seed=a.seed, iterations=a.iterations, samples=a.samples, cost=a.cost,
+                  context=a.context, tag=a.tag)
     else:
         bench(a.dataset, a.encoder, a.steps)

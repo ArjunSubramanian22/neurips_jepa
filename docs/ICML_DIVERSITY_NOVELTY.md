@@ -43,3 +43,54 @@ The paper must position itself against all of them.
 - The goal-cost arm is not a straw man. Three papers already show that the cost, not the encoder, limits planning in a single layout. The new question is whether this holds when layouts vary. It also asks whether diversity should go to the cost head, rather than the encoder or the dynamics.
 - 2612.07580 is the diagnosis baseline for Phase 4. Ours must be offline and must not need the simulator at test time.
 - PLDM's 4×4 maze generator gives the reference protocol for E2. E2 follows it: interior 4×4, 50–75% of cells open and connected, start and goal at least three cells apart. Our step equals one D4RL step, so a 5-step action block is about one PLDM step with action repeat 4.
+
+## Full readings (Stage 1, 23 December 2026)
+
+A fetch agent read these papers in full from the arXiv HTML. Figures were not viewed. Numbers that appear only in figures are marked as such.
+
+**2612.07580, Wasinger, Götz and Castro, *Detection Is Free, Diagnosis Is Not* (v1, 4 December 2026; InterpScience workshop at NeurIPS 2026).**
+- Setup: one LeWM-style ViT-tiny model trained on 64-px Push-T, with three test-time shifts (agent color, a larger and slower square agent, a displaced center of mass).
+- Step 2 of their procedure executes 300 fixed plans in the target simulator. It compares how the encoded realized outcome and the predicted outcome rank those plans against the true outcomes.
+- Step 5 adapts one module at a time with K = 20, 100 or 1000 target episodes.
+- Color shift: encoder-only adaptation recovers about as much as full fine-tuning (ratio 1.25, 1.38 and 1.10). Square shift: predictor-only adaptation recovers 0.78, 0.87 and 0.94 of full fine-tuning.
+- Their diagnostic needs the target simulator. They state that their offline signals are "post hoc, untested beyond these shifts."
+- They do not study training-time diversity allocation, prediction before collecting data, layouts or mazes, or a trained goal cost.
+- **Still new for us:** varying diversity per component at training time, and predictions committed before training on a held-out family.
+
+**2502.14819 v4, PLDM.**
+- Training layouts: 5, 10, 20 or 40, at a fixed 1M transitions (Table 3: 2000, 1000, 500 or 250 episodes per layout).
+- Test layouts: 40 disjoint layouts with 1 trial each, 3 seeds per the captions. Success rates against layout count appear only in Figure 2 (right).
+- Takeaway in their words: "PLDM generalizes best – even when trained on just 5 maps – while other methods fail."
+- There is no per-component attribution. Loss ablations were run only in the 5-map setting.
+- The layout sweep is confounded with episodes per layout.
+- **A reviewer will say** it is already known that a latent-dynamics planner generalizes to held-out layouts from few layouts. Success against layout count end to end is not new.
+- **Still new:** which component needs the diversity, and prediction of that.
+
+From the code at commit `1bd7e564`:
+- Layouts are 4×4 interiors with 50–75% open cells, smoothed by a cellular automaton (open becomes wall if more than 6 of 8 neighbors are open), with longest BFS path under 8 cells. Our E2 has no smoothing and no path-length cap.
+- OOD trials use a start–goal separation of at least 5 cells, while the paper says 3.
+- PLDM gives velocity as an input (2 planes). Its training data are random actions with random initial speeds of norm at most 5. Action repeat is 4 and episodes are 100 steps.
+
+**2611.17529, Mylonas and Spyropoulos.**
+- Method: a residual adapter on frozen I-JEPA ViT-H embeddings, trained with a ranking loss from an expanding curriculum, on one DotWall layout.
+- Planning: DotWall 27/50 to 49/50, PointMaze 41/50 to 48/50. These are single runs with no intervals.
+- Unseen layouts: cost-ordering agreement of 71.9% to 85.8% on 16 cases (4 layouts × 4 goals). There are no planning results on unseen layouts.
+- It has no diversity sweep, no oracle substitution and no predictive diagnostic.
+
+**2610.05550, Min, Li, Xu and Du (v1, 4 October 2026).**
+- Released checkpoints (LeWM, PLDM, PreJEPA, DreamerV3, DINO-WM) on Push-T, TwoRoom, Reacher and Cube.
+- Latent MSE is split into a center term and a response term, with true-future oracle substitution, plus a predicted-against-encoded (P/E) ranking test.
+- Center error dominates MSE in 14/16 cells, yet response-only repair is better for decisions in 6 cells.
+- Their one preregistered replication gave mixed results: one prediction contradicted, two unresolved.
+- Training data are never varied.
+- **Closest on the component question at fixed checkpoints. Still new:** the effect of training diversity per component, and prediction made beforehand.
+
+**2606.32026, AdaJEPA, Wang, Bounou, LeCun and Ren (v1, 30 June 2026).**
+- Test-time adaptation by one gradient step per MPC step.
+- Fixed-total shape-diversity sweep on PushObj: (K = 4 shapes, 4k trajectories each) against (K = 1, 16k). Unseen shapes: 36% against 29% frozen, 52% against 46% adapted. In their words: "Diversity matters more than the number of trajectories per shape."
+- Module choice depends on the shift: shape shifts are handled by the predictor, while visual and layout shifts need the encoder (test-time fine-tuning subsets).
+- 25 training mazes, fixed: unseen layouts 49–53% frozen, up to 70.7–78.7% adapted.
+- It has no goal cost, no per-component training-diversity split and no prediction made beforehand.
+- **This is the closest prior work.** End-to-end diversity at fixed total data is already shown, and the paper must say so. Only the per-component allocation and its prediction are new.
+
+**Verdict.** No paper read makes our main claim. The novelty is narrower than "diversity matters" or "the cost is the bottleneck." It is now specifically per-component allocation of layout diversity at fixed data, including a trained goal cost, plus a diagnostic committed before data is collected.

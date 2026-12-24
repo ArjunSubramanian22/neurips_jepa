@@ -48,7 +48,7 @@ def load_world_model(run, device):
 def encode_episodes(model, ds, episodes, device, batch=1024):
     lat = torch.empty(len(episodes), data.LENGTH + 1, 192, dtype=torch.float16)
     for i, e in enumerate(episodes):
-        pix = torch.from_numpy(np.asarray(ds.pixels[e]))[None].to(device)
+        pix = torch.from_numpy(np.array(ds.pixels[e]))[None].to(device)
         lat[i] = model.encode(pix)[0].half().cpu()
     return lat
 
