@@ -4,6 +4,15 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
+### 24 December 2026, 17:55 CST: E2 repair jobs failed and were requeued
+
+- **Failure:** at 17:48 all four 085 repair jobs failed within seconds with `NameError: r_chain`.
+- **Cause:** the `explore.py` CLI block sat above the repair functions.
+- **Effect:** none. No model trained, so no outcome is affected.
+- **Fix:** the CLI was moved to the end of the file (commit f9f07d3), and the same four job scripts were requeued unchanged.
+- **Now:** tv1_K1 is training at 0.21 s/step. Repair results are expected around 23:00–01:00, and step 4 on the afternoon of 25 December.
+- **Steps 2–3 rules:** frozen in `docs/ICML_DIVERSITY_THEORY_PREREG2.md` (72f94a5). Step 2 waits for the 081 swaps.
+
 ### Theory track (24 December 2026, from 17:15 CST; user request)
 
 - **Constraints:** CPU only, one process at a time, no queue changes, no frozen-rule edits.
