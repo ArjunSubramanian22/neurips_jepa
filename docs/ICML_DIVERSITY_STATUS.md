@@ -4,7 +4,27 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (25 December 2026, 00:45 CST): resume here
+### Latest (25 December 2026, 02:15 CST): resume here
+
+**E2 step 4 (tv3idm, N = 8): untestable for harm.** The floor fails: S(8,8,1) = 14/76 = 18.4%, against 24.9% needed.
+- Reported anyway:
+  - harm +3.1 [−10.9, +17.2];
+  - rescue +16.1 [+0.5, +32.3];
+  - the remedy recovers 32% of the gap, so it does not work.
+- T3: the rescue is a hit; the harm is not scored.
+- Details: `docs/ICML_DIVERSITY_E2_REPAIR.md`, "Step 4 results: E2".
+- **E2 is out for the harm question.** That meets E1's E2 condition. E1 still needs E3b to be valid with its harm SURVIVING.
+- **Running:**
+  - E3b jobs 090_a and 090_b;
+  - 091 (validity cell (64,64,64)), which waits by guard for the 090 E3b jobs.
+- **Next:**
+  1. Commit T3 for E3b (E1_D1, E64_D1, E64_D64).
+  2. Run `step4_analysis --env e3b --N 1`.
+  3. If valid and SURVIVES, start E1.
+  4. If invalid, run tv1 on E3b.
+  5. If INCONCLUSIVE, run seed 1.
+
+### Earlier (25 December 2026, 00:45 CST)
 
 **Amendment committed (341f75d) before any step-4 output was opened.** Details: `docs/ICML_DIVERSITY_E2_REPAIR.md`, "E3b validity check for tv3idm".
 - **Validity check for tv3idm on E3b:** E1_D1_C1 ≥ 62/96 and E64_D64_C64 ≥ 72/96. If either fails, report "tv3idm invalid for E3b", then run tv1 for E3b and report both.

@@ -126,7 +126,35 @@ Rechecked against the PLDM PDF, arXiv 2502.14819v4, p. 20, App. D.1.2. The colum
 
 - **Chosen: tv3idm,** the only setting that passes.
 - **E2 floor rule fails at N = 1,** so the N = 8 fix applies.
-- **Step 4 results:** not run yet.
+- **Step 4 results:** see below.
+
+## Step 4 results: E2 (tv3idm, N = 8, seed 0; opened 25 December 02:10 CST, after T3 was committed in 5fb068f)
+
+- **Output:** `reports/icml27/diversity/step4/step4_e2_tv3idm_N8_s0.json`.
+- **Floor rule (checked first): FAIL.** S(8,8,1) on val = 14/76 = 18.4% (unit-weighted 20.8%), below the 24.9% needed.
+  - The fix (N = 8) has been applied once, so **E2 is "untestable for harm"** and the question rests on E3b.
+  - No further fix is tried.
+- **Raw success, validation goals (76):**
+
+  | Cell | Success | Unit-weighted |
+  |---|---|---|
+  | (8,8,1) | 14/76 | 20.8% |
+  | (64,8,1) | 17/76 | 24.0% |
+  | (8,64,1) | 24/76 | 33.9% |
+  | (64,64,1) | 28/76 | 40.1% |
+  | remedy (64,8p5,1) | 21/76 | 29.2% |
+
+  On the narrow-layout goals (tr8, 34 goals): (8,8,1) 16/34 and (64,8,1) 20/34.
+- **Quantities, reported but not decisive** because of the floor. Points, paired 95% CI:
+  - harm S(64,8,1) − S(8,8,1): +3.1 [−10.9, +17.2];
+  - rescue S(64,64,1) − S(64,8,1): +16.1 [+0.5, +32.3];
+  - interaction: +3.1 [−18.2, +25.0];
+  - remedy gain S(64,8p5,1) − S(64,8,1): +5.2 [−6.2, +17.2]. It recovers 32% of the gap, so it **does not work** by the committed rule (≥ 50%). Remedy minus half the gap: −2.9 [−14.3, +8.6];
+  - harm on the narrow layouts: +12.5 [−20.8, +44.8].
+- **T3:**
+  - Predicted HARM (ΔU = 0.128 ≥ τ = 0.00045) and RESCUE.
+  - The harm is not scored (untestable).
+  - The rescue is a hit by the sign of the point estimate (+16.1).
 
 ## Speculative starts (24 December 2026, about 21:10 CST, at the user's instruction)
 
