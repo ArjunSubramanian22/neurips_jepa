@@ -128,7 +128,7 @@ Rechecked against the PLDM PDF, arXiv 2502.14819v4, p. 20, App. D.1.2. The colum
 - **E2 floor rule fails at N = 1,** so the N = 8 fix applies.
 - **Step 4 results:** see below.
 
-## Step 4 results: E2 (tv3idm, N = 8, seed 0; opened 25 December 02:10 CST, after T3 was committed in 5fb068f)
+## Step 4 results: E2 (tv3idm, N = 8, seed 0; opened 25 December about 02:02 CST, after T3 was committed in 5fb068f)
 
 - **Output:** `reports/icml27/diversity/step4/step4_e2_tv3idm_N8_s0.json`.
 - **Floor rule (checked first): FAIL.** S(8,8,1) on val = 14/76 = 18.4% (unit-weighted 20.8%), below the 24.9% needed.

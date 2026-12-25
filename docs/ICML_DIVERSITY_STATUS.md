@@ -4,7 +4,7 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (25 December 2026, 02:15 CST): resume here
+### Latest (25 December 2026, 02:05 CST): resume here
 
 **E2 step 4 (tv3idm, N = 8): untestable for harm.** The floor fails: S(8,8,1) = 14/76 = 18.4%, against 24.9% needed.
 - Reported anyway:
