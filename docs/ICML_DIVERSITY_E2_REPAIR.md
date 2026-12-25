@@ -209,3 +209,22 @@ These are for speed only. **The U1–U3 cutoffs, the selection rule, the E2 floo
 - **tv1** encodes the ball linearly within a layout, but in a layout-dependent way. The cross-layout probe fails even on its own training layouts, so this is not extrapolation to unseen layouts.
 - **tv3** encodes the ball only weakly even within a layout: in-sample R² is about 0.6. Its extreme cross-layout values are partly the near-unregularized probe extrapolating. With standardized latents they are about −2 to −10, still failing.
 - **Both encoders fail for reasons in the encoder itself, not in the probe code.**
+
+## Amendment: E3b validity check for tv3idm (25 December 2026, 00:50 CST, the user's decision)
+
+**Committed before any step-4 planning output was opened, for E2 or E3b.** Since step 4 was queued at 23:45, only the following have been read:
+- the queue log and run-directory names;
+- the T3 latents: U for e2 E64_D8 and E64_D64, committed 5f0eea7.
+
+No `plan_Rtv3idm_*` file from the 090 jobs, and no summary row from them, has been opened.
+
+1. **Validity check for tv3idm on E3b,** with the same cutoffs as the tv1 branch: E1_D1_C1 ≥ 62/96 and E64_D64_C64 ≥ 72/96 on the 96 validation goals.
+   - If either fails, report "tv3idm invalid for E3b", not SURVIVES or VANISHES. Every cell is still reported.
+   - E1_D1_C1 is the narrow job's (1,1,1) cell.
+   - E64_D64_C64 is not in the queued jobs. It is added as one evaluation (`rchain e3b tv3idm "64,64,64" val`, which trains cost (64,64)). It starts only after both 090 E3b jobs have finished.
+2. **If tv3idm is invalid for E3b,** the planned tv1 E3b jobs run with the same validity check: `narrow("e3b",0,"tv1",1)` and `rich("e3b",0,"tv1",1,validity=True)`. Both settings are reported, and the better one is never picked.
+3. **E1 exploratory pilot** (`docs/ICML_DIVERSITY_E1_EXPLORATORY.md`, unchanged, all disclosures kept). It starts only if all three hold:
+   - E3b is valid;
+   - its harm SURVIVES;
+   - E2 is "untestable for harm" or INCONCLUSIVE. For an inconclusive E2, the committed second seed runs first.
+4. **Unchanged:** the harm rule, the floor rule, the T3 rule and the running jobs. The last T3 value (e2 E8_D8) and its predictions are committed before any E2 output is opened. The E3b T3 values are committed before any E3b output is opened.
