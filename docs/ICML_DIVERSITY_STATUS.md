@@ -9,7 +9,7 @@ This file is the resume point after any interruption. Update it at every decisio
 **Speculative starts (21:10–21:12).** Note: `docs/ICML_DIVERSITY_E2_REPAIR.md`, "Speculative starts"; monitor `icml27/diversity/spec_monitor.py`.
 - **086_x_e2_spec_enc_tv3_K8_s0** was queued at 21:10, when RAM was 46% free. It was **stopped by the RAM rule** at 21:12, when free RAM fell to 29%.
   - It sits in `failed/` (exit 143) by design; it is not a bug.
-  - Its run directory `e2_enc_K8_s0_tv3` holds no checkpoint, so whichever job needs it trains it from scratch.
+  - Its partial directory (config and 2 log rows, no checkpoint) was moved to `/Users/Arjun/icml27_durable/discarded/e2_enc_K8_s0_tv3_spec_stopped`, so whichever job needs it trains from scratch with a clean log.
 - **No further speculative starts:** the monitor makes none after a stop, and 087 (tv3idm K = 64) was never queued.
 - **Nothing was read** from either run.
 
