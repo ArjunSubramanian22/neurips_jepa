@@ -4,7 +4,23 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (24 December 2026, 23:45 CST): resume here
+### Latest (25 December 2026, 00:45 CST): resume here
+
+**Amendment committed (341f75d) before any step-4 output was opened.** Details: `docs/ICML_DIVERSITY_E2_REPAIR.md`, "E3b validity check for tv3idm".
+- **Validity check for tv3idm on E3b:** E1_D1_C1 ≥ 62/96 and E64_D64_C64 ≥ 72/96. If either fails, report "tv3idm invalid for E3b", then run tv1 for E3b and report both.
+- **Validity job queued:** `091_x_e3b_validity_tv3idm_s0`, cell (64,64,64) val.
+  - A find-based guard makes it wait until both 090 E3b jobs are gone. The first, ls-glob version of the guard would have exited at once under zsh's no-match rule; it was fixed before the job started.
+- **E1 starts only if all hold:**
+  - E3b is valid;
+  - its harm SURVIVES;
+  - E2 is untestable or INCONCLUSIVE, with E2's second seed first if INCONCLUSIVE.
+- **Order when jobs finish:**
+  1. T3 last values (e2 E8_D8; e3b E1_D1, E64_D1, E64_D64) are committed.
+  2. Then the outputs are opened.
+  3. Then floor and validity checks, then harm, rescue and remedy with CIs and raw counts, then T3 scoring.
+- **Opened so far: none.** The 00:31 E2 rich job's outputs are still unopened.
+
+### Earlier (24 December 2026, 23:45 CST)
 
 **E2 repair decided: tv3idm passes U1–U3 and is the chosen setting.** It is the only setting that passes. tv1 failed U1; tv3 failed U1 and U3.
 
