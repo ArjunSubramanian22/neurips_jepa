@@ -132,3 +132,39 @@ These are for speed only. **The U1–U3 cutoffs, the selection rule, the E2 floo
   - The run that is not needed is discarded unread, moved to `/Users/Arjun/icml27_durable/discarded/`, and listed in `docs/ICML_DIVERSITY_STATUS.md`.
   - The needed run is reused by its step-4 or fallback job. A guard makes that job wait while the speculative job is still training the same encoder, so no second copy is started.
 - **Throttle.** If tv3_K64's seconds per step rise by more than 15% after a speculative start, or free RAM falls below 30%, the newest speculative job is stopped. The running seed-1 swap is never stopped.
+
+## Amendment: decision if tv3idm fails (24 December 2026, 21:58 CST, the user's decision)
+
+**Committed before any tv3idm result was read.** At 21:58 the two tv3idm jobs (`085_x_e2_repair_tv3idm_K{1,64}_s0`) were still training. No tv3idm output file existed, and nothing from them had been read. The tv1 and tv3 results were known: both failed (see Results in `docs/ICML_DIVERSITY_STATUS.md`).
+
+**If tv3idm passes U1–U3:** follow the committed plan unchanged, for E2 and E3b.
+
+**If tv3idm fails:**
+1. **E2 is out.** It is recorded as unusable under all three settings (tv1, tv3, tv3idm). No further tuning.
+2. **E3b step 4 uses tv1 as the primary loss.**
+   - **Why tv1:** it came closest to the E2 cutoffs, passing U2 and U3 and failing only U1. It was chosen from E2 results only, before any repaired E3b result existed.
+   - **Not a validated repair:** tv1 failed U1, and E3b did not show the E2 collapse. The only question is whether the E3b harm survives this change of loss.
+3. **E3b validity check, fixed now.** With tv1, seed 0, each cell must score no more than 10 points below its original seed-0 pilot rate on the same 96 validation goals:
+   - the narrow cell E1_D1_C1;
+   - the diverse cell E64_D64_C64.
+
+   If either misses, tv1 is "invalid for E3b", and its step-4 results are evidence neither for nor against the harm.
+4. **Rules unchanged:**
+   - the SURVIVES / VANISHES / INCONCLUSIVE rules;
+   - all committed step-4 cells, at N = 1: (1,1,1), (64,1,1), (1,64,1), (64,64,1), the narrow-layout goals, and the 5% remedy (64,1p5,1);
+   - the second-seed rule.
+
+   Raw success rates are reported next to every gap.
+5. **Robustness:** after tv1 is complete, the same E3b cells are run with tv3idm. Both are reported whatever they show, and the better one is never picked. If the two disagree, the claim is "depends on the loss".
+
+**E1 as a possible second environment** (only if E2 is out):
+6. An exploratory E1 plan is written and committed while the GPU jobs run (`docs/ICML_DIVERSITY_E1_EXPLORATORY.md`).
+7. It is started only if the E3b harm SURVIVES under tv1 (and tv1 is valid for E3b). It is exploratory and cannot confirm the claim.
+
+**Diagnostic, no rule changes.** Check the ball-probe code, and report R² on held-out episodes from the training layouts as well. If a code bug is confirmed: fix it, rerun the probe for every setting, and report it. Otherwise the frozen verdicts stand.
+
+**Operating limits:**
+- Keep the 30% free-RAM limit.
+- Use the smoke-tested job scripts, and smoke-test any new job type first.
+- Run overnight without waiting for the user.
+- Start nothing confirmatory.
