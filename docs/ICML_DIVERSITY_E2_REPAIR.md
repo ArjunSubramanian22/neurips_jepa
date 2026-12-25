@@ -263,3 +263,39 @@ No `plan_Rtv3idm_*` file from the 090 jobs, and no summary row from them, has be
 - **E3b continues exactly as committed:** its jobs, the validity check, the T3 commit and the readout.
 - **E1 and any second step-4 seed are held until the SIGReg kill test is done** (`docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md`). This holds even if E3b meets E1's start conditions, and it overrides item 3 of the 00:41 amendment.
 - **The E3b layout-dependence probe is skipped.**
+
+## Step 4 results: E3b (tv3idm, N = 1, seed 0; opened 25 December about 02:50 CST, after T3 was committed in 5cfa783)
+
+- **Output:** `reports/icml27/diversity/step4/step4_e3b_tv3idm_N1_s0.json`.
+- **Validity check (checked first): FAIL on both cells, so "tv3idm invalid for E3b".**
+
+  | Cell | tv3idm | Needed | Pilot seed 0 (original loss) |
+  |---|---|---|---|
+  | E1_D1_C1 | 31/96 | ≥ 62/96 | 71/96 |
+  | E64_D64_C64 | 29/96 | ≥ 72/96 | 81/96 |
+
+  The repaired loss roughly halves E3b planning success. On its own training layout (tr1, 48 goals) the narrow cell scores only 14/48.
+- **Reported, but not evidence for or against the harm:**
+  - **Raw success, 96 validation goals (unit-weighted %):**
+
+    | Cell | Success | Unit-weighted |
+    |---|---|---|
+    | (1,1,1) | 31/96 | 32.3% |
+    | (64,1,1) | 28/96 | 29.2% |
+    | (1,64,1) | 32/96 | 33.3% |
+    | (64,64,1) | 29/96 | 30.2% |
+    | remedy (64,1p5,1) | 26/96 | 27.1% |
+    | (64,64,64) | 29/96 | 30.2% |
+
+    On tr1 (48 goals): (1,1,1) 14/48, (64,1,1) 17/48.
+  - **Contrasts** (points, paired 95% CI):
+    - harm: −3.1 [−13.5, +6.2];
+    - rescue: +1.0 [−7.3, +10.4];
+    - interaction: 0.0 [−12.5, +13.5];
+    - remedy gain: −2.1 [−11.5, +7.3]. The "recovered fraction" (−2.0) is meaningless with a +1.0 gap, so the remedy does not work;
+    - harm on tr1 goals: +6.2 [−6.2, +18.8].
+- **T3:**
+  - Prediction: NO HARM (ΔU = −0.00007 < τ) and RESCUE (U 0.00577 against 0.00584).
+  - The harm is not scored: the setting is invalid.
+  - The rescue sign matches (+1.0), but a hit under an invalid setting carries no weight.
+- **Next (committed amendment of 00:41, item 2):** run the tv1 E3b jobs with the same validity check, then report both settings. Neither is picked.
