@@ -233,26 +233,116 @@ Arms: LL (learned dynamics, learned cost) and TL (true simulator, same learned c
 - **Seed 0:** true dynamics remove the harm entirely, and the diverse encoder then leads by 7 points (CI includes 0). The narrow encoder gains nothing from true dynamics (−1.0). Its failures are not dynamics failures.
 - **The LL arm reruns the pilot cell** through the swap code path. Its rates (77.1, 56.2) differ from the pilot's (74.0, 54.2) by a few goals.
 
-**Seed 1:** pending (jobs 081). Filled in below when they finish.
+### Seed 1 (rule frozen in `docs/ICML_DIVERSITY_THEORY_PREREG2.md`, commit 72f94a5)
 
-## 6. Step-4 predictions (pre-registered T3)
+**Integrity.** All three 081 jobs finished without failure. All six files have 96 goals with identical goal indices.
+
+**Both seeds**, in points with 95% CIs (the same bootstrap for both):
+
+| | Seed 0 | Seed 1 |
+|---|---|---|
+| Narrow encoder E1_D1_C1: LL / TL | 77.1 / 76.0 | 81.2 / 91.7 |
+| Diverse encoder E64_D1_C1: LL / TL | 56.2 / 83.3 | 59.4 / 78.1 |
+| Gap, learned dynamics (harm = −gap) | −20.8 [−35.4, −6.2] | −21.9 [−36.5, −7.3] |
+| Gap, true dynamics | +7.3 [−7.3, +20.8] | **−13.5 [−24.0, −3.1]** |
+| Change in the gap | +28.1 [+10.4, +45.8] | +8.3 [−7.3, +24.0] |
+| Change as a share of the harm | 135% | 38% |
+| **Verdict** | **REPEATS** | **UNCLEAR** (not ≥ ½ with CI > 0; not < ¼) |
+
+**The C64 cell, reported separately** (rich arm E64_D1_C64, narrow arm still E1_D1_C1):
+
+| | Seed 0 | Seed 1 |
+|---|---|---|
+| E64_D1_C64: LL / TL | 57.3 / 90.6 | 71.9 / 90.6 |
+| Gap, learned dynamics | −19.8 [−36.5, −3.1] | −9.4 [−24.0, +5.2] |
+| Gap, true dynamics | +14.6 [+3.1, +27.1] | −1.0 [−10.4, +8.3] |
+| Change | +34.4 [+14.6, +55.2] | +8.3 [−9.4, +26.0] |
+
+**What this changes.** In seed 1 the harm does not sit only in the dynamics model.
+- **The dynamics contribution:** true dynamics close 8.3 of the 21.9 points, and the CI includes 0.
+- **The remainder** is a harm of 13.5 points [3.1, 24.0] with a perfect simulator and the same narrow-data cost head (C1).
+- **The cost-model check** (pre-registered: use gap_T):
+  - With the diverse-data cost head (C64) and true dynamics, the diverse encoder's gap is −1.0 [−10.4, +8.3].
+  - So in seed 1, the harm left after true dynamics goes with the **narrow-data cost head on the diverse encoder**. This is the γ term of Corollary 5, which is expected to vary by seed.
+  - Caveat: this comparison changes the cost data of the rich arm only (C64 against the narrow arm's C1). It shows that the C64 head removes the residual. It does not isolate the cost head as a cause.
+- **The narrow encoder's own learned dynamics also cost it 10.4 points [1.0, 20.8] in seed 1** (−1.0 in seed 0).
+- **The LL arms rerun the pilot cells** through the swap path with different CEM draws. Seed 1 gives 81.2 / 59.4 against the pilot's 85.4 / 63.5. The C64 cell gives 71.9 against 68.8.
+
+**Revised explanation.** "The harm is a dynamics failure" holds in seed 0 only. Across both seeds, the harm comes from components trained on narrow data and applied to the diverse encoder's held-out latents. In seed 0 the dynamics carry essentially all of it. In seed 1 the dynamics carry about a third, and the narrow-data cost head carries the rest.
+
+## 6. Step 3 (EXPLORATORY): does the theorem explain the size of the harm?
+
+Rules frozen at 72f94a5; code `icml27/diversity/theory_decomp.py`; output `reports/icml27/diversity/theory/decomp_e3b.json` and per-transition `.npz`.
+
+**(a) One-step held-out error, by condition.** The error is normalised by the encoder's held-out latent variance. There are 2,304 transitions per checkpoint.
+
+| Seed, E, D | e_full | e_proj (uncovered removed) | e_rand (control) | A = e_rand − e_proj |
+|---|---|---|---|---|
+| 0, 1, 1 | 0.0230 | 0.0235 | 0.0249 | +0.0014 |
+| 0, 1, 64 | 0.0136 | 0.0138 | 0.0136 | −0.0002 |
+| 0, 64, 1 | **0.0417** | 0.0401 | 0.0396 | −0.0005 |
+| 0, 64, 64 | 0.0107 | 0.0109 | 0.0108 | −0.0000 |
+| 0, 8, 8 | 0.0120 | 0.0121 | 0.0120 | −0.0001 |
+| 1, 1, 1 | 0.0155 | 0.0158 | 0.0162 | +0.0004 |
+| 1, 1, 64 | 0.0111 | 0.0112 | 0.0111 | −0.0001 |
+| 1, 64, 1 | **0.0205** | 0.0200 | 0.0194 | −0.0006 |
+| 1, 64, 64 | 0.0103 | 0.0105 | 0.0104 | −0.0001 |
+| 1, 8, 8 | 0.0118 | 0.0120 | 0.0119 | −0.0000 |
+
+**(b) Fraction of the extra error of (E64, D1) over (E1, D1) explained by the uncovered component:**
+- **Seed 0:** extra error 0.0188 [0.0092, 0.0301]; F = −0.10 [−0.15, −0.08].
+- **Seed 1:** extra error 0.0050 [0.0001, 0.0109]; F = −0.18 [−0.74, −0.11].
+- **Verdict: DOES NOT EXPLAIN** (F < 0.2 in both seeds).
+
+Removing the uncovered component lowers the diverse encoder's error by about as much as removing an equal-energy component in random directions, and slightly less. Nothing about the uncovered directions is special.
+
+**(c) The alternative: novelty within covered directions.** This is the mean whitened distance to the 10 nearest training latents of the dynamics data.
+
+| Seed, E, D | Spearman with error: u | Spearman with error: novelty | Mean novelty |
+|---|---|---|---|
+| 0, 1, 1 | −0.12 | 0.60 | 2.46 |
+| 0, 1, 64 | −0.14 | 0.30 | 2.50 |
+| 0, 64, 1 | 0.82 | **0.85** | **5.06** |
+| 0, 64, 64 | 0.20 | 0.39 | 3.12 |
+| 0, 8, 8 | −0.02 | 0.36 | 3.68 |
+| 1, 1, 1 | 0.03 | 0.46 | 2.35 |
+| 1, 1, 64 | 0.04 | 0.32 | 2.39 |
+| 1, 64, 1 | 0.65 | **0.72** | **4.09** |
+| 1, 64, 64 | 0.23 | 0.39 | 3.06 |
+| 1, 8, 8 | 0.06 | 0.33 | 3.23 |
+
+- **Verdict: NOVELTY BETTER.** Novelty wins 10 of 10 checkpoints.
+- **Within the (E64, D1) checkpoints both measures predict well**, because there they are correlated.
+- **Held-out latents from the diverse encoder sit about twice as far** from the narrow training latents (5.1 and 4.1) as the narrow encoder's held-out latents do (2.5 and 2.4).
+- **Across pairs, novelty is not the whole story.** E8/D8 has novelty 3.7 and low error. Dynamics trained on more layouts tolerate more novelty.
+
+**(d) T1 and T2 were not strong confirmation.**
+- They passed by small margins.
+- They rest on five pairs per seed that share encoders.
+- U is near its floor (≈ 0.005) for every pair.
+- Step 3 shows their ordering came from a correlate (held-out latents far from the training data), not from the mechanism they were meant to test.
+
+## 7. Step-4 predictions (pre-registered T3)
 
 Pending. U for the repaired encoders is computed when each step-4 encoder and its dynamics-data latents exist, and committed before that cell's planning output is opened.
 
-## 7. Verdict so far
+## 8. Verdict (updated 24 December, after steps 2–3)
 
 - **Strongest statement proved:** Proposition 3. In a two-part linear model with narrow dynamics data:
-  - a richer encoder has expected excess pose error equal to σ₀² p times its uncovered held-out energy, if the fitter leaves uncovered weights at a random initialisation (gradient descent);
+  - a richer encoder's expected excess pose error equals σ₀² p times its uncovered held-out energy, when gradient descent leaves the uncovered weights at a random initialisation;
   - the excess is zero under ridge;
-  - diverse dynamics data remove the excess for the rich encoder but not the blind encoder's coupling error;
-  - with Proposition 4 and Corollary 5, narrow cost data can block that rescue in a way that depends on initialisation.
-- **Matched against E3b:**
-  - The direction matches (T1, T2 pass), but the effect is small.
-  - The seed-0 swap matches the theory's central claim that the harm sits in the dynamics model.
-- **Main paper or appendix: appendix.**
-  - The mechanism is known (Kumar et al. 2022; covariate-shift regression).
-  - Our model is linear with a hard null space, while the real latents have none.
-  - Proposition 2 does not apply to AdamW with LayerNorm.
-  - The measured quantity separates the cells by about 0.001–0.002 in absolute U.
-  - At most one paragraph in the main text: "a linear model shows why, and when diverse dynamics should and should not rescue", pointing to the appendix.
-  - Upgrading it would need step-4 predictions (T3) that come true.
+  - diverse dynamics data remove it for the rich encoder, but not the blind encoder's coupling error;
+  - with Proposition 4 and Corollary 5, a narrow-data cost head can block the rescue, depending on initialisation.
+- **Does it explain the E3b harm? No.**
+  - The uncovered component explains −10% and −18% of the extra one-step error of (E64, D1), against a frozen bar of 20%: DOES NOT EXPLAIN.
+  - The earlier T1/T2 passes were small-margin rank agreements carried by a correlate.
+  - What does predict per-transition error on held-out layouts, in all 10 checkpoints, is **how far a held-out latent sits from the dynamics training latents within the covered directions** (whitened nearest-neighbour distance).
+- **What the evidence supports instead:**
+  - The diverse encoder places held-out layouts about twice as far from the narrow training latents as the narrow encoder does.
+  - A predictor trained on one layout errs on those unfamiliar but covered latents: ordinary extrapolation, not an unidentified null space.
+  - The swaps add that in seed 1, about two thirds of the success harm is carried by the narrow-data cost head on the same latents, not by the dynamics.
+- **Placement: not in the main paper.**
+  - The tested mechanism does not account for the harm.
+  - What does account for it, unfamiliar latents for narrowly trained heads, is the textbook covariate-shift explanation and needs no theorem.
+  - At most one appendix paragraph reporting the negative test: the linear model's prediction, the decomposition, and the novelty result.
+- **T3 (step-4 predictions):** still computed and scored as pre-registered, since the rule is frozen. Given step 3, a hit would not rescue the mechanism.

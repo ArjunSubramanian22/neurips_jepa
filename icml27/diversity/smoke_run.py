@@ -38,7 +38,8 @@ def memory_ok():
     free = int(re.search(r"free percentage: (\d+)%", out).group(1))
     sw = subprocess.run(["sysctl", "-n", "vm.swapusage"], capture_output=True, text=True).stdout
     swfree = float(re.search(r"free = ([\d.]+)M", sw).group(1))
-    return free >= 30 and swfree >= 800, free, swfree
+    # RAM pressure decides; macOS swap grows and rarely shrinks, so free swap is logged only
+    return free >= 30, free, swfree
 
 
 def link_pilot(run):
