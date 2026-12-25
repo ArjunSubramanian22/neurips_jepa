@@ -119,3 +119,16 @@ Rechecked against the PLDM PDF, arXiv 2502.14819v4, p. 20, App. D.1.2. The colum
 ## Results
 
 Not run yet.
+
+## Speculative starts (24 December 2026, about 21:10 CST, at the user's instruction)
+
+These are for speed only. **The U1–U3 cutoffs, the selection rule, the E2 floor rule and the fallback order are unchanged.**
+
+- **Runs started early.** Encoder training only, through the queue, with the committed settings, seeds, data and run names (`explore.r_enc`, `REPAIR[tag]`, `pilot.STEPS`, pool `e2_K{k}_s0`):
+  1. `e2_enc_K8_s0_tv3`, needed only if tv3 is selected (E2 N = 8 fix);
+  2. `e2_enc_K64_s0_tv3idm`, needed only if tv1 and tv3 both fail (fallback).
+- **No results are read early.** No probe, rollout error, success rate or other result from these runs is computed or read until the committed rule calls for that run. Checking that training runs and that losses are finite is allowed.
+- **Resolution, when U1–U3 are applied to tv3:**
+  - The run that is not needed is discarded unread, moved to `/Users/Arjun/icml27_durable/discarded/`, and listed in `docs/ICML_DIVERSITY_STATUS.md`.
+  - The needed run is reused by its step-4 or fallback job. A guard makes that job wait while the speculative job is still training the same encoder, so no second copy is started.
+- **Throttle.** If tv3_K64's seconds per step rise by more than 15% after a speculative start, or free RAM falls below 30%, the newest speculative job is stopped. The running seed-1 swap is never stopped.
