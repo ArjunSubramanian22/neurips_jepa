@@ -4,7 +4,25 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (25 December 2026, 02:05 CST): resume here
+### Latest (25 December 2026, 02:55 CST): resume here
+
+**E3b step 4 under tv3idm: INVALID.**
+- E1_D1_C1 31/96 (needs 62); E64_D64_C64 29/96 (needs 72). The pilot had 71 and 81.
+- The harm is not scored. All cells are reported in `docs/ICML_DIVERSITY_E2_REPAIR.md`.
+
+**E2: untestable for harm (closed).**
+
+**tv1 E3b jobs queued at 02:55:**
+- `092_x_e3b_r4_tv1_N1_s0_a` and `_b`, the latter with the validity cell (64,64,64).
+- Same validity check: E1_D1_C1 ≥ 62, E64_D64_C64 ≥ 72. Both settings will be reported, and neither picked.
+- **T3 for the tv1 pairs is computed and committed before tv1 outputs are opened** (`t3 --env e3b --N 1 --tag tv1`).
+- Expected: about 05:30–06:00.
+
+**SIGReg collapse direction:** stopped after step 1 (`docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md`). H-JEPA App. L already has the qualitative K-dependence, so it waits for the user's decision. No kill-test job.
+
+**E1 and second seeds:** held until the kill test, per the user's decision.
+
+### Earlier (25 December 2026, 02:05 CST)
 
 **E2 step 4 (tv3idm, N = 8): untestable for harm.** The floor fails: S(8,8,1) = 14/76 = 18.4%, against 24.9% needed.
 - Reported anyway:
