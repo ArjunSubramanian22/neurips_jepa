@@ -81,8 +81,8 @@
    "cell": 6,
    "seed": 1,
    "prediction": "healthy",
-   "observed": "not run",
-   "correct": false
+   "observed": "healthy",
+   "correct": true
   }
  ],
  "cell2_healthy": [
@@ -95,6 +95,6 @@
   "5,0": true,
   "5,1": true,
   "6,0": true,
-  "6,1": false
+  "6,1": true
  }
 }

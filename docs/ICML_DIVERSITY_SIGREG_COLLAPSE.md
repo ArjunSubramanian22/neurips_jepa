@@ -348,3 +348,50 @@ All of this is exploratory: the validation goals are development data.
   - the official LeWM code;
   - planning on unseen sealed layouts, against IDM, tv, time-axis SIGReg and within-episode batches;
   - hours per item, ending 14 January.
+
+## 3. Kill test results (opened 25 December 2026 at 14:46 CST for cells 1–6 seed 0; cell 6 seed 1 at 15:09)
+
+**Verdict: PASS.**
+- Cell 2 is healthy in both seeds at 20,000 steps.
+- All 4 cell 3–4 runs are correct at 5,000 steps.
+- **Count of new predictions:** cells 2–6 give 10 runs, and **10 of 10 are correct.** That is 6 of 6 for E2 cells 2–4 and 4 of 4 for E1 cells 5–6, which stay labelled **exploratory.**
+- Cell 1 was a known reference (the pilot runs), not a prediction, and is excluded from the count. *(The earlier "11 of 11" counted cell 1. That was wrong.)*
+
+| Cell | Setting | Prediction | Seed 0 | Seed 1 | Logged pred / SIGReg / total | Collapse price |
+|---|---|---|---|---|---|---|
+| 1 | E2 K64 N128 random, pilot run at 20k (reference) | (collapsed) | collapsed: share 0.000, R² −0.06/−0.04 | collapsed: 0.000, −0.03/−0.04 | 0.0011/1.40/0.127; 0.0013/1.47/0.134 | 1.49 |
+| 2 | E2 K64 N128, 8 × 16 blocks, at 20k | healthy | healthy: share 0.699, R² 0.994/0.996 | healthy: 0.698, 0.996/0.995 | 0.070/2.06/0.255; 0.065/1.99/0.244 | 8.77 |
+| 3 | E2 K16 N128 random, at 5k | healthy | healthy: 0.525, 0.929/0.963 | healthy: 0.517, 0.931/0.934 | 0.030/1.81/0.193; 0.032/1.85/0.198 | 4.68 |
+| 4 | E2 K16 **N8** random, at 5k | collapsed | collapsed: 0.000, −0.20/0.04 | collapsed: 0.000, −0.22/0.03 | 0.0024/0.74/0.069; 0.0024/0.73/0.068 | 0.72 |
+| 5 | E1 K64 N128 random, at 5k (exploratory) | collapsed | collapsed: 0.000, 0.01/−0.04 | collapsed: 0.000, 0.08/0.07 | 0.0041/1.56/0.145; 0.0040/1.48/0.137 | 1.49 |
+| 6 | E1 K64 N128, 8 × 16 blocks, at 5k (exploratory) | healthy | healthy: 0.818, 0.988/0.992 | healthy: 0.819, 0.987/0.981 | 0.020/1.73/0.175; 0.023/1.71/0.176 | 8.77 |
+
+(Share: within-layout share. R²: position, x/y.)
+
+- **The three-way variance split at the decisive checkpoint** (within episode / between episodes of a layout / between layouts):
+  - cell 2: 0.46/0.24/0.30 (seed 0) and 0.47/0.23/0.30 (seed 1);
+  - cell 3: 0.29/0.24/0.48 and 0.31/0.20/0.48;
+  - cell 6: 0.70/0.12/0.18 and 0.71/0.11/0.18;
+  - every collapsed run: 0.00/0.00/1.00.
+- **Collapsed runs pay the computed price:** logged SIGReg against the price is 1.40–1.47 against 1.49 (cell 1), 0.73–0.74 against 0.72 (cell 4), and 1.48–1.56 against 1.49 (cell 5). Cell 3's collapsed phase reads 4.71–4.80 against 4.68.
+
+**Collapse-then-escape (descriptive; step counts given):**
+- **Cell 2 (blocks):** collapsed at step 500 in both seeds (share 0.003 and 0.002), healthy by step 1,000 (0.43 and 0.51).
+- **Cell 3 (K16 random):** collapsed at steps 500, 1,000 and 2,000 (share 0.000; SIGReg about 4.7, at the price), healthy at step 5,000 in both seeds. The escape falls between steps 2,000 and 5,000.
+- **Cell 6 (E1 blocks):** already healthy at step 500 (share 0.67 and 0.69), so no collapsed phase was seen at our checkpoints.
+- **Never escaped within the steps run:**
+  - cell 1 by 20,000 steps (pilot);
+  - cell 4 by 5,000 steps;
+  - cell 5 by 5,000 steps.
+- **Mismatch, reported (cell 2's early collapsed phase):**
+  - Its logged SIGReg window mean is about 11 (11.05 and 11.09), against a price of 8.77.
+  - Most of the gap is the window: the 500-step mean covers steps 100–500 and includes the step-100 initialisation transient (14.5 and 13.9).
+  - Over steps 300–500 it is 9.5–9.8 (seed 0) and 9.2–11.4 (seed 1), still 0.4–2.6 above the price.
+  - Whether an unconverged code explains the rest is tested in `sigreg_mismatch.py`; results go in §3a.
+
+**Not a theorem:** the prediction rule is a **two-solution comparison** of the exact layout code against one healthy encoder. It does not account for mixed encoders. What is proved and what is not is in `docs/ICML_DIVERSITY_SIGREG_THEORY.md`.
+
+**Process:**
+- Free RAM fell to 27–28% at 13:44, when the cell-5 seed-0 job started. I stopped it myself (exit 143; the runner has no RAM guard). The earlier note that the runner might have stopped it was wrong.
+- It reran unchanged from step 0 after cell 2 finished.
+- No setting changed.

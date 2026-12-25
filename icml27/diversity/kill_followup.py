@@ -59,6 +59,14 @@ def compare():
             ok = d["est"] > 0 if e == "e2" else d["est"] >= -10
             res[f"{e}_s{s}"] = {"block": S4.raw(block), "pilot": S4.raw(ref), "difference": d,
                                 "prediction": rule, "prediction_holds": bool(ok)}
+            if e == "e2":  # added 25 Dec at the user's request, after the PASS and before any follow-up output
+                extra = {}  # was opened; no prediction attached
+                for cell in ("J8", "E8_D8_C8"):
+                    other = [json.loads(l) for l in (pilot.OUT / e / f"{cell}_s{s}.jsonl").read_text().splitlines()]
+                    extra[cell] = {"pilot": S4.raw(other),
+                                   "difference_block_minus": S4.contrast({"block": block, cell: other},
+                                                                         {"block": 1.0, cell: -1.0})}
+                res[f"{e}_s{s}"]["also_vs_pilot_no_prediction"] = extra
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "kill_followup.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
