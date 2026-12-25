@@ -4,7 +4,8 @@ Every 60 s it reads `memory_pressure`'s free percentage:
   - free < 30% twice in a row: hold new starts (move every pending job to queue/held/).
   - free still < 30% three minutes later: stop the newest running job (SIGTERM to the job shell's process tree, never the runner; jobs
     checkpoint atomically and resume), and move its script back to queue/held/ so it restarts unchanged.
-  - free >= 45% and nothing stopped in the last 5 minutes: release one held job (oldest name first) to pending.
+  - free >= 45% and nothing stopped in the last 5 minutes: release one held job (oldest name first) to pending;
+    a job the guard has stopped is released only when at most one other job is running (no stop/restart loop).
 Every action is appended to queue/ram_guard.log. Never touches jobs it did not hold or stop.
 """
 
@@ -55,6 +56,7 @@ def stop_newest():
         if f.exists():
             f.replace(HELD / job.name)
             break
+    (HELD / (job.name + ".stopped")).write_text(time.strftime("%Y-%m-%dT%H:%M:%S"))
     log(f"stopped {job.name} (free below {LOW}%); held for restart")
 
 
@@ -77,7 +79,11 @@ def main():
             low_count = 0
             if p >= HIGH and time.time() - last_stop > 300:
                 held = sorted(HELD.glob("*.sh"))
-                if held and len(list((Q / "running").glob("*.sh"))) < 3:
+                n_run = len(list((Q / "running").glob("*.sh")))
+                # a job the guard stopped once restarts only next to at most one other job (no stop/restart loop)
+                ok = held and n_run < (2 if (HELD / (held[0].name + ".stopped")).exists() else 3)
+                if ok:
+                    (HELD / (held[0].name + ".stopped")).unlink(missing_ok=True)
                     held[0].replace(Q / "pending" / held[0].name)
                     log(f"released {held[0].name} (free {p}%)")
                     time.sleep(240)  # let it start and settle before the next decision
