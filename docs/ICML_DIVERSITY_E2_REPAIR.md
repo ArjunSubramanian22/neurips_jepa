@@ -337,3 +337,9 @@ No `plan_Rtv3idm_*` file from the 090 jobs, and no summary row from them, has be
   - E3b step 4 is untestable under both repaired losses.
   - E1's start condition (E3b valid with harm SURVIVES) is not met.
   - Nothing confirmatory is queued. Next steps wait for the user.
+
+## Decision (25 December 2026, the user)
+
+1. E3b step 4 is **closed as invalid** under both repaired losses. It is reported as **untested**, never as "no harm".
+2. A protocol for E3b under the original loss, with new training seeds and new sealed layouts, is drafted as the backup and is not run: `docs/ICML_DIVERSITY_E3B_ORIGINAL_PROTOCOL_DRAFT.md`.
+3. SIGReg direction: GO for one reduced kill test (`docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md`). The E1 swaps and second step-4 seeds stay on hold.
