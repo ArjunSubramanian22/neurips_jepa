@@ -1,0 +1,169 @@
+{
+ "committed_before_training": true,
+ "lambda": 0.09,
+ "rule_for_price_prediction": "margin m = lambda*(S_c - S_h) - (P_h - P_c); healthy if m > 0 for every S_h estimate, collapsed if m < 0 for every estimate. This compares the two solutions' total loss only (global-optimum side), not training dynamics.",
+ "close_call_rule": "close if min |m| < 0.027 (half of E2's healthy-minus-collapsed pred gap, 0.5*(0.055-0.0012)); a close E2 cell is moved before training; a close E1 cell is labelled exploratory",
+ "references": {
+  "E2 healthy": "e2_enc_K8_s0/s1 last 1k steps: P 0.057/0.052 (0.055), S 1.71/1.73 (1.72)",
+  "E2 collapsed P_c": "e2_enc_K64_s0/s1 final 0.0012/0.0011",
+  "E1 healthy": "e1_home_conv_s0 (K = 1, nominal pool; the only E1 reference) last 1k steps: P 0.0107, S 1.54",
+  "S_c": "reports/icml27/diversity/sigreg/prices.json (BatchNorm-projector atoms, mean of 2 optimization seeds)",
+  "S_h estimates": "logged healthy S plus the shift measured on cached healthy latents: block batches, low shift from e3b_enc_K64_s0 (layout-poor code), high shift from e2_enc_K64_s0_tv3idm (layout-rich code); small N, additive shift and ratio from e2_enc_K8_s0"
+ },
+ "cells": {
+  "1": {
+   "setting": "E2 K64 N128 random (pilot reference)",
+   "S_c": 1.492558781504631,
+   "S_h_estimates": [
+    1.72
+   ],
+   "P_h": 0.055,
+   "P_c": 0.0012,
+   "margins": [
+    -0.0742697096645832
+   ],
+   "min_abs_margin": 0.0742697096645832,
+   "sign_agrees": true,
+   "price_prediction": "collapsed"
+  },
+  "2": {
+   "setting": "E2 K64 N128 G8x16",
+   "S_c": 8.76508607784907,
+   "S_h_estimates": [
+    1.7310296684503554,
+    6.2516856426000595
+   ],
+   "P_h": 0.055,
+   "P_c": 0.0012,
+   "margins": [
+    0.5792650768458842,
+    0.17240603917241087
+   ],
+   "min_abs_margin": 0.17240603917241087,
+   "sign_agrees": true,
+   "price_prediction": "healthy"
+  },
+  "3": {
+   "setting": "E2 K16 N128 random",
+   "S_c": 4.684149587949117,
+   "S_h_estimates": [
+    1.72,
+    2.248342273235321
+   ],
+   "P_h": 0.055,
+   "P_c": 0.0012,
+   "margins": [
+    0.21297346291542052,
+    0.16542265832424158
+   ],
+   "min_abs_margin": 0.16542265832424158,
+   "sign_agrees": true,
+   "price_prediction": "healthy"
+  },
+  "4_N16": {
+   "setting": "E2 K16 N16 random (as proposed)",
+   "S_c": 0.9699432509144147,
+   "S_h_estimates": [
+    0.6492406633496284,
+    0.900860458408559
+   ],
+   "P_h": 0.055,
+   "P_c": 0.0012,
+   "margins": [
+    -0.024936767119169232,
+    -0.04758254867447299
+   ],
+   "min_abs_margin": 0.024936767119169232,
+   "sign_agrees": true,
+   "price_prediction": "collapsed"
+  },
+  "4_N8": {
+   "setting": "E2 K16 N8 random (moved)",
+   "S_c": 0.7242562387386957,
+   "S_h_estimates": [
+    0.5986601054668426,
+    0.8621659230639906
+   ],
+   "P_h": 0.055,
+   "P_c": 0.0012,
+   "margins": [
+    -0.042496348005533216,
+    -0.06621187158927655
+   ],
+   "min_abs_margin": 0.042496348005533216,
+   "sign_agrees": true,
+   "price_prediction": "collapsed"
+  },
+  "5": {
+   "setting": "E1 K64 N128 random",
+   "S_c": 1.492558781504631,
+   "S_h_estimates": [
+    1.54
+   ],
+   "P_h": 0.0107,
+   "P_c": 0.0012,
+   "margins": [
+    -0.013769709664583208
+   ],
+   "min_abs_margin": 0.013769709664583208,
+   "sign_agrees": true,
+   "price_prediction": "collapsed"
+  },
+  "6": {
+   "setting": "E1 K64 N128 G8x16",
+   "S_c": 8.76508607784907,
+   "S_h_estimates": [
+    1.5510296684503555,
+    6.07168564260006
+   ],
+   "P_h": 0.0107,
+   "P_c": 0.0012,
+   "margins": [
+    0.6397650768458844,
+    0.23290603917241087
+   ],
+   "min_abs_margin": 0.23290603917241087,
+   "sign_agrees": true,
+   "price_prediction": "healthy"
+  }
+ },
+ "changes_before_training": [
+  "cell 4 moved from N = 16 to N = 8: at N = 16 the additive-shift margin was -0.025 (close); at N = 8 margins are -0.042 and -0.066"
+ ],
+ "predictions": {
+  "1": "collapsed",
+  "2": "healthy",
+  "3": "healthy",
+  "4": "collapsed",
+  "5": "collapsed",
+  "6": "healthy"
+ },
+ "labels": {
+  "1": "known reference (pilot runs), not a new prediction",
+  "5": "E1, exploratory (min |m| 0.014 < 0.027; healthy reference is K = 1)",
+  "6": "E1, reported separately"
+ },
+ "evaluated_at": {
+  "1": "final (20,000)",
+  "2": 20000,
+  "3": 5000,
+  "4": 5000,
+  "5": 5000,
+  "6": 5000
+ },
+ "class_rule": "collapsed if within-layout share < 0.05; healthy if share >= 0.30 and min position R^2 >= 0.80; else partial; partial counts as wrong",
+ "verdict_rule": {
+  "PASS": "cell 2 healthy in both seeds at 20,000 steps AND at least 3 of the 4 cell-3/4 runs correct at 5,000",
+  "FAIL": "cell 2 not healthy in either seed (read as: wrong in seed 0 and in seed 1, as in the user's earlier 'wrong in both seeds')",
+  "UNCLEAR": "otherwise",
+  "E1": "cells 5-6 reported separately; they cannot rescue or sink the verdict"
+ },
+ "disclosures": [
+  "cells 3-4 train on 16 of the 64 layouts (about 2,500 of 10,000 episodes) - fewer total episodes than cells 1-2",
+  "cell 4 at N = 8 sees 40,000 sequences in 5,000 steps vs 640,000 for N = 128",
+  "cells 3-6 pause at 5,000 steps under the 20,000-step schedule (lr still near its peak)",
+  "cell 1 has no early checkpoints (pilot runs saved final only)",
+  "the price rule is a global-optimum comparison; the pilot K8 runs show collapse first, then escape, so a correct price does not imply a correct class at 5,000 steps"
+ ],
+ "layout_subset": "default_rng(16000 + seed).choice(64, 16, replace=False), same for cells 3 and 4"
+}

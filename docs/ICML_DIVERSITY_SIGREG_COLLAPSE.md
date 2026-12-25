@@ -176,3 +176,175 @@ Its λ range and grouping differ from ours. Its ladder runs flatten (N·T, D), w
   - Our own pricing leaves cell 4 undetermined.
 
 Stopped here pending the user's decision.
+
+---
+
+## Decision (25 December 2026, the user): GO for one reduced kill test
+
+- The old six cells, including λ = 0.36, are dropped.
+- **Never claim** the mechanism or the qualitative K-dependence. H-JEPA App. L has both.
+- The E1 swaps and second step-4 seeds stay on hold.
+- If the verdict is FAIL or UNCLEAR, this direction stops.
+
+## 2a. Verification (done before anything else)
+
+Pilot logs (`runs/e2_enc_K8_s{0,1}/log.jsonl`, original loss, λ 0.09, N 128):
+
+| Steps | E2 K8 seed 0 | E2 K8 seed 1 |
+|---|---|---|
+| 200–900 | pred 0.0076–0.0191, SIGReg 8.56–9.34 | pred 0.0056–0.0172, SIGReg 8.77–9.46 |
+| 1000 | pred 0.089, SIGReg 6.23 | pred 0.156, SIGReg 6.76 |
+| 1500 | pred 0.055, SIGReg 3.07 | pred 0.053, SIGReg 3.05 |
+| 20000 | (healthy; last 1k P 0.057, S 1.71) | pred 0.055, SIGReg 1.55 |
+
+- **Confirmed.** Steps 200–900 match the BatchNorm price for K = 8 collapse (8.82). This looks like collapse, then escape after about 900 steps.
+- **E2 K64 never escapes.** pred falls steadily, from 0.0168 at step 500 to 0.0012 at 20k (seed 0) and from 0.0156 to 0.0011 (seed 1). The largest pred after step 500 is 0.013 and 0.014. SIGReg stays at 1.3–1.7 from step 1000 to the end.
+- The pilot K8 runs have no checkpoints before 20k, so their within-layout share during steps 200–900 is inferred from losses only.
+
+## 2b. Prior work for the new hypothesis (read before training)
+
+The hypothesis: episodes per layout within a batch, not K alone, set the price of collapse; block batches make the layout-identity code expensive.
+
+- **CRTR, Ziarko et al., NeurIPS 2025 (arXiv 2508.13113), read in full (HTML v2):**
+  - Loss: InfoNCE, contrastive. Its sampler repeats each sampled trajectory R times per batch (Alg. 1, `np.repeat(traj_id[:batch_size // repetition_factor], …)`), so some negatives come from the same trajectory.
+  - The motivation is ours in contrastive form: "the representations primarily encode the layout of the walls and not the temporal structure" (Sec. 4.1, Sokoban).
+  - Not in the paper: any non-contrastive loss (SIGReg, VICReg, BYOL), collapse-then-escape, or the number of layouts per batch or in training as a variable.
+- **Gulati & Nemenman, NeurIPS 2026 (arXiv 2606.07770), read in full (HTML v2):**
+  - Loss: InfoNCE with within-trajectory negatives (WTN) against across-trajectory negatives. The failure is encoding a fixed, trajectory-level nuisance, i.e. trajectory identity.
+  - Sec. 4 says: "our analysis is restricted to InfoNCE-style contrastive losses; whether the same restructuring helps non-contrastive predictive losses is an open question", and calls incorporating WTN into JEPA-style frameworks the "most direct next step".
+  - Not in the paper: SIGReg or VICReg, batch composition for them, collapse-then-escape, or a threshold in N or K.
+- **jackshuxu/wm-vit-sigreg (GitHub, 4 December 2026, a Stable World Models Challenge submission):**
+  - It computes SIGReg separately per environment, with two environments (wall and maze), each weighted by its share of the batch. Batches stay mixed.
+  - Its README states: "Computed over the mixed batch, the regularizer can be satisfied by the spread between environments … while one environment's agent collapses to a point; per-environment computation removes that option."
+  - **This is the closest prior art for the within-group SIGReg fix.** It is a regularizer change, not block batches, and it has no K, N or price analysis and no collapse-then-escape result.
+- **Liu et al. (arXiv 2607.26924), Temporally Centered SIGReg (LIBERO, multi-task LeWM):**
+  - Raw LeWM puts more variance on task and trajectory identity. Their fix applies SIGReg to temporally centered residuals.
+  - Not in the paper: batch composition, a K or N threshold, or escape dynamics.
+- **De Melo Costa et al. (arXiv 2610.02344), Drive vs. Decay:** escape from the trivial fixed point of linearized EMA-JEPA (μ > 1). It has no group or environment structure and no batch composition.
+- **sachin1705s/aq-mario:**
+  - One level only.
+  - It states that SIGReg's detection power scales with batch size.
+  - A synthetic unit test says rank collapse "DOES ESCAPE, but only through the BN".
+  - It reports no collapse-then-escape in training and has nothing on environment identity.
+- **Searches**, on SIGReg or VICReg combined with batch composition, environments per batch, block or stratified batches, and collapse-then-escape: nothing else relevant found.
+
+**Verdict: block-by-environment batches for a non-contrastive JEPA are not published. We do not stop.**
+- Never claimed: the mechanism and the K-dependence (H-JEPA App. L); batch-wide SIGReg being satisfied by between-environment spread, and the per-environment SIGReg fix (wm-vit-sigreg README); within-trajectory or same-context negatives as a fix for contrastive losses (CRTR; Gulati & Nemenman).
+- Open: the price as a function of episodes per layout in a batch; block batches as a fix for SIGReg; and the measured collapse-then-escape.
+
+## 2c. Sampler and code (committed 6c64a31, 0f8ee9a)
+
+- `Episodes.sample(…, layouts=G)` draws G layouts uniformly without replacement from those present, then N/G distinct episodes of each, uniformly without replacement. Start times are drawn as before.
+- The default path is bit-identical: unit test `tests/test_block_sampler.py`, plus a 30-step CPU training run against HEAD in which all 100 tensors, the log and the config are equal.
+- `train(layouts_per_batch, layout_subset, stop_at, ckpt_steps)`: all are off by default.
+- Kill-test runner: `icml27/diversity/kill_test.py`. Follow-up: `icml27/diversity/kill_followup.py`. Prices: `icml27/diversity/sigreg_prices.py`.
+
+## 2d. Prices (reproduced) and predictions, committed before training
+
+**Collapse price S_c** (`reports/icml27/diversity/sigreg/prices.json`): BatchNorm-projector atoms, mean of two optimization seeds (seed spread ≤ 0.02).
+
+| Batch rule | S_c | User's estimate |
+|---|---|---|
+| K64, N128, random | 1.49 | 1.51 |
+| K64, N128, 32 layouts × 4 | 2.18 | 2.18 |
+| K64, N128, 16 layouts × 8 | 4.46 | 4.43 |
+| K64, N128, 8 layouts × 16 | 8.77 | 8.75 |
+| K16, N128, random | 4.68 | |
+| K16, N16, random | 0.97 | |
+| K16, N8, random | 0.72 | |
+| K8, N128, random | 8.84 | (8.82 earlier) |
+
+All four of the user's estimates are reproduced.
+
+**Healthy price shifts, from cached healthy latents (eval mode):**
+- Block batches cost a healthy code according to how much layout content it carries:
+  - e3b_enc_K64_s0 (1.2% between-layout variance): 1.61 random against 1.62 with 8 × 16.
+  - e2_enc_K64_s0_tv3idm (44% between): 1.74 against 6.27.
+- The collapsed pilot code e2_enc_K64_s0 goes from 2.15 to 16.4 under 8 × 16.
+- Smaller N lowers the healthy price: e2_enc_K8_s0 gives 2.25 at N128, 1.18 at N16 and 1.13 at N8.
+
+**Prediction rule:**
+- m = λ(S_c − S_h) − (P_h − P_c), with λ = 0.09.
+- Healthy if m > 0 under every S_h estimate, collapsed if m < 0 under every estimate.
+- **This compares the total loss of the two solutions only. It is not a model of training dynamics.**
+- References:
+  - E2 healthy: e2_enc_K8 (P 0.055, S 1.72).
+  - P_c: 0.0012.
+  - E1 healthy: e1_home_conv_s0, which is K = 1 and the only E1 reference (P 0.0107, S 1.54).
+- Close-call band: min |m| < 0.027, half of E2's healthy-minus-collapsed pred gap. A close E2 cell is moved now; a close E1 cell is labelled exploratory.
+
+| Cell | Setting | S_c | S_h estimates | Margins | Prediction |
+|---|---|---|---|---|---|
+| 1 | E2 K64, N128, random (pilot runs) | 1.49 | 1.72 | −0.074 | collapsed (known reference, not a new prediction) |
+| 2 | E2 K64, N128, 8 × 16, full pool | 8.77 | 1.73 / 6.25 | +0.58 / +0.17 | **healthy (decisive)** |
+| 3 | E2 K16, N128, random | 4.68 | 1.72 / 2.25 | +0.21 / +0.17 | healthy |
+| 4 | E2 K16, **N8** (moved from N16), random | 0.72 | 0.60 / 0.86 | −0.042 / −0.066 | collapsed |
+| 5 | E1 K64, N128, random | 1.49 | 1.54 | −0.014 | collapsed, **exploratory** (close; K = 1 reference) |
+| 6 | E1 K64, N128, 8 × 16 | 8.77 | 1.55 / 6.07 | +0.64 / +0.23 | healthy |
+
+- **Changed before training:** cell 4 moved from N = 16 to N = 8. At N = 16 the additive-shift margin was −0.025, which is inside the band.
+- Cell 4 still uses the same 16 layouts as cell 3.
+
+**Disclosures:**
+- Cells 3–4 use 16 of the 64 layouts, about 2,500 of the 10,000 episodes, so they have fewer total episodes than cells 1–2.
+- Cell 4 at N = 8 sees 40,000 sequences in 5,000 steps, against 640,000 at N = 128.
+- Cells 3–6 pause at 5,000 steps under the 20,000-step schedule, so the learning rate is still near its peak.
+- The pilot K8 runs collapse before they escape. A correct price therefore need not mean the class is correct at 5,000 steps: cell 3's escape pressure, λ(S_c − S_h) ≈ 0.27, is less than half of K8's ≈ 0.64.
+- Cell 1 has no early checkpoints.
+- The layout subset is `default_rng(16000 + seed).choice(64, 16, replace=False)`.
+
+## 2e. Runs, metrics and rules (frozen)
+
+- **Training:**
+  - Original loss (pred + 0.09 SIGReg, no time-variance term, no IDM), the 20,000-step cosine schedule, seeds 0 and 1, the existing K64 pools, no rendering.
+  - Cell 2 runs to 20,000. Cells 3–6 pause at 5,000.
+  - Checkpoints at 500, 1,000, 2,000 and 5,000, plus 20,000 for cell 2.
+  - Cell 1 is the finished pilot runs e2_enc_K64_s{0,1}, measured at their final checkpoint.
+- **Metrics,** per checkpoint (`kill_test.py`):
+  - Held-out episodes: the 5% split, restricted to the run's layouts.
+  - Variance split: within episode / between episodes of a layout / between layouts. The within-layout share is the sum of the first two.
+  - Position R²: the pilot probe (ridge 1e-2 on raw latents), fit on every other held-out episode of each layout and scored on the rest. Minimum over the two coordinates.
+  - pred, SIGReg and total training loss: mean of the logged rows over the last 500 steps.
+- **Classes:**
+  - collapsed: share < 0.05;
+  - healthy: share ≥ 0.30 and R² ≥ 0.80;
+  - otherwise partial. Partial counts as wrong.
+- **Verdict** (`kill_test verdict`; the rule logic was checked on synthetic outcomes):
+  - **PASS:** cell 2 healthy in both seeds at 20,000, and at least 3 of the 4 cell 3–4 runs correct at 5,000.
+  - **FAIL:** cell 2 not healthy in seed 0 and not healthy in seed 1. This reading follows the user's earlier phrase "wrong in both seeds".
+  - **UNCLEAR:** anything else.
+  - E1 (cells 5–6) is reported separately and cannot rescue or sink the verdict. No extra cells, no tuning.
+- **Collapse-then-escape:** reported descriptively from the 500, 1,000 and 2,000 checkpoints. It is not part of the verdict.
+- **If FAIL or UNCLEAR:** this direction stops, and the outcome is reported plainly.
+
+## 2f. Planning follow-up: comparisons frozen now, runs only if PASS (`kill_followup.py`)
+
+All of this is exploratory: the validation goals are development data.
+
+- **Encoders:**
+  - Block-batch encoders: 8 layouts × 16 episodes, full K64 pool, original loss, 20,000 steps, seeds 0 and 1.
+  - E2 uses the kill-test cell-2 runs.
+  - E3b trains `kill_e3b_block_s{s}` on e3b_K64_s{s} with the same settings.
+- **Downstream, the pilot way:**
+  - D64: frozen-encoder dynamics on the K64 pool, 20,000 steps.
+  - C64: temporal cost head on the K64 pool, with the pilot COST settings.
+  - E64_D64_C64 is planned on the pilot validation goals: CEM 300/10/30, horizon 5, context 2, pilot CEM seed.
+- **Comparison, per seed:** block minus pilot E64_D64_C64 for the same seed, paired on goals and unit-weighted. The 95% CI uses the step-4 bootstrap (units, then goals within units; 10,000 draws, rng 0).
+- **Pilot references (already known):**
+
+  | | Seed 0 | Seed 1 |
+  |---|---|---|
+  | E2 | 6/76 | 5/76 |
+  | E3b | 81/96 | 82/96 |
+
+- **Predictions:**
+  - E2: block > pilot (difference > 0) in each seed.
+  - E3b: block ≥ pilot − 10 points in each seed.
+- **Afterwards, a plan only (not run):**
+  - a sweep over K, N and layouts per batch;
+  - a theorem on when collapse is the global optimum, kept separate from the training-dynamics claim;
+  - VICReg;
+  - a third environment;
+  - the official LeWM code;
+  - planning on unseen sealed layouts, against IDM, tv, time-axis SIGReg and within-episode batches;
+  - hours per item, ending 14 January.

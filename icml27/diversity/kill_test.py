@@ -39,7 +39,7 @@ CELLS = {
     1: dict(env="e2", K=64, N=128, G=None, stop=None),   # reference: the finished pilot runs e2_enc_K64_s{s}
     2: dict(env="e2", K=64, N=128, G=8, stop=None),      # decisive
     3: dict(env="e2", K=16, N=128, G=None, stop=5000),
-    4: dict(env="e2", K=16, N=16, G=None, stop=5000),
+    4: dict(env="e2", K=16, N=8, G=None, stop=5000),     # moved from N = 16 before training (close call)
     5: dict(env="e1", K=64, N=128, G=None, stop=5000),   # E1, reported separately
     6: dict(env="e1", K=64, N=128, G=8, stop=5000),      # E1, reported separately
 }

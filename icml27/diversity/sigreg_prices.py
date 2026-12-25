@@ -74,30 +74,55 @@ def cached_price(run, ds_name, N, G, reps=200, seed=0):
     return float(np.mean(out)), float(np.std(out) / np.sqrt(reps))
 
 
-def main():
-    torch.set_num_threads(4)
-    res = {"collapse": [], "healthy_cached": []}
-    for K, N, G in ((64, 128, None), (64, 128, 32), (64, 128, 16), (64, 128, 8),
-                    (16, 128, None), (16, 16, None), (16, 8, None), (8, 128, None)):
-        for seed in (0, 1):
+COLLAPSE = [(64, 128, None), (64, 128, 32), (64, 128, 16), (64, 128, 8),
+            (16, 128, None), (16, 16, None), (16, 8, None), (8, 128, None)]
+CACHED = [("e2_enc_K64_s0_tv3idm", "e2_K64_s0", ((128, None), (128, 32), (128, 16), (128, 8))),
+          ("e3b_enc_K64_s0", "e3b_K64_s0", ((128, None), (128, 32), (128, 16), (128, 8))),
+          ("e2_enc_K8_s0", "e2_K8_s0", ((128, None), (16, None), (8, None), (128, 8))),
+          ("e2_enc_K64_s0", "e2_K64_s0", ((128, None), (128, 8))),
+          ("e1_home_conv_s0", "e1_nominal_1m", ((128, None), (16, None)))]
+
+
+def tasks():
+    out = [("collapse", K, N, G, seed) for K, N, G in COLLAPSE for seed in (0, 1)]
+    out += [("cached", run, ds, N, G) for run, ds, cells in CACHED for N, G in cells]
+    return out
+
+
+def main(argv=None):
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--part", type=int, default=0)
+    ap.add_argument("--parts", type=int, default=1)
+    ap.add_argument("--merge", action="store_true")
+    a = ap.parse_args(argv)
+    if a.merge:
+        rows = [json.loads(l) for i in range(a.parts) for l in (OUT.parent / f"prices_part{i}.jsonl").read_text().splitlines()]
+        key = {t: i for i, t in enumerate(map(str, tasks()))}
+        rows.sort(key=lambda r: key[r["task"]])
+        res = {"collapse": [r for r in rows if r["task"].startswith("('collapse'")],
+               "healthy_cached": [r for r in rows if r["task"].startswith("('cached'")]}
+        OUT.write_text(json.dumps(res, indent=1))
+        return
+    torch.set_num_threads(3)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    part = OUT.parent / f"prices_part{a.part}.jsonl"
+    for i, t in enumerate(tasks()):
+        if i % a.parts != a.part:
+            continue
+        if t[0] == "collapse":
+            _, K, N, G, seed = t
             m, se = collapse_price(K, N, G, seed)
             row = {"K": K, "N": N, "G": G, "seed": seed, "S_c": m, "se": se}
-            print(json.dumps(row), flush=True)
-            res["collapse"].append(row)
-    for run, ds_name, cells in (
-        ("e2_enc_K64_s0_tv3idm", "e2_K64_s0", ((128, None), (128, 32), (128, 16), (128, 8))),
-        ("e3b_enc_K64_s0", "e3b_K64_s0", ((128, None), (128, 32), (128, 16), (128, 8))),
-        ("e2_enc_K8_s0", "e2_K8_s0", ((128, None), (16, None), (8, None), (128, 8))),
-        ("e2_enc_K64_s0", "e2_K64_s0", ((128, None), (128, 8))),
-        ("e1_home_conv_s0", "e1_nominal_1m", ((128, None), (16, None))),
-    ):
-        for N, G in cells:
+        else:
+            _, run, ds_name, N, G = t
             m, se = cached_price(run, ds_name, N, G)
             row = {"run": run, "dataset": ds_name, "N": N, "G": G, "S": m, "se": se}
-            print(json.dumps(row), flush=True)
-            res["healthy_cached"].append(row)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(res, indent=1))
+        row["task"] = str(t)
+        print(json.dumps(row), flush=True)
+        with open(part, "a") as f:
+            f.write(json.dumps(row) + "\n")
 
 
 if __name__ == "__main__":
