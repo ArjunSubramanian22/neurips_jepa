@@ -42,7 +42,12 @@ CELLS = {
     4: dict(env="e2", K=16, N=8, G=None, stop=5000),     # moved from N = 16 before training (close call)
     5: dict(env="e1", K=64, N=128, G=None, stop=5000),   # E1, reported separately
     6: dict(env="e1", K=64, N=128, G=8, stop=5000),      # E1, reported separately
+    # Item 1 (equal-data control, docs/ICML_DIVERSITY_SIGREG_ITEMS.md): cell 4's setting trained on as many
+    # sequences as cell 3 saw at 5,000 steps (640,000). Learning rate matched per sequence seen: the cosine
+    # schedule and the warmup are stretched 16x (320,000 and 8,000 steps), pause at 80,000.
+    7: dict(env="e2", K=16, N=8, G=None, stop=80000, steps=320000, warmup=8000, ckpts=(8000, 16000, 32000, 80000)),
 }
+VERDICT_CELLS = (1, 2, 3, 4, 5, 6)
 
 
 def subset(seed, K):
@@ -60,6 +65,8 @@ def run_name(cell, seed):
 def ckpts(cell):
     if cell == 1:
         return ("final",)
+    if "ckpts" in CELLS[cell]:
+        return smoke.pick(CELLS[cell]["ckpts"], (10, 20))
     c = CKPTS + ((STEPS,) if CELLS[cell]["stop"] is None else ())
     return smoke.pick(c, (10, 20))
 
@@ -67,9 +74,10 @@ def ckpts(cell):
 def do_train(cell, seed):
     assert cell != 1, "cell 1 reuses the finished pilot runs"
     c = CELLS[cell]
-    steps = smoke.pick(STEPS, 30)
+    steps = smoke.pick(c.get("steps", STEPS), 30)
     stop = None if c["stop"] is None else smoke.pick(c["stop"], 20)
     T.train(run_name(cell, seed), f"{c['env']}_K64_s{seed}", steps, batch=c["N"], seed=seed,
+            warmup=smoke.pick(c.get("warmup", 500), 500),
             layouts_per_batch=c["G"], layout_subset=subset(seed, c["K"]), stop_at=stop,
             ckpt_steps=tuple(x for x in ckpts(cell) if x != "final"))
 
@@ -124,7 +132,7 @@ def measure(run, which, device):
     r2 = ridge_r2(z[fit].reshape(-1, 192), y[fit].reshape(-1, 2), z[~fit].reshape(-1, 192), y[~fit].reshape(-1, 2))
     share = within_ep + between_ep
     cls = "collapsed" if share < 0.05 else ("healthy" if share >= 0.30 and min(r2) >= 0.80 else "partial")
-    step = STEPS if which == "final" else which
+    step = STEPS if which == "final" else which  # training step (cell 7 counts N = 8 steps)
     return {"run": run, "checkpoint": which, "step": step, "held_out_episodes": int(len(val)),
             "layouts": int(len(np.unique(u))), "within_episode": within_ep, "between_episodes_within_layout": between_ep,
             "between_layouts": between_lay, "within_layout_share": share, "r2": r2, "r2_min": float(min(r2)),
@@ -151,7 +159,7 @@ def verdict():
     rows = {(r["cell"], r["seed"], r["checkpoint"]): r for r in map(json.loads, METRICS.read_text().splitlines())}
     final = {1: "final", 2: STEPS, 3: 5000, 4: 5000, 5: 5000, 6: 5000}
     out = {"runs": []}
-    for cell in CELLS:
+    for cell in VERDICT_CELLS:
         for s in (0, 1):
             r = rows.get((cell, s, final[cell]))
             p = pred[str(cell)]
