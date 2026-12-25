@@ -210,7 +210,7 @@ These are for speed only. **The U1–U3 cutoffs, the selection rule, the E2 floo
 - **tv3** encodes the ball only weakly even within a layout: in-sample R² is about 0.6. Its extreme cross-layout values are partly the near-unregularized probe extrapolating. With standardized latents they are about −2 to −10, still failing.
 - **Both encoders fail for reasons in the encoder itself, not in the probe code.**
 
-## Amendment: E3b validity check for tv3idm (25 December 2026, 00:50 CST, the user's decision)
+## Amendment: E3b validity check for tv3idm (25 December 2026, 00:41 CST, the user's decision)
 
 **Committed before any step-4 planning output was opened, for E2 or E3b.** Since step 4 was queued at 23:45, only the following have been read:
 - the queue log and run-directory names;
