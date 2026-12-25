@@ -4,7 +4,33 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (25 December 2026): resume here — SIGReg reduced kill test running
+### Latest (25 December 2026, 16:00 CST): resume here — kill test PASS; planning follow-up running; items 1–3 staged
+
+**Kill test: PASS, accepted by the user.** 10/10 new predictions are correct (E2 6/6; E1 4/4, exploratory; cell 1 is a reference and is not counted). Details and corrections: `docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md` §3. Cell-2 mismatch: §3a (mostly unconverged layout code).
+
+**Running (queue):**
+- `210_follow_e3b_s{0,1}`, `211_follow_e2_s1`. `211_follow_e2_s0` is done.
+- When all four are done, run `python3.13 -m icml27.diversity.kill_followup compare` and **report it to the user first**: raw counts, differences with 95% CIs, E2 block against pilot E64_D64_C64, J8 and E8_D8_C8.
+
+**RAM guard:** `python3.13 -m icml27.diversity.ram_guard` runs alongside the queue (log `queue/ram_guard.log`). Restart it after any reboot.
+
+**Staged in `queue/deferred` (move to `pending` once the follow-up is done):**
+- Item 1, frozen (d963d5e): `220_item1_c7_s{0,1}`.
+- Item 2, frozen (870017b): `230_sweep_*` (38 jobs). Protocol in `docs/ICML_DIVERSITY_SIGREG_ITEMS.md`.
+
+**Item 3 (background test), code committed (2099bc8):**
+- Code: `backgrounds.py`, `bg_test.py`; dataset name `e3b_K64_s{seed}@bg{K}`.
+- The block cell is 32 × 4 at K = 1024, because 8 × 16 is infeasible with 5–10 training episodes per background.
+- Collapse prices are computing (`bg_prices.json`).
+- Order: run B16 first and measure the healthy reference, then commit predictions for B64, B256, B1024 and B1024G32.
+
+**Item 6:** official repo `lucas-maes/le-wm`, MIT, about 5.4 MB, HEAD 8edfeb3. It depends on stable-pretraining and stable-worldmodel; I asked the user whether those may be installed. Not downloaded.
+
+**Theorem (item B):** `docs/ICML_DIVERSITY_SIGREG_THEORY.md`. Open: a BatchNorm-case bound and the P_H floor.
+
+**On hold:** item F (sealed layouts unopened) and item G.
+
+### Earlier (25 December 2026): SIGReg reduced kill test running
 
 **User decisions:**
 - E3b step 4 is closed as **untested** under both repaired losses.
