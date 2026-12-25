@@ -45,6 +45,15 @@ def repair(e, s, tag):
             (f"x_{e}_repair_{tag}_K64_s{s}", rchain(e, s, tag, "64,64,64", "val"))]
 
 
+def guarded(job, runs, producers):
+    """Prefix a job with a guard: wait while a speculative job that trains one of `runs` is pending or
+    running, then proceed (the run is reused if DONE, trained by the job itself otherwise)."""
+    name, cmd = job
+    g = (f"python3.13 -m icml27.diversity.waitfor --runs {' '.join(runs)} --producers {' '.join(producers)} "
+         f"--proceed-if-orphan --poll 60")
+    return name, g + "\n" + cmd
+
+
 def add(priority, jobs, gpu=1, mem=3):
     """Write the scripts into Q.QUEUE/pending (the smoke queue when ICML_SMOKE is set)."""
     return [Q.add(priority, name, cmd, gpu=gpu, mem=mem) for name, cmd in jobs]

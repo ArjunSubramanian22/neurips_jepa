@@ -25,6 +25,8 @@ def main(argv=None):
     ap.add_argument("--producers", nargs="+", required=True)
     ap.add_argument("--timeout-min", type=float, default=30.0)
     ap.add_argument("--poll", type=float, default=60.0)
+    ap.add_argument("--proceed-if-orphan", action="store_true",
+                    help="exit 0 as soon as no producer is pending or running (the job then trains the run itself)")
     a = ap.parse_args(argv)
     orphan = None
     while True:
@@ -34,6 +36,9 @@ def main(argv=None):
             return 0
         if live(a.producers):
             orphan = None
+        elif a.proceed_if_orphan:
+            print("waitfor: no live producer; proceeding, the job trains", missing, "itself", flush=True)
+            return 0
         else:
             orphan = orphan or time.time()
             if time.time() - orphan > a.timeout_min * 60:

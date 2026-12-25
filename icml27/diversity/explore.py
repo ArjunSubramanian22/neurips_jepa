@@ -450,6 +450,13 @@ def dataset_for(e, s, k):
     return pools.dataset_name(e, s, int(k))
 
 
+def r_train_encoder(e, k, s, tag):
+    """The repaired encoder exactly as r_chain trains it (same run name, data, steps, seed, loss)."""
+    from icml27.diversity.train import train
+
+    return train(r_enc(e, k, s, tag), pools.dataset_name(e, s, k), pilot.STEPS, seed=s, **REPAIR[tag])
+
+
 def r_chain(e, s, tag, cells, goalsets=("val",)):
     """Train what the cells need on the repaired encoders, then plan each cell on each goal set.
     cells: iterable of (ke, kd, kc); kd may be '1p5' (the 5%-mix dynamics data)."""
@@ -457,7 +464,7 @@ def r_chain(e, s, tag, cells, goalsets=("val",)):
     from icml27.diversity.train import train
 
     for ke in sorted({c[0] for c in cells}):
-        train(r_enc(e, ke, s, tag), pools.dataset_name(e, s, ke), pilot.STEPS, seed=s, **REPAIR[tag])
+        r_train_encoder(e, ke, s, tag)
     for ke, kd in sorted({(c[0], str(c[1])) for c in cells}):
         train(r_dyn(e, ke, kd, s, tag), dataset_for(e, s, kd), pilot.STEPS, seed=s, frozen_encoder=r_enc(e, ke, s, tag))
     for ke, kc in sorted({(c[0], c[2]) for c in cells}):
@@ -506,7 +513,7 @@ if __name__ == "__main__":
     import argparse
 
     p = argparse.ArgumentParser()
-    p.add_argument("op", choices=("paired", "probe", "dynerr", "plan", "swap", "longenc", "rchain"))
+    p.add_argument("op", choices=("paired", "probe", "dynerr", "plan", "swap", "longenc", "rchain", "renc"))
     p.add_argument("--rtag", default="tv1")
     p.add_argument("--cells", default="")
     p.add_argument("--goalsets", default="val")
@@ -538,6 +545,8 @@ if __name__ == "__main__":
         plan_eval(a.env, a.seed, dr, hr, a.cell, a.goals, a.device)
     elif a.op == "swap":
         swap_cell(a.env, a.seed, a.cell, a.arms, a.goals, a.only, a.limit, device=a.device, tag=a.tag)
+    elif a.op == "renc":
+        r_train_encoder(a.env, a.k, a.seed, a.rtag)
     elif a.op == "rchain":
         cells = [tuple(int(x) if x.isdigit() else x for x in c.split(",")) for c in a.cells.split(";")]
         r_chain(a.env, a.seed, a.rtag, cells, tuple(a.goalsets.split(",")))
