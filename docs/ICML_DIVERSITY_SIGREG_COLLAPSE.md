@@ -415,3 +415,24 @@ Done at ckpt_500 of both cell-2 runs, on 8 × 16 block batches of training episo
   - about 0.8 is the averaging window (the step-100 transient);
   - about 1.1 is unconverged atom geometry at step 500;
   - about 0.25 is unexplained (basin).
+
+### 3b. Planning follow-up: all four runs (completed 25 December 2026; `kill_followup.json`, `kill_followup_pooled.json`)
+
+Block-batch encoder (E3b trained with 8 × 16 blocks; E2 = kill-test cell 2), then frozen-encoder dynamics D64, temporal cost C64 and CEM planning on the pilot's validation goals.
+- The E2 seed-1 chain was stopped once by the RAM guard during D64 (step 4,900) and resumed from its saved state. No setting changed.
+- Successes are raw counts.
+- **Per-seed CIs:** paired hierarchical bootstrap over layouts and goals within layouts (10,000 draws), in percentage points of the layout-mean success rate.
+- **Two-seed mean:** the per-goal difference averaged over the two seeds (same goals), with the same bootstrap. With two seeds, seed uncertainty is shown by the per-seed spread and is not bootstrapped.
+
+| Comparison | Seed 0 | Seed 1 | Two-seed mean | Frozen prediction |
+|---|---|---|---|---|
+| **E2 block − pilot E64_D64_C64** | 34 vs 6 /76; +36.5 [+20.8, +52.6] | 31 vs 5 /76; +35.4 [+17.7, +53.6] | +35.9 [+22.7, +49.5] | block > pilot: **holds** in both seeds |
+| **E3b block − pilot E64_D64_C64** | 84 vs 81 /96; +3.1 [−8.3, +14.6] | 80 vs 82 /96; −2.1 [−13.5, +10.4] | +0.5 [−7.3, +8.3] | block ≥ pilot − 10: **holds** in both seeds |
+| E2 block − pilot J8 (no prediction) | 34 vs 31; +1.0 [−20.8, +22.4] | 31 vs 19; +17.2 [+1.6, +33.3] | +9.1 [−4.4, +22.7] | — |
+| E2 block − pilot E8_D8_C8 (no prediction) | 34 vs 18; +18.8 [−0.0, +38.5] | 31 vs 16; +20.3 [+6.2, +34.4] | +19.5 [+6.2, +33.1] | — |
+
+- **E2:** block batches turn the collapsed 64-layout planner (6/76 and 5/76) into one at 31–34/76.
+  - That is above E8_D8_C8: two-seed CI excludes 0, seed-0 CI touches 0.
+  - It is not distinguishable from J8 (the pilot's best E2 cell): two-seed CI includes 0, seeds differ.
+- **E3b:** block batches do not hurt; the difference is within ±8.3 (two-seed CI).
+- The frozen rules use the point estimate (as committed in `kill_followup.py`); both hold. The J8 and E8_D8_C8 comparisons carry no prediction.
