@@ -4,6 +4,33 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
+### Latest (24 December 2026, 18:35 CST): resume here
+
+**Theory track: done** (`docs/ICML_DIVERSITY_THEORY.md` §5–8).
+- **Seed-1 swap verdict: UNCLEAR.** True dynamics close 8.3 of 21.9 points (CI −7.3 to +24.0). The residual −13.5 [−24.0, −3.1] stays with the C1 cost head. With the C64 head and true dynamics it is −1.0. Seed 0: REPEATS (+28.1).
+- **Step 3: DOES NOT EXPLAIN.** The fraction of extra one-step error explained by the uncovered component is −0.10 and −0.18. Novelty within covered directions predicts error better in 10/10 checkpoints.
+- **Placement:** the theorem does not belong in the main paper; at most one appendix paragraph reporting the negative test.
+- **Still to do:** T3. Compute U for the step-4 repaired encoders before their planning outputs are opened (`coverage.measure`).
+
+**Smoke test of every job type: all pass.** 14 jobs, plus the guard. Report: `reports/icml27/diversity/smoke/report_2026-12-24.json`; harness `icml27/diversity/smoke_run.py`.
+- **Covered:** E2 repair as 085; step-4 narrow and rich jobs at N = 1 and N = 8 with the 1p5/8p5 remedy; E3b step 4; tv3idm; seed-1 variants; E3b and E2 swaps (incl. TP).
+- **Launch:** each job ran from its real `.sh` via `caffeinate -i -s /bin/zsh`, from the repo directory.
+- **Isolation:** `ICML_SMOKE=/Users/Arjun/icml27_durable/smoke`, 30 steps, 2 goals. Nothing was written to real runs, data or reports (checked).
+- **Step-4 jobs are written by `icml27/diversity/step4_jobs.py`.** Each job trains what its own cells need, so no job waits on another.
+- **Guard:** `waitfor` waits on `DONE` (not `final.pt`) and exits 2 after 30 minutes with no live producer.
+- **Watcher:** `python3.13 -m icml27.diversity.watch` exits on any failure, completion or stall.
+- **Swap jobs:** `explore.resolve` knows only pilot run names, so swaps work on pilot cells only. None are planned for repaired cells.
+
+**Queue.**
+- 085 tv1_K1, tv1_K64 and tv3_K1 are training (about 0.3 s/step); tv3_K64 is pending.
+- Repair chains are expected to finish around 23:30.
+- **Then:**
+  - apply U1–U3 and choose a setting;
+  - apply the E2 floor rule (S(1,1,1) ≥ 24.9% on val, from the 085 output);
+  - queue step 4 with `step4_jobs.narrow/rich`;
+  - compute T3 U values as soon as each encoder exists.
+- Step-4 results are expected early on 25 December, about 05:00–08:00.
+
 ### 24 December 2026, 17:55 CST: E2 repair jobs failed and were requeued
 
 - **Failure:** at 17:48 all four 085 repair jobs failed within seconds with `NameError: r_chain`.
@@ -24,7 +51,7 @@ This file is the resume point after any interruption. Update it at every decisio
   - The seed-1 swaps (081), then theory doc section 5.
   - T3: compute U for each step-4 repaired encoder before its planning output is opened. Use `coverage.measure(env, enc_run, dyn_run)` with `explore.r_enc` / `r_dyn` names.
 
-### Latest (24 December 2026, 16:30 CST): resume here
+### Earlier (24 December 2026, 16:30 CST)
 
 **Pilot finished at 16:09. G1 = STOP**, applied exactly as written. Criterion 1 fails in both environments: E2 −6.2, E3b +5.2, against +15. Full per-replicate record: `docs/ICML_DIVERSITY_PILOT_RESULT.md`.
 - **Mismatch (exploratory):** E3b E64_D1_C1 − E1_D1_C1 repeats in replicate 1.

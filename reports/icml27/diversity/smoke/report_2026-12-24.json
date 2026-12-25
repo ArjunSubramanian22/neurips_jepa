@@ -1,0 +1,231 @@
+[
+ {
+  "job": "100_x_e2_repair_tv1_K1_s0.sh",
+  "exit": 0,
+  "seconds": 1,
+  "runs": [
+   "e2_cost_E1tv1_C1_s0",
+   "e2_dyn_E1tv1_D1_s0",
+   "e2_enc_K1_s0_tv1"
+  ],
+  "outputs": [
+   "plan_Rtv1_E1_D1_C1_tr1_s0.jsonl",
+   "plan_Rtv1_E1_D1_C1_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "101_x_e2_repair_tv1_K64_s0.sh",
+  "exit": 0,
+  "seconds": 1,
+  "runs": [
+   "e2_cost_E64tv1_C64_s0",
+   "e2_dyn_E64tv1_D64_s0",
+   "e2_enc_K64_s0_tv1"
+  ],
+  "outputs": [
+   "plan_Rtv1_E64_D64_C64_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "102_x_e2_r4_tv1_N1_s0_a.sh",
+  "exit": 0,
+  "seconds": 21,
+  "runs": [
+   "e2_cost_E1tv1_C1_s0",
+   "e2_dyn_E1tv1_D1_s0",
+   "e2_dyn_E1tv1_D64_s0",
+   "e2_enc_K1_s0_tv1"
+  ],
+  "outputs": [
+   "plan_Rtv1_E1_D1_C1_val_s0.jsonl",
+   "plan_Rtv1_E1_D1_C1_tr1_s0.jsonl",
+   "plan_Rtv1_E1_D64_C1_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "103_x_e2_r4_tv1_N1_s0_b.sh",
+  "exit": 0,
+  "seconds": 89,
+  "runs": [
+   "e2_cost_E64tv1_C1_s0",
+   "e2_dyn_E64tv1_D1_s0",
+   "e2_dyn_E64tv1_D1p5_s0",
+   "e2_dyn_E64tv1_D64_s0",
+   "e2_enc_K64_s0_tv1"
+  ],
+  "outputs": [
+   "plan_Rtv1_E64_D64_C1_val_s0.jsonl",
+   "plan_Rtv1_E64_D1_C1_val_s0.jsonl",
+   "plan_Rtv1_E64_D1_C1_tr1_s0.jsonl",
+   "plan_Rtv1_E64_D1p5_C1_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "104_x_e2_r4_tv1_N8_s0_a.sh",
+  "exit": 0,
+  "seconds": 83,
+  "runs": [
+   "e2_cost_E8tv1_C1_s0",
+   "e2_dyn_E8tv1_D64_s0",
+   "e2_dyn_E8tv1_D8_s0",
+   "e2_enc_K8_s0_tv1"
+  ],
+  "outputs": [
+   "plan_Rtv1_E8_D8_C1_val_s0.jsonl",
+   "plan_Rtv1_E8_D8_C1_tr8_s0.jsonl",
+   "plan_Rtv1_E8_D64_C1_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "105_x_e2_r4_tv1_N8_s0_b.sh",
+  "exit": 0,
+  "seconds": 66,
+  "runs": [
+   "e2_cost_E64tv1_C1_s0",
+   "e2_dyn_E64tv1_D64_s0",
+   "e2_dyn_E64tv1_D8_s0",
+   "e2_dyn_E64tv1_D8p5_s0",
+   "e2_enc_K64_s0_tv1"
+  ],
+  "outputs": [
+   "plan_Rtv1_E64_D64_C1_val_s0.jsonl",
+   "plan_Rtv1_E64_D8_C1_val_s0.jsonl",
+   "plan_Rtv1_E64_D8_C1_tr8_s0.jsonl",
+   "plan_Rtv1_E64_D8p5_C1_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "106_x_e3b_r4_tv3_N1_s0_a.sh",
+  "exit": 0,
+  "seconds": 77,
+  "runs": [
+   "e3b_cost_E1tv3_C1_s0",
+   "e3b_dyn_E1tv3_D1_s0",
+   "e3b_dyn_E1tv3_D64_s0",
+   "e3b_enc_K1_s0_tv3"
+  ],
+  "outputs": [
+   "plan_Rtv3_E1_D1_C1_val_s0.jsonl",
+   "plan_Rtv3_E1_D1_C1_tr1_s0.jsonl",
+   "plan_Rtv3_E1_D64_C1_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "107_x_e3b_r4_tv3_N1_s0_b.sh",
+  "exit": 0,
+  "seconds": 96,
+  "runs": [
+   "e3b_cost_E64tv3_C1_s0",
+   "e3b_dyn_E64tv3_D1_s0",
+   "e3b_dyn_E64tv3_D1p5_s0",
+   "e3b_dyn_E64tv3_D64_s0",
+   "e3b_enc_K64_s0_tv3"
+  ],
+  "outputs": [
+   "plan_Rtv3_E64_D64_C1_val_s0.jsonl",
+   "plan_Rtv3_E64_D1_C1_val_s0.jsonl",
+   "plan_Rtv3_E64_D1_C1_tr1_s0.jsonl",
+   "plan_Rtv3_E64_D1p5_C1_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "108_x_e2_repair_tv3idm_K1_s0.sh",
+  "exit": 0,
+  "seconds": 59,
+  "runs": [
+   "e2_cost_E1tv3idm_C1_s0",
+   "e2_dyn_E1tv3idm_D1_s0",
+   "e2_enc_K1_s0_tv3idm"
+  ],
+  "outputs": [
+   "plan_Rtv3idm_E1_D1_C1_tr1_s0.jsonl",
+   "plan_Rtv3idm_E1_D1_C1_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "109_x_e2_repair_tv3idm_K64_s0.sh",
+  "exit": 0,
+  "seconds": 46,
+  "runs": [
+   "e2_cost_E64tv3idm_C64_s0",
+   "e2_dyn_E64tv3idm_D64_s0",
+   "e2_enc_K64_s0_tv3idm"
+  ],
+  "outputs": [
+   "plan_Rtv3idm_E64_D64_C64_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "110_x_e2_r4_tv1_N1_s1_a.sh",
+  "exit": 0,
+  "seconds": 79,
+  "runs": [
+   "e2_cost_E1tv1_C1_s1",
+   "e2_dyn_E1tv1_D1_s1",
+   "e2_dyn_E1tv1_D64_s1",
+   "e2_enc_K1_s1_tv1"
+  ],
+  "outputs": [
+   "plan_Rtv1_E1_D1_C1_val_s1.jsonl",
+   "plan_Rtv1_E1_D1_C1_tr1_s1.jsonl",
+   "plan_Rtv1_E1_D64_C1_val_s1.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "111_x_e3b_r4_tv3_N1_s1_b.sh",
+  "exit": 0,
+  "seconds": 74,
+  "runs": [
+   "e3b_cost_E64tv3_C1_s1",
+   "e3b_dyn_E64tv3_D1_s1",
+   "e3b_dyn_E64tv3_D64_s1",
+   "e3b_enc_K64_s1_tv3"
+  ],
+  "outputs": [
+   "plan_Rtv3_E64_D64_C1_val_s1.jsonl",
+   "plan_Rtv3_E64_D1_C1_val_s1.jsonl",
+   "plan_Rtv3_E64_D1_C1_tr1_s1.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "112_x_e3b_swap_E64_D1_C1_s0.sh",
+  "exit": 0,
+  "seconds": 55,
+  "runs": [],
+  "outputs": [
+   "swap_E64_D1_C1_s0_val_LL.jsonl",
+   "swap_E64_D1_C1_s0_val_TL.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "113_x_e2_swap_E1_D1_C1_s0.sh",
+  "exit": 0,
+  "seconds": 159,
+  "runs": [],
+  "outputs": [
+   "swap_E1_D1_C1_s0_val_LL.jsonl",
+   "swap_E1_D1_C1_s0_val_TL.jsonl",
+   "swap_E1_D1_C1_s0_val_TP.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "waitfor",
+  "ready_exit": 0,
+  "orphan_exit": 2,
+  "problems": []
+ }
+]
