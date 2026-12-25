@@ -23,7 +23,7 @@ TAU = json.loads(Path("reports/icml27/diversity/theory/tests_pilot_e3b.json").re
 def done_pairs():
     if not OUT.exists():
         return {}
-    return {(r["env"], r["pair"]): r for r in map(json.loads, OUT.read_text().splitlines()) if "pair" in r}
+    return {(r["env"], r["tag"], r["seed"], r["pair"]): r for r in map(json.loads, OUT.read_text().splitlines()) if "pair" in r}
 
 
 def main(argv=None):
@@ -40,7 +40,7 @@ def main(argv=None):
     OUT.parent.mkdir(parents=True, exist_ok=True)
     cache = {}
     for name, (ke, kd) in pairs.items():
-        if (e, name) in have:
+        if (e, t, s, name) in have:
             continue
         enc, dyn = X.r_enc(e, ke, s, t), X.r_dyn(e, ke, kd, s, t)
         if not ((RUNS / dyn / "DONE").exists() and (RUNS / enc / "DONE").exists()):
@@ -49,9 +49,9 @@ def main(argv=None):
         row = dict(C.measure(e, enc, dyn, cache), pair=name, tag=t, seed=s, N=N)
         with open(OUT, "a") as f:
             f.write(json.dumps(row) + "\n")
-        have[(e, name)] = row
-    if all((e, n) in have for n in pairs):
-        u = {n: have[(e, n)]["U"] for n in pairs}
+        have[(e, t, s, name)] = row
+    if all((e, t, s, n) in have for n in pairs):
+        u = {n: have[(e, t, s, n)]["U"] for n in pairs}
         dU = u[f"E64_D{N}"] - u[f"E{N}_D{N}"]
         pred = {"env": e, "tag": t, "seed": s, "N": N, "tau": TAU, "dU": dU,
                 "harm_prediction": "HARM" if dU >= TAU else "NO HARM",

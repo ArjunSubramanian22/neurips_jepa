@@ -67,14 +67,15 @@ def wilson_lo(k, n, z=1.96):
     return (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n)
 
 
-def t3_prediction(e, tag):
+def t3_prediction(e, tag, seed):
     dirty = subprocess.run(["git", "status", "--porcelain", str(T3)], capture_output=True, text=True).stdout.strip()
     if dirty:
         raise SystemExit(f"refusing: {T3} has uncommitted changes; commit T3 before opening outputs")
     rows = [json.loads(l) for l in T3.read_text().splitlines()] if T3.exists() else []
-    preds = [r for r in rows if r.get("env") == e and r.get("tag") == tag and "harm_prediction" in r]
+    preds = [r for r in rows if r.get("env") == e and r.get("tag") == tag and r.get("seed") == seed
+             and "harm_prediction" in r]
     if not preds:
-        raise SystemExit(f"refusing: no committed T3 prediction for {e} {tag}")
+        raise SystemExit(f"refusing: no committed T3 prediction for {e} {tag} seed {seed}")
     return preds[-1]
 
 
@@ -94,7 +95,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args(argv)
     e, N, tag, s = a.env, a.N, a.tag, a.seed
-    pred = t3_prediction(e, tag)
+    pred = t3_prediction(e, tag, s)
     n, p = f"{N},{N},1", f"64,{N},1"
     want = {n: "val", p: "val", f"{N},64,1": "val", "64,64,1": "val", f"64,{N}p5,1": "val"}
     if e in VALIDITY:
