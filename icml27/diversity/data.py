@@ -96,7 +96,8 @@ class Episodes:
     """Read-only view with LeWM-style sequence sampling."""
 
     def __init__(self, name):
-        p = paths(name)
+        base, bg = (name.split("@bg") + [None])[:2]  # "<dataset>@bg<K>": item 3 backgrounds (default: none)
+        p = paths(base)
         self.meta = m = json.loads(p["meta"].read_text())
         e, size, a, s = m["episodes"], m["size"], m["action_dim"], m["state_dim"]
         self.pixels = np.memmap(p["pixels"], np.uint8, "r", shape=(e, LENGTH + 1, size, size, 3))
@@ -105,6 +106,13 @@ class Episodes:
         self.units = np.fromfile(p["units"], np.int32)
         self.mean = np.array(m["action_mean"], np.float32)
         self.std = np.array(m["action_std"], np.float32)
+        if bg is not None:
+            from icml27.diversity import backgrounds
+
+            self.meta = dict(m, name=name, backgrounds=int(bg))
+            self.shape_units = self.units
+            self.units = backgrounds.assignment(e, int(bg))  # groups = background identity
+            self.pixels = backgrounds.Composited(self.pixels, self.units, backgrounds.bank(int(bg), size))
 
     def normalize(self, a):
         return (a - self.mean) / self.std
