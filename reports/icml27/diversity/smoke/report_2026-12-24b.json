@@ -1,0 +1,70 @@
+[
+ {
+  "job": "114_x_e3b_r4_tv1_N1_s0_b.sh",
+  "exit": 0,
+  "seconds": 122,
+  "runs": [
+   "e3b_cost_E64tv1_C1_s0",
+   "e3b_cost_E64tv1_C64_s0",
+   "e3b_dyn_E64tv1_D1_s0",
+   "e3b_dyn_E64tv1_D1p5_s0",
+   "e3b_dyn_E64tv1_D64_s0",
+   "e3b_enc_K64_s0_tv1"
+  ],
+  "outputs": [
+   "plan_Rtv1_E64_D64_C1_val_s0.jsonl",
+   "plan_Rtv1_E64_D1_C1_val_s0.jsonl",
+   "plan_Rtv1_E64_D1_C1_tr1_s0.jsonl",
+   "plan_Rtv1_E64_D1p5_C1_val_s0.jsonl",
+   "plan_Rtv1_E64_D64_C64_val_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "115_x_e1_train_K1_s0.sh",
+  "exit": 0,
+  "seconds": 57,
+  "runs": [
+   "e1_cost_E1_C1_s0",
+   "e1_cost_E1_C64_s0",
+   "e1_dyn_E1_D1_s0",
+   "e1_dyn_E1_D64_s0",
+   "e1_enc_K1_s0"
+  ],
+  "outputs": [],
+  "problems": []
+ },
+ {
+  "job": "116_x_e1_train_K64_s0.sh",
+  "exit": 0,
+  "seconds": 59,
+  "runs": [
+   "e1_cost_E64_C1_s0",
+   "e1_cost_E64_C64_s0",
+   "e1_dyn_E64_D1_s0",
+   "e1_dyn_E64_D64_s0",
+   "e1_enc_K64_s0"
+  ],
+  "outputs": [],
+  "problems": []
+ },
+ {
+  "job": "117_x_e1_eval_s0.sh",
+  "exit": 0,
+  "seconds": 727,
+  "runs": [],
+  "outputs": [
+   "E1_D1_C1_s0.jsonl",
+   "E64_D1_C1_s0.jsonl",
+   "E64_D64_C64_s0.jsonl",
+   "E1_D64_C64_s0.jsonl"
+  ],
+  "problems": []
+ },
+ {
+  "job": "waitfor",
+  "ready_exit": 0,
+  "orphan_exit": 2,
+  "problems": []
+ }
+]

@@ -1,0 +1,221 @@
+{
+ "checks": [
+  {
+   "check": "P1a ridge annihilates uncovered directions (lambda=0.0001)",
+   "claim": "||W P_perp||_F <= 1e-9/lambda",
+   "value": 2.9133837130342243e-07,
+   "pass": true
+  },
+  {
+   "check": "P1a ridge annihilates uncovered directions (lambda=0.01)",
+   "claim": "||W P_perp||_F <= 1e-9/lambda",
+   "value": 2.9005970347484257e-09,
+   "pass": true
+  },
+  {
+   "check": "P1a ridge annihilates uncovered directions (lambda=10.0)",
+   "claim": "||W P_perp||_F <= 1e-9/lambda",
+   "value": 2.879667086362039e-12,
+   "pass": true
+  },
+  {
+   "check": "P1b test error = M P_perp (u - mu)",
+   "claim": "max |err - formula|",
+   "value": 0.0028126910401153893,
+   "pass": true
+  },
+  {
+   "check": "P1c sigma_min^2 * E||P_perp d||^2 <= E||e||^2 <= sigma_max^2 * E||P_perp d||^2",
+   "claim": "lower, mse, upper",
+   "value": [
+    0.3414099601900361,
+    134.94084281706336,
+    451.3446785790086
+   ],
+   "pass": true
+  },
+  {
+   "check": "P2a GD (full batch): block on the complement of the raw input span stays at init",
+   "claim": "||(W_T - W0) P_perp||_F",
+   "value": 1.2379029204702024e-14,
+   "pass": true
+  },
+  {
+   "check": "P2a' minibatch SGD: same",
+   "claim": "||(W_T - W0) P_perp||_F",
+   "value": 1.3666401347063556e-14,
+   "pass": true
+  },
+  {
+   "check": "P2b decoupled weight decay: uncovered block = W0 P_perp (1 - lr wd)^T",
+   "claim": "||W P_perp - formula||_F",
+   "value": 1.0835149240842925e-13,
+   "pass": true
+  },
+  {
+   "check": "P2c COUNTEREXAMPLE: Adam with a rotated uncovered subspace moves the uncovered block",
+   "claim": "||(W_T - W0) P_perp||_F > 0.05",
+   "value": 1.7295338077765678,
+   "pass": true
+  },
+  {
+   "check": "P2d Adam with coordinate-aligned uncovered inputs (exactly zero there): block stays at init",
+   "claim": "||(W_T - W0) P_a||_F",
+   "value": 0.0,
+   "pass": true
+  },
+  {
+   "check": "P2e AdamW at the pilot's settings (lr 3e-4, wd 1e-3, 20k steps) keeps this share of the init",
+   "claim": "(1 - lr*wd)^20000",
+   "value": 0.994017963160251,
+   "pass": true
+  },
+  {
+   "check": "P3a ridge: rich/narrow = blind/narrow = ||C||^2 (no harm under ridge)",
+   "claim": "||C||^2=0.2026",
+   "value": [
+    0.20162254601039092,
+    0.2070342950753694
+   ],
+   "pass": true
+  },
+  {
+   "check": "P3b GD from random init: E_init rich/narrow = ||C||^2 + g^2 * E||W0_sl||_F^2 (harm in expectation)",
+   "claim": "predicted 0.5360",
+   "value": [
+    0.5134653788089377,
+    0.20108927044547148,
+    0.7836431551248754
+   ],
+   "pass": true
+  },
+  {
+   "check": "P3c diverse dynamics rescue the rich encoder (realizable) but not the blind one",
+   "claim": "rich/diverse ~ 0, blind/diverse ~ ||C||^2",
+   "value": [
+    2.674358913446945e-19,
+    0.20736944838666319,
+    0.20263018503956298
+   ],
+   "pass": true
+  },
+  {
+   "check": "P3d counterexample: init W0_sl = C/g makes the rich encoder BETTER than blind",
+   "claim": "rich 0.0000 < blind 0.2026",
+   "value": 9.627431443825198e-31,
+   "pass": true
+  },
+  {
+   "check": "P3e aliasing narrow encoder with persistent pose (A=I): error stays ||C||^2",
+   "claim": "||C||^2=0.2026",
+   "value": 0.2032579675181944,
+   "pass": true
+  },
+  {
+   "check": "P4a regret <= 2 inf_kappa sup|J^ - J - kappa| (argmin over a finite set)",
+   "claim": "max over trials of (regret - bound) <= 0",
+   "value": 0.0,
+   "pass": true
+  },
+  {
+   "check": "P4b counterexample: constant model error 1e6 gives zero regret",
+   "claim": "regret",
+   "value": 0.0,
+   "pass": true
+  },
+  {
+   "check": "P4c quadratic cost: constant offset g in predictions == planning to goal z_g - g",
+   "claim": "same argmin",
+   "value": [
+    105,
+    105
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 closed-loop toy reproduces the sign pattern (illustration, built to do so)",
+   "claim": "harm<0 all seeds; rescue at C64 >0 all seeds; rescue at C1 varies by seed",
+   "value": {
+    "harm": [
+     -0.7324999999999999,
+     -0.835,
+     -0.8150000000000001,
+     -0.685
+    ],
+    "rescue_C64": [
+     0.635,
+     0.8875,
+     0.8225,
+     0.7125
+    ],
+    "rescue_C1": [
+     0.024999999999999994,
+     0.1,
+     -0.0025000000000000022,
+     0.022499999999999992
+    ]
+   },
+   "pass": true
+  }
+ ],
+ "toy_prop3": {
+  "rich/narrow/ridge": 0.20162254601039092,
+  "rich/narrow/gd": [
+   0.5134653788089377,
+   0.20108927044547148,
+   0.7836431551248754
+  ],
+  "rich/diverse/ridge": 2.674358913446945e-19,
+  "rich/diverse/gd": [
+   1.16275904093149e-30,
+   1.056175256365493e-30,
+   1.1898984661163338e-30
+  ],
+  "blind/narrow/ridge": 0.2070342950753694,
+  "blind/narrow/gd": [
+   0.2070342950801977,
+   0.20703429508019763,
+   0.2070342950801977
+  ],
+  "blind/diverse/ridge": 0.20736944838666319,
+  "blind/diverse/gd": [
+   0.20736944839067828,
+   0.20736944839067825,
+   0.2073694483906783
+  ]
+ },
+ "toy_cor5": {
+  "s0/blind/Dnarrow/Cnarrow": 0.8825,
+  "s0/blind/Dnarrow/Cdiverse": 0.895,
+  "s0/blind/Ddiverse/Cnarrow": 0.89,
+  "s0/blind/Ddiverse/Cdiverse": 0.875,
+  "s0/rich/Dnarrow/Cnarrow": 0.15,
+  "s0/rich/Dnarrow/Cdiverse": 0.365,
+  "s0/rich/Ddiverse/Cnarrow": 0.175,
+  "s0/rich/Ddiverse/Cdiverse": 1.0,
+  "s1/blind/Dnarrow/Cnarrow": 0.865,
+  "s1/blind/Dnarrow/Cdiverse": 0.88,
+  "s1/blind/Ddiverse/Cnarrow": 0.91,
+  "s1/blind/Ddiverse/Cdiverse": 0.885,
+  "s1/rich/Dnarrow/Cnarrow": 0.03,
+  "s1/rich/Dnarrow/Cdiverse": 0.1125,
+  "s1/rich/Ddiverse/Cnarrow": 0.13,
+  "s1/rich/Ddiverse/Cdiverse": 1.0,
+  "s2/blind/Dnarrow/Cnarrow": 0.89,
+  "s2/blind/Dnarrow/Cdiverse": 0.8675,
+  "s2/blind/Ddiverse/Cnarrow": 0.8975,
+  "s2/blind/Ddiverse/Cdiverse": 0.9075,
+  "s2/rich/Dnarrow/Cnarrow": 0.075,
+  "s2/rich/Dnarrow/Cdiverse": 0.1775,
+  "s2/rich/Ddiverse/Cnarrow": 0.0725,
+  "s2/rich/Ddiverse/Cdiverse": 1.0,
+  "s3/blind/Dnarrow/Cnarrow": 0.8525,
+  "s3/blind/Dnarrow/Cdiverse": 0.875,
+  "s3/blind/Ddiverse/Cnarrow": 0.895,
+  "s3/blind/Ddiverse/Cdiverse": 0.8925,
+  "s3/rich/Dnarrow/Cnarrow": 0.1675,
+  "s3/rich/Dnarrow/Cdiverse": 0.2875,
+  "s3/rich/Ddiverse/Cnarrow": 0.19,
+  "s3/rich/Ddiverse/Cdiverse": 1.0
+ }
+}

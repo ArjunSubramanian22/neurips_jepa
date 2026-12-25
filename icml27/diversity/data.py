@@ -3,6 +3,7 @@
 import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from icml27.diversity import smoke
 
 import numpy as np
 import torch
@@ -13,8 +14,12 @@ FRAMESKIP = 5
 STEPS = 4  # three history frames plus one prediction target
 
 
-def paths(name):
+def paths(name, write=False):
     root = DATA / name
+    if smoke.on():
+        sroot = smoke.path(DATA, "data") / name
+        if write or sroot.exists() or not root.exists():
+            root = sroot
     return {
         "root": root,
         "pixels": root / "pixels.u8",
@@ -55,7 +60,8 @@ def build(name, env_name, unit_specs, seed, size=64, workers=10, chunk=64):
     from icml27.diversity import envs
 
     env = envs.get(env_name)
-    p = paths(name)
+    p = paths(name, write=True)
+    workers = smoke.pick(workers, 2)
     if p["meta"].exists():
         return json.loads(p["meta"].read_text())
     p["root"].mkdir(parents=True, exist_ok=True)
@@ -103,10 +109,23 @@ class Episodes:
     def normalize(self, a):
         return (a - self.mean) / self.std
 
-    def sample(self, rng, batch, episodes):
-        """Frames t, t+5, t+10, t+15 and the 5-action blocks that follow them."""
+    def block_episodes(self, rng, batch, episodes, layouts):
+        """G = `layouts` layouts drawn uniformly without replacement from those present in `episodes`,
+        then batch / G distinct episodes of each, drawn uniformly without replacement within the layout.
+        Output is grouped by layout (layout-major order)."""
+        assert batch % layouts == 0, (batch, layouts)
+        episodes = np.asarray(episodes)
+        units = self.units[episodes]
+        present = np.unique(units)
+        chosen = rng.choice(present, size=layouts, replace=False)
+        return np.concatenate([rng.choice(episodes[units == u], size=batch // layouts, replace=False) for u in chosen])
+
+    def sample(self, rng, batch, episodes, layouts=None):
+        """Frames t, t+5, t+10, t+15 and the 5-action blocks that follow them.
+        layouts=None (default): episodes drawn uniformly with replacement (unchanged LeWM-style draw).
+        layouts=G: block batches, see block_episodes; the start times are then drawn exactly as before."""
         span = FRAMESKIP * (STEPS - 1)
-        ep = rng.choice(episodes, size=batch)
+        ep = rng.choice(episodes, size=batch) if layouts is None else self.block_episodes(rng, batch, episodes, layouts)
         t = rng.integers(0, LENGTH - span - FRAMESKIP + 1, size=batch)
         frames = t[:, None] + FRAMESKIP * np.arange(STEPS)
         order = np.argsort(ep, kind="stable")  # sequential-ish memmap reads

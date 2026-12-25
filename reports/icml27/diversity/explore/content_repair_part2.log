@@ -1,0 +1,1 @@
+{"env": "e2", "run": "e2_enc_K64_s0_tv3", "probe": "val", "latent_var": 124.88695638437025, "within_episode_share": 0.37214065133956387, "state_probe_r2": [-4.800440471827549, -14.700795529766138]}

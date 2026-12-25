@@ -19,8 +19,9 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from icml27.diversity import smoke
 
-QUEUE = Path("/Users/Arjun/icml27_durable/queue")
+QUEUE = smoke.path(Path("/Users/Arjun/icml27_durable/queue"), "queue")
 GPU_SLOTS = 3
 MEM_GB = 16
 REPO = Path(__file__).resolve().parents[2]

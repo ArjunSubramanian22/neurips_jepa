@@ -4,7 +4,279 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (24 December 2026, 16:30 CST): resume here
+### Latest (25 December 2026): resume here — SIGReg reduced kill test running
+
+**User decisions:**
+- E3b step 4 is closed as **untested** under both repaired losses.
+- An E3b original-loss protocol is drafted as the backup, not run: `docs/ICML_DIVERSITY_E3B_ORIGINAL_PROTOCOL_DRAFT.md`.
+- GO for one reduced SIGReg kill test. The E1 swaps and second step-4 seeds stay on hold.
+
+**Frozen before training (62220de):** `docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md` §2a–2f.
+- Prior work: block batches for a non-contrastive JEPA are not published. The per-environment SIGReg in wm-vit-sigreg is disclosed.
+- Prices: the user's estimates are reproduced.
+- Predictions: cell 4 moved to N = 8, which was a close call.
+- Rules and the planning follow-up comparisons.
+
+**Queue jobs:**
+- `200_kill_c2_s{0,1}` (20k steps)
+- `201_kill_c1_metrics`
+- `202_kill_c{3,4,5,6}_s{0,1}` (pause at 5k)
+
+**RAM stop (13:46):**
+- Free RAM fell to 27–28% when `202_kill_c5_s0` started next to the two cell-2 runs.
+- That job was stopped (exit 143) about 600 steps in, before its first state save. Its partial folder is in `durable/discarded/kill_e1_c5_s0_ram_stopped_1347`, unread.
+- `202_kill_c5_s{0,1}` and `202_kill_c6_s{0,1}` are held in `queue/deferred`. They go back to `pending` unchanged once the cell-2 runs finish.
+- No setting changed.
+
+**Next:**
+- When every job is DONE, run `python3.13 -m icml27.diversity.kill_test verdict`.
+- If PASS, queue `kill_followup chain` for (e2, 0), (e2, 1), (e3b, 0) and (e3b, 1), then `kill_followup compare`, then write the plan only.
+- If FAIL or UNCLEAR, stop this direction.
+
+### Earlier (25 December 2026, 05:05 CST)
+
+**E3b step 4 under tv1: INVALID too.**
+- E1_D1_C1 27/96 (needs 62); E64_D64_C64 33/96 (needs 72).
+- Both repaired losses are invalid on E3b, so the harm is untestable there. Results for both are in `docs/ICML_DIVERSITY_E2_REPAIR.md`, neither picked.
+- E1's start condition is not met.
+
+**The queue is empty. Nothing confirmatory is running.**
+
+**Waiting on the user for:**
+1. The SIGReg direction: stop it, or commit predictions and run the kill test.
+2. What to do now that E3b is untestable under both repaired losses.
+
+### Earlier (25 December 2026, 04:50 CST)
+
+**tv1 E3b:** job `_a` is done; job `_b` (with the validity cell) is still planning. Next: when `_b` is DONE, run `step4_analysis --env e3b --N 1 --tag tv1`, then report tv1 next to tv3idm without picking one.
+
+**T3 for tv1, committed before any tv1 output was opened (54fdca6):** NO HARM (ΔU = −2.2e-5, τ = 4.5e-4) and RESCUE. U values: E1_D1 0.005334, E64_D1 0.005311, E64_D64 0.005202.
+
+**Bug fixed first (8abd4b4):** `t3.py` keyed finished pairs by (env, pair) only, so for tv1 it would have reused the tv3idm E3b rows. It now keys by (env, tag, seed, pair). `step4_analysis` also matches the prediction by seed. The fix came before any tv1 T3 row was written. No result was affected.
+
+**Disclosure:** while checking whether job `_b` was alive, I saw one line of its log: `Rtv1_E64_D1_C1` on tr1, 15/48. That is a narrow-layout diagnostic, not a validity cell or the primary val harm. T3 comes from latents only, so seeing the line could not change it.
+
+### Earlier (25 December 2026, 02:55 CST)
+
+**E3b step 4 under tv3idm: INVALID.**
+- E1_D1_C1 31/96 (needs 62); E64_D64_C64 29/96 (needs 72). The pilot had 71 and 81.
+- The harm is not scored. All cells are reported in `docs/ICML_DIVERSITY_E2_REPAIR.md`.
+
+**E2: untestable for harm (closed).**
+
+**tv1 E3b jobs queued at 02:55:**
+- `092_x_e3b_r4_tv1_N1_s0_a` and `_b`, the latter with the validity cell (64,64,64).
+- Same validity check: E1_D1_C1 ≥ 62, E64_D64_C64 ≥ 72. Both settings will be reported, and neither picked.
+- **T3 for the tv1 pairs is computed and committed before tv1 outputs are opened** (`t3 --env e3b --N 1 --tag tv1`).
+- Expected: about 05:30–06:00.
+
+**SIGReg collapse direction:** stopped after step 1 (`docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md`). H-JEPA App. L already has the qualitative K-dependence, so it waits for the user's decision. No kill-test job.
+
+**E1 and second seeds:** held until the kill test, per the user's decision.
+
+### Earlier (25 December 2026, 02:05 CST)
+
+**E2 step 4 (tv3idm, N = 8): untestable for harm.** The floor fails: S(8,8,1) = 14/76 = 18.4%, against 24.9% needed.
+- Reported anyway:
+  - harm +3.1 [−10.9, +17.2];
+  - rescue +16.1 [+0.5, +32.3];
+  - the remedy recovers 32% of the gap, so it does not work.
+- T3: the rescue is a hit; the harm is not scored.
+- Details: `docs/ICML_DIVERSITY_E2_REPAIR.md`, "Step 4 results: E2".
+- **E2 is out for the harm question.** That meets E1's E2 condition. E1 still needs E3b to be valid with its harm SURVIVING.
+- **Running:**
+  - E3b jobs 090_a and 090_b;
+  - 091 (validity cell (64,64,64)), which waits by guard for the 090 E3b jobs.
+- **Next:**
+  1. Commit T3 for E3b (E1_D1, E64_D1, E64_D64).
+  2. Run `step4_analysis --env e3b --N 1`.
+  3. If valid and SURVIVES, start E1.
+  4. If invalid, run tv1 on E3b.
+  5. If INCONCLUSIVE, run seed 1.
+
+### Earlier (25 December 2026, 00:45 CST)
+
+**Amendment committed (341f75d) before any step-4 output was opened.** Details: `docs/ICML_DIVERSITY_E2_REPAIR.md`, "E3b validity check for tv3idm".
+- **Validity check for tv3idm on E3b:** E1_D1_C1 ≥ 62/96 and E64_D64_C64 ≥ 72/96. If either fails, report "tv3idm invalid for E3b", then run tv1 for E3b and report both.
+- **Validity job queued:** `091_x_e3b_validity_tv3idm_s0`, cell (64,64,64) val.
+  - A find-based guard makes it wait until both 090 E3b jobs are gone. The first, ls-glob version of the guard would have exited at once under zsh's no-match rule; it was fixed before the job started.
+- **E1 starts only if all hold:**
+  - E3b is valid;
+  - its harm SURVIVES;
+  - E2 is untestable or INCONCLUSIVE, with E2's second seed first if INCONCLUSIVE.
+- **Order when jobs finish:**
+  1. T3 last values (e2 E8_D8; e3b E1_D1, E64_D1, E64_D64) are committed.
+  2. Then the outputs are opened.
+  3. Then floor and validity checks, then harm, rescue and remedy with CIs and raw counts, then T3 scoring.
+- **Opened so far: none.** The 00:31 E2 rich job's outputs are still unopened.
+
+### Earlier (24 December 2026, 23:45 CST)
+
+**E2 repair decided: tv3idm passes U1–U3 and is the chosen setting.** It is the only setting that passes. tv1 failed U1; tv3 failed U1 and U3.
+
+| Check | tv3idm | Cutoff |
+|---|---|---|
+| U1 | within-episode share 0.563, ball R² 0.969 / 0.973 | ≥ 0.30, and ≥ 0.80 on both |
+| U2 | (1,1,1) tr1 = 24/32 = 75.0% | ≥ 60%, and ≤ 10 points below 71.9% |
+| U3 | (64,64,64) val = 32/76 = 42.1%, Wilson lower bound 31.6% | ≥ 25%, and lower bound > 9.9% |
+
+- **Branch:** the committed plan unchanged, for E2 and E3b ("IF tv3idm PASSES", amendment of 21:58).
+  - The tv1 E3b branch, the validity check and the E1 plan do not run.
+  - The E1 plan stays on file, not run.
+- **E2 floor rule:** S(1,1,1) val = 5/76 = 6.6% < 24.9%, so E2 is "untestable for harm at N = 1" and the N = 8 fix applies.
+- **Step 4 queued at 23:45 (priority 090):**
+  - `090_x_e3b_r4_tv3idm_N1_s0_a`: cells (1,1,1) on val and tr1, (1,64,1) on val.
+  - `090_x_e3b_r4_tv3idm_N1_s0_b`: (64,64,1); (64,1,1) on val and tr1; remedy (64,1p5,1).
+  - `090_x_e2_r4_tv3idm_N8_s0_a`: (8,8,1) on val and tr8; (8,64,1).
+  - `090_x_e2_r4_tv3idm_N8_s0_b`: (64,64,1); (64,8,1) on val and tr8; remedy (64,8p5,1).
+  - The E2 rich job reuses the finished `e2_enc_K64_s0_tv3idm` and `e2_dyn_E64tv3idm_D64_s0`, since training skips runs marked DONE.
+- **T3:** compute U for each pair (E_N, D_N), (E64, D_N) and (E64, D64) once its latents exist, and commit before any step-4 plan output is opened.
+- **Expected:**
+  - E3b results around 05:00–07:00 on 25 December: two new encoders plus dynamics, cost and plans, 3 slots for 4 jobs.
+  - E2 results around 03:00–05:00.
+- **Content log:** `reports/icml27/diversity/explore/content_repair_part3.log`.
+
+### Earlier (24 December 2026, 23:00 CST)
+
+**Overnight decision tree.** Committed in `docs/ICML_DIVERSITY_E2_REPAIR.md`, amendment of 21:58, before any tv3idm result was read.
+- **tv3idm (`085_x_e2_repair_tv3idm_K{1,64}_s0`, training).** When both are done:
+  - Apply U1 with `content_runs` on `e2_enc_K64_s0_tv3idm`.
+  - Apply U2 on `plan_Rtv3idm_E1_D1_C1_tr1_s0` and U3 on `plan_Rtv3idm_E64_D64_C64_val_s0`.
+  - Check the floor rule on `plan_Rtv3idm_E1_D1_C1_val_s0`.
+- **If it passes:** follow the committed step 4 unchanged, for E2 and E3b, with tv3idm.
+  - E2 uses N = 8 if S(1,1,1) val < 24.9%.
+  - Queue with `step4_jobs.narrow / rich` at priority 090.
+- **If it fails:**
+  1. E2 is out.
+  2. Queue E3b tv1 at priority 090: `narrow("e3b",0,"tv1",1)` and `rich("e3b",0,"tv1",1,validity=True)`.
+  3. Apply the validity check: E1_D1_C1 ≥ 62/96 and E64_D64_C64 ≥ 72/96.
+  4. Apply the SURVIVES / VANISHES / INCONCLUSIVE rule; if INCONCLUSIVE, run seed 1.
+  5. **After tv1 is complete**, queue the same E3b cells with tv3idm by hand (not before).
+  6. If tv1 is valid and the harm SURVIVES, start E1 per `docs/ICML_DIVERSITY_E1_EXPLORATORY.md`:
+     - `e1_train(0)` at priority 130;
+     - the random floor and the collapse check (`probe_diag --env e1`, CPU);
+     - then `e1_eval(0)`.
+- **T3:** compute U for each step-4 pair before opening its plan output.
+
+**Done tonight:**
+- **C64 four-way:** seed 0 DYNAMICS, seed 1 BOTH.
+- **Probe diagnostic:** no code bug, so the frozen verdicts stand.
+  - tv1 encodes the ball within a layout but in a layout-dependent way; tv3 encodes it weakly.
+- **E1 plan committed**, not started.
+- **New job types:** the E3b tv1 rich job with the validity cell and the E1 train/eval jobs. Smoke test (22:26): **all pass**, report `reports/icml27/diversity/smoke/report_2026-12-24b.json`.
+  - E3b tv1 rich job with the validity cell: 5 plan files.
+  - E1 train jobs, K1 and K64: 5 runs each.
+  - E1 eval job: 4 plan files.
+  - `random_floor e1`: 96 goals. `probe_diag --env e1`: ran.
+  - Nothing was written to the real runs or results (checked). No smoke success rate was read.
+- **pilot.py:** smoke-gated writes and a 2-goal cut. With the switch unset, behaviour is unchanged (checked: WRITE == OUT).
+
+### Earlier (24 December 2026, 21:40 CST)
+
+**E2 repair: tv1 and tv3 both fail. Committed fallback: tv3idm, run once (queued 21:40).**
+- **tv3 against the cutoffs:**
+  - U1 FAIL: within-episode share 0.372 (ok), but ball-probe R² is −4.8 and −14.7 (needs ≥ 0.80 on both).
+  - U2 PASS: 78.1%.
+  - U3 FAIL: (64,64,64) val is 13/76 = 17.1%, Wilson lower bound 10.3% (needs ≥ 25%).
+- **Queued:**
+  - 085_x_e2_repair_tv3idm_K1_s0: cell (1,1,1) on tr1 and val.
+  - 085_x_e2_repair_tv3idm_K64_s0: cell (64,64,64) on val.
+  - Both are fresh trainings; no speculative tv3idm run exists.
+- **Discarded:** the speculative tv3 K = 8 run is not needed now. It was already moved, unread, to `/Users/Arjun/icml27_durable/discarded/e2_enc_K8_s0_tv3_spec_stopped` (config and 2 log rows only).
+- **Waiting:** step 4 (E2 and E3b) is not queued. It needs "the chosen setting", which waits on tv3idm.
+  - If tv3idm passes: step 4 uses tv3idm. E2 runs at N = 8, because S(1,1,1) val is below 24.9% under every setting so far; this is to be checked for tv3idm.
+  - If tv3idm fails: E2 is unusable and the question rests on E3b. The committed docs do not fix which loss E3b's step 4 then uses, so **I will ask the user rather than choose**.
+- **Content log:** `reports/icml27/diversity/explore/content_repair_part2.log`.
+- **Expected:** tv3idm results at about 23:30 (two encoders in parallel, about 100 min, plus dynamics, cost and plans).
+
+### Earlier (24 December 2026, 19:00–21:25 CST)
+
+**C64 four-way follow-up: done (21:25).** Both jobs finished; every arm has 96 goals. Details: `docs/ICML_DIVERSITY_SWAP_C64_PLAN.md`, "Results".
+- **Seed 0: DYNAMICS.** True dynamics alone remove the harm: +28.1 [+10.4, +45.8] of 20.8 points.
+- **Seed 1: BOTH.**
+  - Each change alone removes 8.3 points.
+  - Together they remove +24.0 [+7.3, +40.6]; the remaining harm is −2.1 [−11.5, +6.2].
+- **The seeds are not pooled.**
+
+**Speculative starts (21:10–21:12).** Note: `docs/ICML_DIVERSITY_E2_REPAIR.md`, "Speculative starts"; monitor `icml27/diversity/spec_monitor.py`.
+- **086_x_e2_spec_enc_tv3_K8_s0** was queued at 21:10, when RAM was 46% free. It was **stopped by the RAM rule** at 21:12, when free RAM fell to 29%.
+  - It sits in `failed/` (exit 143) by design; it is not a bug.
+  - Its partial directory (config and 2 log rows, no checkpoint) was moved to `/Users/Arjun/icml27_durable/discarded/e2_enc_K8_s0_tv3_spec_stopped`, so whichever job needs it trains from scratch with a clean log.
+- **No further speculative starts:** the monitor makes none after a stop, and 087 (tv3idm K = 64) was never queued.
+- **Nothing was read** from either run.
+
+**E2 repair, partial (20:30).** Cutoffs were applied exactly as committed in `docs/ICML_DIVERSITY_E2_REPAIR.md`.
+- **tv1:**
+  - U1 FAIL: within-episode share 0.425 (≥ 0.30, ok), but the ball probe R² is 0.786 and −0.106 (needs ≥ 0.80 on both).
+  - U2 PASS: 23/32 = 71.9%, equal to the baseline (job 067).
+  - U3 PASS: 21/76 = 27.6%, Wilson lower bound 18.8%.
+  - **tv1 fails.**
+- **tv3:**
+  - U2 PASS: 25/32 = 78.1%.
+  - U1 and U3 wait for e2_enc_K64_s0_tv3 (about 23:00).
+- **Floor rule at N = 1:** S(1,1,1) on val is 6.6% (tv1) and 9.2% (tv3), against the 24.9% needed. E2 is untestable for harm at N = 1 under either setting, so the committed N = 8 fix applies to E2 step 4.
+- **If tv3 also fails U1 or U3:** run tv3idm once (`step4_jobs.repair('e2', 0, 'tv3idm')`) before the E2 choice.
+- Content log: `reports/icml27/diversity/explore/content_repair_part1.log`.
+
+**Working claim (a hypothesis formed after the pilot):** "Diversifying only the encoder can hurt unless the downstream parts are diversified too."
+- **Prior-work check:** `docs/ICML_DIVERSITY_PRIOR_CLAIM.md`. Not found as a controlled result; closest is Schneider et al. 2024.
+- **Theorem:** removed from the main-paper plan; its negative test stays on record.
+- **Draft protocol:** H3 must be revised before freezing (header note in `docs/ICML_DIVERSITY_MISMATCH_PROTOCOL_DRAFT.md`).
+
+**Exploratory follow-up queued (priority 120, below all repair and step-4 jobs):**
+- **Jobs:** `120_x_e3b_swap_E1_D1_C64_s{0,1}`, arms LL and TL.
+- **Plan:** frozen in `docs/ICML_DIVERSITY_SWAP_C64_PLAN.md` (d137afa).
+- **Analysis:** `python3.13 -m icml27.diversity.theory_swaps --four-way`, which gives a per-seed classification.
+- **If a step-4 job is queued while one of these runs,** stop the swap so step 4 is not delayed.
+
+### Earlier (24 December 2026, 18:35 CST)
+
+**Theory track: done** (`docs/ICML_DIVERSITY_THEORY.md` §5–8).
+- **Seed-1 swap verdict: UNCLEAR.** True dynamics close 8.3 of 21.9 points (CI −7.3 to +24.0). The residual −13.5 [−24.0, −3.1] stays with the C1 cost head. With the C64 head and true dynamics it is −1.0. Seed 0: REPEATS (+28.1).
+- **Step 3: DOES NOT EXPLAIN.** The fraction of extra one-step error explained by the uncovered component is −0.10 and −0.18. Novelty within covered directions predicts error better in 10/10 checkpoints.
+- **Placement:** the theorem does not belong in the main paper; at most one appendix paragraph reporting the negative test.
+- **Still to do:** T3. Compute U for the step-4 repaired encoders before their planning outputs are opened (`coverage.measure`).
+
+**Smoke test of every job type: all pass.** 14 jobs, plus the guard. Report: `reports/icml27/diversity/smoke/report_2026-12-24.json`; harness `icml27/diversity/smoke_run.py`.
+- **Covered:** E2 repair as 085; step-4 narrow and rich jobs at N = 1 and N = 8 with the 1p5/8p5 remedy; E3b step 4; tv3idm; seed-1 variants; E3b and E2 swaps (incl. TP).
+- **Launch:** each job ran from its real `.sh` via `caffeinate -i -s /bin/zsh`, from the repo directory.
+- **Isolation:** `ICML_SMOKE=/Users/Arjun/icml27_durable/smoke`, 30 steps, 2 goals. Nothing was written to real runs, data or reports (checked).
+- **Step-4 jobs are written by `icml27/diversity/step4_jobs.py`.** Each job trains what its own cells need, so no job waits on another.
+- **Guard:** `waitfor` waits on `DONE` (not `final.pt`) and exits 2 after 30 minutes with no live producer.
+- **Watcher:** `python3.13 -m icml27.diversity.watch` exits on any failure, completion or stall.
+- **Swap jobs:** `explore.resolve` knows only pilot run names, so swaps work on pilot cells only. None are planned for repaired cells.
+
+**Queue.**
+- 085 tv1_K1, tv1_K64 and tv3_K1 are training (about 0.3 s/step); tv3_K64 is pending.
+- Repair chains are expected to finish around 23:30.
+- **Then:**
+  - apply U1–U3 and choose a setting;
+  - apply the E2 floor rule (S(1,1,1) ≥ 24.9% on val, from the 085 output);
+  - queue step 4 with `step4_jobs.narrow/rich`;
+  - compute T3 U values as soon as each encoder exists.
+- Step-4 results are expected early on 25 December, about 05:00–08:00.
+
+### 24 December 2026, 17:55 CST: E2 repair jobs failed and were requeued
+
+- **Failure:** at 17:48 all four 085 repair jobs failed within seconds with `NameError: r_chain`.
+- **Cause:** the `explore.py` CLI block sat above the repair functions.
+- **Effect:** none. No model trained, so no outcome is affected.
+- **Fix:** the CLI was moved to the end of the file (commit f9f07d3), and the same four job scripts were requeued unchanged.
+- **Now:** tv1_K1 is training at 0.21 s/step. Repair results are expected around 23:00–01:00, and step 4 on the afternoon of 25 December.
+- **Steps 2–3 rules:** frozen in `docs/ICML_DIVERSITY_THEORY_PREREG2.md` (72f94a5). Step 2 waits for the 081 swaps.
+
+### Theory track (24 December 2026, from 17:15 CST; user request)
+
+- **Constraints:** CPU only, one process at a time, no queue changes, no frozen-rule edits.
+- **Docs:** `docs/ICML_DIVERSITY_THEORY.md` (results) and `docs/ICML_DIVERSITY_THEORY_PREREG.md` (frozen at e17bd9e before measuring).
+- **Results so far:**
+  - U on the E3b pilot checkpoints: T1 PASS, T2 PASS (ρ 0.76, 0.70), but the margins are small. τ = 0.00045.
+  - Seed-0 TL swap: change in the gap +28.1 [+10.4, +45.8].
+- **Pending:**
+  - The seed-1 swaps (081), then theory doc section 5.
+  - T3: compute U for each step-4 repaired encoder before its planning output is opened. Use `coverage.measure(env, enc_run, dyn_run)` with `explore.r_enc` / `r_dyn` names.
+
+### Earlier (24 December 2026, 16:30 CST)
 
 **Pilot finished at 16:09. G1 = STOP**, applied exactly as written. Criterion 1 fails in both environments: E2 −6.2, E3b +5.2, against +15. Full per-replicate record: `docs/ICML_DIVERSITY_PILOT_RESULT.md`.
 - **Mismatch (exploratory):** E3b E64_D1_C1 − E1_D1_C1 repeats in replicate 1.

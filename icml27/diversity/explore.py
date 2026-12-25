@@ -25,10 +25,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from icml27.diversity import pilot, pools
+from icml27.diversity import pilot, pools, smoke
 
-OUT = Path("reports/icml27/diversity/explore")
-PROBE_SEED = {"e2": 329300, "e3b": 349300}
+OUT = smoke.path(Path("reports/icml27/diversity/explore"), "explore")
+PROBE_SEED = {"e1": 319300, "e2": 329300, "e3b": 349300}  # e1 added 24 Dec for docs/ICML_DIVERSITY_E1_EXPLORATORY.md
 TRGOAL_SEED = {"e2": 329400, "e3b": 349400}
 
 
@@ -221,6 +221,7 @@ def plan_eval(env, seed, dyn_run, head_run, label, goals="val", device="mps", it
     d = data.Episodes(cfg["dataset"])
     e = envs.get(env)
     gs = goal_set(env, goals, seed)
+    gs = smoke.pick(gs, gs[:2])
     t0 = time.time()
     res = plan.run_episodes(model, e, [g[2] for g in gs], [g[3] for g in gs], [g[4] for g in gs], e.BUDGET,
                             d.mean, d.std, plan.CEM(samples=300, iterations=iterations, horizon=5),
@@ -323,49 +324,6 @@ def longenc(env, k, seed, factor=3):
     fit_temporal(head, name, pools.dataset_name(env, seed, k), seed=seed, **pilot.COST)
     plan_eval(env, seed, name, head, f"J{k}x{factor}", "val")
     plan_eval(env, seed, name, head, f"J{k}x{factor}", "tr64" if k == 64 else ("tr1" if k == 1 else "tr64"))
-
-
-if __name__ == "__main__":
-    import argparse
-
-    p = argparse.ArgumentParser()
-    p.add_argument("op", choices=("paired", "probe", "dynerr", "plan", "swap", "longenc", "rchain"))
-    p.add_argument("--rtag", default="tv1")
-    p.add_argument("--cells", default="")
-    p.add_argument("--goalsets", default="val")
-    p.add_argument("--env", default="e3b")
-    p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--seeds", default="0,1")
-    p.add_argument("--a")
-    p.add_argument("--b")
-    p.add_argument("--cell")
-    p.add_argument("--goals", default="val")
-    p.add_argument("--arms", default="LL,TL,LP,TP")
-    p.add_argument("--only")
-    p.add_argument("--limit", type=int, default=0)
-    p.add_argument("--k", type=int, default=64)
-    p.add_argument("--probes")
-    p.add_argument("--device", default="mps")
-    p.add_argument("--tag", default="")
-    a = p.parse_args()
-    seeds = tuple(int(x) for x in a.seeds.split(","))
-    if a.op == "paired":
-        print(json.dumps(paired(a.env, a.a, a.b, seeds), indent=1))
-    elif a.op == "probe":
-        for name in (a.probes or "val,tr1_s0,tr1_s1,tr64_s0,tr64_s1").split(","):
-            print(probe_dataset(a.env, name))
-    elif a.op == "dynerr":
-        print(dynerr_grid(a.env, seeds, a.probes.split(",") if a.probes else None, a.device))
-    elif a.op == "plan":
-        dr, hr = resolve(a.env, a.seed, a.cell)
-        plan_eval(a.env, a.seed, dr, hr, a.cell, a.goals, a.device)
-    elif a.op == "swap":
-        swap_cell(a.env, a.seed, a.cell, a.arms, a.goals, a.only, a.limit, device=a.device, tag=a.tag)
-    elif a.op == "rchain":
-        cells = [tuple(int(x) if x.isdigit() else x for x in c.split(",")) for c in a.cells.split(";")]
-        r_chain(a.env, a.seed, a.rtag, cells, tuple(a.goalsets.split(",")))
-    else:
-        longenc(a.env, a.k, a.seed)
 
 
 # ------------------------------------------------------------ encoder content
@@ -472,13 +430,14 @@ def mix_dataset(e, s, k=1):
     from icml27.diversity import data
 
     tr = pools.splits(e)[f"train_s{s}"]
-    narrow = pools.EPISODES - EPISODES_MIX
+    total, n_mix = smoke.pick(pools.EPISODES, 200), smoke.pick(EPISODES_MIX, 40)
+    narrow = total - n_mix
     nper = [narrow // k + (i < narrow % k) for i in range(k)]
     m = len(MIX_LAYOUTS)
-    mper = [EPISODES_MIX // m + (i < EPISODES_MIX % m) for i in range(m)]
+    mper = [n_mix // m + (i < n_mix % m) for i in range(m)]
     specs = [(tr[i][1].to_dict(), n) for i, n in enumerate(nper)] + \
             [(tr[j][1].to_dict(), n) for j, n in zip(MIX_LAYOUTS, mper)]
-    assert sum(n for _, n in specs) == pools.EPISODES
+    assert sum(n for _, n in specs) == total
     name = f"{e}_K{k}{MIX}_s{s}"
     data.build(name, e, specs, seed=pools.BASE[e] + 950 + 10 * s + k, size=64)
     return name
@@ -491,6 +450,13 @@ def dataset_for(e, s, k):
     return pools.dataset_name(e, s, int(k))
 
 
+def r_train_encoder(e, k, s, tag):
+    """The repaired encoder exactly as r_chain trains it (same run name, data, steps, seed, loss)."""
+    from icml27.diversity.train import train
+
+    return train(r_enc(e, k, s, tag), pools.dataset_name(e, s, k), pilot.STEPS, seed=s, **REPAIR[tag])
+
+
 def r_chain(e, s, tag, cells, goalsets=("val",)):
     """Train what the cells need on the repaired encoders, then plan each cell on each goal set.
     cells: iterable of (ke, kd, kc); kd may be '1p5' (the 5%-mix dynamics data)."""
@@ -498,7 +464,7 @@ def r_chain(e, s, tag, cells, goalsets=("val",)):
     from icml27.diversity.train import train
 
     for ke in sorted({c[0] for c in cells}):
-        train(r_enc(e, ke, s, tag), pools.dataset_name(e, s, ke), pilot.STEPS, seed=s, **REPAIR[tag])
+        r_train_encoder(e, ke, s, tag)
     for ke, kd in sorted({(c[0], str(c[1])) for c in cells}):
         train(r_dyn(e, ke, kd, s, tag), dataset_for(e, s, kd), pilot.STEPS, seed=s, frozen_encoder=r_enc(e, ke, s, tag))
     for ke, kc in sorted({(c[0], c[2]) for c in cells}):
@@ -541,3 +507,48 @@ def content_runs(env, runs, probes=("val", "tr1_s0"), device="cpu"):
         for r in res:
             f.write(json.dumps(r) + "\n")
     return res
+
+
+if __name__ == "__main__":
+    import argparse
+
+    p = argparse.ArgumentParser()
+    p.add_argument("op", choices=("paired", "probe", "dynerr", "plan", "swap", "longenc", "rchain", "renc"))
+    p.add_argument("--rtag", default="tv1")
+    p.add_argument("--cells", default="")
+    p.add_argument("--goalsets", default="val")
+    p.add_argument("--env", default="e3b")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--seeds", default="0,1")
+    p.add_argument("--a")
+    p.add_argument("--b")
+    p.add_argument("--cell")
+    p.add_argument("--goals", default="val")
+    p.add_argument("--arms", default="LL,TL,LP,TP")
+    p.add_argument("--only")
+    p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--k", type=int, default=64)
+    p.add_argument("--probes")
+    p.add_argument("--device", default="mps")
+    p.add_argument("--tag", default="")
+    a = p.parse_args()
+    seeds = tuple(int(x) for x in a.seeds.split(","))
+    if a.op == "paired":
+        print(json.dumps(paired(a.env, a.a, a.b, seeds), indent=1))
+    elif a.op == "probe":
+        for name in (a.probes or "val,tr1_s0,tr1_s1,tr64_s0,tr64_s1").split(","):
+            print(probe_dataset(a.env, name))
+    elif a.op == "dynerr":
+        print(dynerr_grid(a.env, seeds, a.probes.split(",") if a.probes else None, a.device))
+    elif a.op == "plan":
+        dr, hr = resolve(a.env, a.seed, a.cell)
+        plan_eval(a.env, a.seed, dr, hr, a.cell, a.goals, a.device)
+    elif a.op == "swap":
+        swap_cell(a.env, a.seed, a.cell, a.arms, a.goals, a.only, a.limit, device=a.device, tag=a.tag)
+    elif a.op == "renc":
+        r_train_encoder(a.env, a.k, a.seed, a.rtag)
+    elif a.op == "rchain":
+        cells = [tuple(int(x) if x.isdigit() else x for x in c.split(",")) for c in a.cells.split(";")]
+        r_chain(a.env, a.seed, a.rtag, cells, tuple(a.goalsets.split(",")))
+    else:
+        longenc(a.env, a.k, a.seed)

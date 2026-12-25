@@ -1,0 +1,132 @@
+{
+ "env": "e3b",
+ "N": 1,
+ "tag": "tv3idm",
+ "seed": 0,
+ "missing": [],
+ "raw": {
+  "1,1,1": {
+   "success": 31,
+   "goals": 96,
+   "S_unit_mean": 32.291666666666664
+  },
+  "64,1,1": {
+   "success": 28,
+   "goals": 96,
+   "S_unit_mean": 29.166666666666664
+  },
+  "1,64,1": {
+   "success": 32,
+   "goals": 96,
+   "S_unit_mean": 33.33333333333333
+  },
+  "64,64,1": {
+   "success": 29,
+   "goals": 96,
+   "S_unit_mean": 30.208333333333332
+  },
+  "64,1p5,1": {
+   "success": 26,
+   "goals": 96,
+   "S_unit_mean": 27.083333333333332
+  },
+  "64,64,64": {
+   "success": 29,
+   "goals": 96,
+   "S_unit_mean": 30.208333333333332
+  }
+ },
+ "raw_narrow_layout_goals": {
+  "1,1,1": {
+   "success": 14,
+   "goals": 48,
+   "S_unit_mean": 29.166666666666668
+  },
+  "64,1,1": {
+   "success": 17,
+   "goals": 48,
+   "S_unit_mean": 35.41666666666667
+  }
+ },
+ "checks": {
+  "validity": {
+   "1,1,1": {
+    "success": 31,
+    "need": 62,
+    "pass": false
+   },
+   "64,64,64": {
+    "success": 29,
+    "need": 72,
+    "pass": false
+   }
+  },
+  "valid": false
+ },
+ "quantities": {
+  "harm": {
+   "est": -3.125,
+   "ci": [
+    -13.541666666666666,
+    6.249999999999999
+   ]
+  },
+  "rescue": {
+   "est": 1.0416666666666665,
+   "ci": [
+    -7.291666666666667,
+    10.416666666666666
+   ]
+  },
+  "interaction": {
+   "est": 0.0,
+   "ci": [
+    -12.5,
+    13.541666666666666
+   ]
+  },
+  "remedy_gain": {
+   "est": -2.083333333333333,
+   "ci": [
+    -11.458333333333332,
+    7.291666666666666
+   ]
+  },
+  "remedy_minus_half_gap": {
+   "est": -2.6041666666666665,
+   "ci": [
+    -10.416666666666666,
+    4.6875
+   ]
+  },
+  "remedy_recovered_fraction": -2.0,
+  "remedy_works": false,
+  "harm_on_narrow_layouts": {
+   "est": 6.25,
+   "ci": [
+    -6.25,
+    18.75
+   ]
+  }
+ },
+ "verdict": "tv3idm invalid for e3b",
+ "t3": {
+  "prediction": {
+   "env": "e3b",
+   "tag": "tv3idm",
+   "seed": 0,
+   "N": 1,
+   "tau": 0.00045184792027161283,
+   "dU": -6.745538299303324e-05,
+   "harm_prediction": "NO HARM",
+   "rescue_prediction": "RESCUE",
+   "U": {
+    "E1_D1": 0.0059048732622205185,
+    "E64_D1": 0.005837417879227485,
+    "E64_D64": 0.005764500643564431
+   }
+  },
+  "harm_scored": "not scored (tv3idm invalid for e3b)",
+  "rescue_scored": "hit"
+ }
+}
