@@ -31,7 +31,12 @@ This file is the resume point after any interruption. Update it at every decisio
 - **Probe diagnostic:** no code bug, so the frozen verdicts stand.
   - tv1 encodes the ball within a layout but in a layout-dependent way; tv3 encodes it weakly.
 - **E1 plan committed**, not started.
-- **New job types:** the E3b tv1 rich job with the validity cell and the E1 train/eval jobs. They are being smoke-tested now (23:00).
+- **New job types:** the E3b tv1 rich job with the validity cell and the E1 train/eval jobs. Smoke test (22:26): **all pass**, report `reports/icml27/diversity/smoke/report_2026-12-24b.json`.
+  - E3b tv1 rich job with the validity cell: 5 plan files.
+  - E1 train jobs, K1 and K64: 5 runs each.
+  - E1 eval job: 4 plan files.
+  - `random_floor e1`: 96 goals. `probe_diag --env e1`: ran.
+  - Nothing was written to the real runs or results (checked). No smoke success rate was read.
 - **pilot.py:** smoke-gated writes and a 2-goal cut. With the switch unset, behaviour is unchanged (checked: WRITE == OUT).
 
 ### Earlier (24 December 2026, 21:40 CST)
