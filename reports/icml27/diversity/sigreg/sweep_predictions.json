@@ -1,0 +1,541 @@
+{
+ "committed_before_training": true,
+ "references": "as the kill test: E2 healthy P 0.055, S 1.72 (e2_enc_K8 pilot, lambda 0.09); P_c 0.0012. S_c from prices.json and sweep_prices.json (mean of 2 optimisation seeds). S_h estimates: random batches, logged 1.72 plus the N shift from cached e2_enc_K8_s0 latents (additive and ratio; at N = 128: 1.72 and the cached 2.25 as in cell 3); block batches, 1.72 plus the (N, G) shift from cached e3b_enc_K64_s0 (layout-poor) and e2_enc_K64_s0_tv3idm (layout-rich) latents. Lambda cells use the lambda = 0.09 healthy references (first-order; a stated limitation).",
+ "price_rule": "margin m = lambda*(S_c - S_h) - (P_h - P_c) per S_h estimate; prediction = sign of the mean margin (two-solution comparison)",
+ "close_call_rule": "close if min |m| < 0.027 or the margins disagree in sign; kept, labelled now, scored separately",
+ "cells": {
+  "S1": {
+   "K": 64,
+   "N": 128,
+   "G": null,
+   "lam": 0.09,
+   "S_c": 1.492558781504631,
+   "S_h_estimates": [
+    1.72,
+    2.248342273235321
+   ],
+   "margins": [
+    -0.0742697096645832,
+    -0.1218205142557621
+   ],
+   "pressure": -0.09804511196017265,
+   "close": false,
+   "prediction": "collapsed",
+   "features": {
+    "K": 64,
+    "N": 128,
+    "N/K": 2.0,
+    "EPL": 2.3073776955356493
+   }
+  },
+  "S2": {
+   "K": 64,
+   "N": 128,
+   "G": 64,
+   "lam": 0.09,
+   "S_c": 1.013013290365537,
+   "S_h_estimates": [
+    1.7106987017393114,
+    1.3695671856403349
+   ],
+   "margins": [
+    -0.1165916870236397,
+    -0.08588985057473181
+   ],
+   "pressure": -0.10124076879918575,
+   "close": false,
+   "prediction": "collapsed",
+   "features": {
+    "K": 64,
+    "N": 128,
+    "N/K": 2.0,
+    "EPL": 2.0
+   }
+  },
+  "S3": {
+   "K": 64,
+   "N": 128,
+   "G": 32,
+   "lam": 0.09,
+   "S_c": 2.1779458884398144,
+   "S_h_estimates": [
+    1.6967160785198208,
+    2.0673582488298416
+   ],
+   "margins": [
+    -0.010489317107200573,
+    -0.043847112435102455
+   ],
+   "pressure": -0.027168214771151514,
+   "close": true,
+   "prediction": "collapsed",
+   "features": {
+    "K": 64,
+    "N": 128,
+    "N/K": 2.0,
+    "EPL": 4.0
+   }
+  },
+  "S4": {
+   "K": 64,
+   "N": 128,
+   "G": 16,
+   "lam": 0.09,
+   "S_c": 4.462995760440826,
+   "S_h_estimates": [
+    1.7338914543390271,
+    3.4216645044088363
+   ],
+   "margins": [
+    0.1918193875491619,
+    0.03991981304287909
+   ],
+   "pressure": 0.11586960029602049,
+   "close": false,
+   "prediction": "healthy",
+   "features": {
+    "K": 64,
+    "N": 128,
+    "N/K": 2.0,
+    "EPL": 8.0
+   }
+  },
+  "S5": {
+   "K": 64,
+   "N": 128,
+   "G": 4,
+   "lam": 0.09,
+   "S_c": 16.646393524805703,
+   "S_h_estimates": [
+    1.7964041233062744,
+    11.889604949355126
+   ],
+   "margins": [
+    1.2826990461349483,
+    0.37431097179055184
+   ],
+   "pressure": 0.8285050089627501,
+   "close": false,
+   "prediction": "healthy",
+   "features": {
+    "K": 64,
+    "N": 128,
+    "N/K": 2.0,
+    "EPL": 32.0
+   }
+  },
+  "S6": {
+   "K": 64,
+   "N": 32,
+   "G": 8,
+   "lam": 0.09,
+   "S_c": 2.199374574025472,
+   "S_h_estimates": [
+    1.2943473449349403,
+    2.080668363571167
+   ],
+   "margins": [
+    0.02765245061814786,
+    -0.04311644105911255
+   ],
+   "pressure": -0.007731995220482343,
+   "close": true,
+   "prediction": "collapsed",
+   "features": {
+    "K": 64,
+    "N": 32,
+    "N/K": 0.5,
+    "EPL": 4.0
+   }
+  },
+  "S7": {
+   "K": 64,
+   "N": 64,
+   "G": 8,
+   "lam": 0.09,
+   "S_c": 4.3844924751917524,
+   "S_h_estimates": [
+    1.4539519381523132,
+    3.439143419861794
+   ],
+   "margins": [
+    0.20994864833354954,
+    0.031281414979696276
+   ],
+   "pressure": 0.1206150316566229,
+   "close": false,
+   "prediction": "healthy",
+   "features": {
+    "K": 64,
+    "N": 64,
+    "N/K": 1.0,
+    "EPL": 8.0
+   }
+  },
+  "S8": {
+   "K": 64,
+   "N": 256,
+   "G": 8,
+   "lam": 0.09,
+   "S_c": 17.5118616104126,
+   "S_h_estimates": [
+    2.346814028024673,
+    11.789814962744712
+   ],
+   "margins": [
+    1.3110542824149132,
+    0.46118419829010976
+   ],
+   "pressure": 0.8861192403525114,
+   "close": false,
+   "prediction": "healthy",
+   "features": {
+    "K": 64,
+    "N": 256,
+    "N/K": 4.0,
+    "EPL": 32.0
+   }
+  },
+  "S9": {
+   "K": 64,
+   "N": 64,
+   "G": 32,
+   "lam": 0.09,
+   "S_c": 1.0876313056548437,
+   "S_h_estimates": [
+    1.437192965745926,
+    1.3795333158969878
+   ],
+   "margins": [
+    -0.08526054940819741,
+    -0.08007118092179297
+   ],
+   "pressure": -0.08266586516499519,
+   "close": false,
+   "prediction": "collapsed",
+   "features": {
+    "K": 64,
+    "N": 64,
+    "N/K": 1.0,
+    "EPL": 2.0
+   }
+  },
+  "S10": {
+   "K": 64,
+   "N": 256,
+   "G": 32,
+   "lam": 0.09,
+   "S_c": 4.354051659901937,
+   "S_h_estimates": [
+    2.2747192627191546,
+    3.4273624354600907
+   ],
+   "margins": [
+    0.13333991574645038,
+    0.02960203019976615
+   ],
+   "pressure": 0.08147097297310826,
+   "close": false,
+   "prediction": "healthy",
+   "features": {
+    "K": 64,
+    "N": 256,
+    "N/K": 4.0,
+    "EPL": 8.0
+   }
+  },
+  "S11": {
+   "K": 8,
+   "N": 128,
+   "G": null,
+   "lam": 0.09,
+   "S_c": 8.83810386498769,
+   "S_h_estimates": [
+    1.72,
+    2.248342273235321
+   ],
+   "margins": [
+    0.5868293478488922,
+    0.5392785432577132
+   ],
+   "pressure": 0.5630539455533027,
+   "close": false,
+   "prediction": "healthy",
+   "features": {
+    "K": 8,
+    "N": 128,
+    "N/K": 16.0,
+    "EPL": 16.000000604158355
+   }
+  },
+  "S12": {
+   "K": 32,
+   "N": 128,
+   "G": null,
+   "lam": 0.09,
+   "S_c": 2.5528017357985178,
+   "S_h_estimates": [
+    1.72,
+    2.248342273235321
+   ],
+   "margins": [
+    0.0211521562218666,
+    -0.0263986483693123
+   ],
+   "pressure": -0.00262324607372285,
+   "close": true,
+   "prediction": "collapsed",
+   "features": {
+    "K": 32,
+    "N": 128,
+    "N/K": 4.0,
+    "EPL": 4.069933767864891
+   }
+  },
+  "S13": {
+   "K": 16,
+   "N": 16,
+   "G": null,
+   "lam": 0.09,
+   "S_c": 0.9699432509144147,
+   "S_h_estimates": [
+    0.6492406633496284,
+    0.900860458408559
+   ],
+   "margins": [
+    -0.024936767119169232,
+    -0.04758254867447299
+   ],
+   "pressure": -0.03625965789682111,
+   "close": true,
+   "prediction": "collapsed",
+   "features": {
+    "K": 16,
+    "N": 16,
+    "N/K": 1.0,
+    "EPL": 1.552973792933063
+   }
+  },
+  "S14": {
+   "K": 16,
+   "N": 32,
+   "G": null,
+   "lam": 0.09,
+   "S_c": 1.4595200856526693,
+   "S_h_estimates": [
+    0.8325273132324218,
+    1.041076226066017
+   ],
+   "margins": [
+    0.0026293495178222742,
+    -0.016140052637201287
+   ],
+   "pressure": -0.006755351559689506,
+   "close": true,
+   "prediction": "collapsed",
+   "features": {
+    "K": 16,
+    "N": 32,
+    "N/K": 2.0,
+    "EPL": 2.2903966059962673
+   }
+  },
+  "S15": {
+   "K": 16,
+   "N": 64,
+   "G": null,
+   "lam": 0.09,
+   "S_c": 2.5047655538717906,
+   "S_h_estimates": [
+    1.098778862953186,
+    1.244760812248142
+   ],
+   "margins": [
+    0.07273880218267441,
+    0.059600426746128365
+   ],
+   "pressure": 0.0661696144644014,
+   "close": false,
+   "prediction": "healthy",
+   "features": {
+    "K": 16,
+    "N": 64,
+    "N/K": 4.0,
+    "EPL": 4.065352147070352
+   }
+  },
+  "S16": {
+   "K": 64,
+   "N": 128,
+   "G": null,
+   "lam": 0.03,
+   "S_c": 1.492558781504631,
+   "S_h_estimates": [
+    1.72,
+    2.248342273235321
+   ],
+   "margins": [
+    -0.06062323655486107,
+    -0.0764735047519207
+   ],
+   "pressure": -0.0685483706533909,
+   "close": false,
+   "prediction": "collapsed",
+   "features": {
+    "K": 64,
+    "N": 128,
+    "N/K": 2.0,
+    "EPL": 2.3073776955356493
+   }
+  },
+  "S17": {
+   "K": 64,
+   "N": 128,
+   "G": null,
+   "lam": 0.27,
+   "S_c": 1.492558781504631,
+   "S_h_estimates": [
+    1.72,
+    2.248342273235321
+   ],
+   "margins": [
+    -0.1152091289937496,
+    -0.25786154276728634
+   ],
+   "pressure": -0.18653533588051796,
+   "close": false,
+   "prediction": "collapsed",
+   "features": {
+    "K": 64,
+    "N": 128,
+    "N/K": 2.0,
+    "EPL": 2.3073776955356493
+   }
+  },
+  "S18": {
+   "K": 64,
+   "N": 128,
+   "G": 8,
+   "lam": 0.03,
+   "S_c": 8.76508607784907,
+   "S_h_estimates": [
+    1.7310296684503554,
+    6.2516856426000595
+   ],
+   "margins": [
+    0.15722169228196142,
+    0.021602013057470296
+   ],
+   "pressure": 0.08941185266971585,
+   "close": true,
+   "prediction": "healthy",
+   "features": {
+    "K": 64,
+    "N": 128,
+    "N/K": 2.0,
+    "EPL": 16.0
+   }
+  },
+  "S19": {
+   "K": 64,
+   "N": 128,
+   "G": 8,
+   "lam": 0.27,
+   "S_c": 8.76508607784907,
+   "S_h_estimates": [
+    1.7310296684503554,
+    6.2516856426000595
+   ],
+   "margins": [
+    1.8453952305376526,
+    0.6248181175172328
+   ],
+   "pressure": 1.2351066740274428,
+   "close": false,
+   "prediction": "healthy",
+   "features": {
+    "K": 64,
+    "N": 128,
+    "N/K": 2.0,
+    "EPL": 16.0
+   }
+  }
+ },
+ "simple_rules": {
+  "K": {
+   "threshold": 40.0,
+   "healthy_if_above": false,
+   "fit_balanced_accuracy": 0.5,
+   "note": "no threshold separates the kill-test runs (K64 and K16 each have one healthy and one collapsed cell); midpoint of 16 and 64, direction from H-JEPA's qualitative claim (fewer layouts -> healthy)"
+  },
+  "N": {
+   "threshold": 68.0,
+   "healthy_if_above": true,
+   "fit_balanced_accuracy": 0.75,
+   "note": "midpoint of 8 and 128"
+  },
+  "N/K": {
+   "threshold": 1.25,
+   "healthy_if_above": true,
+   "fit_balanced_accuracy": 0.75,
+   "note": "midpoint of 0.5 and 2"
+  },
+  "EPL": {
+   "threshold": 5.155,
+   "healthy_if_above": true,
+   "fit_balanced_accuracy": 1.0,
+   "note": "episodes per layout per batch, N/G for blocks and N/E[distinct layouts] for random batches; midpoint of 2.31 and 8.0"
+  }
+ },
+ "simple_rule_fit_runs": "kill-test cells 1-4, seeds 0 and 1 (8 runs); thresholds fitted only on these and never refitted; these runs are not scored in the sweep",
+ "class_rule": "kill-test rule at 5,000 steps: collapsed if within-layout share < 0.05; healthy if share >= 0.30 and min position R^2 >= 0.80; else partial",
+ "primary_test": "balanced accuracy (mean of recall on observed-healthy and observed-collapsed runs; partial runs excluded from BA, counted separately and as errors in raw accuracy) on the non-close runs, for the price rule and each simple rule. The price rule beats a simple rule only if BA(price) - BA(rule) has a paired bootstrap 95% CI over cells (10,000 draws, rng 0) that excludes 0; otherwise the simple rule 'does as well' and that is reported as such.",
+ "price_rule_pass": "BA(price) >= 0.80 on primary runs",
+ "escape_order": "predicted: higher mean margin (pressure) -> earlier first checkpoint classed healthy (250, 500, 1,000, 2,000, 3,500, 5,000; never = after 5,000). Score: Kendall tau-b between pressure and earliness over all sweep runs, CI by bootstrap over cells; ordering supported if CI lower bound > 0. Scored separately from the class prediction.",
+ "disagreements_price_vs_EPL_on_primary": [
+  "S15"
+ ],
+ "design": {
+  "G at fixed N=128 (K64)": [
+   "S1 random",
+   "S2 G64",
+   "S3 G32",
+   "S4 G16",
+   "(kill cell 2, G8: fit run, not scored)",
+   "S5 G4"
+  ],
+  "N at fixed G=8 (K64)": [
+   "S6 N32",
+   "S7 N64",
+   "(cell 2 N128)",
+   "S8 N256"
+  ],
+  "N at fixed G=32 (K64)": [
+   "S9 N64",
+   "S3 N128",
+   "S10 N256"
+  ],
+  "K at random N=128": [
+   "S11 K8",
+   "(cell 3 K16)",
+   "S12 K32",
+   "S1 K64"
+  ],
+  "N at random K=16": [
+   "(cell 4 N8)",
+   "S13 N16",
+   "S14 N32",
+   "S15 N64",
+   "(cell 3 N128)"
+  ],
+  "lambda at K64 N128": [
+   "S16 random 0.03",
+   "S1 random 0.09",
+   "S17 random 0.27",
+   "S18 G8 0.03",
+   "(cell 2 G8 0.09)",
+   "S19 G8 0.27"
+  ]
+ },
+ "layout_subsets": "K < 64: default_rng(16000 + seed).choice(64, K, replace=False) (K = 16 identical to cells 3-4)"
+}

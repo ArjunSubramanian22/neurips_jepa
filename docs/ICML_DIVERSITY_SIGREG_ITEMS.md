@@ -72,3 +72,72 @@ Searched for block-by-environment batches, K or N thresholds and collapse-then-e
 - **Tang et al. (arXiv 2612.39328), Beyond representation collapse:** none of these topics.
 - **Searches also returned:** MotionJEPA (time-axis and flattened SIGReg variants; already known), Spectral-Target (a "lazy" SIGReg encoder that tracks the wrong ball) and NoGaussian (an inverse-dynamics alternative). None has block batches, a K or N threshold, or collapse-then-escape.
 - **Result: still not published. Item 2 proceeds.**
+
+---
+
+## Item 2: sweep over K, N, G and λ (FROZEN 25 December 2026, before training)
+
+Full predictions and rules: `reports/icml27/diversity/sigreg/sweep_predictions.json`. Runner: `icml27/diversity/sweep.py`. Prices: `sweep_prices.json` and `prices.json`.
+
+**Runs:**
+- E2, original loss, seeds 0 and 1, existing K64 pool (K < 64 uses layout subsets).
+- 20,000-step schedule paused at 5,000.
+- Checkpoints at 250, 500, 1,000, 2,000, 3,500 and 5,000.
+- 19 new cells, 38 runs. The kill-test runs (cells 1–4) are used only to fit simple-rule thresholds and are not scored.
+
+**Design: gradient noise is separated from price.**
+- G at fixed N = 128.
+- N at fixed G = 8 and at fixed G = 32.
+- K at random N = 128.
+- N at random K = 16.
+- λ ∈ {0.03, 0.09, 0.27} at K64 N128, random and 8 × 16.
+
+| Cell | K | N | G | λ | S_c | S_h estimates | Margins | Prediction | Close? | EPL |
+|---|---|---|---|---|---|---|---|---|---|---|
+| S1 | 64 | 128 | random | 0.09 | 1.49 | 1.72 / 2.25 | −0.074 / −0.122 | collapsed | | 2.31 |
+| S2 | 64 | 128 | 64 | 0.09 | 1.01 | 1.71 / 1.37 | −0.117 / −0.086 | collapsed | | 2 |
+| S3 | 64 | 128 | 32 | 0.09 | 2.18 | 1.70 / 2.07 | −0.010 / −0.044 | collapsed | **close** | 4 |
+| S4 | 64 | 128 | 16 | 0.09 | 4.46 | 1.73 / 3.42 | +0.192 / +0.040 | healthy | | 8 |
+| S5 | 64 | 128 | 4 | 0.09 | 16.65 | 1.80 / 11.89 | +1.283 / +0.374 | healthy | | 32 |
+| S6 | 64 | 32 | 8 | 0.09 | 2.20 | 1.29 / 2.08 | +0.028 / −0.043 | collapsed | **close** | 4 |
+| S7 | 64 | 64 | 8 | 0.09 | 4.38 | 1.45 / 3.44 | +0.210 / +0.031 | healthy | | 8 |
+| S8 | 64 | 256 | 8 | 0.09 | 17.51 | 2.35 / 11.79 | +1.311 / +0.461 | healthy | | 32 |
+| S9 | 64 | 64 | 32 | 0.09 | 1.09 | 1.44 / 1.38 | −0.085 / −0.080 | collapsed | | 2 |
+| S10 | 64 | 256 | 32 | 0.09 | 4.35 | 2.27 / 3.43 | +0.133 / +0.030 | healthy | | 8 |
+| S11 | 8 | 128 | random | 0.09 | 8.84 | 1.72 / 2.25 | +0.587 / +0.539 | healthy | | 16 |
+| S12 | 32 | 128 | random | 0.09 | 2.55 | 1.72 / 2.25 | +0.021 / −0.026 | collapsed | **close** | 4.07 |
+| S13 | 16 | 16 | random | 0.09 | 0.97 | 0.65 / 0.90 | −0.025 / −0.048 | collapsed | **close** | 1.55 |
+| S14 | 16 | 32 | random | 0.09 | 1.46 | 0.83 / 1.04 | +0.003 / −0.016 | collapsed | **close** | 2.29 |
+| S15 | 16 | 64 | random | 0.09 | 2.50 | 1.10 / 1.24 | +0.073 / +0.060 | healthy | | 4.07 |
+| S16 | 64 | 128 | random | 0.03 | 1.49 | 1.72 / 2.25 | −0.061 / −0.076 | collapsed | | 2.31 |
+| S17 | 64 | 128 | random | 0.27 | 1.49 | 1.72 / 2.25 | −0.115 / −0.258 | collapsed | | 2.31 |
+| S18 | 64 | 128 | 8 | 0.03 | 8.77 | 1.73 / 6.25 | +0.157 / +0.022 | healthy | **close** | 16 |
+| S19 | 64 | 128 | 8 | 0.27 | 8.77 | 1.73 / 6.25 | +1.845 / +0.625 | healthy | | 16 |
+
+EPL = episodes per layout per batch.
+
+- **Close calls (6):** S3, S6, S12, S13, S14, S18. They are kept and labelled now, and scored separately.
+- **Primary runs:** 13 cells, 26 runs.
+- **Simple rules,** with thresholds fitted only on the 8 kill-test runs:
+
+  | Rule | Threshold | Fit balanced accuracy | Note |
+  |---|---|---|---|
+  | K | healthy if K ≤ 40 | 0.5 | No threshold separates the fit runs |
+  | N | healthy if N ≥ 68 | 0.75 | |
+  | N/K | healthy if N/K ≥ 1.25 | 0.75 | |
+  | EPL | healthy if EPL ≥ 5.16 | 1.0 | |
+
+- **Stated before training:** collapse prices track EPL closely (N/G = 2, 4, 8, 16, 32 gives S_c ≈ 1.0–1.1, 2.2, 4.4, 8.8, 16.6–17.5). **On the primary cells, the price rule and the EPL rule disagree only on S15** (K16, N64, random: price says healthy, EPL says collapsed). Among the close cells, they differ on S12 and S6 (via the healthy-side terms) and on S18 (EPL says healthy; the price is close).
+  - The λ cells test what EPL ignores. The price rule predicts no class change from λ in either column. This is a weak test, since the healthy references are held at their λ = 0.09 values.
+  - **The primary comparison may therefore end with "EPL does as well". If so, it is reported that way.**
+- **Primary test:**
+  - Balanced accuracy on the primary runs: the mean of recall on observed-healthy and observed-collapsed runs. Partial runs are reported separately and count as errors in raw accuracy.
+  - The price rule passes if its BA ≥ 0.80.
+  - The price rule beats a simple rule only if the paired-bootstrap 95% CI over cells of the BA difference excludes 0.
+- **Escape order (scored separately):**
+  - Predicted: a higher mean margin gives an earlier first-healthy checkpoint.
+  - Scored by Kendall τ_b over all sweep runs, with a CI from a bootstrap over cells. The ordering is supported if the CI's lower bound is > 0.
+- **Cost:**
+  - about 38 runs × 25 min at 3 slots (N = 256 runs take about 2×, small-N runs much less);
+  - plus 6 checkpoints × 38 runs of metrics at about 30 s each;
+  - about 7–8 h of wall time in total.
