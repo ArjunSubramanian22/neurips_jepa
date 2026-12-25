@@ -6,7 +6,8 @@
            stopped script out of failed/ within seconds, so failed/ alone can miss it
   STALLED  a running job's script waits on a file (`until [ -f PATH ]` or waitfor --runs) that has
            been missing for 30 minutes while no other job is pending or running that could produce it
-Run in the background: python3.13 -m icml27.diversity.watch
+Run in the background: python3.13 -m icml27.diversity.watch [--all]
+  --all: DONE only when EVERY watched job is verified done (failures, holds and incomplete outputs still exit at once)
 """
 
 import re
@@ -34,6 +35,7 @@ def awaited(script):
 
 
 def main():
+    wait_all = "--all" in sys.argv[1:]
     failed0, active0 = names("failed"), names("pending") | names("running")
     watched = active0 | names("held")
     missing_since = {}
@@ -44,6 +46,15 @@ def main():
             print("FAILED", sorted(new_failed), flush=True)
             return 1
         finished = watched & names("done")
+        if wait_all and finished:
+            bad = sorted(n for n in finished if verify.output_check(n)[0] is False)
+            if bad:
+                print("INCOMPLETE", [verify.status(n) for n in bad], flush=True)
+                return 3
+            if finished == watched:
+                print("ALL DONE", len(finished), "jobs verified", flush=True)
+                return 0
+            finished = set()
         if finished:
             bad = sorted(n for n in finished if verify.output_check(n)[0] is False)
             if bad:
