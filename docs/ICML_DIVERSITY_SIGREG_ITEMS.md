@@ -56,3 +56,19 @@ Metrics come from `kill_test.measure`: held-out episodes of the run's layouts, t
 - If either seed is healthy or partial, the prediction failed, and that is reported. It would mean cell 4's collapse at 5,000 steps was at least partly a data or step-count effect.
 
 **Cost:** about 0.06 s/step at N = 8, so roughly 1.4 h per seed. Two seeds run in parallel.
+
+---
+
+## Repeat prior-work search before item 2 (25 December 2026, 15:15–15:40 CST)
+
+Searched for block-by-environment batches, K or N thresholds and collapse-then-escape in JEPAs. Read in full or nearly in full:
+- **Kang et al. (arXiv 2609.37441), anisotropic representations.**
+  - Finite-batch SIGReg for i.i.d. Gaussian slices only (App. B.2). It states "dependence among examples within a slice requires a different finite-sample calculation", and gives N ≥ 58 as a sufficient condition on the minimiser.
+  - No clusters, K, G, batch composition or escape. App. F.2 onward was not read (tool truncation).
+- **Das & Chaudhari (arXiv 2611.31216), LeJEPA features are not isotropic.**
+  - The excess grows linearly in batch size b for rank-type deviations (Prop. B.1), and duplicated samples are covered in Remark B.2 (its two statements are internally inconsistent).
+  - Collapses are blamed on step-size spikes, with no recovery reported.
+  - No K, groups, environment identity or batch composition.
+- **Tang et al. (arXiv 2612.39328), Beyond representation collapse:** none of these topics.
+- **Searches also returned:** MotionJEPA (time-axis and flattened SIGReg variants; already known), Spectral-Target (a "lazy" SIGReg encoder that tracks the wrong ball) and NoGaussian (an inverse-dynamics alternative). None has block batches, a K or N threshold, or collapse-then-escape.
+- **Result: still not published. Item 2 proceeds.**
