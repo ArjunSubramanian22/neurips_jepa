@@ -257,7 +257,7 @@ No `plan_Rtv3idm_*` file from the 090 jobs, and no summary row from them, has be
    - E2 is "untestable for harm" or INCONCLUSIVE. For an inconclusive E2, the committed second seed runs first.
 4. **Unchanged:** the harm rule, the floor rule, the T3 rule and the running jobs. The last T3 value (e2 E8_D8) and its predictions are committed before any E2 output is opened. The E3b T3 values are committed before any E3b output is opened.
 
-## Decision (25 December 2026, about 02:30 CST, the user)
+## Decision (25 December 2026, about 02:15 CST, the user)
 
 - **E2 verdict accepted: untestable for harm.** No further E2 rescue attempts.
 - **E3b continues exactly as committed:** its jobs, the validity check, the T3 commit and the readout.
