@@ -58,6 +58,11 @@ def output_check(name):
 
         k, n = metric_count(SIG / "bg_metrics.jsonl", bg_test.run_name(m.group(1), int(m.group(2))), bg_test.CKPTS)
         return k == n, f"bg_metrics {k}/{n} checkpoints"
+    m = re.match(r"\d+_jblock64_s(\d)\.sh$", name)
+    if m:
+        r = rows(SIG / "jblock" / "e2" / f"Jblock64_s{m.group(1)}.jsonl")
+        n = len({x["goal_index"] for x in r})
+        return n == 76 and len(r) == 76, f"Jblock64 plan file {n}/76 goals"
     m = re.match(r"\d+_build_(\w+)\.sh$", name)
     if m:
         meta = DATA / m.group(1) / "meta.json"
@@ -86,7 +91,7 @@ def complete(name):
 
 
 FOLLOWUP = [f"210_follow_e3b_s{s}.sh" for s in (0, 1)] + [f"211_follow_e2_s{s}.sh" for s in (0, 1)]
-ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build)_")
+ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build|jblock64)_")
 
 
 def all_jobs():
