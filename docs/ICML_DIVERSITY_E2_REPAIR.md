@@ -299,3 +299,41 @@ No `plan_Rtv3idm_*` file from the 090 jobs, and no summary row from them, has be
   - The harm is not scored: the setting is invalid.
   - The rescue sign matches (+1.0), but a hit under an invalid setting carries no weight.
 - **Next (committed amendment of 00:41, item 2):** run the tv1 E3b jobs with the same validity check, then report both settings. Neither is picked.
+
+## Step 4 results: E3b (tv1, N = 1, seed 0; opened 25 December about 05:00 CST, after T3 was committed in 54fdca6)
+
+- **Validity: FAILS on both cells, so the tv1 setting is invalid for E3b and the harm is not scored.**
+
+  | Cell | tv1 | tv3idm | Needed | Pilot seed 0 (original loss) |
+  |---|---|---|---|---|
+  | E1_D1_C1 | 27/96 | 31/96 | ≥ 62/96 | 71/96 |
+  | E64_D64_C64 | 33/96 | 29/96 | ≥ 72/96 | 81/96 |
+
+  Both repaired losses fall to about a third of the pilot rate on E3b. Neither is picked over the other.
+- **Reported, but not evidence for or against the harm:**
+  - **Raw success, 96 validation goals (unit-weighted %):**
+
+    | Cell | tv1 | tv3idm |
+    |---|---|---|
+    | (1,1,1) | 27/96 (28.1%) | 31/96 (32.3%) |
+    | (64,1,1) | 34/96 (35.4%) | 28/96 (29.2%) |
+    | (1,64,1) | 27/96 (28.1%) | 32/96 (33.3%) |
+    | (64,64,1) | 31/96 (32.3%) | 29/96 (30.2%) |
+    | remedy (64,1p5,1) | 29/96 (30.2%) | 26/96 (27.1%) |
+    | (64,64,64) | 33/96 (34.4%) | 29/96 (30.2%) |
+
+    On tr1 (48 goals) under tv1: (1,1,1) 16/48, (64,1,1) 15/48.
+  - **Contrasts under tv1** (points, paired 95% CI; harm = S(64,1,1) − S(1,1,1), so negative means the diverse encoder is worse):
+    - harm: +7.3 [0.0, +15.6]. The sign is opposite to tv3idm's −3.1 [−13.5, +6.2];
+    - rescue: −3.1 [−10.4, +3.1];
+    - interaction: −3.1 [−13.5, +7.3];
+    - remedy gain: −5.2 [−13.5, +1.0]; remedy minus half the gap: −3.6 [−10.4, +2.6]. The "recovered fraction" (1.67) is meaningless with a negative gap, so the remedy does not work;
+    - harm on tr1 goals: −2.1 [−14.6, +10.4].
+- **T3 (tv1):**
+  - Prediction: NO HARM (ΔU = −2.2e-5 < τ) and RESCUE.
+  - The harm is not scored: the setting is invalid.
+  - The rescue is scored a miss by the committed script (rescue −3.1). As with tv3idm, a score under an invalid setting carries no weight.
+- **Consequence under the committed rules:**
+  - E3b step 4 is untestable under both repaired losses.
+  - E1's start condition (E3b valid with harm SURVIVES) is not met.
+  - Nothing confirmatory is queued. Next steps wait for the user.

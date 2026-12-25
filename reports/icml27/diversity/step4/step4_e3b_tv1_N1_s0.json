@@ -1,0 +1,132 @@
+{
+ "env": "e3b",
+ "N": 1,
+ "tag": "tv1",
+ "seed": 0,
+ "missing": [],
+ "raw": {
+  "1,1,1": {
+   "success": 27,
+   "goals": 96,
+   "S_unit_mean": 28.125
+  },
+  "64,1,1": {
+   "success": 34,
+   "goals": 96,
+   "S_unit_mean": 35.416666666666664
+  },
+  "1,64,1": {
+   "success": 27,
+   "goals": 96,
+   "S_unit_mean": 28.125
+  },
+  "64,64,1": {
+   "success": 31,
+   "goals": 96,
+   "S_unit_mean": 32.291666666666664
+  },
+  "64,1p5,1": {
+   "success": 29,
+   "goals": 96,
+   "S_unit_mean": 30.208333333333332
+  },
+  "64,64,64": {
+   "success": 33,
+   "goals": 96,
+   "S_unit_mean": 34.375
+  }
+ },
+ "raw_narrow_layout_goals": {
+  "1,1,1": {
+   "success": 16,
+   "goals": 48,
+   "S_unit_mean": 33.33333333333333
+  },
+  "64,1,1": {
+   "success": 15,
+   "goals": 48,
+   "S_unit_mean": 31.25
+  }
+ },
+ "checks": {
+  "validity": {
+   "1,1,1": {
+    "success": 27,
+    "need": 62,
+    "pass": false
+   },
+   "64,64,64": {
+    "success": 33,
+    "need": 72,
+    "pass": false
+   }
+  },
+  "valid": false
+ },
+ "quantities": {
+  "harm": {
+   "est": 7.291666666666666,
+   "ci": [
+    0.0,
+    15.625
+   ]
+  },
+  "rescue": {
+   "est": -3.125,
+   "ci": [
+    -10.416666666666668,
+    3.125
+   ]
+  },
+  "interaction": {
+   "est": -3.125,
+   "ci": [
+    -13.541666666666666,
+    7.291666666666666
+   ]
+  },
+  "remedy_gain": {
+   "est": -5.208333333333333,
+   "ci": [
+    -13.541666666666666,
+    1.041666666666667
+   ]
+  },
+  "remedy_minus_half_gap": {
+   "est": -3.6458333333333335,
+   "ci": [
+    -10.416666666666666,
+    2.604166666666666
+   ]
+  },
+  "remedy_recovered_fraction": 1.6666666666666665,
+  "remedy_works": false,
+  "harm_on_narrow_layouts": {
+   "est": -2.083333333333333,
+   "ci": [
+    -14.583333333333334,
+    10.416666666666668
+   ]
+  }
+ },
+ "verdict": "tv1 invalid for e3b",
+ "t3": {
+  "prediction": {
+   "env": "e3b",
+   "tag": "tv1",
+   "seed": 0,
+   "N": 1,
+   "tau": 0.00045184792027161283,
+   "dU": -2.231327623183465e-05,
+   "harm_prediction": "NO HARM",
+   "rescue_prediction": "RESCUE",
+   "U": {
+    "E1_D1": 0.005333716437157537,
+    "E64_D1": 0.005311403160925703,
+    "E64_D64": 0.005201845987206946
+   }
+  },
+  "harm_scored": "not scored (tv1 invalid for e3b)",
+  "rescue_scored": "miss"
+ }
+}
