@@ -77,13 +77,47 @@ def compare():
     print(json.dumps(res, indent=1))
 
 
+JBLOCK = smoke.path(Path("reports/icml27/diversity/sigreg/jblock"), "jblock")
+
+
+def jblock(s):
+    """Exploratory (user request 25 Dec): E2 J64 with block batches, J8 recipe exactly (pilot.evaluate): the block
+    encoder's own joint predictor (kill_e2_c2_s{s}/final.pt) and its C64 temporal cost (pilot.COST on D64)."""
+    run = f"kill_e2_c2_s{s}"
+    assert (T.RUNS / run / "DONE").exists() and (T.RUNS / f"{run}_C64").exists()
+    pilot.evaluate("e2", s, ("J", 64), override=(run, f"{run}_C64", "Jblock64", JBLOCK))
+
+
+def compare_jblock():
+    """Committed before any Jblock64 output was opened. No prediction (exploratory, development goals)."""
+    res = {}
+    rows = {}
+    for s in (0, 1):
+        p = JBLOCK / "e2" / f"Jblock64_s{s}.jsonl"
+        assert p.exists() and len(p.read_text().splitlines()) == 76, f"Jblock64 s{s} incomplete"
+        rows[s] = {"Jblock64": [json.loads(l) for l in p.read_text().splitlines()],
+                   "J8": [json.loads(l) for l in (pilot.OUT / "e2" / f"J8_s{s}.jsonl").read_text().splitlines()],
+                   "J64": [json.loads(l) for l in (pilot.OUT / "e2" / f"J64_s{s}.jsonl").read_text().splitlines()],
+                   "block_E64_D64_C64": [json.loads(l) for l in (X.OUT / "e2" / f"plan_{LABEL}_val_s{s}.jsonl").read_text().splitlines()]}
+    for ref in ("J8", "J64", "block_E64_D64_C64"):  # primary descriptive comparison: J8; the other two are context
+        per = {f"s{s}": {"Jblock64": S4.raw(rows[s]["Jblock64"]), ref: S4.raw(rows[s][ref]),
+                         "difference": S4.contrast({"a": rows[s]["Jblock64"], "b": rows[s][ref]}, {"a": 1.0, "b": -1.0})}
+               for s in (0, 1)}
+        both = {f"{c}{s}": rows[s][c] for c in ("Jblock64", ref) for s in (0, 1)}
+        mean = S4.contrast(both, {"Jblock640": .5, "Jblock641": .5, f"{ref}0": -.5, f"{ref}1": -.5})
+        res[f"Jblock64 - {ref}"] = {"per_seed": per, "two_seed_mean": mean}
+    (OUT / "jblock_compare.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("op", choices=["chain", "compare"])
+    ap.add_argument("op", choices=["chain", "compare", "jblock", "compare_jblock"])
     ap.add_argument("--env")
     ap.add_argument("--seed", type=int)
     a = ap.parse_args(argv)
-    chain(a.env, a.seed) if a.op == "chain" else compare()
+    {"chain": lambda: chain(a.env, a.seed), "compare": compare, "jblock": lambda: jblock(a.seed),
+     "compare_jblock": compare_jblock}[a.op]()
 
 
 if __name__ == "__main__":

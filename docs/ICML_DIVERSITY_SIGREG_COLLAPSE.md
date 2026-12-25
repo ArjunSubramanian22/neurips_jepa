@@ -436,3 +436,18 @@ Block-batch encoder (E3b trained with 8 × 16 blocks; E2 = kill-test cell 2), th
   - It is not distinguishable from J8 (the pilot's best E2 cell): two-seed CI includes 0, seeds differ.
 - **E3b:** block batches do not hurt; the difference is within ±8.3 (two-seed CI).
 - The frozen rules use the point estimate (as committed in `kill_followup.py`); both hold. The J8 and E8_D8_C8 comparisons carry no prediction.
+
+### 3c. Exploratory addition: E2 J64 with block batches (user request 25 December 2026; comparison committed before any output)
+
+- **Recipe:** the J8 recipe exactly, through the same function (`pilot.evaluate`, via an `override` argument; the default path is unchanged).
+  - Planner: the encoder run's own jointly trained predictor (`final.pt`) and the temporal cost fit with `pilot.COST` on the run's own K-layout data.
+  - CEM 300 samples / 10 iterations / horizon 5, context 2, `CEM_SEED["e2"]`, the pilot's 76 validation goals (development goals).
+- **Runs:** `kill_e2_c2_s{0,1}` (block encoder) with `kill_e2_c2_s{0,1}_C64` (already trained in the follow-up chain; same `pilot.COST` recipe as J8's `e2_cost_E8_C8`).
+- **What differs from J8, by design only:**
+  - block batches, 8 layouts × 16 episodes;
+  - 64 training layouts instead of 8 (D64 for both encoder and cost head, as in J64).
+  - Everything else in the config is identical: 20,000 steps, lr 3e-4, batch 128, the same seed, the same 9,500 / 500 episode split, cost head 18,000 steps, batch 4,096, τ 0.2, uniform pairs, linear target.
+  - The block runs also saved intermediate checkpoints. This does not change training.
+- **Comparison (`kill_followup.py compare_jblock` → `jblock_compare.json`):** Jblock64 − J8, per seed and as the two-seed mean, with the same hierarchical bootstrap as §3b. Context only: Jblock64 − pilot J64, and Jblock64 − block E64_D64_C64.
+- **No prediction.** Exploratory.
+- **Scheduling:** queued after the item 3 B16 reference and the E3b seed-2 build (`242_jblock64_s{0,1}`), so it fills the gap while item 3 predictions are prepared and does not delay items 1–3.
