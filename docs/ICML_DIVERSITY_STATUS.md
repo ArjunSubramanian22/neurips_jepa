@@ -8,7 +8,9 @@ This file is the resume point after any interruption. Update it at every decisio
 
 **Kill test: PASS, accepted by the user.** 10/10 new predictions are correct (E2 6/6; E1 4/4, exploratory; cell 1 is a reference and is not counted). Details and corrections: `docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md` §3. Cell-2 mismatch: §3a (mostly unconverged layout code).
 
-**Planning follow-up (check with `python3.13 -m icml27.diversity.verify followup`):**
+**Planning follow-up: COMPLETE (16:55; all four plan files verified at 76/76/96/96).** Results are in `docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md` §3b, and both frozen predictions hold. Items 1 and 2 were moved to `pending` at about 17:00 (filename order: item 1 first). Check them with `python3.13 -m icml27.diversity.verify all`.
+
+**History of the follow-up (kept):**
 - `211_follow_e2_s0`: DONE, 76/76 goals.
 - `210_follow_e3b_s{0,1}`: RUNNING; block encoders at about 18,300/20,000 steps at 16:20, then D64, C64 and plan.
 - `211_follow_e2_s1`: **NOT done.** The RAM guard stopped it at 15:54:16 (exit −15) during D64 training at step 4,900. It is in `queue/held` with `state.pt` and no DONE file, and there is no E2 s1 plan file.
