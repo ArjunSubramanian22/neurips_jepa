@@ -270,6 +270,15 @@ Arms: LL (learned dynamics, learned cost) and TL (true simulator, same learned c
 
 **Revised explanation.** "The harm is a dynamics failure" holds in seed 0 only. Across both seeds, the harm comes from components trained on narrow data and applied to the diverse encoder's held-out latents. In seed 0 the dynamics carry essentially all of it. In seed 1 the dynamics carry about a third, and the narrow-data cost head carries the rest.
 
+### 5b. Four-way follow-up with matched cost data (exploratory, 24 December)
+
+Full tables are in `docs/ICML_DIVERSITY_SWAP_C64_PLAN.md`, "Results".
+- **Seed 0: DYNAMICS.** True dynamics remove 28.1 [+10.4, +45.8] of the 20.8-point harm; the C64 cost removes 5.2 [−12.5, +22.9].
+- **Seed 1: BOTH.**
+  - Neither change alone meets the rule: each removes 8.3 points.
+  - Together they remove 24.0 [+7.3, +40.6], leaving H = −2.1 [−11.5, +6.2].
+- **In both seeds, the harm is gone only when the downstream parts are changed.** In seed 1, both had to change.
+
 ## 6. Step 3 (EXPLORATORY): does the theorem explain the size of the harm?
 
 Rules frozen at 72f94a5; code `icml27/diversity/theory_decomp.py`; output `reports/icml27/diversity/theory/decomp_e3b.json` and per-transition `.npz`.

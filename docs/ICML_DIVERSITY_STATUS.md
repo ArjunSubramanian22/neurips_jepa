@@ -6,6 +6,13 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ### Latest (24 December 2026, 19:00 CST): resume here
 
+**C64 four-way follow-up: done (21:25).** Both jobs finished; every arm has 96 goals. Details: `docs/ICML_DIVERSITY_SWAP_C64_PLAN.md`, "Results".
+- **Seed 0: DYNAMICS.** True dynamics alone remove the harm: +28.1 [+10.4, +45.8] of 20.8 points.
+- **Seed 1: BOTH.**
+  - Each change alone removes 8.3 points.
+  - Together they remove +24.0 [+7.3, +40.6]; the remaining harm is −2.1 [−11.5, +6.2].
+- **The seeds are not pooled.**
+
 **Speculative starts (21:10–21:12).** Note: `docs/ICML_DIVERSITY_E2_REPAIR.md`, "Speculative starts"; monitor `icml27/diversity/spec_monitor.py`.
 - **086_x_e2_spec_enc_tv3_K8_s0** was queued at 21:10, when RAM was 46% free. It was **stopped by the RAM rule** at 21:12, when free RAM fell to 29%.
   - It sits in `failed/` (exit 143) by design; it is not a bug.
