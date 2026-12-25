@@ -1,0 +1,100 @@
+{
+ "runs": [
+  {
+   "cell": 1,
+   "seed": 0,
+   "prediction": "collapsed",
+   "observed": "collapsed",
+   "correct": true
+  },
+  {
+   "cell": 1,
+   "seed": 1,
+   "prediction": "collapsed",
+   "observed": "collapsed",
+   "correct": true
+  },
+  {
+   "cell": 2,
+   "seed": 0,
+   "prediction": "healthy",
+   "observed": "healthy",
+   "correct": true
+  },
+  {
+   "cell": 2,
+   "seed": 1,
+   "prediction": "healthy",
+   "observed": "healthy",
+   "correct": true
+  },
+  {
+   "cell": 3,
+   "seed": 0,
+   "prediction": "healthy",
+   "observed": "healthy",
+   "correct": true
+  },
+  {
+   "cell": 3,
+   "seed": 1,
+   "prediction": "healthy",
+   "observed": "healthy",
+   "correct": true
+  },
+  {
+   "cell": 4,
+   "seed": 0,
+   "prediction": "collapsed",
+   "observed": "collapsed",
+   "correct": true
+  },
+  {
+   "cell": 4,
+   "seed": 1,
+   "prediction": "collapsed",
+   "observed": "collapsed",
+   "correct": true
+  },
+  {
+   "cell": 5,
+   "seed": 0,
+   "prediction": "collapsed",
+   "observed": "collapsed",
+   "correct": true
+  },
+  {
+   "cell": 5,
+   "seed": 1,
+   "prediction": "collapsed",
+   "observed": "collapsed",
+   "correct": true
+  },
+  {
+   "cell": 6,
+   "seed": 0,
+   "prediction": "healthy",
+   "observed": "healthy",
+   "correct": true
+  },
+  {
+   "cell": 6,
+   "seed": 1,
+   "prediction": "healthy",
+   "observed": "not run",
+   "correct": false
+  }
+ ],
+ "cell2_healthy": [
+  true,
+  true
+ ],
+ "cells34_correct": 4,
+ "verdict": "PASS",
+ "e1_separate": {
+  "5,0": true,
+  "5,1": true,
+  "6,0": true,
+  "6,1": false
+ }
+}
