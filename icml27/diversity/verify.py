@@ -1,0 +1,106 @@
+"""Completion check for queued jobs (user rule, 25 December 2026).
+
+A job counts as DONE only if its script is in queue/done AND its output exists with the expected number of
+rows (plan files: one row per goal, distinct goal indices). Anything else is reported by state: deferred, held
+(including jobs the RAM guard stopped), pending, running, failed, or done-but-incomplete.
+
+  python3.13 -m icml27.diversity.verify followup        # the four planning follow-up runs
+  python3.13 -m icml27.diversity.verify all             # every item job in the queue
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+Q = Path("/Users/Arjun/icml27_durable/queue")
+REPO = Path(__file__).resolve().parents[2]
+SIG = REPO / "reports/icml27/diversity/sigreg"
+DATA = Path("/Users/Arjun/icml27_durable/data")
+GOALS = {"e2": 76, "e3b": 96}
+STATES = ("done", "running", "pending", "held", "deferred", "failed")
+
+
+def rows(path):
+    p = Path(path)
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+
+
+def metric_count(path, run, ckpts):
+    got = {r["checkpoint"] for r in rows(path) if r.get("run") == run}
+    return len(got & set(ckpts)), len(ckpts)
+
+
+def output_check(name):
+    """(complete, description) for a job script name like 211_follow_e2_s1.sh."""
+    m = re.match(r"\d+_follow_(e2|e3b)_s(\d)\.sh$", name)
+    if m:
+        e, s = m.group(1), int(m.group(2))
+        r = rows(REPO / f"reports/icml27/diversity/explore/{e}/plan_kill_block_E64_D64_C64_val_s{s}.jsonl")
+        n = len({x["goal_index"] for x in r})
+        return n == GOALS[e] and len(r) == GOALS[e], f"plan file {n}/{GOALS[e]} goals"
+    m = re.match(r"\d+_item1_c(\d+)_s(\d)\.sh$", name)
+    if m:
+        from icml27.diversity import kill_test as KT
+
+        c, s = int(m.group(1)), int(m.group(2))
+        k, n = metric_count(SIG / "kill_metrics.jsonl", KT.run_name(c, s), KT.ckpts(c))
+        return k == n, f"kill_metrics {k}/{n} checkpoints"
+    m = re.match(r"\d+_sweep_\d+_(S\d+)_s(\d)\.sh$", name)
+    if m:
+        from icml27.diversity import sweep
+
+        k, n = metric_count(SIG / "sweep_metrics.jsonl", sweep.run_name(m.group(1), int(m.group(2))), sweep.CKPTS)
+        return k == n, f"sweep_metrics {k}/{n} checkpoints"
+    m = re.match(r"\d+_bg_(B\w+)_s(\d)\.sh$", name)
+    if m:
+        from icml27.diversity import bg_test
+
+        k, n = metric_count(SIG / "bg_metrics.jsonl", bg_test.run_name(m.group(1), int(m.group(2))), bg_test.CKPTS)
+        return k == n, f"bg_metrics {k}/{n} checkpoints"
+    m = re.match(r"\d+_build_(\w+)\.sh$", name)
+    if m:
+        meta = DATA / m.group(1) / "meta.json"
+        ok = meta.exists() and json.loads(meta.read_text()).get("episodes") == 10000
+        return ok, f"dataset meta {'ok' if ok else 'missing'}"
+    return None, "no output rule"
+
+
+def state(name):
+    for d in STATES:
+        if (Q / d / name).exists():
+            return d
+    return "absent"
+
+
+def status(name):
+    st = state(name)
+    ok, desc = output_check(name)
+    stopped = (Q / "held" / (name + ".stopped")).exists()
+    verdict = "DONE" if st == "done" and ok else ("DONE-INCOMPLETE" if st == "done" else st.upper())
+    return {"job": name, "verdict": verdict, "queue_state": st, "output": desc, "guard_stopped": stopped}
+
+
+def complete(name):
+    return status(name)["verdict"] == "DONE"
+
+
+FOLLOWUP = [f"210_follow_e3b_s{s}.sh" for s in (0, 1)] + [f"211_follow_e2_s{s}.sh" for s in (0, 1)]
+ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build)_")
+
+
+def all_jobs():
+    return sorted({p.name for d in STATES for p in (Q / d).glob("*.sh") if ITEM_RE.match(p.name)})
+
+
+def main(argv=None):
+    which = (argv or sys.argv[1:] or ["all"])[0]
+    names = FOLLOWUP if which == "followup" else all_jobs()
+    out = [status(n) for n in names]
+    for r in out:
+        print(f"{r['verdict']:16s} {r['job']:34s} {r['output']}{'  (guard-stopped)' if r['guard_stopped'] else ''}")
+    return 0 if all(r["verdict"] == "DONE" for r in out) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

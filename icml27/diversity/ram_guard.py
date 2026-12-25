@@ -5,10 +5,13 @@ Every 60 s it reads `memory_pressure`'s free percentage:
   - free still < 30% three minutes later: stop the newest running job (SIGTERM to the job shell's process tree, never the runner; jobs
     checkpoint atomically and resume), and move its script back to queue/held/ so it restarts unchanged.
   - free >= 45% and nothing stopped in the last 5 minutes: release one held job (oldest name first) to pending;
-    a job the guard has stopped is released only when at most one other job is running (no stop/restart loop).
+    a job the guard has stopped is released only when at most one other job is running, and a job stopped twice
+    is never released automatically (logged as NEEDS ATTENTION; stop counts persist in queue/guard_stops.json).
+    A held job that cannot be released does not block the release of other held jobs.
 Every action is appended to queue/ram_guard.log. Never touches jobs it did not hold or stop.
 """
 
+import json
 import os
 import re
 import signal
@@ -19,6 +22,7 @@ from pathlib import Path
 Q = Path("/Users/Arjun/icml27_durable/queue")
 HELD = Q / "held"
 LOG = Q / "ram_guard.log"
+STOPS = Q / "guard_stops.json"
 LOW, HIGH = 30, 45
 
 
@@ -57,7 +61,22 @@ def stop_newest():
             f.replace(HELD / job.name)
             break
     (HELD / (job.name + ".stopped")).write_text(time.strftime("%Y-%m-%dT%H:%M:%S"))
-    log(f"stopped {job.name} (free below {LOW}%); held for restart")
+    counts = stops()
+    counts[job.name] = counts.get(job.name, 0) + 1
+    STOPS.write_text(json.dumps(counts, indent=1))
+    log(f"stopped {job.name} (free below {LOW}%); held for restart; stop #{counts[job.name]}"
+        + ("; NEEDS ATTENTION: will not be released automatically" if counts[job.name] >= 2 else ""))
+
+
+def stops():
+    return json.loads(STOPS.read_text()) if STOPS.exists() else {}
+
+
+def releasable(job, n_run):
+    n = stops().get(job.name, 0)  # persists across release and re-hold
+    if n >= 2:
+        return False
+    return n_run < (2 if n == 1 else 3)
 
 
 def main():
@@ -78,14 +97,14 @@ def main():
         else:
             low_count = 0
             if p >= HIGH and time.time() - last_stop > 300:
-                held = sorted(HELD.glob("*.sh"))
                 n_run = len(list((Q / "running").glob("*.sh")))
-                # a job the guard stopped once restarts only next to at most one other job (no stop/restart loop)
-                ok = held and n_run < (2 if (HELD / (held[0].name + ".stopped")).exists() else 3)
-                if ok:
-                    (HELD / (held[0].name + ".stopped")).unlink(missing_ok=True)
-                    held[0].replace(Q / "pending" / held[0].name)
-                    log(f"released {held[0].name} (free {p}%)")
+                ready = [j for j in sorted(HELD.glob("*.sh")) if releasable(j, n_run)]
+                if ready:
+                    job = ready[0]
+                    # keep the marker's information in the stop count; the marker itself goes
+                    (HELD / (job.name + ".stopped")).unlink(missing_ok=True)
+                    job.replace(Q / "pending" / job.name)
+                    log(f"released {job.name} (free {p}%, {n_run} running, stops so far {stops().get(job.name, 0)})")
                     time.sleep(240)  # let it start and settle before the next decision
         time.sleep(60)
 

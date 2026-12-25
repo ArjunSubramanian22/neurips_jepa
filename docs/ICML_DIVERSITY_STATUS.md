@@ -8,9 +8,16 @@ This file is the resume point after any interruption. Update it at every decisio
 
 **Kill test: PASS, accepted by the user.** 10/10 new predictions are correct (E2 6/6; E1 4/4, exploratory; cell 1 is a reference and is not counted). Details and corrections: `docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md` §3. Cell-2 mismatch: §3a (mostly unconverged layout code).
 
-**Running (queue):**
-- `210_follow_e3b_s{0,1}`, `211_follow_e2_s1`. `211_follow_e2_s0` is done.
-- When all four are done, run `python3.13 -m icml27.diversity.kill_followup compare` and **report it to the user first**: raw counts, differences with 95% CIs, E2 block against pilot E64_D64_C64, J8 and E8_D8_C8.
+**Planning follow-up (check with `python3.13 -m icml27.diversity.verify followup`):**
+- `211_follow_e2_s0`: DONE, 76/76 goals.
+- `210_follow_e3b_s{0,1}`: RUNNING; block encoders at about 18,300/20,000 steps at 16:20, then D64, C64 and plan.
+- `211_follow_e2_s1`: **NOT done.** The RAM guard stopped it at 15:54:16 (exit −15) during D64 training at step 4,900. It is in `queue/held` with `state.pt` and no DONE file, and there is no E2 s1 plan file.
+  - **Correction:** at about 16:00 I told the user that E2 seed 1 was done. That was wrong: I inferred it from `queue/running` without checking `queue/done` or the plan file.
+  - The guard releases it by itself once free RAM is ≥ 45%, at most one other job is running (it was stopped once), and no stop happened in the last 5 minutes. A second stop means it is never released automatically.
+- **Done rule (user, 25 December 2026):** a job counts as done only if its script is in `queue/done` AND its output exists with the expected number of rows (`verify.py`).
+  - `kill_followup compare` refuses to run unless all four plan files are complete (76 goals for each E2 seed, 96 for each E3b seed).
+  - Item 1 is not released until then.
+- Then run `python3.13 -m icml27.diversity.kill_followup compare` and **report all four runs together, first**: raw counts, differences with 95% CIs, E2 block against pilot E64_D64_C64, J8 and E8_D8_C8.
 
 **RAM guard:** `python3.13 -m icml27.diversity.ram_guard` runs alongside the queue (log `queue/ram_guard.log`). Restart it after any reboot.
 

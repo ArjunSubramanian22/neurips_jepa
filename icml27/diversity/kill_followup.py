@@ -46,6 +46,11 @@ def chain(e, s):
 
 
 def compare():
+    from icml27.diversity import verify
+
+    missing = [verify.status(n) for n in verify.FOLLOWUP if not verify.complete(n)]
+    if missing:  # user rule: no comparison until all four plan files are complete (76 goals E2, 96 goals E3b)
+        raise SystemExit("follow-up incomplete, not comparing: " + json.dumps(missing))
     res = {}
     for e, rule in (("e2", "block > pilot"), ("e3b", "block >= pilot - 10")):
         for s in (0, 1):
