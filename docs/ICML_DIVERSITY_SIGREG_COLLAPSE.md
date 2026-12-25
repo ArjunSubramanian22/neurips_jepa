@@ -395,3 +395,23 @@ All of this is exploratory: the validation goals are development data.
 - Free RAM fell to 27–28% at 13:44, when the cell-5 seed-0 job started. I stopped it myself (exit 143; the runner has no RAM guard). The earlier note that the runner might have stopped it was wrong.
 - It reran unchanged from step 0 after cell 2 finished.
 - No setting changed.
+
+### 3a. Cell-2 mismatch: tested (`sigreg_mismatch.py`, `reports/icml27/diversity/sigreg/mismatch_c2.json`)
+
+Done at ckpt_500 of both cell-2 runs, on 8 × 16 block batches of training episodes with train-mode BatchNorm, 40 batches.
+
+| | Seed 0 | Seed 1 |
+|---|---|---|
+| Actual code | 10.18 ± 0.08 | 10.12 ± 0.10 |
+| Encoder output replaced by per-layout mean (exact layout code, model's own atoms and projector) | 10.16 ± 0.08 | 10.17 ± 0.10 |
+| Same atoms and projector, re-optimised by the price procedure (3,000 steps): before → after | 10.10 → 9.04 | 10.27 → 9.05 |
+| Price procedure from random atoms, 10,000 steps (convergence check of 8.77) | 8.80 ± 0.01 | 8.83 ± 0.01 |
+
+- **Not residual state content:** removing all within-layout variation changes nothing (10.16 against 10.18).
+- **Mostly an unconverged layout code:** re-optimising the same exact code lowers it by about 1.1, to 9.04–9.05. The step-500 code was not yet the price-optimal layout code.
+- **A residual of about 0.25** remains between the re-optimised model code (9.05) and the random-initialisation optimum (8.80). This is consistent with a nearby, slightly worse basin. It is not tested further.
+- **The 8.77 price is converged:** 10,000 steps give 8.80–8.83.
+- **Summary of the "about 11" against 8.77:**
+  - about 0.8 is the averaging window (the step-100 transient);
+  - about 1.1 is unconverged atom geometry at step 500;
+  - about 0.25 is unexplained (basin).
