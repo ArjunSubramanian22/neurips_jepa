@@ -68,7 +68,8 @@ def split_episodes(n, seed, val_fraction=0.05):
 
 def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, device="mps",
           eval_every=1000, save_minutes=10.0, warmup=500, frozen_encoder=None, time_var=0.0, time_margin=0.5,
-          idm=0.0, layouts_per_batch=None, layout_subset=None, stop_at=None, ckpt_steps=(), sigreg_weight=0.09):
+          idm=0.0, layouts_per_batch=None, layout_subset=None, stop_at=None, ckpt_steps=(), sigreg_weight=0.09,
+          sigreg_mode="batch"):
     """frozen_encoder: run name whose encoder and projector are loaded and frozen; the
     action encoder, predictor and pred_proj are then trained from scratch on `dataset`
     with the prediction loss only (SIGReg on fixed latents is constant).
@@ -83,7 +84,10 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
     unchanged: layouts_per_batch=G draws block batches (Episodes.block_episodes); layout_subset restricts the
     training and held-out episodes to the given layout ids (the split itself is unchanged); stop_at pauses
     the run at that step under the full `steps` learning-rate schedule (state.pt and PAUSED_<step>; final.pt
-    is not written); ckpt_steps saves model-only checkpoints ckpt_<step>.pt."""
+    is not written); ckpt_steps saves model-only checkpoints ckpt_<step>.pt.
+
+    Item F: sigreg_mode "tc" (temporally centred SIGReg) or "layout" (per-layout SIGReg, groups = data.units of each
+    sample's episode); see WorldModel.loss. Default "batch" leaves the default path unchanged."""
     out = RUNS / name
     out.mkdir(parents=True, exist_ok=True)
     if (out / "DONE").exists() and (out / "final.pt").exists():
@@ -134,7 +138,8 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
                   seed=seed, device=device, train_episodes=len(train_ep), val_episodes=len(val_ep),
                   frozen_encoder=frozen_encoder, time_var=time_var, time_margin=time_margin, idm=idm)
     extra = dict(layouts_per_batch=layouts_per_batch, layout_subset=layout_subset, stop_at=stop_at,
-                 ckpt_steps=list(ckpt_steps), sigreg_weight=None if sigreg_weight == 0.09 else sigreg_weight)
+                 ckpt_steps=list(ckpt_steps), sigreg_weight=None if sigreg_weight == 0.09 else sigreg_weight,
+                 sigreg_mode=None if sigreg_mode == "batch" else sigreg_mode)
     config.update({k: v for k, v in extra.items() if v not in (None, [])})
     (out / "config.json").write_text(json.dumps(config, indent=1))
     log = (out / "log.jsonl").open("a")
@@ -153,17 +158,25 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
             loss = latent_loss(model, zb.to(device), act.to(device))
             pred, reg = loss.detach(), torch.zeros(())
         else:
-            pix, act = data.sample(rng, batch, train_ep) if layouts_per_batch is None else \
-                data.sample(rng, batch, train_ep, layouts=layouts_per_batch)
-            if time_var or idm_head is not None:
+            if sigreg_mode == "batch":
+                pix, act = data.sample(rng, batch, train_ep) if layouts_per_batch is None else \
+                    data.sample(rng, batch, train_ep, layouts=layouts_per_batch)
+            else:
+                pix, act, ep_ids = data.sample(rng, batch, train_ep, layouts=layouts_per_batch, return_eps=True)
+            if sigreg_mode != "batch":
+                mode = {"tc": "tc", "layout": "group"}[sigreg_mode]
+                groups = torch.from_numpy(data.units[ep_ids]) if mode == "group" else None
+                loss, pred, reg, z = model.loss(pix.to(device), act.to(device), weight=reg_weight, return_z=True,
+                                                reg_mode=mode, groups=groups)
+            elif time_var or idm_head is not None:
                 loss, pred, reg, z = model.loss(pix.to(device), act.to(device), weight=reg_weight, return_z=True)
-                if time_var:
-                    loss = loss + time_var * torch.relu(time_margin - torch.sqrt(z.var(1) + 1e-4)).mean()
-                if idm_head is not None:
-                    a = act.to(device)[:, :-1]
-                    loss = loss + idm * (idm_head(torch.cat([z[:, :-1], z[:, 1:]], -1)) - a).square().mean()
             else:
                 loss, pred, reg = model.loss(pix.to(device), act.to(device), weight=reg_weight)
+            if time_var:
+                loss = loss + time_var * torch.relu(time_margin - torch.sqrt(z.var(1) + 1e-4)).mean()
+            if idm_head is not None:
+                a = act.to(device)[:, :-1]
+                loss = loss + idm * (idm_head(torch.cat([z[:, :-1], z[:, 1:]], -1)) - a).square().mean()
         if not torch.isfinite(loss):
             if retried:
                 raise FloatingPointError(f"{name}: nonfinite loss at step {step} after a retry")

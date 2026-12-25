@@ -82,12 +82,25 @@ class WorldModel(nn.Module):
         p = self.predictor(z, a)
         return self.pred_proj(p.flatten(0, 1)).view_as(p)
 
-    def loss(self, images, actions, weight=0.09, return_z=False):
+    def loss(self, images, actions, weight=0.09, return_z=False, reg_mode="batch", groups=None):
+        """reg_mode (item F; default "batch" = LeWM, unchanged):
+        "tc"    temporally centred SIGReg (TC-LeWM, Liu et al. arXiv 2607.26924, Eq. 2/5): SIGReg on r_t = z_t - mean of
+                the window, window = the 4-frame training sequence (their default W = 4); replaces the batch-axis target.
+        "group" per-layout SIGReg (after jackshuxu/wm-vit-sigreg, per-environment SIGReg): SIGReg within each group of
+                `groups` (B,) with more than one sample, weighted by the group's share of the batch; replaces the
+                batch-wide term."""
         z = self.encode(images)
         act = self.action_encoder(actions)
         pred = self.predict(z[:, :HISTORY], act[:, :HISTORY])
         pred_loss = (pred - z[:, 1:]).square().mean()
-        reg = self.sigreg(z.transpose(0, 1))
+        if reg_mode == "batch":
+            reg = self.sigreg(z.transpose(0, 1))
+        elif reg_mode == "tc":
+            reg = self.sigreg((z - z.mean(1, keepdim=True)).transpose(0, 1))
+        elif reg_mode == "group":
+            reg = group_sigreg(self.sigreg, z, groups)
+        else:
+            raise ValueError(reg_mode)
         if return_z:
             return pred_loss + weight * reg, pred_loss.detach(), reg.detach(), z
         return pred_loss + weight * reg, pred_loss.detach(), reg.detach()
@@ -117,3 +130,15 @@ class WorldModel(nn.Module):
 
 def parameters(module):
     return sum(p.numel() for p in module.parameters())
+
+
+def group_sigreg(sigreg, z, groups):
+    """sum over groups g with n_g > 1 of (n_g / B) * SIGReg(z[g]) with z (B, T, D) -> SIGReg input (T, n_g, D)."""
+    groups = torch.as_tensor(groups, device=z.device)
+    vals, counts = torch.unique(groups, return_counts=True)
+    total = z.new_zeros(())
+    for v, n in zip(vals.tolist(), counts.tolist()):
+        if n > 1:
+            total = total + sigreg(z[groups == v].transpose(0, 1)) * (n / z.shape[0])
+    return total
+

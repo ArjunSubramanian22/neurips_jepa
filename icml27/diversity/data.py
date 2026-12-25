@@ -128,10 +128,11 @@ class Episodes:
         chosen = rng.choice(present, size=layouts, replace=False)
         return np.concatenate([rng.choice(episodes[units == u], size=batch // layouts, replace=False) for u in chosen])
 
-    def sample(self, rng, batch, episodes, layouts=None):
+    def sample(self, rng, batch, episodes, layouts=None, return_eps=False):
         """Frames t, t+5, t+10, t+15 and the 5-action blocks that follow them.
         layouts=None (default): episodes drawn uniformly with replacement (unchanged LeWM-style draw).
-        layouts=G: block batches, see block_episodes; the start times are then drawn exactly as before."""
+        layouts=G: block batches, see block_episodes; the start times are then drawn exactly as before.
+        return_eps=True also returns the episode ids (no extra random draws; item F per-layout SIGReg)."""
         span = FRAMESKIP * (STEPS - 1)
         ep = rng.choice(episodes, size=batch) if layouts is None else self.block_episodes(rng, batch, episodes, layouts)
         t = rng.integers(0, LENGTH - span - FRAMESKIP + 1, size=batch)
@@ -143,4 +144,6 @@ class Episodes:
             pix[i] = self.pixels[ep[i], frames[i]]
             blocks = self.actions[ep[i], t[i] : t[i] + FRAMESKIP * STEPS]
             act[i] = self.normalize(blocks).reshape(STEPS, -1)
+        if return_eps:
+            return torch.from_numpy(pix), torch.from_numpy(act), ep
         return torch.from_numpy(pix), torch.from_numpy(act)
