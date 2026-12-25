@@ -116,9 +116,17 @@ Rechecked against the PLDM PDF, arXiv 2502.14819v4, p. 20, App. D.1.2. The colum
 
 **Total** (plus about 2 hours if the E2 N = 8 fix is needed): about 8 encoder trainings at about 100 minutes each with 3 shared slots. That is about 5–6 hours of wall time, plus about 3 hours of dynamics, cost, evaluation and mix-dataset builds. Overall about one day of queue time, behind the pilot and the E3b replicate-1 checks.
 
-## Results
+## Results (repair selection, 24 December 2026, 23:45 CST)
 
-Not run yet.
+| Setting | U1: within-episode share; ball R² (x / y) | U2: (1,1,1) tr1 | U3: (64,64,64) val | S(1,1,1) val |
+|---|---|---|---|---|
+| tv1 | 0.425; 0.786 / −0.106, **FAIL** | 23/32 = 71.9%, pass | 21/76 = 27.6% (lower bound 18.8%), pass | 5/76 = 6.6% |
+| tv3 | 0.372; −4.8 / −14.7, **FAIL** | 25/32 = 78.1%, pass | 13/76 = 17.1% (lower bound 10.3%), **FAIL** | 7/76 = 9.2% |
+| tv3idm | 0.563; 0.969 / 0.973, pass | 24/32 = 75.0%, pass | 32/76 = 42.1% (lower bound 31.6%), pass | 5/76 = 6.6% |
+
+- **Chosen: tv3idm,** the only setting that passes.
+- **E2 floor rule fails at N = 1,** so the N = 8 fix applies.
+- **Step 4 results:** not run yet.
 
 ## Speculative starts (24 December 2026, about 21:10 CST, at the user's instruction)
 

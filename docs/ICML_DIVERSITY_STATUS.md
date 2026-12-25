@@ -4,7 +4,33 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (24 December 2026, 23:00 CST): resume here
+### Latest (24 December 2026, 23:45 CST): resume here
+
+**E2 repair decided: tv3idm passes U1–U3 and is the chosen setting.** It is the only setting that passes. tv1 failed U1; tv3 failed U1 and U3.
+
+| Check | tv3idm | Cutoff |
+|---|---|---|
+| U1 | within-episode share 0.563, ball R² 0.969 / 0.973 | ≥ 0.30, and ≥ 0.80 on both |
+| U2 | (1,1,1) tr1 = 24/32 = 75.0% | ≥ 60%, and ≤ 10 points below 71.9% |
+| U3 | (64,64,64) val = 32/76 = 42.1%, Wilson lower bound 31.6% | ≥ 25%, and lower bound > 9.9% |
+
+- **Branch:** the committed plan unchanged, for E2 and E3b ("IF tv3idm PASSES", amendment of 21:58).
+  - The tv1 E3b branch, the validity check and the E1 plan do not run.
+  - The E1 plan stays on file, not run.
+- **E2 floor rule:** S(1,1,1) val = 5/76 = 6.6% < 24.9%, so E2 is "untestable for harm at N = 1" and the N = 8 fix applies.
+- **Step 4 queued at 23:45 (priority 090):**
+  - `090_x_e3b_r4_tv3idm_N1_s0_a`: cells (1,1,1) on val and tr1, (1,64,1) on val.
+  - `090_x_e3b_r4_tv3idm_N1_s0_b`: (64,64,1); (64,1,1) on val and tr1; remedy (64,1p5,1).
+  - `090_x_e2_r4_tv3idm_N8_s0_a`: (8,8,1) on val and tr8; (8,64,1).
+  - `090_x_e2_r4_tv3idm_N8_s0_b`: (64,64,1); (64,8,1) on val and tr8; remedy (64,8p5,1).
+  - The E2 rich job reuses the finished `e2_enc_K64_s0_tv3idm` and `e2_dyn_E64tv3idm_D64_s0`, since training skips runs marked DONE.
+- **T3:** compute U for each pair (E_N, D_N), (E64, D_N) and (E64, D64) once its latents exist, and commit before any step-4 plan output is opened.
+- **Expected:**
+  - E3b results around 05:00–07:00 on 25 December: two new encoders plus dynamics, cost and plans, 3 slots for 4 jobs.
+  - E2 results around 03:00–05:00.
+- **Content log:** `reports/icml27/diversity/explore/content_repair_part3.log`.
+
+### Earlier (24 December 2026, 23:00 CST)
 
 **Overnight decision tree.** Committed in `docs/ICML_DIVERSITY_E2_REPAIR.md`, amendment of 21:58, before any tv3idm result was read.
 - **tv3idm (`085_x_e2_repair_tv3idm_K{1,64}_s0`, training).** When both are done:
