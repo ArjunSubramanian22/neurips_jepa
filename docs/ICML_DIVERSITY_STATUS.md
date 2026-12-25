@@ -6,6 +6,19 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ### Latest (24 December 2026, 19:00 CST): resume here
 
+**E2 repair, partial (20:30).** Cutoffs were applied exactly as committed in `docs/ICML_DIVERSITY_E2_REPAIR.md`.
+- **tv1:**
+  - U1 FAIL: within-episode share 0.425 (≥ 0.30, ok), but the ball probe R² is 0.786 and −0.106 (needs ≥ 0.80 on both).
+  - U2 PASS: 23/32 = 71.9%, equal to the baseline (job 067).
+  - U3 PASS: 21/76 = 27.6%, Wilson lower bound 18.8%.
+  - **tv1 fails.**
+- **tv3:**
+  - U2 PASS: 25/32 = 78.1%.
+  - U1 and U3 wait for e2_enc_K64_s0_tv3 (about 23:00).
+- **Floor rule at N = 1:** S(1,1,1) on val is 6.6% (tv1) and 9.2% (tv3), against the 24.9% needed. E2 is untestable for harm at N = 1 under either setting, so the committed N = 8 fix applies to E2 step 4.
+- **If tv3 also fails U1 or U3:** run tv3idm once (`step4_jobs.repair('e2', 0, 'tv3idm')`) before the E2 choice.
+- Content log: `reports/icml27/diversity/explore/content_repair_part1.log`.
+
 **Working claim (a hypothesis formed after the pilot):** "Diversifying only the encoder can hurt unless the downstream parts are diversified too."
 - **Prior-work check:** `docs/ICML_DIVERSITY_PRIOR_CLAIM.md`. Not found as a controlled result; closest is Schneider et al. 2024.
 - **Theorem:** removed from the main-paper plan; its negative test stays on record.
