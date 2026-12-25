@@ -168,3 +168,36 @@ These are for speed only. **The U1–U3 cutoffs, the selection rule, the E2 floo
 - Use the smoke-tested job scripts, and smoke-test any new job type first.
 - Run overnight without waiting for the user.
 - Start nothing confirmatory.
+
+### Validity thresholds (computed 22:40 from the known pilot seed-0 rates, before any repaired E3b run)
+
+| Cell | Pilot seed 0, 96 validation goals | tv1 must score at least |
+|---|---|---|
+| E1_D1_C1 | 71/96 = 74.0% | 64.0%, i.e. ≥ 62/96 |
+| E64_D64_C64 | 81/96 = 84.4% | 74.4%, i.e. ≥ 72/96 |
+
+**How the cells are run:**
+- (64,64,64) is not a step-4 cell. It is added to the rich job (`step4_jobs.rich(..., validity=True)`), so the K64 tv1 encoder is still trained by one job only.
+- E1_D1_C1 is the narrow job's (1,1,1) cell.
+
+### Probe diagnostic (22:15; no rule change)
+
+**Method.** `icml27/diversity/probe_diag.py` writes `reports/icml27/diversity/explore/probe_diag_e2.jsonl`. It was run on the tv1, tv3, baseline K64 and baseline K8 encoders, on the `val` probe set and on `tr64_s0` (16 of the K64 pool's own training layouts, fresh episodes).
+
+**Code check.**
+- The frozen U1 computation reproduces the logged numbers exactly: tv1 0.79 / −0.11; tv3 −4.8 / −14.7; baseline K8 0.96 / 0.88.
+- The state used is the ball's MuJoCo position (qpos), aligned frame by frame with the latents.
+- **No code bug was found. The frozen verdicts stand.**
+
+**What the numbers show.** R² is for x / y; "same-layout episodes" means fit on half the episodes of each layout and scored on the other half (raw latents, ridge 1e-2).
+
+| Encoder | Cross-layout (frozen U1), val | Cross-layout, own training layouts | Same-layout episodes, val | In-sample |
+|---|---|---|---|---|
+| tv1 K64 | 0.79 / −0.11 | −0.04 / −1.84 | 0.99 / 0.98 | 1.00 / 0.99 |
+| tv3 K64 | −4.8 / −14.7 | −15.0 / −19.5 | 0.49 / 0.50 | 0.63 / 0.65 |
+| baseline K64 (collapsed) | −3.8e4 / −1.9e4 | −1.5e5 / −3.1e4 | 0.24 / 0.12 | 0.49 / 0.33 |
+| baseline K8 | 0.96 / 0.88 | 0.94 / 0.97 | 1.00 / 1.00 | 1.00 / 1.00 |
+
+- **tv1** encodes the ball linearly within a layout, but in a layout-dependent way. The cross-layout probe fails even on its own training layouts, so this is not extrapolation to unseen layouts.
+- **tv3** encodes the ball only weakly even within a layout: in-sample R² is about 0.6. Its extreme cross-layout values are partly the near-unregularized probe extrapolating. With standardized latents they are about −2 to −10, still failing.
+- **Both encoders fail for reasons in the encoder itself, not in the probe code.**

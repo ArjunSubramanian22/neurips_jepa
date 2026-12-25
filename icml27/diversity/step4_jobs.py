@@ -32,11 +32,14 @@ def narrow(e, s, tag, N=1):
     ])
 
 
-def rich(e, s, tag, N=1, remedy=True):
+def rich(e, s, tag, N=1, remedy=True, validity=False):
+    """validity: also cell (64,64,64) on val, for the E3b validity check of the 21:58 amendment."""
     g = GOALS_NARROW[N]
     cmds = [rchain(e, s, tag, "64,64,1", "val"), rchain(e, s, tag, f"64,{N},1", f"val,{g}")]
     if remedy:
         cmds.append(rchain(e, s, tag, f"64,{N}p5,1", "val"))
+    if validity:
+        cmds.append(rchain(e, s, tag, "64,64,64", "val"))
     return f"x_{e}_r4_{tag}_N{N}_s{s}_b", "\n".join(cmds)
 
 

@@ -28,7 +28,7 @@ import torch
 from icml27.diversity import pilot, pools, smoke
 
 OUT = smoke.path(Path("reports/icml27/diversity/explore"), "explore")
-PROBE_SEED = {"e2": 329300, "e3b": 349300}
+PROBE_SEED = {"e1": 319300, "e2": 329300, "e3b": 349300}  # e1 added 24 Dec for docs/ICML_DIVERSITY_E1_EXPLORATORY.md
 TRGOAL_SEED = {"e2": 329400, "e3b": 349400}
 
 
