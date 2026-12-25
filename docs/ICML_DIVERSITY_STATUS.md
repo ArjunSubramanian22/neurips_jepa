@@ -4,7 +4,20 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (24 December 2026, 18:35 CST): resume here
+### Latest (24 December 2026, 19:00 CST): resume here
+
+**Working claim (a hypothesis formed after the pilot):** "Diversifying only the encoder can hurt unless the downstream parts are diversified too."
+- **Prior-work check:** `docs/ICML_DIVERSITY_PRIOR_CLAIM.md`. Not found as a controlled result; closest is Schneider et al. 2024.
+- **Theorem:** removed from the main-paper plan; its negative test stays on record.
+- **Draft protocol:** H3 must be revised before freezing (header note in `docs/ICML_DIVERSITY_MISMATCH_PROTOCOL_DRAFT.md`).
+
+**Exploratory follow-up queued (priority 120, below all repair and step-4 jobs):**
+- **Jobs:** `120_x_e3b_swap_E1_D1_C64_s{0,1}`, arms LL and TL.
+- **Plan:** frozen in `docs/ICML_DIVERSITY_SWAP_C64_PLAN.md` (d137afa).
+- **Analysis:** `python3.13 -m icml27.diversity.theory_swaps --four-way`, which gives a per-seed classification.
+- **If a step-4 job is queued while one of these runs,** stop the swap so step 4 is not delayed.
+
+### Earlier (24 December 2026, 18:35 CST)
 
 **Theory track: done** (`docs/ICML_DIVERSITY_THEORY.md` §5–8).
 - **Seed-1 swap verdict: UNCLEAR.** True dynamics close 8.3 of 21.9 points (CI −7.3 to +24.0). The residual −13.5 [−24.0, −3.1] stays with the C1 cost head. With the C64 head and true dynamics it is −1.0. Seed 0: REPEATS (+28.1).

@@ -1,3 +1,8 @@
+> **Working claim, updated 24 December 2026 (a hypothesis formed AFTER the pilot, not a pre-registered one):** "Diversifying only the encoder can hurt unless the downstream parts are diversified too."
+> - **H3 must be revised before freezing.** Its dynamics-only mechanism (H3b: true dynamics remove the harm) held in development seed 0 but not seed 1, where true dynamics closed 38% of the harm (`docs/ICML_DIVERSITY_THEORY.md` §5).
+> - **The linear coverage theorem is out of the main-paper plan.** Its negative test stays on record (`docs/ICML_DIVERSITY_THEORY.md` §6–8).
+> - **Prior work on the claim:** `docs/ICML_DIVERSITY_PRIOR_CLAIM.md`.
+
 > **DRAFT — NOT FROZEN, NOT LAUNCHED.** Copied from the scratchpad on 24 Dec 2026 per instruction. Superseded as the lead track by the E2 encoder-collapse investigation; it will be revised and frozen only after the user replies.
 
 # Confirmatory protocol M: encoder–dynamics diversity mismatch

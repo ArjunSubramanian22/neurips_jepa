@@ -341,7 +341,7 @@ Pending. U for the repaired encoders is computed when each step-4 encoder and it
   - The diverse encoder places held-out layouts about twice as far from the narrow training latents as the narrow encoder does.
   - A predictor trained on one layout errs on those unfamiliar but covered latents: ordinary extrapolation, not an unidentified null space.
   - The swaps add that in seed 1, about two thirds of the success harm is carried by the narrow-data cost head on the same latents, not by the dynamics.
-- **Placement: not in the main paper.**
+- **Placement: not in the main paper.** Removed from the main-paper plan on 24 December, at the user's instruction; this negative test stays on record here.
   - The tested mechanism does not account for the harm.
   - What does account for it, unfamiliar latents for narrowly trained heads, is the textbook covariate-shift explanation and needs no theorem.
   - At most one appendix paragraph reporting the negative test: the linear model's prediction, the decomposition, and the novelty result.
