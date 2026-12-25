@@ -4,7 +4,30 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (25 December 2026, 05:05 CST): resume here
+### Latest (25 December 2026): resume here — SIGReg reduced kill test running
+
+**User decisions:**
+- E3b step 4 is closed as **untested** under both repaired losses.
+- An E3b original-loss protocol is drafted as the backup, not run: `docs/ICML_DIVERSITY_E3B_ORIGINAL_PROTOCOL_DRAFT.md`.
+- GO for one reduced SIGReg kill test. The E1 swaps and second step-4 seeds stay on hold.
+
+**Frozen before training (62220de):** `docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md` §2a–2f.
+- Prior work: block batches for a non-contrastive JEPA are not published. The per-environment SIGReg in wm-vit-sigreg is disclosed.
+- Prices: the user's estimates are reproduced.
+- Predictions: cell 4 moved to N = 8, which was a close call.
+- Rules and the planning follow-up comparisons.
+
+**Queue jobs:**
+- `200_kill_c2_s{0,1}` (20k steps)
+- `201_kill_c1_metrics`
+- `202_kill_c{3,4,5,6}_s{0,1}` (pause at 5k)
+
+**Next:**
+- When every job is DONE, run `python3.13 -m icml27.diversity.kill_test verdict`.
+- If PASS, queue `kill_followup chain` for (e2, 0), (e2, 1), (e3b, 0) and (e3b, 1), then `kill_followup compare`, then write the plan only.
+- If FAIL or UNCLEAR, stop this direction.
+
+### Earlier (25 December 2026, 05:05 CST)
 
 **E3b step 4 under tv1: INVALID too.**
 - E1_D1_C1 27/96 (needs 62); E64_D64_C64 33/96 (needs 72).
