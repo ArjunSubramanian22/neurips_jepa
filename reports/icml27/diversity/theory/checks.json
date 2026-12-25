@@ -65,9 +65,9 @@
    "pass": true
   },
   {
-   "check": "P2e AdamW at the pilot's settings (lr 3e-4, wd 0.01, 20k steps) keeps this share of the init",
+   "check": "P2e AdamW at the pilot's settings (lr 3e-4, wd 1e-3, 20k steps) keeps this share of the init",
    "claim": "(1 - lr*wd)^20000",
-   "value": 0.9417644488257413,
+   "value": 0.994017963160251,
    "pass": true
   },
   {

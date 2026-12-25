@@ -123,8 +123,8 @@ def check_prop2(rng):
     report("P2d Adam with coordinate-aligned uncovered inputs (exactly zero there): block stays at init",
            "||(W_T - W0) P_a||_F", float(np.linalg.norm((W - W0) @ Pa)), np.linalg.norm((W - W0) @ Pa) < 1e-12)
     # what AdamW does with the init: the uncovered block only decays
-    lr, wd = 3e-4, 0.01
-    report("P2e AdamW at the pilot's settings (lr 3e-4, wd 0.01, 20k steps) keeps this share of the init",
+    lr, wd = 3e-4, 1e-3  # train.py: AdamW(lr=3e-4, weight_decay=1e-3); corrected 24 Dec (was 0.01)
+    report("P2e AdamW at the pilot's settings (lr 3e-4, wd 1e-3, 20k steps) keeps this share of the init",
            "(1 - lr*wd)^20000", float((1 - lr * wd) ** 20000), True)
 
 

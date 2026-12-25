@@ -88,7 +88,7 @@ so σ_min(M|S_⊥)² E‖P_⊥(u − μ)‖² ≤ E‖e‖² ≤ ‖M‖² E‖P
 
 **(d) PROVED for Adam when the inputs are exactly zero on uncovered coordinates.** Check P2d: movement is exactly 0.
 
-**(e)** At the pilot's AdamW settings (lr 3 × 10⁻⁴, wd 0.01, 20,000 steps), weight decay alone keeps 94% of any untouched block.
+**(e)** At the pilot's AdamW settings (lr 3 × 10⁻⁴, wd 10⁻³ as in `train.py`, 20,000 steps), weight decay alone keeps 99.4% of any untouched block. *(Corrected 24 December: an earlier version used wd 0.01 and said 94%.)*
 
 **Caveat (CONJECTURE).** Our predictor feeds the latent into a residual stream with LayerNorm and AdaLN blocks, trained with AdamW. Proposition 2 applies to a first linear layer acting directly on the latent, which this predictor does not have. That the real predictor's response in weakly covered directions is set mainly by initialisation and architecture is a conjecture.
 
