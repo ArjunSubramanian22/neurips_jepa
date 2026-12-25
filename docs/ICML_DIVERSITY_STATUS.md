@@ -4,7 +4,17 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (25 December 2026, 02:55 CST): resume here
+### Latest (25 December 2026, 04:50 CST): resume here
+
+**tv1 E3b:** job `_a` is done; job `_b` (with the validity cell) is still planning. Next: when `_b` is DONE, run `step4_analysis --env e3b --N 1 --tag tv1`, then report tv1 next to tv3idm without picking one.
+
+**T3 for tv1, committed before any tv1 output was opened (54fdca6):** NO HARM (ΔU = −2.2e-5, τ = 4.5e-4) and RESCUE. U values: E1_D1 0.005334, E64_D1 0.005311, E64_D64 0.005202.
+
+**Bug fixed first (8abd4b4):** `t3.py` keyed finished pairs by (env, pair) only, so for tv1 it would have reused the tv3idm E3b rows. It now keys by (env, tag, seed, pair). `step4_analysis` also matches the prediction by seed. The fix came before any tv1 T3 row was written. No result was affected.
+
+**Disclosure:** while checking whether job `_b` was alive, I saw one line of its log: `Rtv1_E64_D1_C1` on tr1, 15/48. That is a narrow-layout diagnostic, not a validity cell or the primary val harm. T3 comes from latents only, so seeing the line could not change it.
+
+### Earlier (25 December 2026, 02:55 CST)
 
 **E3b step 4 under tv3idm: INVALID.**
 - E1_D1_C1 31/96 (needs 62); E64_D64_C64 29/96 (needs 72). The pilot had 71 and 81.
