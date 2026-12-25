@@ -141,3 +141,62 @@ EPL = episodes per layout per batch.
   - about 38 runs × 25 min at 3 slots (N = 256 runs take about 2×, small-N runs much less);
   - plus 6 checkpoints × 38 runs of metrics at about 30 s each;
   - about 7–8 h of wall time in total.
+
+---
+
+## Item 3: background test, redesigned to separate the price rule from the EPL rule (DESIGN RULES, 25 December 2026, written before any item 3 training)
+
+User decision (25 December 2026): before any prediction, or any training beyond the B16 reference, item 3 becomes the test that separates the two rules.
+- **EPL rule:** one cutoff, 5.16, fitted on the E2 kill-test runs. It is frozen and never refitted for the primary test.
+- **Price rule:** the cutoff moves with the healthy loss, so it should sit lower in E3b, where prediction loss is much smaller.
+
+**Setup (unchanged):**
+- E3b pools `e3b_K64_s{seed}` with K static backgrounds composited at load time (`backgrounds.py`): floor pixels only; agent, block and goal never covered.
+- Backgrounds are crossed with shapes through a balanced assignment independent of shape. Total data is fixed at 10,000 episodes.
+- Original loss, λ = 0.09, N = 128. 20,000-step schedule paused at 5,000; checkpoints at 500, 1,000, 2,000 and 5,000.
+- Classes are computed with respect to background identity (`bg_test.py`), using the kill-test thresholds.
+
+**Steps, in order:**
+1. **B16 reference:** train `bg_e3b_B16_s{0,1}`; it carries no prediction. Its healthy reference values (P_h and S_h, over the last 500 logged steps before 5,000) are recorded first. If B16 is not healthy in both seeds, stop and tell the user.
+2. **Collapse prices:** random batches at N = 128 for K ∈ {24, 32, 40, 48, 64, 96, 128, 256, 1024}, and 32 × 4 blocks at K = 1024 (`bg_prices.json`, `bg_prices_extra.json`), 2 optimisation seeds each, computed before B16 finishes.
+3. **Cell choice:** uses only the prices and the B16 reference, with the margin, the S_h estimates and the close-call band (|m| < 0.027) as in the kill test. Required:
+   - at least **two disagreement cells outside the close-call band** (price and EPL predict different classes);
+   - at least **one cell where both rules say collapsed**.
+   - If this is not possible, stop and tell the user before training.
+   - Agreement cells where both rules say healthy may be added; they are reported but are not part of the primary test.
+4. **Freeze** the cells, prices, margins and both rules' predictions in this file and in `bg_predictions.json`, commit, then train.
+
+**Seeds:**
+- Seeds 0 and 1 for every cell.
+- Seed 2 for the disagreement cells. `e3b_K64_s2` is built by the existing pipeline (`pools.build("e3b", 2, 64)`) from `train_s2`, which `pools.splits` makes distinct from the sealed test shapes, the validation shapes and the development shapes. No sealed layout is opened.
+
+**Primary test:**
+- On the disagreement cells, which rule is right more often. Every run is listed with its observed class and both predictions.
+- Partial runs count as wrong for both rules, and are listed.
+- Uses the frozen E2 EPL cutoff of 5.16.
+
+**Secondary results:**
+- The best EPL cutoff fitted on the E3b runs, with its accuracy.
+- The block cell (K = 1024, 32 × 4).
+- Variance, and position R² with respect to background identity, for every run.
+- Shape-identity split, as before.
+
+---
+
+## Item 6: official LeWM model and loss (user decision 25 December 2026; files read, not run)
+
+- **Decision:** NO install of stable-pretraining or stable-worldmodel. Use the official repository's model and loss files at the recorded commit inside our training loop, changing only the sampler. Call it **"official LeWM model and loss"**, never "official training code".
+- **Source:**
+  - github.com/lucas-maes/le-wm, MIT licence, commit `8edfeb336732b5f3ce7b8b210d0ba370a09e2cac` (22 May 2026).
+  - Fetched through the GitHub API to `durable/untrusted/le-wm-8edfeb3/`: LICENSE, README, jepa.py, module.py, train.py, utils.py, eval.py, and three training configs (about 35 KB).
+  - SHA-256: jepa.py `41bad7fd…`, module.py `0b258a9e…`.
+- **Read:**
+  - `module.py` is byte-identical to our vendored `icml27/diversity/lewm_module.py`, apart from its 3-line header.
+  - `jepa.py` (JEPA class: encode, predict, rollout, cost) imports only torch and einops.
+  - The loss lives in `train.py:lejepa_forward`: `pred_loss = (pred_emb - tgt_emb).pow(2).mean()`; `sigreg_loss = SIGReg(emb.transpose(0, 1))`; `loss = pred + 0.09 * sigreg`; with history 3, num_preds 1 and frameskip 5. It is copied verbatim as a function; train.py itself imports both packages and is not run.
+- **Missing helpers, to reimplement and disclose:**
+  - `stable_pretraining.backbone.utils.vit_hf(size="tiny", patch_size=14, image_size=224, pretrained=False, use_mask_token=False)` → a HuggingFace `ViTModel`. The repo already has this reconstruction (`icml27/hard_lewm.py`; transformers 4.57.6, already installed), which loads the authors' released LeWM weights with `strict=True`. It is still to be checked line by line against the stable-pretraining source.
+  - The image preprocessor (ImageNet normalisation, resize to 224).
+  - LinearWarmupCosineAnnealingLR.
+  - Config values to match: AdamW lr 5e-5, weight decay 1e-3, bf16, gradient clip 1.0, batch 128, projector and pred_proj MLP(192 → 2048 → 192) with BatchNorm1d, predictor depth 6, 16 heads, mlp 2048.
+- **Protocol:** written and frozen before item 6 runs, after items 1–5.
