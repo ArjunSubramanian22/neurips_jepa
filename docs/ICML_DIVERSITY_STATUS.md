@@ -4,7 +4,25 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (24 December 2026, 19:00 CST): resume here
+### Latest (24 December 2026, 21:40 CST): resume here
+
+**E2 repair: tv1 and tv3 both fail. Committed fallback: tv3idm, run once (queued 21:40).**
+- **tv3 against the cutoffs:**
+  - U1 FAIL: within-episode share 0.372 (ok), but ball-probe R² is −4.8 and −14.7 (needs ≥ 0.80 on both).
+  - U2 PASS: 78.1%.
+  - U3 FAIL: (64,64,64) val is 13/76 = 17.1%, Wilson lower bound 10.3% (needs ≥ 25%).
+- **Queued:**
+  - 085_x_e2_repair_tv3idm_K1_s0: cell (1,1,1) on tr1 and val.
+  - 085_x_e2_repair_tv3idm_K64_s0: cell (64,64,64) on val.
+  - Both are fresh trainings; no speculative tv3idm run exists.
+- **Discarded:** the speculative tv3 K = 8 run is not needed now. It was already moved, unread, to `/Users/Arjun/icml27_durable/discarded/e2_enc_K8_s0_tv3_spec_stopped` (config and 2 log rows only).
+- **Waiting:** step 4 (E2 and E3b) is not queued. It needs "the chosen setting", which waits on tv3idm.
+  - If tv3idm passes: step 4 uses tv3idm. E2 runs at N = 8, because S(1,1,1) val is below 24.9% under every setting so far; this is to be checked for tv3idm.
+  - If tv3idm fails: E2 is unusable and the question rests on E3b. The committed docs do not fix which loss E3b's step 4 then uses, so **I will ask the user rather than choose**.
+- **Content log:** `reports/icml27/diversity/explore/content_repair_part2.log`.
+- **Expected:** tv3idm results at about 23:30 (two encoders in parallel, about 100 min, plus dynamics, cost and plans).
+
+### Earlier (24 December 2026, 19:00–21:25 CST)
 
 **C64 four-way follow-up: done (21:25).** Both jobs finished; every arm has 96 goals. Details: `docs/ICML_DIVERSITY_SWAP_C64_PLAN.md`, "Results".
 - **Seed 0: DYNAMICS.** True dynamics alone remove the harm: +28.1 [+10.4, +45.8] of 20.8 points.
