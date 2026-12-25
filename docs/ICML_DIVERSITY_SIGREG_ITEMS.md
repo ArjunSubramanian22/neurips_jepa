@@ -200,3 +200,9 @@ User decision (25 December 2026): before any prediction, or any training beyond 
   - LinearWarmupCosineAnnealingLR.
   - Config values to match: AdamW lr 5e-5, weight decay 1e-3, bf16, gradient clip 1.0, batch 128, projector and pred_proj MLP(192 → 2048 → 192) with BatchNorm1d, predictor depth 6, 16 heads, mlp 2048.
 - **Protocol:** written and frozen before item 6 runs, after items 1–5.
+
+**Item 6 helper check (25 December 2026; source read on GitHub, nothing installed).**
+- The original is `stable_pretraining/backbone/utils.py:vit_hf` in galilai-group/stable-pretraining (MIT), read at its HEAD `616d38780c6c29ea5855543a42c56e34d2acbd71`. That is not necessarily the version LeWM pinned, which is a stated limitation.
+- For `size="tiny", patch_size=14, image_size=224, pretrained=False, use_mask_token=False` it builds `ViTModel(ViTConfig(hidden_size=192, num_hidden_layers=12, num_attention_heads=3, intermediate_size=768, image_size=224, patch_size=14), add_pooling_layer=False, use_mask_token=False)`. It then sets `model.config.interpolate_pos_encoding = True`.
+- Our reconstruction (`icml27/hard_lewm.py:setup`) passes the same config and constructor arguments, and also loads the authors' released weights with `strict=True`.
+- **The one difference:** it does not set `config.interpolate_pos_encoding`. This has no effect through the official `jepa.py`, which calls `encoder(pixels, interpolate_pos_encoding=True)` explicitly. The item 6 code will still set it, to match.
