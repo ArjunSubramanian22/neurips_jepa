@@ -4,7 +4,20 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (25 December 2026, 04:50 CST): resume here
+### Latest (25 December 2026, 05:05 CST): resume here
+
+**E3b step 4 under tv1: INVALID too.**
+- E1_D1_C1 27/96 (needs 62); E64_D64_C64 33/96 (needs 72).
+- Both repaired losses are invalid on E3b, so the harm is untestable there. Results for both are in `docs/ICML_DIVERSITY_E2_REPAIR.md`, neither picked.
+- E1's start condition is not met.
+
+**The queue is empty. Nothing confirmatory is running.**
+
+**Waiting on the user for:**
+1. The SIGReg direction: stop it, or commit predictions and run the kill test.
+2. What to do now that E3b is untestable under both repaired losses.
+
+### Earlier (25 December 2026, 04:50 CST)
 
 **tv1 E3b:** job `_a` is done; job `_b` (with the validity cell) is still planning. Next: when `_b` is DONE, run `step4_analysis --env e3b --N 1 --tag tv1`, then report tv1 next to tv3idm without picking one.
 
