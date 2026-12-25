@@ -22,6 +22,12 @@ This file is the resume point after any interruption. Update it at every decisio
 - `201_kill_c1_metrics`
 - `202_kill_c{3,4,5,6}_s{0,1}` (pause at 5k)
 
+**RAM stop (13:46):**
+- Free RAM fell to 27–28% when `202_kill_c5_s0` started next to the two cell-2 runs.
+- That job was stopped (exit 143) about 600 steps in, before its first state save. Its partial folder is in `durable/discarded/kill_e1_c5_s0_ram_stopped_1347`, unread.
+- `202_kill_c5_s{0,1}` and `202_kill_c6_s{0,1}` are held in `queue/deferred`. They go back to `pending` unchanged once the cell-2 runs finish.
+- No setting changed.
+
 **Next:**
 - When every job is DONE, run `python3.13 -m icml27.diversity.kill_test verdict`.
 - If PASS, queue `kill_followup chain` for (e2, 0), (e2, 1), (e3b, 0) and (e3b, 1), then `kill_followup compare`, then write the plan only.
