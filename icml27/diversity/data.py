@@ -3,6 +3,7 @@
 import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from icml27.diversity import smoke
 
 import numpy as np
 import torch
@@ -13,8 +14,12 @@ FRAMESKIP = 5
 STEPS = 4  # three history frames plus one prediction target
 
 
-def paths(name):
+def paths(name, write=False):
     root = DATA / name
+    if smoke.on():
+        sroot = smoke.path(DATA, "data") / name
+        if write or sroot.exists() or not root.exists():
+            root = sroot
     return {
         "root": root,
         "pixels": root / "pixels.u8",
@@ -55,7 +60,8 @@ def build(name, env_name, unit_specs, seed, size=64, workers=10, chunk=64):
     from icml27.diversity import envs
 
     env = envs.get(env_name)
-    p = paths(name)
+    p = paths(name, write=True)
+    workers = smoke.pick(workers, 2)
     if p["meta"].exists():
         return json.loads(p["meta"].read_text())
     p["root"].mkdir(parents=True, exist_ok=True)

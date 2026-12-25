@@ -25,9 +25,10 @@ import torch
 
 from icml27.diversity import cost as costs
 from icml27.diversity import data, e1, e2, e3, envs
+from icml27.diversity import smoke
 from icml27.diversity.train import RUNS, split_episodes
 
-OUT = Path("reports/icml27/diversity/phase0/swaps")
+OUT = smoke.path(Path("reports/icml27/diversity/phase0/swaps"), "swaps")
 
 
 # ---------------------------------------------------------------- probe

@@ -8,10 +8,11 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from icml27.diversity import smoke
 from icml27.diversity.data import FRAMESKIP, LENGTH, STEPS, Episodes
 from icml27.diversity.model import HISTORY, WorldModel
 
-RUNS = Path("/Users/Arjun/icml27_durable/runs")
+RUNS = smoke.path(Path("/Users/Arjun/icml27_durable/runs"), "runs")
 
 
 def atomic_save(obj, path):
@@ -32,7 +33,7 @@ def cached_latents(encoder_run, dataset, model, data, device, chunk=64):
     e = data.pixels.shape[0]
     tmp = path.with_suffix(".tmp.npy")
     out = np.lib.format.open_memmap(tmp, mode="w+", dtype=np.float16, shape=(e, LENGTH + 1, 192))
-    for lo in range(0, e, chunk):
+    for lo in range(0, smoke.pick(e, min(e, 256)), chunk):
         pix = torch.from_numpy(np.ascontiguousarray(data.pixels[lo : lo + chunk])).to(device)
         out[lo : lo + chunk] = model.encode(pix).half().cpu().numpy()
     out.flush()

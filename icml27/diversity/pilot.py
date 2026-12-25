@@ -21,11 +21,11 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from icml27.diversity import pools
+from icml27.diversity import pools, smoke
 
 OUT = Path("reports/icml27/diversity/pilot")
-STEPS = 20000
-COST = dict(episodes=0, steps=18000, pairs_mode="uniform", target="linear")  # E1 fix F2 (docs/ICML_DIVERSITY_E1_FIX.md)
+STEPS = smoke.pick(20000, 30)
+COST = dict(episodes=smoke.pick(0, 200), steps=smoke.pick(18000, 30), pairs_mode="uniform", target="linear")  # E1 fix F2 (docs/ICML_DIVERSITY_E1_FIX.md)
 ITERATIONS = 10  # reduced planner 300/10/30 (docs/ICML_DIVERSITY_PLANNER_BUDGET.md)
 CELLS = [(1, 1, 1), (8, 8, 8), (64, 64, 64), (64, 1, 1), (1, 64, 1), (1, 1, 64), (1, 64, 64), (64, 1, 64),
          (64, 64, 1)]

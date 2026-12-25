@@ -1,0 +1,50 @@
+"""Queue scripts for steps 3-5 of docs/ICML_DIVERSITY_E2_REPAIR.md (exploratory, development seeds).
+
+Design rule: no job waits on another. Each job trains, in order, everything its cells need that
+no other job of the same batch trains (train/fit_temporal/plan_eval skip work already DONE), so
+two concurrent jobs never train the same run or write the same latent cache.
+
+  narrow(e, s, tag, N):  cells (N,N,1) on val + the narrow-layout goals, (N,64,1) on val
+                         -> encoder E_N, dynamics (N,N), (N,64), cost (N,1)
+  rich(e, s, tag, N, remedy): cells (64,64,1) on val, (64,N,1) on val + narrow-layout goals,
+                         and with remedy (64,Np5,1) on val
+                         -> encoder E64, dynamics (64,64), (64,N), (64,Np5), cost (64,1)
+  repair(e, s, tag):     the step-3 chain exactly as jobs 085: (1,1,1) on tr1,val and (64,64,64) on val
+Narrow-layout goal set: tr1 for N = 1, tr8 for N = 8.
+Every job script is a plain zsh file as queue.add writes it; the commands are explore CLI calls.
+"""
+
+from icml27.diversity import queue as Q
+
+GOALS_NARROW = {1: "tr1", 8: "tr8"}
+
+
+def rchain(e, s, tag, cells, goalsets):
+    return (f'python3.13 -m icml27.diversity.explore rchain --env {e} --seed {s} --rtag {tag} '
+            f'--cells "{cells}" --goalsets {goalsets}')
+
+
+def narrow(e, s, tag, N=1):
+    g = GOALS_NARROW[N]
+    return f"x_{e}_r4_{tag}_N{N}_s{s}_a", "\n".join([
+        rchain(e, s, tag, f"{N},{N},1", f"val,{g}"),
+        rchain(e, s, tag, f"{N},64,1", "val"),
+    ])
+
+
+def rich(e, s, tag, N=1, remedy=True):
+    g = GOALS_NARROW[N]
+    cmds = [rchain(e, s, tag, "64,64,1", "val"), rchain(e, s, tag, f"64,{N},1", f"val,{g}")]
+    if remedy:
+        cmds.append(rchain(e, s, tag, f"64,{N}p5,1", "val"))
+    return f"x_{e}_r4_{tag}_N{N}_s{s}_b", "\n".join(cmds)
+
+
+def repair(e, s, tag):
+    return [(f"x_{e}_repair_{tag}_K1_s{s}", rchain(e, s, tag, "1,1,1", "tr1,val")),
+            (f"x_{e}_repair_{tag}_K64_s{s}", rchain(e, s, tag, "64,64,64", "val"))]
+
+
+def add(priority, jobs, gpu=1, mem=3):
+    """Write the scripts into Q.QUEUE/pending (the smoke queue when ICML_SMOKE is set)."""
+    return [Q.add(priority, name, cmd, gpu=gpu, mem=mem) for name, cmd in jobs]

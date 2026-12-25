@@ -25,9 +25,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from icml27.diversity import pilot, pools
+from icml27.diversity import pilot, pools, smoke
 
-OUT = Path("reports/icml27/diversity/explore")
+OUT = smoke.path(Path("reports/icml27/diversity/explore"), "explore")
 PROBE_SEED = {"e2": 329300, "e3b": 349300}
 TRGOAL_SEED = {"e2": 329400, "e3b": 349400}
 
@@ -221,6 +221,7 @@ def plan_eval(env, seed, dyn_run, head_run, label, goals="val", device="mps", it
     d = data.Episodes(cfg["dataset"])
     e = envs.get(env)
     gs = goal_set(env, goals, seed)
+    gs = smoke.pick(gs, gs[:2])
     t0 = time.time()
     res = plan.run_episodes(model, e, [g[2] for g in gs], [g[3] for g in gs], [g[4] for g in gs], e.BUDGET,
                             d.mean, d.std, plan.CEM(samples=300, iterations=iterations, horizon=5),
@@ -429,13 +430,14 @@ def mix_dataset(e, s, k=1):
     from icml27.diversity import data
 
     tr = pools.splits(e)[f"train_s{s}"]
-    narrow = pools.EPISODES - EPISODES_MIX
+    total, n_mix = smoke.pick(pools.EPISODES, 200), smoke.pick(EPISODES_MIX, 40)
+    narrow = total - n_mix
     nper = [narrow // k + (i < narrow % k) for i in range(k)]
     m = len(MIX_LAYOUTS)
-    mper = [EPISODES_MIX // m + (i < EPISODES_MIX % m) for i in range(m)]
+    mper = [n_mix // m + (i < n_mix % m) for i in range(m)]
     specs = [(tr[i][1].to_dict(), n) for i, n in enumerate(nper)] + \
             [(tr[j][1].to_dict(), n) for j, n in zip(MIX_LAYOUTS, mper)]
-    assert sum(n for _, n in specs) == pools.EPISODES
+    assert sum(n for _, n in specs) == total
     name = f"{e}_K{k}{MIX}_s{s}"
     data.build(name, e, specs, seed=pools.BASE[e] + 950 + 10 * s + k, size=64)
     return name
