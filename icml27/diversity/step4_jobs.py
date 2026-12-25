@@ -57,6 +57,27 @@ def guarded(job, runs, producers):
     return name, g + "\n" + cmd
 
 
+def pilot_op(op, e, s, k=None, cell=None):
+    arg = f" --k {k}" if k is not None else f" --cell {cell}"
+    return f"python3.13 -m icml27.diversity.pilot {op} --env {e} --seed {s}{arg}"
+
+
+def e1_train(s=0):
+    """docs/ICML_DIVERSITY_E1_EXPLORATORY.md: training only (original loss), one job per encoder; each
+    job trains everything hanging off its encoder. No evaluation: the floor and collapse checks
+    come first, then e1_eval."""
+    a = [pilot_op("encoder", "e1", s, k=1), pilot_op("dynamics", "e1", s, k="1,1"), pilot_op("cost", "e1", s, k="1,1"),
+         pilot_op("dynamics", "e1", s, k="1,64"), pilot_op("cost", "e1", s, k="1,64")]
+    b = [pilot_op("encoder", "e1", s, k=64), pilot_op("dynamics", "e1", s, k="64,1"), pilot_op("cost", "e1", s, k="64,1"),
+         pilot_op("dynamics", "e1", s, k="64,64"), pilot_op("cost", "e1", s, k="64,64")]
+    return [(f"x_e1_train_K1_s{s}", "\n".join(a)), (f"x_e1_train_K64_s{s}", "\n".join(b))]
+
+
+def e1_eval(s=0):
+    cells = ("1,1,1", "64,1,1", "64,64,64", "1,64,64")
+    return [(f"x_e1_eval_s{s}", "\n".join(pilot_op("eval", "e1", s, cell=c) for c in cells))]
+
+
 def add(priority, jobs, gpu=1, mem=3):
     """Write the scripts into Q.QUEUE/pending (the smoke queue when ICML_SMOKE is set)."""
     return [Q.add(priority, name, cmd, gpu=gpu, mem=mem) for name, cmd in jobs]

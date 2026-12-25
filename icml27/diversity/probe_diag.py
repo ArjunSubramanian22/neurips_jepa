@@ -18,9 +18,9 @@ from pathlib import Path
 import numpy as np
 
 from icml27.diversity import cost as costs
-from icml27.diversity import data, explore, swap
+from icml27.diversity import data, explore, smoke, swap
 
-OUT_DIR = Path("reports/icml27/diversity/explore")
+OUT_DIR = smoke.path(Path("reports/icml27/diversity/explore"), "explore")
 
 
 def ridge_r2(xa, ya, xb, yb, lam, standardize):

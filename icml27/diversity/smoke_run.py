@@ -67,6 +67,19 @@ def expected(cmd):
     for e, s, tag, ke, kd, kc, goals in cells_of(cmd):
         runs |= {X.r_enc(e, ke, s, tag), X.r_dyn(e, ke, kd, s, tag), X.r_cst(e, ke, kc, s, tag)}
         plans += [X.OUT / e / f"plan_R{tag}_E{ke}_D{kd}_C{kc}_{g}_s{s}.jsonl" for g in goals]
+    from icml27.diversity import pilot as P
+    for m in re.finditer(r"pilot (encoder|dynamics|cost|eval) --env (\S+) --seed (\d+) --(k|cell) (\S+)", cmd):
+        op, e, s, _, v = m.groups()
+        s = int(s)
+        if op == "encoder":
+            runs.add(P.enc(e, int(v), s))
+        elif op == "dynamics":
+            runs.add(P.dyn(e, *map(int, v.split(",")), s))
+        elif op == "cost":
+            runs.add(P.cst(e, *map(int, v.split(",")), s))
+        else:
+            ke, kd, kc = v.split(",")
+            plans.append(P.WRITE / e / f"E{ke}_D{kd}_C{kc}_s{s}.jsonl")
     for m in re.finditer(r"swap --env (\S+) --seed (\d+) --cell (\S+) --arms (\S+)", cmd):
         e, s, cell, arms = m.groups()
         plans += [X.OUT / e / f"swap_{cell}_s{s}_val_{a}.jsonl" for a in arms.split(",")]
@@ -130,6 +143,8 @@ def main():
               "python3.13 -m icml27.diversity.explore swap --env e3b --seed 0 --cell E64_D1_C1 --arms LL,TL --limit 2"),
              ("x_e2_swap_E1_D1_C1_s0",
               "python3.13 -m icml27.diversity.explore swap --env e2 --seed 0 --cell E1_D1_C1 --arms LL,TL,TP --limit 2")]
+    jobs += [J.rich("e3b", 0, "tv1", 1, validity=True)]               # E3b tv1 branch (21:58 amendment)
+    jobs += J.e1_train(0) + J.e1_eval(0)                              # E1 exploratory plan
     only = set(sys.argv[1:])
     paths = [Q.add(100 + i, name, cmd) for i, (name, cmd) in enumerate(jobs) if not only or name in only]
     for path in paths:

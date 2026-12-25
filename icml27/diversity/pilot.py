@@ -24,6 +24,7 @@ import torch
 from icml27.diversity import pools, smoke
 
 OUT = Path("reports/icml27/diversity/pilot")
+WRITE = smoke.path(OUT, "pilot")  # real runs: WRITE == OUT; smoke: writes go to $ICML_SMOKE/pilot, reads stay real
 STEPS = smoke.pick(20000, 30)
 COST = dict(episodes=smoke.pick(0, 200), steps=smoke.pick(18000, 30), pairs_mode="uniform", target="linear")  # E1 fix F2 (docs/ICML_DIVERSITY_E1_FIX.md)
 ITERATIONS = 10  # reduced planner 300/10/30 (docs/ICML_DIVERSITY_PLANNER_BUDGET.md)
@@ -87,6 +88,7 @@ def val_goals(e):
     for ui, (useed, unit) in enumerate(units):
         for s, g, d, k in env.goals(unit, GOALS_PER_UNIT, rng):
             rows.append((ui, useed, unit, np.asarray(s), np.asarray(g), float(d), int(k)))
+    cache = WRITE / e / "val_goals.json"
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps([[r[0], r[1], r[3].tolist(), r[4].tolist(), r[5], r[6]] for r in rows]))
     return rows
@@ -104,7 +106,7 @@ def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horiz
     else:
         ke, kd, kc = cell
         run, head, label = dyn(e, ke, kd, s), cst(e, ke, kc, s), f"E{ke}_D{kd}_C{kc}"
-    out = OUT / e / f"{label}_s{s}{tag}.jsonl"
+    out = WRITE / e / f"{label}_s{s}{tag}.jsonl"
     if out.exists():
         return out
     ck = torch.load(RUNS / run / "final.pt", map_location=device, weights_only=False)
@@ -113,6 +115,7 @@ def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horiz
     model = WorldModel(ck["config"]["encoder"], size=d.meta["size"], action_dim=10).to(device)
     model.load_state_dict(ck["model"])
     goals = val_goals(e)
+    goals = smoke.pick(goals, goals[:2])
     t0 = time.time()
     res = plan.run_episodes(model, env, [g[2] for g in goals], [g[3] for g in goals], [g[4] for g in goals],
                             env.BUDGET, d.mean, d.std,
@@ -131,7 +134,7 @@ def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horiz
     summary = {"env": e, "seed": s, "cell": label, "run": run, "cost": head, "goals": len(rows),
                "success": int(succ.sum()), "rate": float(succ.mean()), "seconds": time.time() - t0,
                "iterations": iterations, "samples": samples, "horizon": horizon, "tag": tag}
-    with open(OUT / "summary.jsonl", "a") as f:
+    with open(WRITE / "summary.jsonl", "a") as f:
         f.write(json.dumps(summary) + "\n")
     print(json.dumps(summary))
     return out

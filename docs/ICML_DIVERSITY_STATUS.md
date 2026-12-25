@@ -4,7 +4,37 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (24 December 2026, 21:40 CST): resume here
+### Latest (24 December 2026, 23:00 CST): resume here
+
+**Overnight decision tree.** Committed in `docs/ICML_DIVERSITY_E2_REPAIR.md`, amendment of 21:58, before any tv3idm result was read.
+- **tv3idm (`085_x_e2_repair_tv3idm_K{1,64}_s0`, training).** When both are done:
+  - Apply U1 with `content_runs` on `e2_enc_K64_s0_tv3idm`.
+  - Apply U2 on `plan_Rtv3idm_E1_D1_C1_tr1_s0` and U3 on `plan_Rtv3idm_E64_D64_C64_val_s0`.
+  - Check the floor rule on `plan_Rtv3idm_E1_D1_C1_val_s0`.
+- **If it passes:** follow the committed step 4 unchanged, for E2 and E3b, with tv3idm.
+  - E2 uses N = 8 if S(1,1,1) val < 24.9%.
+  - Queue with `step4_jobs.narrow / rich` at priority 090.
+- **If it fails:**
+  1. E2 is out.
+  2. Queue E3b tv1 at priority 090: `narrow("e3b",0,"tv1",1)` and `rich("e3b",0,"tv1",1,validity=True)`.
+  3. Apply the validity check: E1_D1_C1 ≥ 62/96 and E64_D64_C64 ≥ 72/96.
+  4. Apply the SURVIVES / VANISHES / INCONCLUSIVE rule; if INCONCLUSIVE, run seed 1.
+  5. **After tv1 is complete**, queue the same E3b cells with tv3idm by hand (not before).
+  6. If tv1 is valid and the harm SURVIVES, start E1 per `docs/ICML_DIVERSITY_E1_EXPLORATORY.md`:
+     - `e1_train(0)` at priority 130;
+     - the random floor and the collapse check (`probe_diag --env e1`, CPU);
+     - then `e1_eval(0)`.
+- **T3:** compute U for each step-4 pair before opening its plan output.
+
+**Done tonight:**
+- **C64 four-way:** seed 0 DYNAMICS, seed 1 BOTH.
+- **Probe diagnostic:** no code bug, so the frozen verdicts stand.
+  - tv1 encodes the ball within a layout but in a layout-dependent way; tv3 encodes it weakly.
+- **E1 plan committed**, not started.
+- **New job types:** the E3b tv1 rich job with the validity cell and the E1 train/eval jobs. They are being smoke-tested now (23:00).
+- **pilot.py:** smoke-gated writes and a 2-goal cut. With the switch unset, behaviour is unchanged (checked: WRITE == OUT).
+
+### Earlier (24 December 2026, 21:40 CST)
 
 **E2 repair: tv1 and tv3 both fail. Committed fallback: tv3idm, run once (queued 21:40).**
 - **tv3 against the cutoffs:**
