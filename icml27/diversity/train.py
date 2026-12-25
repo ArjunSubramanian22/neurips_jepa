@@ -68,7 +68,7 @@ def split_episodes(n, seed, val_fraction=0.05):
 
 def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, device="mps",
           eval_every=1000, save_minutes=10.0, warmup=500, frozen_encoder=None, time_var=0.0, time_margin=0.5,
-          idm=0.0):
+          idm=0.0, layouts_per_batch=None, layout_subset=None, stop_at=None, ckpt_steps=()):
     """frozen_encoder: run name whose encoder and projector are loaded and frozen; the
     action encoder, predictor and pred_proj are then trained from scratch on `dataset`
     with the prediction loss only (SIGReg on fixed latents is constant).
@@ -77,13 +77,24 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
     weight * mean over samples and dims of relu(margin - sqrt(Var_t(z) + 1e-4)), computed over
     the 4 frames of each training sequence. idm: weight of an inverse-dynamics MLP that predicts
     the 5-step action block between consecutive frames from (z_t, z_{t+1}); its head is saved
-    separately (idm.pt) so final.pt loads into the plain WorldModel. Both default to 0 (off)."""
+    separately (idm.pt) so final.pt loads into the plain WorldModel. Both default to 0 (off).
+
+    SIGReg kill test (docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md), all default to off and leave the default path
+    unchanged: layouts_per_batch=G draws block batches (Episodes.block_episodes); layout_subset restricts the
+    training and held-out episodes to the given layout ids (the split itself is unchanged); stop_at pauses
+    the run at that step under the full `steps` learning-rate schedule (state.pt and PAUSED_<step>; final.pt
+    is not written); ckpt_steps saves model-only checkpoints ckpt_<step>.pt."""
     out = RUNS / name
     out.mkdir(parents=True, exist_ok=True)
     if (out / "DONE").exists() and (out / "final.pt").exists():
         return out
     data = Episodes(dataset)
     train_ep, val_ep = split_episodes(data.meta["episodes"], seed)
+    if layout_subset is not None:
+        keep = np.isin(data.units, np.asarray(layout_subset))
+        train_ep, val_ep = train_ep[keep[train_ep]], val_ep[keep[val_ep]]
+    if stop_at is not None and (out / f"PAUSED_{stop_at}").exists():
+        return out
     torch.manual_seed(seed)
     model = WorldModel(encoder, size=data.meta["size"], action_dim=5 * data.meta["action_dim"]).to(device)
     reg_weight = 0.09
@@ -122,6 +133,9 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
     config = dict(name=name, dataset=dataset, steps=steps, encoder=encoder, lr=lr, batch=batch,
                   seed=seed, device=device, train_episodes=len(train_ep), val_episodes=len(val_ep),
                   frozen_encoder=frozen_encoder, time_var=time_var, time_margin=time_margin, idm=idm)
+    extra = dict(layouts_per_batch=layouts_per_batch, layout_subset=layout_subset, stop_at=stop_at,
+                 ckpt_steps=list(ckpt_steps))
+    config.update({k: v for k, v in extra.items() if v not in (None, [])})
     (out / "config.json").write_text(json.dumps(config, indent=1))
     log = (out / "log.jsonl").open("a")
     val_rng = np.random.default_rng(12345)
@@ -139,7 +153,8 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
             loss = latent_loss(model, zb.to(device), act.to(device))
             pred, reg = loss.detach(), torch.zeros(())
         else:
-            pix, act = data.sample(rng, batch, train_ep)
+            pix, act = data.sample(rng, batch, train_ep) if layouts_per_batch is None else \
+                data.sample(rng, batch, train_ep, layouts=layouts_per_batch)
             if time_var or idm_head is not None:
                 loss, pred, reg, z = model.loss(pix.to(device), act.to(device), weight=reg_weight, return_z=True)
                 if time_var:
@@ -191,6 +206,14 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
                          "step": step, "rng": rng.bit_generator.state,
                          **({"idm": idm_head.state_dict()} if idm_head is not None else {})}, state_path)
             last_save = time.time()
+        if step in ckpt_steps:
+            atomic_save({"model": model.state_dict(), "config": config, "step": step}, out / f"ckpt_{step}.pt")
+        if stop_at is not None and step >= stop_at:
+            atomic_save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(),
+                         "step": step, "rng": rng.bit_generator.state,
+                         **({"idm": idm_head.state_dict()} if idm_head is not None else {})}, state_path)
+            (out / f"PAUSED_{stop_at}").write_text(time.strftime("%Y-%m-%dT%H:%M:%S"))
+            return out
     atomic_save({"model": model.state_dict(), "config": config}, out / "final.pt")
     if idm_head is not None:
         atomic_save({"idm": idm_head.state_dict()}, out / "idm.pt")
