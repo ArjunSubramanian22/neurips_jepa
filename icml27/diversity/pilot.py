@@ -94,9 +94,10 @@ def val_goals(e):
     return rows
 
 
-def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horizon=5, tag="", override=None):
+def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horizon=5, tag="", override=None,
+             goal_rows=None):
     """cell: (ke, kd, kc) or ('J', k). override: optional (run, head, label, out_dir) to plan other runs with this
-    exact recipe (default None: unchanged)."""
+    exact recipe (default None: unchanged). goal_rows: optional goal list in val_goals' format (default: val_goals)."""
     from icml27.diversity import cost as costs
     from icml27.diversity import data, envs, plan
     from icml27.diversity.model import WorldModel
@@ -118,7 +119,7 @@ def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horiz
     env = envs.get(e)
     model = WorldModel(ck["config"]["encoder"], size=d.meta["size"], action_dim=10).to(device)
     model.load_state_dict(ck["model"])
-    goals = val_goals(e)
+    goals = val_goals(e) if goal_rows is None else goal_rows
     goals = smoke.pick(goals, goals[:2])
     t0 = time.time()
     res = plan.run_episodes(model, env, [g[2] for g in goals], [g[3] for g in goals], [g[4] for g in goals],

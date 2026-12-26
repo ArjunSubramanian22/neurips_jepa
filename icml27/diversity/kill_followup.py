@@ -80,12 +80,13 @@ def compare():
 JBLOCK = smoke.path(Path("reports/icml27/diversity/sigreg/jblock"), "jblock")
 
 
-def jblock(s):
+def jblock(s, env="e2"):
     """Exploratory (user request 25 Dec): E2 J64 with block batches, J8 recipe exactly (pilot.evaluate): the block
-    encoder's own joint predictor (kill_e2_c2_s{s}/final.pt) and its C64 temporal cost (pilot.COST on D64)."""
-    run = f"kill_e2_c2_s{s}"
+    encoder's own joint predictor (kill_e2_c2_s{s}/final.pt) and its C64 temporal cost (pilot.COST on D64).
+    env="e3b" (same recipe on kill_e3b_block_s{s}): development input to item F's recipe rule only."""
+    run = f"kill_e2_c2_s{s}" if env == "e2" else f"kill_e3b_block_s{s}"
     assert (T.RUNS / run / "DONE").exists() and (T.RUNS / f"{run}_C64").exists()
-    pilot.evaluate("e2", s, ("J", 64), override=(run, f"{run}_C64", "Jblock64", JBLOCK))
+    pilot.evaluate(env, s, ("J", 64), override=(run, f"{run}_C64", "Jblock64", JBLOCK))
 
 
 def compare_jblock():
@@ -116,7 +117,7 @@ def main(argv=None):
     ap.add_argument("--env")
     ap.add_argument("--seed", type=int)
     a = ap.parse_args(argv)
-    {"chain": lambda: chain(a.env, a.seed), "compare": compare, "jblock": lambda: jblock(a.seed),
+    {"chain": lambda: chain(a.env, a.seed), "compare": compare, "jblock": lambda: jblock(a.seed, a.env or "e2"),
      "compare_jblock": compare_jblock}[a.op]()
 
 
