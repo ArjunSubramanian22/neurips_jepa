@@ -68,7 +68,7 @@ Seeds 0 and 1 in every cell.
 At each checkpoint, in eval mode:
 - **Within-background variance share, grouped by FRAME:** the official classes and thresholds. It uses a balanced sample of max(2, 2048/K) episodes per frame, every 5th frame.
 - **The same share grouped by VIDEO** (reported, not used for classes).
-- **R²min:** a pooled ridge probe (λ = 1e-2, raw latents) on the run's held-out episodes (5% split), fit on even and scored on odd held-out episodes. Targets: sin and cos of both joint angles, fingertip x and y. R²min is the minimum over the 6.
+- **R²min:** a pooled ridge probe (λ = 1e-2, raw latents) on the run's held-out episodes (5% split), fit on even and scored on odd held-out episodes. Targets: sin and cos of both joint angles, fingertip x and y. **R²min for the class is the minimum over fingertip x and y** (amendment A1 below). All six R² values are reported.
 - **Classes at 5,000 steps:**
   - **collapsed** if the frame share < 0.05;
   - **healthy** if share ≥ 0.30 and R²min ≥ 0.80;
@@ -115,3 +115,11 @@ At each checkpoint, in eval mode:
 | 6 training runs at 5,000 steps | ~0.6–0.7 h each |
 | gate and score | minutes |
 | **Total** | **≈ 3–4 h wall on 3 slots**, inside the cap |
+
+## Amendments (logged before any go/no-go run)
+
+**A1 (26 December 2026, user instruction, before the smoke test or any go/no-go job had started):**
+- **Change:** the class R²min is the minimum over **fingertip x and y only**, no longer the minimum over all six targets.
+- **Reason:** to match item 3. Item 3's class used position x and y only (`bg_test.py`, the probe on `state_features(...)[..., :2]`) and not the block's angle. The frozen six-target minimum would have made "healthy" harder to reach here than in item 3, for a reason unrelated to collapse.
+- **Still reported:** all six R² values, the six-target minimum (`r2_min_all6`), the angle minimum (`r2_min_angles`), and a flag `angles_poorly_decoded` (angle minimum < 0.80). That cut was fixed now, before any run. When it is true, the result says so.
+- **Unchanged:** cells, seeds, thresholds, the variance shares, S0, S1, GO, and the 6-hour cap.

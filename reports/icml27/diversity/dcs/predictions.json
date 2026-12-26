@@ -43,7 +43,7 @@
   "checkpoint": 5000,
   "grouping": "frame (official); video grouping reported only",
   "collapsed": "frame share < 0.05",
-  "healthy": "frame share >= 0.30 and R2min >= 0.80 (6 targets)",
+  "healthy": "frame share >= 0.30 and R2min >= 0.80 (fingertip x and y; amendment A1, 26 Dec 2026, before any run; was: 6 targets)",
   "partial": "otherwise"
  },
  "GO": "R4 healthy AND R1024 not healthy AND B1024G32 healthy, in both seeds",
@@ -53,5 +53,14 @@
   "S1": "after R4 and R1024 both seeds: stop if R4 not healthy in both seeds, or R1024 healthy in both seeds; else run B1024G32 both seeds",
   "cap": "no job starts > 6 h after the similarity job started"
  },
- "reason_not_healthy_rather_than_collapsed": "E3b showed a gradual loss with K, and 60 videos limit the real diversity of 1,024 frames (fixed in advance, user 26 Dec 2026)"
+ "reason_not_healthy_rather_than_collapsed": "E3b showed a gradual loss with K, and 60 videos limit the real diversity of 1,024 frames (fixed in advance, user 26 Dec 2026)",
+ "amendments": [
+  {
+   "id": "A1",
+   "date": "2026-12-26",
+   "before_any_run": true,
+   "change": "class R2min over fingertip x and y only; all six reported; angles_poorly_decoded flag = min angle R2 < 0.80",
+   "reason": "match item 3, whose class used position x and y only"
+  }
+ ]
 }

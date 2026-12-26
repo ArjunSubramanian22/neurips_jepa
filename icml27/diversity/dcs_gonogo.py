@@ -198,10 +198,16 @@ def measure(run, which, device):
     d, k = zv.shape[-1], y.shape[-1]
     r2 = KT.ridge_r2(zv[fit].reshape(-1, d), y[fit].reshape(-1, k), zv[~fit].reshape(-1, d), y[~fit].reshape(-1, k))
     share = by_frame["within_group_share"]
-    cls = "collapsed" if share < 0.05 else ("healthy" if share >= 0.30 and min(r2) >= 0.80 else "partial")
+    # Amendment A1 (26 December 2026, before any go/no-go run): the class uses position only, as item 3 did
+    # (bg_test.py: position x and y). r2_min = min over fingertip x and y; all six targets are still reported.
+    r2d = dict(zip(PROBE_NAMES, r2))
+    r2_pos = min(r2d["finger_x"], r2d["finger_y"])
+    r2_ang = min(r2d[k] for k in PROBE_NAMES[:4])
+    cls = "collapsed" if share < 0.05 else ("healthy" if share >= 0.30 and r2_pos >= 0.80 else "partial")
     return {"run": run, "checkpoint": which, "K": K, "balanced_episodes": int(len(bal)), "held_out_episodes": int(len(val)),
             "by_frame": by_frame, "by_video": by_video, "within_frame_share": share,
-            "within_video_share": by_video["within_group_share"], "r2": dict(zip(PROBE_NAMES, r2)), "r2_min": float(min(r2)),
+            "within_video_share": by_video["within_group_share"], "r2": r2d, "r2_min": float(r2_pos),
+            "r2_min_all6": float(min(r2)), "r2_min_angles": float(r2_ang), "angles_poorly_decoded": bool(r2_ang < 0.80),
             "class": cls, **{f"train_{k_}": v for k_, v in KT.log_window(run, which).items()}}
 
 
@@ -251,7 +257,8 @@ def score():
     c = classes()
     rows = [json.loads(l) for l in METRICS.read_text().splitlines()] if METRICS.exists() else []
     last = smoke.pick(5000, 20)
-    runs = {f"{r['cell']}_s{r['seed']}": {k: r[k] for k in ("class", "within_frame_share", "within_video_share", "r2_min")}
+    runs = {f"{r['cell']}_s{r['seed']}": {k: r[k] for k in ("class", "within_frame_share", "within_video_share", "r2_min",
+                                                            "r2_min_all6", "r2_min_angles", "angles_poorly_decoded")}
             for r in rows if r["checkpoint"] == last}
     get = lambda cell, s: c.get((cell, s))  # noqa: E731
     conds = {"R4_healthy_both": all(get("R4", s) == "healthy" for s in (0, 1)),
@@ -260,7 +267,8 @@ def score():
     out = {"runs": runs, "conditions": conds, "GO": all(conds.values()),
            "R1024_strictly_collapsed": {f"s{s}": get("R1024", s) == "collapsed" for s in (0, 1)},
            "not_run": [f"{cell}_s{s}" for cell in CELLS for s in (0, 1) if (cell, s) not in c],
-           "note": "partial is never called collapsed; GO requires R1024 not healthy (partial or collapsed)"}
+           "note": "partial is never called collapsed; GO requires R1024 not healthy (partial or collapsed); class R2min is "
+                   "fingertip x and y (amendment A1); angles_poorly_decoded = min angle R2 < 0.80, reported, not scored"}
     (OUT / "score.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
