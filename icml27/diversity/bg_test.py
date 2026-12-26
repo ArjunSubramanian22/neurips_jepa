@@ -109,14 +109,61 @@ def do_metrics(cell, seed, device):
             f.write(json.dumps(row) + "\n")
 
 
+PRED = Path("reports/icml27/diversity/sigreg/bg_predictions.json")
+
+
+def score():
+    """Frozen item 3 scoring (bg_predictions.json, committed before training): class at 5,000 steps."""
+    P = json.loads(PRED.read_text())
+    rows = {(r["cell"], r["seed"], r["checkpoint"]): r for r in map(json.loads, METRICS.read_text().splitlines())}
+    runs = []
+    for cell, c in P["cells"].items():
+        for s in c["seeds"]:
+            r = rows.get((cell, s, 5000))
+            obs = r["class"] if r else None
+            runs.append({"cell": cell, "seed": s, "role": c["role"], "observed": obs,
+                         "share": r and r["within_background_share"], "r2_min": r and r["r2_min"],
+                         "price_prediction": c["price_prediction"], "EPL_prediction": c["EPL_prediction"],
+                         "price_correct": obs == c["price_prediction"], "EPL_correct": obs == c["EPL_prediction"],
+                         "trajectory": [(ck, rows[(cell, s, ck)]["class"]) for ck in CKPTS if (cell, s, ck) in rows]})
+    prim = [x for x in runs if x["role"].startswith("disagreement")]
+    missing = [f"{x['cell']}_s{x['seed']}" for x in runs if x["observed"] is None]
+    pc, ec = sum(x["price_correct"] for x in prim), sum(x["EPL_correct"] for x in prim)
+    out = {"complete": not missing, "missing": missing, "runs": runs,
+           "primary": {"price_correct": pc, "EPL_correct": ec, "of": len(prim),
+                       "partial": sum(x["observed"] == "partial" for x in prim),
+                       "price_beats_EPL": pc > ec},
+           "both_collapsed_cells_correct": {cell: [x["observed"] == "collapsed" for x in runs if x["cell"] == cell]
+                                            for cell, c in P["cells"].items() if c["role"].startswith("both")}}
+    # secondary: best EPL cutoff on all item 3 runs (B16 included as observed), random and block cells
+    pts = [(c["EPL"], x["observed"]) for cell, c in P["cells"].items() for x in runs if x["cell"] == cell and x["observed"]]
+    for s in (0, 1):
+        r = rows.get(("B16", s, 5000))
+        if r:
+            pts.append((128 / (16 * (1 - (15 / 16) ** 128)), r["class"]))
+    best = None
+    for t in sorted({e for e, _ in pts}) + [1e9]:
+        acc = float(np.mean([(e >= t) == (o == "healthy") for e, o in pts]))
+        if best is None or acc > best[1]:
+            best = (t, acc)
+    out["secondary_best_EPL_cutoff"] = {"cutoff_healthy_if_at_least": best[0], "accuracy": best[1], "n_runs": len(pts),
+                                        "frozen_cutoff_accuracy": float(np.mean([(e >= 5.155) == (o == "healthy") for e, o in pts]))}
+    (OUT / "bg_score.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps({k: v for k, v in out.items() if k != "runs"}, indent=1))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("op", choices=["train", "metrics"])
+    ap.add_argument("op", choices=["train", "metrics", "score"])
     ap.add_argument("--cell")
     ap.add_argument("--seed", type=int)
     ap.add_argument("--device", default="mps")
     a = ap.parse_args(argv)
-    do_train(a.cell, a.seed) if a.op == "train" else do_metrics(a.cell, a.seed, a.device)
+    if a.op == "score":
+        score()
+    else:
+        do_train(a.cell, a.seed) if a.op == "train" else do_metrics(a.cell, a.seed, a.device)
 
 
 if __name__ == "__main__":
