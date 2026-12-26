@@ -272,6 +272,35 @@ P_c = 0.0012 (the E2 value, as in the kill test; no E3b collapsed reference exis
 
 No sealed layout is opened.
 
+
+---
+
+## B1024 planning on E3b (EXPLORATORY; user request 26 December 2026; committed before training)
+
+Files: `icml27/diversity/b1024_plan.py`; `reports/icml27/diversity/sigreg/b1024plan/{goals.json, prediction.json}`.
+
+- **Encoders:**
+  - B1024 (random batches) and B1024G32 (32 backgrounds × 4 episodes), seeds 0 and 1.
+  - Each resumes from item 3's saved 5,000-step state to 20,000 steps on the same schedule. The states are copied to `*_20k` runs; item 3's runs are untouched.
+- **Joint recipe** (the item F rule chose joint):
+  - planning uses the run's own predictor and a temporal cost head (`pilot.COST`) fit on the run's own data, `e3b_K64_s{seed}@bg1024`;
+  - planner as in the pilot.
+- **Goals:**
+  - the 96 E3b pilot validation goals (development data; 16 shapes × 6);
+  - each is planned twice: once on a **training background** (ids 0–1023, one per goal) and once on a **new background** never used in training (ids 1024–1119);
+  - start and goal images share the background;
+  - the same 96 (goal, background) pairs are used for every encoder and seed;
+  - goals.json SHA-256 `e22c7276…`.
+- **Prediction:** on training backgrounds, block is above random in seed 0 and in seed 1 (S_unit_mean, strict). It holds only if both seeds hold.
+- **No prediction** for new backgrounds; reported.
+- **Reported:** counts, S_unit_mean, block − random per seed and as a two-seed mean with hierarchical-bootstrap 95% CIs, and new − train for each encoder.
+- **Hours:**
+  - about 1.4 h per job, 4 jobs, about 5.6 job-hours;
+  - about 2–2.5 h of wall time on 3 slots, longer if the RAM guard holds;
+  - smoke test about 10 min.
+- **Schedule:** after item F tuning.
+- **Labeled exploratory.** No sealed data is used.
+
 ---
 
 ## Item 6: official LeWM model and loss (user decision 25 December 2026; files read, not run)

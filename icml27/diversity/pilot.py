@@ -95,9 +95,10 @@ def val_goals(e):
 
 
 def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horizon=5, tag="", override=None,
-             goal_rows=None):
+             goal_rows=None, env_wrap=None):
     """cell: (ke, kd, kc) or ('J', k). override: optional (run, head, label, out_dir) to plan other runs with this
-    exact recipe (default None: unchanged). goal_rows: optional goal list in val_goals' format (default: val_goals)."""
+    exact recipe (default None: unchanged). goal_rows: optional goal list in val_goals' format (default: val_goals).
+    env_wrap: optional callable applied to the environment class (default None: unchanged)."""
     from icml27.diversity import cost as costs
     from icml27.diversity import data, envs, plan
     from icml27.diversity.model import WorldModel
@@ -116,7 +117,7 @@ def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horiz
         return out
     ck = torch.load(RUNS / run / "final.pt", map_location=device, weights_only=False)
     d = data.Episodes(ck["config"]["dataset"])
-    env = envs.get(e)
+    env = envs.get(e) if env_wrap is None else env_wrap(envs.get(e))
     model = WorldModel(ck["config"]["encoder"], size=d.meta["size"], action_dim=10).to(device)
     model.load_state_dict(ck["model"])
     goals = val_goals(e) if goal_rows is None else goal_rows

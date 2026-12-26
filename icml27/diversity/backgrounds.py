@@ -16,9 +16,16 @@ BG_SEED = 515000
 
 
 def bank(K, size=64):
+    return bank_ids(range(K), size)
+
+
+def bank_ids(ids, size=64):
+    """Backgrounds with the given ids; bank(K) = bank_ids(range(K)). Ids >= K are backgrounds never used by a
+    K-background pool (the B1024 planning test uses ids 1024 and above as new backgrounds)."""
+    ids = list(ids)
     yy, xx = np.mgrid[0:size, 0:size] / size
-    out = np.empty((K, size, size, 3), np.uint8)
-    for k in range(K):
+    out = np.empty((len(ids), size, size, 3), np.uint8)
+    for i, k in enumerate(ids):
         r = np.random.default_rng([BG_SEED, k])
         base = r.uniform(185, 235, 3)
         field = np.zeros((size, size, 3))
@@ -26,7 +33,7 @@ def bank(K, size=64):
             fx, fy = r.uniform(0.5, 3.0, 2)
             ph = r.uniform(0, 2 * np.pi, 3)
             field += r.uniform(5, 12) * np.sin(2 * np.pi * (fx * xx + fy * yy))[..., None] * np.cos(ph)[None, None]
-        out[k] = np.clip(np.rint(base + field), 165, 250).astype(np.uint8)
+        out[i] = np.clip(np.rint(base + field), 165, 250).astype(np.uint8)
     return out
 
 

@@ -1,0 +1,20 @@
+{
+ "exploratory": true,
+ "committed_before_training": true,
+ "date": "2026-12-26",
+ "prediction": "On training backgrounds, S_unit_mean(B1024G32 block encoder) > S_unit_mean(B1024 random encoder) in seed 0 AND in seed 1 (strict, point estimates; S4.raw layout-mean success over the 16 val shapes). Holds only if both seeds hold.",
+ "no_prediction": "new (never-trained) backgrounds: reported for both encoders, no prediction; new - train per encoder and seed reported",
+ "reported": "per-seed success counts and S_unit_mean, block - random per seed and two-seed mean with the hierarchical paired bootstrap 95% CI (step4_analysis.contrast), both conditions",
+ "goals": "goals.json (sha256 e22c7276f1b68ef07ae13a9b37a9f92f224a23d7d2ebfbb753c29c9fac5b47f6): the 96 E3b pilot validation goals (16 val shapes x 6; development, already used); bg_train from ids 0-1023 (rng 516100, no replacement), bg_new = 1024 + rng(516101).permutation(96); start and goal images share the background",
+ "encoders": "bg_e3b_B1024_s{0,1} and bg_e3b_B1024G32_s{0,1} resumed from their 5,000-step state (copied to *_20k) to 20,000 steps, same schedule; item 3 runs untouched",
+ "recipe": "joint (item F recipe rule result): the run's own predictor, temporal cost head pilot.COST on e3b_K64_s{seed}@bg1024; planner pilot defaults (CEM 300 samples, 10 iterations, horizon 5, E3b budget 50, CEM seed 346750)",
+ "hours": {
+  "per_job": "about 1.15 h encoder (15,000 steps) + 0.1-0.2 h cost head + about 0.1 h for two 96-goal plans = about 1.4 h",
+  "jobs": 4,
+  "job_hours": 5.6,
+  "wall_hours_3_slots": "about 2-2.5 h (longer if the RAM guard holds)",
+  "smoke": "about 10 min"
+ },
+ "scheduling": "after item F tuning (jobs 270_b1024plan_* released when the tuning jobs are all started), so it runs during review",
+ "sealed": "no sealed layout or shape is used"
+}

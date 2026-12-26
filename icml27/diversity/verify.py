@@ -52,6 +52,11 @@ def output_check(name):
 
         k, n = metric_count(SIG / "sweep_metrics.jsonl", sweep.run_name(m.group(1), int(m.group(2))), sweep.CKPTS)
         return k == n, f"sweep_metrics {k}/{n} checkpoints"
+    m = re.match(r"\d+_b1024plan_(random|block)_s(\d)\.sh$", name)
+    if m:
+        from icml27.diversity import b1024_plan as BP
+        ns = [len({x["goal_index"] for x in rows(BP.plan_file(m.group(1), c, int(m.group(2))))}) for c in BP.CONDS]
+        return all(n == BP.N_GOALS for n in ns), "b1024 plan files " + "/".join(f"{n}/{BP.N_GOALS}" for n in ns) + " goals"
     if re.match(r"\d+_analysis_bgprobe\.sh$", name):
         from icml27.diversity import bg_probe
         r = rows(bg_probe.OUT)
