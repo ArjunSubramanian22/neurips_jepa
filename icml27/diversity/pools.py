@@ -99,7 +99,8 @@ def splits(env_name, seeds=(0, 1, 2), n_val=16, n_test=32):
 
 def pool(env_name, seed, k):
     """The K-layout training pool for a training seed, as (unit, episodes) specs."""
-    units = [u for _, u in splits(env_name)[f"train_s{seed}"][:k]]
+    # seeds beyond 2 (item F): draw every earlier seed first so all splits stay identical (checked: 0-2 unchanged)
+    units = [u for _, u in splits(env_name, seeds=tuple(range(max(3, seed + 1))))[f"train_s{seed}"][:k]]
     per = [EPISODES // k + (i < EPISODES % k) for i in range(k)]
     return [(u.to_dict(), n) for u, n in zip(units, per)]
 

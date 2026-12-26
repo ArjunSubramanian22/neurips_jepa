@@ -94,8 +94,10 @@ def val_goals(e):
     return rows
 
 
-def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horizon=5, tag=""):
-    """cell: (ke, kd, kc) or ('J', k)."""
+def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horizon=5, tag="", override=None,
+             goal_rows=None):
+    """cell: (ke, kd, kc) or ('J', k). override: optional (run, head, label, out_dir) to plan other runs with this
+    exact recipe (default None: unchanged). goal_rows: optional goal list in val_goals' format (default: val_goals)."""
     from icml27.diversity import cost as costs
     from icml27.diversity import data, envs, plan
     from icml27.diversity.model import WorldModel
@@ -106,7 +108,10 @@ def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horiz
     else:
         ke, kd, kc = cell
         run, head, label = dyn(e, ke, kd, s), cst(e, ke, kc, s), f"E{ke}_D{kd}_C{kc}"
-    out = WRITE / e / f"{label}_s{s}{tag}.jsonl"
+    write = WRITE
+    if override is not None:
+        run, head, label, write = override
+    out = write / e / f"{label}_s{s}{tag}.jsonl"
     if out.exists():
         return out
     ck = torch.load(RUNS / run / "final.pt", map_location=device, weights_only=False)
@@ -114,7 +119,7 @@ def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horiz
     env = envs.get(e)
     model = WorldModel(ck["config"]["encoder"], size=d.meta["size"], action_dim=10).to(device)
     model.load_state_dict(ck["model"])
-    goals = val_goals(e)
+    goals = val_goals(e) if goal_rows is None else goal_rows
     goals = smoke.pick(goals, goals[:2])
     t0 = time.time()
     res = plan.run_episodes(model, env, [g[2] for g in goals], [g[3] for g in goals], [g[4] for g in goals],
@@ -134,7 +139,7 @@ def evaluate(e, s, cell, device="mps", iterations=ITERATIONS, samples=300, horiz
     summary = {"env": e, "seed": s, "cell": label, "run": run, "cost": head, "goals": len(rows),
                "success": int(succ.sum()), "rate": float(succ.mean()), "seconds": time.time() - t0,
                "iterations": iterations, "samples": samples, "horizon": horizon, "tag": tag}
-    with open(WRITE / "summary.jsonl", "a") as f:
+    with open(write / "summary.jsonl", "a") as f:
         f.write(json.dumps(summary) + "\n")
     print(json.dumps(summary))
     return out

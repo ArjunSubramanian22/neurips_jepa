@@ -1,0 +1,146 @@
+{
+ "e2_s0": {
+  "block": {
+   "success": 34,
+   "goals": 76,
+   "S_unit_mean": 44.791666666666664
+  },
+  "pilot": {
+   "success": 6,
+   "goals": 76,
+   "S_unit_mean": 8.333333333333332
+  },
+  "difference": {
+   "est": 36.45833333333333,
+   "ci": [
+    20.833333333333336,
+    52.60416666666667
+   ]
+  },
+  "prediction": "block > pilot",
+  "prediction_holds": true,
+  "also_vs_pilot_no_prediction": {
+   "J8": {
+    "pilot": {
+     "success": 31,
+     "goals": 76,
+     "S_unit_mean": 43.75
+    },
+    "difference_block_minus": {
+     "est": 1.0416666666666665,
+     "ci": [
+      -20.846354166666657,
+      22.395833333333332
+     ]
+    }
+   },
+   "E8_D8_C8": {
+    "pilot": {
+     "success": 18,
+     "goals": 76,
+     "S_unit_mean": 26.041666666666664
+    },
+    "difference_block_minus": {
+     "est": 18.75,
+     "ci": [
+      -0.013020833333322832,
+      38.541666666666664
+     ]
+    }
+   }
+  }
+ },
+ "e2_s1": {
+  "block": {
+   "success": 31,
+   "goals": 76,
+   "S_unit_mean": 43.229166666666664
+  },
+  "pilot": {
+   "success": 5,
+   "goals": 76,
+   "S_unit_mean": 7.8125
+  },
+  "difference": {
+   "est": 35.416666666666664,
+   "ci": [
+    17.708333333333332,
+    53.64583333333333
+   ]
+  },
+  "prediction": "block > pilot",
+  "prediction_holds": true,
+  "also_vs_pilot_no_prediction": {
+   "J8": {
+    "pilot": {
+     "success": 19,
+     "goals": 76,
+     "S_unit_mean": 26.041666666666664
+    },
+    "difference_block_minus": {
+     "est": 17.1875,
+     "ci": [
+      1.5624999999999993,
+      33.34635416666648
+     ]
+    }
+   },
+   "E8_D8_C8": {
+    "pilot": {
+     "success": 16,
+     "goals": 76,
+     "S_unit_mean": 22.916666666666664
+    },
+    "difference_block_minus": {
+     "est": 20.3125,
+     "ci": [
+      6.249999999999999,
+      34.375
+     ]
+    }
+   }
+  }
+ },
+ "e3b_s0": {
+  "block": {
+   "success": 84,
+   "goals": 96,
+   "S_unit_mean": 87.5
+  },
+  "pilot": {
+   "success": 81,
+   "goals": 96,
+   "S_unit_mean": 84.375
+  },
+  "difference": {
+   "est": 3.125,
+   "ci": [
+    -8.333333333333332,
+    14.583333333333332
+   ]
+  },
+  "prediction": "block >= pilot - 10",
+  "prediction_holds": true
+ },
+ "e3b_s1": {
+  "block": {
+   "success": 80,
+   "goals": 96,
+   "S_unit_mean": 83.33333333333334
+  },
+  "pilot": {
+   "success": 82,
+   "goals": 96,
+   "S_unit_mean": 85.41666666666667
+  },
+  "difference": {
+   "est": -2.0833333333333335,
+   "ci": [
+    -13.541666666666666,
+    10.416666666666666
+   ]
+  },
+  "prediction": "block >= pilot - 10",
+  "prediction_holds": true
+ }
+}

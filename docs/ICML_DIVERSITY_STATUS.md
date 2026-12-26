@@ -4,7 +4,57 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (25 December 2026): resume here — SIGReg reduced kill test running
+### Latest (25 December 2026, 16:00 CST): resume here — kill test PASS; planning follow-up running; items 1–3 staged
+
+**Kill test: PASS, accepted by the user.** 10/10 new predictions are correct (E2 6/6; E1 4/4, exploratory; cell 1 is a reference and is not counted). Details and corrections: `docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md` §3. Cell-2 mismatch: §3a (mostly unconverged layout code).
+
+**Planning follow-up: COMPLETE (16:55; all four plan files verified at 76/76/96/96).** Results are in `docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md` §3b, and both frozen predictions hold. Items 1 and 2 were moved to `pending` at about 17:00 (filename order: item 1 first). Check them with `python3.13 -m icml27.diversity.verify all`.
+
+**User message (25 December, evening), in force:**
+- Follow-up accepted. Items 1–6 continue as approved.
+- **Exploratory J64 with block batches** (E2, seeds 0 and 1, J8 recipe exactly; comparison against J8 committed in c5554fd before any output): `242_jblock64_s{0,1}`, then `python3.13 -m icml27.diversity.kill_followup compare_jblock`.
+- **Item F: PREPARE only** (166334e). Protocol draft: `docs/ICML_DIVERSITY_ITEMF_PROTOCOL.md`. Runner: `itemf.py`.
+  - Tests and smoke tests pass.
+  - The recipe job `244_itemf_recipe` and 32 tuning jobs `250_itemf_tune_*` are in `queue/deferred`. **Release them only once item 3's runs are queued** (tuning goes after item 3).
+  - After tuning: `python3.13 -m icml27.diversity.itemf select`, commit, then tell the user **"ready for review"** and STOP before any final run.
+  - Never open sealed layouts.
+  - The disk plan (deleting pools after each seed) needs the user's approval.
+- **Do not leave the queue empty while approved work remains.**
+
+**Queue now:** items 1–2 running; held jobs are released by the guard one at a time. Then `240_bg_B16`, `242_jblock64_s{0,1}` and `243_jblock64_e3b_s{0,1}` (input to item F's recipe rule). `241_build_e3b_K64_s2` is DONE.
+
+**Item 3 next step:** when B16 is done, read its reference and choose the cells by the committed rules (ITEMS.md, item 3), then freeze, commit and queue them with seeds 0, 1 and 2.
+
+**History of the follow-up (kept):**
+- `211_follow_e2_s0`: DONE, 76/76 goals.
+- `210_follow_e3b_s{0,1}`: RUNNING; block encoders at about 18,300/20,000 steps at 16:20, then D64, C64 and plan.
+- `211_follow_e2_s1`: **NOT done.** The RAM guard stopped it at 15:54:16 (exit −15) during D64 training at step 4,900. It is in `queue/held` with `state.pt` and no DONE file, and there is no E2 s1 plan file.
+  - **Correction:** at about 16:00 I told the user that E2 seed 1 was done. That was wrong: I inferred it from `queue/running` without checking `queue/done` or the plan file.
+  - The guard releases it by itself once free RAM is ≥ 45%, at most one other job is running (it was stopped once), and no stop happened in the last 5 minutes. A second stop means it is never released automatically.
+- **Done rule (user, 25 December 2026):** a job counts as done only if its script is in `queue/done` AND its output exists with the expected number of rows (`verify.py`).
+  - `kill_followup compare` refuses to run unless all four plan files are complete (76 goals for each E2 seed, 96 for each E3b seed).
+  - Item 1 is not released until then.
+- Then run `python3.13 -m icml27.diversity.kill_followup compare` and **report all four runs together, first**: raw counts, differences with 95% CIs, E2 block against pilot E64_D64_C64, J8 and E8_D8_C8.
+
+**RAM guard:** `python3.13 -m icml27.diversity.ram_guard` runs alongside the queue (log `queue/ram_guard.log`). Restart it after any reboot.
+
+**Staged in `queue/deferred` (move to `pending` once the follow-up is done):**
+- Item 1, frozen (d963d5e): `220_item1_c7_s{0,1}`.
+- Item 2, frozen (870017b): `230_sweep_*` (38 jobs). Protocol in `docs/ICML_DIVERSITY_SIGREG_ITEMS.md`.
+
+**Item 3 (background test), code committed (2099bc8):**
+- Code: `backgrounds.py`, `bg_test.py`; dataset name `e3b_K64_s{seed}@bg{K}`.
+- The block cell is 32 × 4 at K = 1024, because 8 × 16 is infeasible with 5–10 training episodes per background.
+- Collapse prices are computing (`bg_prices.json`).
+- Order: run B16 first and measure the healthy reference, then commit predictions for B64, B256, B1024 and B1024G32.
+
+**Item 6:** official repo `lucas-maes/le-wm`, MIT, about 5.4 MB, HEAD 8edfeb3. It depends on stable-pretraining and stable-worldmodel; I asked the user whether those may be installed. Not downloaded.
+
+**Theorem (item B):** `docs/ICML_DIVERSITY_SIGREG_THEORY.md`. Open: a BatchNorm-case bound and the P_H floor.
+
+**On hold:** item F (sealed layouts unopened) and item G.
+
+### Earlier (25 December 2026): SIGReg reduced kill test running
 
 **User decisions:**
 - E3b step 4 is closed as **untested** under both repaired losses.
