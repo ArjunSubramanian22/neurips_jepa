@@ -4,6 +4,45 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
+### Latest (26 December 2026, 06:30 CST): resume here. Benchmark approved and frozen; SADL read; order of the next items
+
+**User approval (26 December 2026; one approval for all of it):**
+- Downloads (done, SHA-256 in the protocol): the distracting-control 0.1.1rc3 wheel and the DAVIS 2017 zip.
+- Go/no-go design fixes (applied):
+  - frames evenly spaced within each video;
+  - the 60-video limit disclosed;
+  - variance shares grouped by frame (official) and by video;
+  - GO requires R1024 NOT healthy;
+  - S1 stops only on an R4 failure or R1024 healthy;
+  - the 6-hour cap kept.
+- **Order:**
+  1. Extension and tuning, then STOP item F at "ready for review"; its final runs wait for the user.
+  2. Then B1024 planning, the go/no-go, item 6 (official LeWM model), item 5 (VICReg), and item 4 (E1, last and first to cut).
+  3. Freeze each protocol before its runs.
+- **The theory stays in the appendix** as a heuristic model with its failures listed. No more time on it unless asked.
+
+**DAVIS terms:**
+- The archive's README says CC BY-NC 4.0 for DAVIS-owned sequences; its Credits line says CC BY. The third-party sources listed in SOURCES.md keep their own terms.
+- Use is local and non-commercial. **Never commit, redistribute or show a DAVIS frame, or a frame rendered from one.** Rendered banks stay in `durable/dcs_local/`.
+
+**DCS go/no-go FROZEN (54fd811):**
+- Protocol: `docs/ICML_DIVERSITY_DCS_GONOGO_PROTOCOL.md`; predictions in `reports/icml27/diversity/dcs/predictions.json`.
+- Jobs `279_smoke_dcs` and `280`–`285_dcs_*` sit in `queue/deferred`.
+- **They are released stage by stage by the scratchpad script `release_dcs.sh`** (background task bzq3hgvg2). Its stages:
+  1. the smoke test, after all tuning and B1024 jobs have started;
+  2. similarity/S0;
+  3. the builds;
+  4. R4 and R1024;
+  5. the gate (which releases B1024G32 or stops);
+  6. score.
+- If the script is lost, release the jobs by hand in that order, checking with `verify`.
+
+**SADL:** read; assessment in `docs/ICML_DIVERSITY_SADL_ASSESSMENT.md`. It is not the same effect as ours, but BatchNorm's role is not excluded. Two checks are proposed and not run: an analysis of H on existing checkpoints, then a LayerNorm-projector pair.
+
+**Extension:** S15 is still collapsed at 20,000 steps in both seeds, and is added to the price rule's failures. The remaining cells (S3, S6, S9) are running; score with `sweep_ext score` when they are verified (waiter bo2gc673m).
+
+**Next desk work:** the item 6 protocol and code (official LeWM model and loss), then VICReg, ready before the go/no-go ends.
+
 ### Latest (26 December 2026, 05:30 CST): resume here. Desk work only (user); the queue runs on its own
 
 **User message (26 December 2026, early morning), in force:**

@@ -37,6 +37,7 @@ prevents it with no change to the loss.**
 - **Failures, listed:**
   - **S15:** predicted healthy; collapsed in both seeds at 5,000 steps (the post-hoc 20k extension is reported separately and cannot change this).
   - **Item 3:** on B32 and B48 the price rule said healthy and all 6 runs were partial, so 0/6 correct, the same as EPL. The price rule does not beat EPL and is **dropped as a headline claim**. On B256 both rules said collapsed; it was partial.
+  - **S15 at 20,000 steps (post-hoc extension):** still collapsed in both seeds at 7,500, 10,000, 15,000 and 20,000 steps (share about 1e-5). The price rule's "healthy" call was not a slow escape.
   - **Cell-2 mismatch:** the price was 8.77 against an observed 10.1. Mostly unconverged layout code, about 0.25 unexplained.
 - **The EPL cutoff did not transfer either:**
   - Fitted on E2, the cutoff 5.16 predicted collapse for B32 and B48. Neither collapsed; all 6 runs were partial.
@@ -61,7 +62,9 @@ prevents it with no change to the loss.**
   - Also credited for the observation that batch-wide SIGReg can be satisfied by between-environment spread.
   - Item F arm f is our reimplementation, on our block sampler.
 - LeWM (official model and loss, item 6) for the base model.
-- **SADL** (arXiv 2611.21596, November 2026): collapse in LeWM through a BatchNorm projector. Our projector has BatchNorm1d, so we must read it in full and discuss it.
+- **SADL** (arXiv 2611.21596, November 2026): collapse of LeWM's encoder output through a BatchNorm projector. Discussion: `docs/ICML_DIVERSITY_SADL_ASSESSMENT.md`.
+  - Ours differs: it shows in Z, it is a context code, it is deterministic in K and G, and it has no Flash or BF16 trigger.
+  - A partial role for BatchNorm is not ruled out.
 
 ## Planned or pending, not yet results
 

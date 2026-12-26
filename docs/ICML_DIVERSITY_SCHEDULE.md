@@ -1,4 +1,12 @@
-# Schedule to the ICML 2027 deadlines (written 26 December 2026, 05:30 CST)
+# Schedule to the ICML 2027 deadlines (written 26 December 2026, 05:30 CST; order updated 06:30)
+
+**Order approved by the user (26 December 2026), with one approval for all of it:**
+1. Finish the sweep extension and item F tuning, then stop at "ready for review".
+2. While item F is under review, run in this order: B1024 planning, the DCS go/no-go (moved up from 1 January), item 6 (official LeWM model), item 5 (VICReg), then item 4 (E1 replication).
+3. Item 4 is last and is the first of these to cut.
+4. Item F's final runs wait for the user's go-ahead.
+
+The table below is the earlier draft. Its dates for items 4–6 and the benchmark move earlier accordingly.
 
 **Deadlines:** abstract on 14 January, paper on 22 January. The user submits both.
 
