@@ -4,6 +4,45 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
+### Latest (26 December 2026, 01:00 CST): resume here. Sweep scored; item 3 frozen and running; post-hoc extension and tuning staged
+
+**User message (26 December 2026), in force:**
+- Report the sweep exactly as frozen. EPL beat the price rule on S15; never call S15 a success on later evidence.
+- **Item 3 is the decisive test.** If the price rule does not beat EPL on the disagreement cells, it is dropped as a headline claim and EPL becomes the practical rule.
+- **Post-hoc extension:** S15, S12, S6, S3 and S9, to 20,000 steps. It cannot change the sweep verdict.
+- Report J64-block against J8 as exploratory. Then tuning; stop at "ready for review".
+
+**Done:**
+- **Item 1:** collapsed at 80,000 steps in both seeds, as predicted (c402ada).
+- **Item 2 scored as frozen** (89bcd9b; `sweep_score.json`).
+  - Primary BA: price 0.92, EPL 1.00. Price − EPL = −0.08 [−0.25, 0.00], so **EPL does as well**.
+  - EPL beat the price rule on S15.
+  - Escape order: τ_b = 0.79 [0.61, 0.90].
+- **J64-block (exploratory):** Jblock64 − J8 = +14.6 [+2.3, +26.0] (COLLAPSE.md §3c).
+- **Item F recipe rule:** `recipe.json` = **joint** (mean +1.46). It ran only after all four jblock plan files were verified.
+
+**Item 3 FROZEN (af4c719; scoring code 7af12db; `bg_predictions.json`):**
+- B16 healthy in both seeds; P_h 0.0133 / 0.0132, S_h 1.32 / 1.26.
+- Disagreement cells: B32 and B48 (price healthy, EPL collapsed), seeds 0–2.
+- Both-collapsed cells: B256 and B1024. Block cell (secondary): B1024G32.
+- Jobs: `245_bg_*`, `246_bg_*`. When all 12 are verified, run `python3.13 -m icml27.diversity.bg_test score` and report every run.
+
+**Post-hoc extension (predictions committed in 89bcd9b; `sweep_ext.py` copies the saved states, so the frozen runs are never written):**
+- Smoke test `247_smoke_sweep_ext`, then `248_sweep_ext_*` (10 jobs). Then `python3.13 -m icml27.diversity.sweep_ext score`.
+
+**Release order** (scratchpad script `release_after_smoke.sh`, running in the background):
+- After 247 is done with SMOKE_OK, move 248 to pending. If the smoke test fails, the extension is not released.
+- Then move the 34 `250_itemf_tune_*` jobs to pending.
+- If the script is lost after a reboot, do this by hand.
+
+**After tuning:** `python3.13 -m icml27.diversity.itemf select`, commit, tell the user "ready for review", and STOP. No final run, no sealed layout.
+
+**Queue forecast (3 slots; RAM guard holding at 24–34% free):**
+- Item 3: about 2–3 h.
+- Extension: about 4 h.
+- Tuning: about 19 h.
+- "Ready for review": about 27 December, evening.
+
 ### Latest (25 December 2026, 16:00 CST): resume here — kill test PASS; planning follow-up running; items 1–3 staged
 
 **Kill test: PASS, accepted by the user.** 10/10 new predictions are correct (E2 6/6; E1 4/4, exploratory; cell 1 is a reference and is not counted). Details and corrections: `docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md` §3. Cell-2 mismatch: §3a (mostly unconverged layout code).
