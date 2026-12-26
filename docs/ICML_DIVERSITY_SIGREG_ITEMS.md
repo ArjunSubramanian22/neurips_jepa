@@ -57,6 +57,21 @@ Metrics come from `kill_test.measure`: held-out episodes of the run's layouts, t
 
 **Cost:** about 0.06 s/step at N = 8, so roughly 1.4 h per seed. Two seeds run in parallel.
 
+### Item 1 result (25 December 2026; both runs verified done: 4/4 checkpoints each)
+
+**Prediction correct in both seeds: collapsed at 80,000 steps.**
+
+| Step (sequences) | Seed 0: class; within-layout share; min position R²; train pred / SIGReg | Seed 1 |
+|---|---|---|
+| 8,000 (64k) | collapsed; 2.7e-6; −0.21; 0.0028 / 0.71 | collapsed; 2.3e-6; −0.22; 0.0034 / 0.79 |
+| 16,000 (128k) | collapsed; 8.6e-7; −0.23; 0.0015 / 0.76 | collapsed; 5.3e-7; −0.24; 0.0014 / 0.74 |
+| 32,000 (256k) | collapsed; 2.0e-7; −0.23; 0.0010 / 0.70 | collapsed; 2.0e-7; −0.24; 0.0009 / 0.75 |
+| 80,000 (640k) | **collapsed**; 8.7e-8; −0.23; 0.0008 / 0.69 | **collapsed**; 7.8e-8; −0.24; 0.0007 / 0.78 |
+
+- **Never escapes by 80,000 steps** (640,000 sequences, the number at which cell 3 had escaped) in either seed. The within-layout share falls further with training.
+- The train-mode SIGReg (0.69–0.79) sits at the collapse price S_c(K16, N8) = 0.72.
+- **Reading:** cell 4's collapse is not explained by seeing fewer sequences. At an equal number of sequences and an equal learning rate per sequence, N = 8 stays collapsed while N = 128 (cell 3) escaped. This is consistent with the batch-size dependence of the price. It is not proof of the mechanism.
+
 ---
 
 ## Repeat prior-work search before item 2 (25 December 2026, 15:15–15:40 CST)
