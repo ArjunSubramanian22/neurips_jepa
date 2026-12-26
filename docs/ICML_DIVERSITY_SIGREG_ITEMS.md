@@ -273,6 +273,50 @@ P_c = 0.0012 (the E2 value, as in the kill test; no E3b collapsed reference exis
 No sealed layout is opened.
 
 
+
+**Item 3 POST-HOC probe analysis (analysis only, no training; no class is changed).** Output: `bg_probe.jsonl`; code: `bg_probe.py`.
+
+**Question:** why did pooled linear position R² fall between 2,000 and 5,000 steps in B32 and B48, while the variance within backgrounds rose?
+
+**Method:**
+- Each run's held-out episodes, the same split as the metric.
+- Probes are fit on even-indexed and tested on odd-indexed episodes; no episode is in both.
+- The pooled probe reproduces bg_test's R² exactly.
+- The per-background probe at K = 1024 is not interpretable (4–8 backgrounds, 2–3% of test frames), so only K ≤ 48 is read.
+
+**Minimum R² over x and y:**
+
+| Run | Pooled, 2k → 5k | Background mean removed | Per background | MLP |
+|---|---|---|---|---|
+| B32 s0 | 0.94 → 0.74 | 0.86 → 0.71 | 0.82 → 0.76 | 0.93 → 0.86 |
+| B32 s1 | 0.89 → 0.70 | 0.81 → 0.68 | 0.80 → 0.79 | 0.94 → 0.82 |
+| B32 s2 | 0.93 → 0.65 | 0.81 → 0.68 | 0.76 → 0.80 | 0.94 → 0.85 |
+| B48 s0 | 0.90 → 0.76 | 0.73 → 0.62 | 0.69 → 0.73 | 0.94 → 0.80 |
+| B48 s1 | 0.85 → 0.80 | 0.72 → 0.63 | 0.57 → 0.62 | 0.92 → 0.85 |
+| B48 s2 | 0.88 → 0.72 | 0.72 → 0.62 | 0.78 → 0.76 | 0.94 → 0.75 |
+| B16 s0 (reference) | 0.88 → 0.93 | 0.82 → 0.88 | 0.87 → 0.90 | 0.95 → 0.96 |
+| B16 s1 (reference) | 0.95 → 0.90 | 0.90 → 0.86 | 0.95 → 0.93 | 0.97 → 0.96 |
+
+**Variance split by background** (within episode / between episodes of a background / between backgrounds):
+- B32: 0.17 / 0.17–0.22 / 0.61–0.66 at 2k, against 0.32–0.33 / 0.17–0.19 / 0.49–0.50 at 5k.
+- B48: 0.10–0.11 / 0.15–0.17 / 0.73–0.75, against 0.18–0.21 / 0.18–0.20 / 0.61–0.62.
+- Shape-identity variance stays at 0.02–0.03.
+
+**Reading (post hoc):**
+1. **The rise in within-background share is almost all within-episode (frame-to-frame) variance.**
+   - It roughly doubles in every B32 and B48 run.
+   - Between-episode variance within a background is flat, and shape variance is flat.
+2. **The R² drop is not a background offset.**
+   - Only 15–26% of the pooled probe's test error is between-background.
+   - Removing each background's mean does not help: it is below pooled at every checkpoint. This is partly noise, since the means come from about 5–8 fit episodes per background.
+3. **Part of the drop is a background-dependent position map, in B32 only.**
+   - At 5k the per-background linear probe beats pooled in all 3 B32 runs (+0.02, +0.09, +0.15).
+   - In B48 it beats pooled in 1 of 3, with fewer episodes per background.
+4. **Position information is still more available than the linear probe shows, but it also degrades.**
+   - The MLP is above pooled at every checkpoint.
+   - It still falls 0.07–0.19 from 2k to 5k, while B16 stays at 0.95 or above.
+5. **Not tested:** what the new within-episode variance encodes; the pusher is one candidate. No class changes. All 6 disagreement runs stay partial under the frozen rule.
+
 ---
 
 ## B1024 planning on E3b (EXPLORATORY; user request 26 December 2026; committed before training)
