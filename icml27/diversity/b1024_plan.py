@@ -119,6 +119,13 @@ def chain(arm, seed, device="mps"):
     T.train(run, dataset(seed), smoke.pick(20000, 30), seed=seed, layouts_per_batch=G, stop_at=None,
             ckpt_steps=smoke.pick((10000, 20000), (30,)))
     assert (T.RUNS / run / "DONE").exists()
+    ck = smoke.pick(20000, 30)  # class at 20,000 steps (item 3 rule; reported, does not change item 3's score)
+    cls = OUT / "class_20k.jsonl"
+    if not (cls.exists() and any(json.loads(l)["run"] == run for l in cls.read_text().splitlines())):
+        row = dict(BG.measure(run, ck, device), arm=arm, seed=seed)
+        cls.parent.mkdir(parents=True, exist_ok=True)
+        with open(cls, "a") as f:
+            f.write(json.dumps(row) + "\n")
     fit_temporal(run + "_C", run, dataset(seed), seed=seed, **pilot.COST)
     for cond in CONDS:
         pilot.evaluate("e3b", seed, ("J", 1024), device=device, override=(run, run + "_C", f"{arm}_{cond}", OUT),

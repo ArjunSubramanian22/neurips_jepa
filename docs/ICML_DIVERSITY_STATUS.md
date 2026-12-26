@@ -4,6 +4,45 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
+### Latest (26 December 2026, 03:00 CST): resume here. Item 3 finishing; price rule dropped as a headline; new framing
+
+**Framing (user, 26 December 2026; outline: `paper/icml27_diversity/OUTLINE.md`):**
+- **Headline:** adding environments can collapse a JEPA world model; batch composition controls this; block batching prevents it with no change to the loss.
+- **Support:**
+  - E2, E1 and E3b backgrounds;
+  - the λ sweep;
+  - the equal-data control;
+  - collapse-then-escape and its order;
+  - planning.
+- **Price theory: secondary**, with its failures listed:
+  - S15;
+  - item 3 (B32 and B48: 0/6);
+  - the cell-2 mismatch.
+- **The EPL cutoff did not transfer either:**
+  - B32 and B48 did not collapse (all partial);
+  - B1024G32 was healthy at 5,000 steps (whether it stays healthy at 20,000 comes from the B1024 planning runs).
+- **Credit:**
+  - H-JEPA (mechanism and qualitative scene-count dependence);
+  - wm-vit-sigreg (per-environment SIGReg).
+
+**Item 3:**
+- **Disagreement cells, read from the finished files:** all 6 runs are **partial** at 5,000 steps.
+  - B48 seed 1 has R²min 0.7996 < 0.80. It is not reclassified; the threshold is unchanged.
+  - Price 0/6, EPL 0/6. **The price rule does not beat EPL, so it is dropped as a headline claim.**
+- **Still running:** B256 s0/s1 and B1024 s1.
+- **When all 12 are verified:** run `python3.13 -m icml27.diversity.bg_test score`, write the result into ITEMS.md, and report every run.
+
+**Post-hoc probe analysis** (`bg_probe.py`, job `249_analysis_bgprobe`, analysis only):
+- Probes compared: pooled linear, background-mean removed, per-background, and a small MLP.
+- Fit and test use separate held-out episodes. No class changes.
+
+**B1024 planning (exploratory):**
+- Committed before training in 705eb5d. The 20k class measurement was added before training.
+- Smoke test `249b_smoke_b1024plan`. Then `270_b1024plan_*` (4 jobs) are released by the scratchpad script `release_b1024.sh` only after the smoke test passes AND every tuning job has left deferred.
+- Then run `python3.13 -m icml27.diversity.b1024_plan compare`.
+
+**Unchanged:** post-hoc sweep extension (247 smoke, then 248); tuning (250); stop at "ready for review".
+
 ### Latest (26 December 2026, 01:00 CST): resume here. Sweep scored; item 3 frozen and running; post-hoc extension and tuning staged
 
 **User message (26 December 2026), in force:**
