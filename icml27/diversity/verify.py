@@ -101,6 +101,21 @@ def output_check(name):
         r = rows(base / env / f"{tag}_{recipe}_sealed_s{seed}.jsonl")
         n = len({x["goal_index"] for x in r})
         return n == want and len(r) == want, f"itemf final {n}/{want} sealed goals"
+    m = re.match(r"\d+_dcs_(similarity|build_K(\d+)|train_(\w+)_s(\d)|gate|score)\.sh$", name)
+    if m:  # public-benchmark go/no-go (docs/ICML_DIVERSITY_DCS_GONOGO_PROTOCOL.md)
+        from icml27.diversity import dcs_gonogo as DG
+        if m.group(1) == "similarity":
+            ok = (REPO / DG.OUT / "similarity.json").exists()
+            return ok, f"similarity.json {'ok' if ok else 'missing'}"
+        if m.group(2):
+            meta = DATA / DG.dataset(int(m.group(2))) / "meta.json"
+            ok = meta.exists() and json.loads(meta.read_text()).get("episodes") == DG.EPISODES
+            return ok, f"dcs pool meta {'ok' if ok else 'missing'}"
+        if m.group(3):
+            k, n = metric_count(REPO / DG.METRICS, DG.run_name(m.group(3), int(m.group(4))), DG.CKPTS)
+            return k == n, f"dcs metrics {k}/{n} checkpoints"
+        f = REPO / DG.OUT / f"{m.group(1)}.json"
+        return f.exists(), f"{m.group(1)}.json {'ok' if f.exists() else 'missing'}"
     m = re.match(r"\d+_build_(\w+)\.sh$", name)
     if m:
         meta = DATA / m.group(1) / "meta.json"
@@ -129,7 +144,7 @@ def complete(name):
 
 
 FOLLOWUP = [f"210_follow_e3b_s{s}.sh" for s in (0, 1)] + [f"211_follow_e2_s{s}.sh" for s in (0, 1)]
-ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build|jblock64|itemf|analysis|b1024plan)_")
+ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build|jblock64|itemf|analysis|b1024plan|dcs)_")
 
 
 def all_jobs():

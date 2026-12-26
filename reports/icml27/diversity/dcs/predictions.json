@@ -1,0 +1,57 @@
+{
+ "committed_before_training": true,
+ "protocol": "docs/ICML_DIVERSITY_DCS_GONOGO_PROTOCOL.md",
+ "downloads": {
+  "distracting_control-0.1.1rc3-py3-none-any.whl": "aa63c7eb767191c44016aacd41d1d7a7bf4b3ec91d21428192dda630d0bd9145",
+  "DAVIS-2017-trainval-480p.zip": "e3d0b5b77c3d031b000a19e0e25e3e2cac65d183755601bc2cf066df1a2aa492"
+ },
+ "cells": {
+  "R4": {
+   "K": 4,
+   "G": null,
+   "r": 32.75,
+   "seeds": [
+    0,
+    1
+   ],
+   "prediction": "healthy"
+  },
+  "R1024": {
+   "K": 1024,
+   "videos": 60,
+   "G": null,
+   "r": 1.1240234375,
+   "seeds": [
+    0,
+    1
+   ],
+   "prediction": "not healthy (partial or collapsed)"
+  },
+  "B1024G32": {
+   "K": 1024,
+   "videos": 60,
+   "G": 32,
+   "r": 4.0,
+   "seeds": [
+    0,
+    1
+   ],
+   "prediction": "healthy"
+  }
+ },
+ "class_rule": {
+  "checkpoint": 5000,
+  "grouping": "frame (official); video grouping reported only",
+  "collapsed": "frame share < 0.05",
+  "healthy": "frame share >= 0.30 and R2min >= 0.80 (6 targets)",
+  "partial": "otherwise"
+ },
+ "GO": "R4 healthy AND R1024 not healthy AND B1024G32 healthy, in both seeds",
+ "reported_separately": "R1024 strictly collapsed, per seed (not part of GO); partial is never called collapsed",
+ "stop_rules": {
+  "S0": "fps < 500 single process, or background changes within an episode: no build, no training",
+  "S1": "after R4 and R1024 both seeds: stop if R4 not healthy in both seeds, or R1024 healthy in both seeds; else run B1024G32 both seeds",
+  "cap": "no job starts > 6 h after the similarity job started"
+ },
+ "reason_not_healthy_rather_than_collapsed": "E3b showed a gradual loss with K, and 60 videos limit the real diversity of 1,024 frames (fixed in advance, user 26 Dec 2026)"
+}

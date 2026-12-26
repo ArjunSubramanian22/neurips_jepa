@@ -196,4 +196,8 @@ REGISTRY = {"e1": E1, "e2": E2, "e2r4": E2R4, "e3": E3, "e3b": E3B}
 
 
 def get(name):
+    if name == "dcs_reacher":  # imported lazily: needs dm_control and the DCS wrapper (benchmark go/no-go only)
+        from icml27.diversity.dcs_env import DCSReacher
+
+        return DCSReacher
     return REGISTRY[name]
