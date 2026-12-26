@@ -1,0 +1,383 @@
+{
+ "committed_before_training": true,
+ "date": "2026-12-26",
+ "reference": {
+  "run": "bg_e3b_B16_s{0,1}",
+  "window": "logged training steps 4600-5000 (last 500 steps up to the 5,000 pause)",
+  "per_seed": {
+   "0": {
+    "P_h": 0.013281561061739921,
+    "S_h": 1.3190467596054076,
+    "steps": [
+     4600,
+     4700,
+     4800,
+     4900,
+     5000
+    ]
+   },
+   "1": {
+    "P_h": 0.013152795284986496,
+    "S_h": 1.2646159172058105,
+    "steps": [
+     4600,
+     4700,
+     4800,
+     4900,
+     5000
+    ]
+   }
+  },
+  "B16_class_at_5000": {
+   "s0": "healthy (share 0.69, R2 0.93)",
+   "s1": "healthy (share 0.72, R2 0.90)"
+  },
+  "healthy_at_every_checkpoint": true
+ },
+ "P_c": 0.0012,
+ "P_c_note": "E2 observed collapsed pred loss, as in the kill test; no E3b collapsed reference exists. With P_c = 0 every margin moves by -0.0012 and no prediction or close-call label changes (checked).",
+ "lambda": 0.09,
+ "price_rule": "m = lambda*(S_c - S_h) - (P_h - P_c), one margin per B16 seed (S_h, P_h); prediction = sign of the mean margin; close if min |m| < 0.027 or the margins disagree in sign. S_h is the B16 value for every K (the frozen rule allows only the prices and the B16 reference; how S_h moves with K is not estimated, a stated limitation).",
+ "EPL_rule": "healthy iff EPL >= 5.155 (frozen E2 kill-test cutoff, never refitted for the primary test); EPL = N / E[distinct backgrounds in a random batch of N] = N / (K (1 - (1 - 1/K)^N)), or N/G for blocks",
+ "class_rule": "bg_test.py at 5,000 steps: collapsed if within-background share < 0.05; healthy if share >= 0.30 and min position R^2 >= 0.80; else partial",
+ "all_candidates": {
+  "K24": {
+   "K": 24,
+   "N": 128,
+   "G": null,
+   "S_c": 3.264521035750707,
+   "S_c_seeds": [
+    3.2624787418047587,
+    3.2665633296966554
+   ],
+   "S_c_source": "bg_prices_extra.json",
+   "margins_vs_B16_s0_s1": [
+    0.16301112379133703,
+    0.16803866538405418
+   ],
+   "close": false,
+   "price_prediction": "healthy",
+   "EPL": 5.356400652539494,
+   "EPL_prediction": "healthy",
+   "agree": true
+  },
+  "K32": {
+   "K": 32,
+   "N": 128,
+   "G": null,
+   "S_c": 2.5528017357985178,
+   "S_c_seeds": [
+    2.559786777496338,
+    2.5458166941006977
+   ],
+   "S_c_source": "sweep_prices.json",
+   "margins_vs_B16_s0_s1": [
+    0.09895638679563999,
+    0.10398392838835716
+   ],
+   "close": false,
+   "price_prediction": "healthy",
+   "EPL": 4.069933767864891,
+   "EPL_prediction": "collapsed",
+   "agree": false
+  },
+  "K40": {
+   "K": 40,
+   "N": 128,
+   "G": null,
+   "S_c": 2.1353132992982866,
+   "S_c_seeds": [
+    2.1476904324690502,
+    2.122936166127523
+   ],
+   "S_c_source": "bg_prices_extra.json",
+   "margins_vs_B16_s0_s1": [
+    0.06138242751061919,
+    0.06640996910333635
+   ],
+   "close": false,
+   "price_prediction": "healthy",
+   "EPL": 3.3303405204820433,
+   "EPL_prediction": "collapsed",
+   "agree": false
+  },
+  "K48": {
+   "K": 48,
+   "N": 128,
+   "G": null,
+   "S_c": 1.848978508512179,
+   "S_c_seeds": [
+    1.8526256457964578,
+    1.8453313712279003
+   ],
+   "S_c_source": "bg_prices_extra.json",
+   "margins_vs_B16_s0_s1": [
+    0.0356122963398695,
+    0.04063983793258667
+   ],
+   "close": false,
+   "price_prediction": "healthy",
+   "EPL": 2.8598600330710964,
+   "EPL_prediction": "collapsed",
+   "agree": false
+  },
+  "K64": {
+   "K": 64,
+   "N": 128,
+   "G": null,
+   "S_c": 1.492558781504631,
+   "S_c_seeds": [
+    1.4987256622314453,
+    1.4863919007778168
+   ],
+   "S_c_source": "prices.json",
+   "margins_vs_B16_s0_s1": [
+    0.0035345209091901877,
+    0.008562062501907356
+   ],
+   "close": true,
+   "price_prediction": "healthy",
+   "EPL": 2.3073776955356493,
+   "EPL_prediction": "collapsed",
+   "agree": false
+  },
+  "K96": {
+   "K": 96,
+   "N": 128,
+   "G": null,
+   "S_c": 1.1522337314486504,
+   "S_c_seeds": [
+    1.1596968680620194,
+    1.1447705948352813
+   ],
+   "S_c_source": "bg_prices_extra.json",
+   "margins_vs_B16_s0_s1": [
+    -0.027094733595848075,
+    -0.022067192003130905
+   ],
+   "close": true,
+   "price_prediction": "collapsed",
+   "EPL": 1.8060979243373945,
+   "EPL_prediction": "collapsed",
+   "agree": true
+  },
+  "K128": {
+   "K": 128,
+   "N": 128,
+   "G": null,
+   "S_c": 0.9969454411665599,
+   "S_c_seeds": [
+    1.0037410447994868,
+    0.990149837533633
+   ],
+   "S_c_source": "bg_prices_extra.json",
+   "margins_vs_B16_s0_s1": [
+    -0.041070679721236215,
+    -0.036043138128519045
+   ],
+   "close": false,
+   "price_prediction": "collapsed",
+   "EPL": 1.5783767833581228,
+   "EPL_prediction": "collapsed",
+   "agree": true
+  },
+  "K256": {
+   "K": 256,
+   "N": 128,
+   "G": null,
+   "S_c": 0.7987755698959034,
+   "S_c_seeds": [
+    0.8030091601610184,
+    0.7945419796307882
+   ],
+   "S_c_source": "bg_prices.json",
+   "margins_vs_B16_s0_s1": [
+    -0.0589059681355953,
+    -0.05387842654287813
+   ],
+   "close": false,
+   "price_prediction": "collapsed",
+   "EPL": 1.2688329326731074,
+   "EPL_prediction": "collapsed",
+   "agree": true
+  },
+  "K1024": {
+   "K": 1024,
+   "N": 128,
+   "G": null,
+   "S_c": 0.6826934329668681,
+   "S_c_seeds": [
+    0.6863470151027043,
+    0.6790398508310318
+   ],
+   "S_c_source": "bg_prices.json",
+   "margins_vs_B16_s0_s1": [
+    -0.06935336045920847,
+    -0.0643258188664913
+   ],
+   "close": false,
+   "price_prediction": "collapsed",
+   "EPL": 1.0633140193136799,
+   "EPL_prediction": "collapsed",
+   "agree": true
+  },
+  "K1024G32": {
+   "K": 1024,
+   "N": 128,
+   "G": 32,
+   "S_c": 2.3666832840442655,
+   "S_c_seeds": [
+    2.3690389084815977,
+    2.364327659606934
+   ],
+   "S_c_source": "bg_prices.json",
+   "margins_vs_B16_s0_s1": [
+    0.08220572613775728,
+    0.08723326773047446
+   ],
+   "close": false,
+   "price_prediction": "healthy",
+   "EPL": 4.0,
+   "EPL_prediction": "collapsed",
+   "agree": false
+  }
+ },
+ "cells": {
+  "B32": {
+   "role": "disagreement (primary)",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "K": 32,
+   "N": 128,
+   "G": null,
+   "S_c": 2.5528017357985178,
+   "S_c_seeds": [
+    2.559786777496338,
+    2.5458166941006977
+   ],
+   "S_c_source": "sweep_prices.json",
+   "margins_vs_B16_s0_s1": [
+    0.09895638679563999,
+    0.10398392838835716
+   ],
+   "close": false,
+   "price_prediction": "healthy",
+   "EPL": 4.069933767864891,
+   "EPL_prediction": "collapsed",
+   "agree": false
+  },
+  "B48": {
+   "role": "disagreement (primary)",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "K": 48,
+   "N": 128,
+   "G": null,
+   "S_c": 1.848978508512179,
+   "S_c_seeds": [
+    1.8526256457964578,
+    1.8453313712279003
+   ],
+   "S_c_source": "bg_prices_extra.json",
+   "margins_vs_B16_s0_s1": [
+    0.0356122963398695,
+    0.04063983793258667
+   ],
+   "close": false,
+   "price_prediction": "healthy",
+   "EPL": 2.8598600330710964,
+   "EPL_prediction": "collapsed",
+   "agree": false
+  },
+  "B256": {
+   "role": "both rules collapsed (primary-design requirement; scored and listed, not in the head-to-head)",
+   "seeds": [
+    0,
+    1
+   ],
+   "K": 256,
+   "N": 128,
+   "G": null,
+   "S_c": 0.7987755698959034,
+   "S_c_seeds": [
+    0.8030091601610184,
+    0.7945419796307882
+   ],
+   "S_c_source": "bg_prices.json",
+   "margins_vs_B16_s0_s1": [
+    -0.0589059681355953,
+    -0.05387842654287813
+   ],
+   "close": false,
+   "price_prediction": "collapsed",
+   "EPL": 1.2688329326731074,
+   "EPL_prediction": "collapsed",
+   "agree": true
+  },
+  "B1024": {
+   "role": "both rules collapsed (listed; random-batch partner of the block cell)",
+   "seeds": [
+    0,
+    1
+   ],
+   "K": 1024,
+   "N": 128,
+   "G": null,
+   "S_c": 0.6826934329668681,
+   "S_c_seeds": [
+    0.6863470151027043,
+    0.6790398508310318
+   ],
+   "S_c_source": "bg_prices.json",
+   "margins_vs_B16_s0_s1": [
+    -0.06935336045920847,
+    -0.0643258188664913
+   ],
+   "close": false,
+   "price_prediction": "collapsed",
+   "EPL": 1.0633140193136799,
+   "EPL_prediction": "collapsed",
+   "agree": true
+  },
+  "B1024G32": {
+   "role": "secondary: block cell, 32 backgrounds x 4 episodes; the rules disagree here but it is not in the primary test (frozen design: block cell is secondary)",
+   "seeds": [
+    0,
+    1
+   ],
+   "K": 1024,
+   "N": 128,
+   "G": 32,
+   "S_c": 2.3666832840442655,
+   "S_c_seeds": [
+    2.3690389084815977,
+    2.364327659606934
+   ],
+   "S_c_source": "bg_prices.json",
+   "margins_vs_B16_s0_s1": [
+    0.08220572613775728,
+    0.08723326773047446
+   ],
+   "close": false,
+   "price_prediction": "healthy",
+   "EPL": 4.0,
+   "EPL_prediction": "collapsed",
+   "agree": false
+  }
+ },
+ "primary_test": "On the 6 disagreement runs (B32 and B48, seeds 0-2), count runs where each rule's prediction equals the observed class at 5,000 steps. Partial runs count as wrong for both rules. Every run is listed. The price rule BEATS the EPL rule iff its count is strictly greater; a tie or fewer means it does not.",
+ "pre_stated_consequence": "If the price rule does not beat the EPL rule on these cells, the price rule is dropped as a headline claim and EPL becomes the practical rule (user decision 26 December 2026).",
+ "secondary": [
+  "best EPL cutoff fitted on all E3b item 3 runs (B16 included as observed), with its accuracy",
+  "block cell B1024G32",
+  "both-collapsed cells B256 and B1024: if any is not collapsed, both rules are wrong there and that is reported",
+  "background- and shape-identity variance splits and position R^2 for every run"
+ ],
+ "sealed": "no sealed layout opened; e3b_K64_s2 built from train_s2 by pools.build"
+}

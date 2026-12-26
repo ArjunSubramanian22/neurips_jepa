@@ -196,6 +196,55 @@ User decision (25 December 2026): before any prediction, or any training beyond 
 - Variance, and position R² with respect to background identity, for every run.
 - Shape-identity split, as before.
 
+
+**Item 3 FROZEN (26 December 2026, before any item 3 training beyond B16).** Full record: `reports/icml27/diversity/sigreg/bg_predictions.json`.
+
+**B16 reference (step 1).** Healthy at every checkpoint in both seeds (5,000 steps: share 0.69 / 0.72, R² 0.93 / 0.90). Logged training steps 4,600–5,000:
+
+| Seed | P_h | S_h |
+|---|---|---|
+| 0 | 0.0133 | 1.319 |
+| 1 | 0.0132 | 1.265 |
+
+P_c = 0.0012 (the E2 value, as in the kill test; no E3b collapsed reference exists). With P_c = 0, no prediction or close-call label changes. S_h is the B16 value for every K; how S_h moves with K is not estimated (a stated limitation).
+
+**Candidates (N = 128, λ = 0.09; margin per B16 seed).**
+
+| K | S_c | Margins | Close | Price | EPL | EPL rule |
+|---|---|---|---|---|---|---|
+| 24 | 3.27 | +0.163 / +0.168 | | healthy | 5.36 | healthy |
+| **32** | 2.55 | +0.099 / +0.104 | | healthy | 4.07 | collapsed |
+| 40 | 2.13 | +0.061 / +0.066 | | healthy | 3.33 | collapsed |
+| **48** | 1.85 | +0.036 / +0.041 | | healthy | 2.86 | collapsed |
+| 64 | 1.49 | +0.004 / +0.009 | close | healthy | 2.31 | collapsed |
+| 96 | 1.15 | −0.027 / −0.022 | close | collapsed | 1.81 | collapsed |
+| 128 | 1.00 | −0.041 / −0.036 | | collapsed | 1.58 | collapsed |
+| **256** | 0.80 | −0.059 / −0.054 | | collapsed | 1.27 | collapsed |
+| **1024** | 0.68 | −0.069 / −0.064 | | collapsed | 1.06 | collapsed |
+| **1024, 32 × 4** | 2.37 | +0.082 / +0.087 | | healthy | 4.00 | collapsed |
+
+**Cells chosen (rule met: two disagreement cells outside the band, plus a cell where both rules say collapsed):**
+- **B32 and B48: disagreement cells (primary).** Price says healthy, EPL says collapsed. Seeds 0, 1 and 2.
+- **B256: both rules say collapsed.** Seeds 0 and 1.
+- **B1024: both rules say collapsed.** Seeds 0 and 1; random-batch partner of the block cell.
+- **B1024G32: block cell (secondary).** The rules disagree here, but by the frozen design it is not in the primary test. Seeds 0 and 1.
+
+**Primary test (frozen):**
+- On the 6 disagreement runs (B32 and B48 × seeds 0–2), count the runs where each rule's prediction equals the class observed at 5,000 steps.
+- Partial runs count as wrong for both rules.
+- Every run is listed.
+- The price rule **beats** the EPL rule only if its count is strictly greater. A tie or fewer means it does not.
+
+**Stated in advance (user decision, 26 December 2026):** if the price rule does not beat the EPL rule on these cells, the price rule is dropped as a headline claim and EPL becomes the practical rule.
+
+**Secondary:**
+- the best EPL cutoff fitted on all item 3 runs, with its accuracy;
+- the block cell;
+- the both-collapsed cells (if any is not collapsed, both rules are wrong there, and that is reported);
+- the background- and shape-identity splits and R² for every run.
+
+No sealed layout is opened.
+
 ---
 
 ## Item 6: official LeWM model and loss (user decision 25 December 2026; files read, not run)

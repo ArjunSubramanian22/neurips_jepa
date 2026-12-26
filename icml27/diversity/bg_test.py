@@ -32,7 +32,7 @@ OUT = smoke.path(Path("reports/icml27/diversity/sigreg"), "sigreg")
 METRICS = OUT / "bg_metrics.jsonl"
 CKPTS = (500, 1000, 2000, 5000)
 # cell: K backgrounds, layouts(backgrounds) per batch G (None = random)
-CELLS = {"B16": (16, None), "B64": (64, None), "B256": (256, None), "B1024": (1024, None), "B1024G32": (1024, 32)}  # 8 x 16 infeasible: 5-10 training episodes per background at K = 1024
+CELLS = {"B16": (16, None), "B32": (32, None), "B48": (48, None), "B64": (64, None), "B256": (256, None), "B1024": (1024, None), "B1024G32": (1024, 32)}  # 8 x 16 infeasible: 5-10 training episodes per background at K = 1024
 
 
 def run_name(cell, seed):
