@@ -101,6 +101,16 @@ def output_check(name):
         r = rows(base / env / f"{tag}_{recipe}_sealed_s{seed}.jsonl")
         n = len({x["goal_index"] for x in r})
         return n == want and len(r) == want, f"itemf final {n}/{want} sealed goals"
+    m = re.match(r"\d+_vicreg_(?:tune_w([\d.]+)|(VR|VB)_s(\d))\.sh$", name)
+    if m:  # item 5, VICReg in place of SIGReg
+        from icml27.diversity import vicreg_test as VT
+        run = VT.run_name("T", 0, float(m.group(1))) if m.group(1) else VT.run_name(m.group(2), int(m.group(3)))
+        k, n = metric_count(REPO / VT.METRICS, run, VT.CKPTS)
+        return k == n, f"vicreg metrics {k}/{n} checkpoints"
+    if re.match(r"\d+_vicreg_select\.sh$", name):
+        return (REPO / "reports/icml27/diversity/sigreg/vicreg_selected.json").exists(), "vicreg_selected.json"
+    if re.match(r"\d+_vicreg_score\.sh$", name):
+        return (REPO / "reports/icml27/diversity/sigreg/vicreg_score.json").exists(), "vicreg_score.json"
     m = re.match(r"\d+_item6_(E2R|E2B|E3bR|E3bB)_s(\d)\.sh$", name)
     if m:  # item 6, official LeWM model and loss (docs/ICML_DIVERSITY_ITEM6_PROTOCOL.md)
         from icml27.diversity import item6
@@ -149,7 +159,7 @@ def complete(name):
 
 
 FOLLOWUP = [f"210_follow_e3b_s{s}.sh" for s in (0, 1)] + [f"211_follow_e2_s{s}.sh" for s in (0, 1)]
-ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build|jblock64|itemf|analysis|b1024plan|dcs|item6)_")
+ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build|jblock64|itemf|analysis|b1024plan|dcs|item6|vicreg)_")
 
 
 def all_jobs():

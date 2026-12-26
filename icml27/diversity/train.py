@@ -164,7 +164,7 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
             else:
                 pix, act, ep_ids = data.sample(rng, batch, train_ep, layouts=layouts_per_batch, return_eps=True)
             if sigreg_mode != "batch":
-                mode = {"tc": "tc", "layout": "group"}[sigreg_mode]
+                mode = {"tc": "tc", "layout": "group", "vicreg": "vicreg"}[sigreg_mode]
                 groups = torch.from_numpy(data.units[ep_ids]) if mode == "group" else None
                 loss, pred, reg, z = model.loss(pix.to(device), act.to(device), weight=reg_weight, return_z=True,
                                                 reg_mode=mode, groups=groups)

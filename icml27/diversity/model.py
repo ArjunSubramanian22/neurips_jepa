@@ -88,7 +88,9 @@ class WorldModel(nn.Module):
                 the window, window = the 4-frame training sequence (their default W = 4); replaces the batch-axis target.
         "group" per-layout SIGReg (after jackshuxu/wm-vit-sigreg, per-environment SIGReg): SIGReg within each group of
                 `groups` (B,) with more than one sample, weighted by the group's share of the batch; replaces the
-                batch-wide term."""
+                batch-wide term.
+        "vicreg" item 5: VICReg's variance and covariance terms (Bardes et al. 2022) in place of SIGReg, on the same
+                tensor (per frame, over the batch); see vicreg()."""
         z = self.encode(images)
         act = self.action_encoder(actions)
         pred = self.predict(z[:, :HISTORY], act[:, :HISTORY])
@@ -99,6 +101,8 @@ class WorldModel(nn.Module):
             reg = self.sigreg((z - z.mean(1, keepdim=True)).transpose(0, 1))
         elif reg_mode == "group":
             reg = group_sigreg(self.sigreg, z, groups)
+        elif reg_mode == "vicreg":
+            reg = vicreg(z)
         else:
             raise ValueError(reg_mode)
         if return_z:
@@ -130,6 +134,21 @@ class WorldModel(nn.Module):
 
 def parameters(module):
     return sum(p.numel() for p in module.parameters())
+
+
+VICREG_COV = 1 / 25  # VICReg's default coefficients 25 (variance) : 1 (covariance), normalised to variance 1
+
+
+def vicreg(z, eps=1e-4):
+    """Item 5. z (B, T, D). For each frame t, over the batch: variance hinge mean_d relu(1 - sqrt(var_d + eps)) plus
+    VICREG_COV * sum of squared off-diagonal covariances / D (Bardes et al. 2022, Eqs. 1-4); mean over frames.
+    The invariance term is the prediction loss, as SIGReg's is in LeWM."""
+    x = z.transpose(0, 1)  # (T, B, D)
+    x = x - x.mean(1, keepdim=True)
+    var = torch.relu(1 - torch.sqrt(x.var(1) + eps)).mean(-1)  # (T,)
+    cov = x.transpose(1, 2) @ x / (x.shape[1] - 1)  # (T, D, D)
+    off = cov.square().sum((1, 2)) - torch.diagonal(cov, dim1=1, dim2=2).square().sum(-1)
+    return (var + VICREG_COV * off / x.shape[-1]).mean()
 
 
 def group_sigreg(sigreg, z, groups):
