@@ -10,6 +10,21 @@ This file is the resume point after any interruption. Update it at every decisio
 
 **Planning follow-up: COMPLETE (16:55; all four plan files verified at 76/76/96/96).** Results are in `docs/ICML_DIVERSITY_SIGREG_COLLAPSE.md` §3b, and both frozen predictions hold. Items 1 and 2 were moved to `pending` at about 17:00 (filename order: item 1 first). Check them with `python3.13 -m icml27.diversity.verify all`.
 
+**User message (25 December, evening), in force:**
+- Follow-up accepted. Items 1–6 continue as approved.
+- **Exploratory J64 with block batches** (E2, seeds 0 and 1, J8 recipe exactly; comparison against J8 committed in c5554fd before any output): `242_jblock64_s{0,1}`, then `python3.13 -m icml27.diversity.kill_followup compare_jblock`.
+- **Item F: PREPARE only** (166334e). Protocol draft: `docs/ICML_DIVERSITY_ITEMF_PROTOCOL.md`. Runner: `itemf.py`.
+  - Tests and smoke tests pass.
+  - The recipe job `244_itemf_recipe` and 32 tuning jobs `250_itemf_tune_*` are in `queue/deferred`. **Release them only once item 3's runs are queued** (tuning goes after item 3).
+  - After tuning: `python3.13 -m icml27.diversity.itemf select`, commit, then tell the user **"ready for review"** and STOP before any final run.
+  - Never open sealed layouts.
+  - The disk plan (deleting pools after each seed) needs the user's approval.
+- **Do not leave the queue empty while approved work remains.**
+
+**Queue now:** items 1–2 running; held jobs are released by the guard one at a time. Then `240_bg_B16`, `242_jblock64_s{0,1}` and `243_jblock64_e3b_s{0,1}` (input to item F's recipe rule). `241_build_e3b_K64_s2` is DONE.
+
+**Item 3 next step:** when B16 is done, read its reference and choose the cells by the committed rules (ITEMS.md, item 3), then freeze, commit and queue them with seeds 0, 1 and 2.
+
 **History of the follow-up (kept):**
 - `211_follow_e2_s0`: DONE, 76/76 goals.
 - `210_follow_e3b_s{0,1}`: RUNNING; block encoders at about 18,300/20,000 steps at 16:20, then D64, C64 and plan.
