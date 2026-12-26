@@ -99,3 +99,23 @@
 **Credit for the paper:**
 - SADL is cited for the BatchNorm null-space mechanism, f_H, and the finding that a Z-side regulariser does not certify H.
 - **We do not claim that our collapse is distinct from SADL's until checks 1 and 2 are scored.** Until then the paper states the separating evidence above, with the correction.
+
+## Check 1 RESULT (26 December 2026; `reports/icml27/diversity/sadl/check1_summary.json`, 12/12 rows)
+
+Existing checkpoints only; no training. H is the encoder output (GroupNorm conv encoder, before the BatchNorm projector).
+
+| Pair | Batch | f_H | erank(H) | H within-context share | erank(Z) | Z within share | Z R²min |
+|---|---|---|---|---|---|---|---|
+| E2 kill, 20k | random (collapsed) | .962 / .973 | 50.4 / 49.1 | 1.1e-5 / 1.1e-5 | 58.4 / 58.3 | 3e-6 / 3e-6 | −.06 / −.04 |
+| E2 kill, 20k | block G8 (healthy) | .848 / .955 | 20.4 / 21.5 | .42 / .42 | 44.8 / 45.2 | .70 / .70 | .99 / .99 |
+| E2 sweep, 5k | S1 random (collapsed) | .962 / .961 | 47.8 / 46.4 | 5e-5 / 5e-5 | 56.8 / 56.1 | 2e-5 / 2e-5 | .03 / .01 |
+| E2 sweep, 5k | S4 block G16 (healthy) | .906 / .919 | 26.5 / 25.3 | .41 / .37 | 39.9 / 38.4 | .54 / .51 | .99 / .99 |
+| E3b B1024, 5k | random (collapsed) | .920 / .916 | 37.6 / 36.4 | .008 / .012 | 54.4 / 53.5 | .008 / .011 | −3.1 / −2.5 |
+| E3b B1024, 5k | block G32 (healthy) | .962 / .963 | 23.0 / 25.9 | .48 / .50 | 44.7 / 45.2 | .59 / .61 | .92 / .92 |
+
+(seed 0 / seed 1.)
+
+**Reading, by the rule fixed above before the run:** collapsed runs have high f_H (.92–.97, SADL class "not degraded") and their H is already a context code (within-context share 1e-5 in E2, ~.01 in E3b). So **our collapse sits upstream of the projector and is not SADL's shared component.**
+- In all three pairs the collapsed run has the **higher** effective rank in both H and Z. A code over 64 or 1,024 contexts is high-rank. So f_H and erank do not detect our failure, and our within-context share does not detect theirs. The two diagnostics measure different failures. This now holds as data, not only as a difference in form.
+- **What check 1 does not settle:** BatchNorm sits downstream of H, but its batch statistics enter the gradient that reaches the encoder. So the block-batch effect could still act partly through BatchNorm. Check 2 (LayerNorm, approved and frozen) tests that. It runs as scheduled, after item 6.
+- **Credit:** we may now state that our collapsed runs are not collapsed or degraded by SADL's criterion. We still cite SADL for the BatchNorm null-space mechanism and f_H.

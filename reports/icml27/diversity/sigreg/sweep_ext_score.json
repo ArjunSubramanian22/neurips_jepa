@@ -1,0 +1,540 @@
+{
+ "post_hoc": true,
+ "runs": [
+  {
+   "cell": "S15",
+   "seed": 0,
+   "class_20000": "collapsed",
+   "share_20000": 9.923873638451261e-06,
+   "r2_20000": 0.48220727528971374,
+   "price_prediction": "healthy",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": true,
+   "trajectory": [
+    [
+     250,
+     "collapsed"
+    ],
+    [
+     500,
+     "collapsed"
+    ],
+    [
+     1000,
+     "collapsed"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     3500,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ],
+    [
+     7500,
+     "collapsed"
+    ],
+    [
+     10000,
+     "collapsed"
+    ],
+    [
+     15000,
+     "collapsed"
+    ],
+    [
+     20000,
+     "collapsed"
+    ]
+   ]
+  },
+  {
+   "cell": "S15",
+   "seed": 1,
+   "class_20000": "collapsed",
+   "share_20000": 5.396888578494096e-06,
+   "r2_20000": 0.4064785549834573,
+   "price_prediction": "healthy",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": true,
+   "trajectory": [
+    [
+     250,
+     "collapsed"
+    ],
+    [
+     500,
+     "collapsed"
+    ],
+    [
+     1000,
+     "collapsed"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     3500,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ],
+    [
+     7500,
+     "collapsed"
+    ],
+    [
+     10000,
+     "collapsed"
+    ],
+    [
+     15000,
+     "collapsed"
+    ],
+    [
+     20000,
+     "collapsed"
+    ]
+   ]
+  },
+  {
+   "cell": "S12",
+   "seed": 0,
+   "class_20000": "collapsed",
+   "share_20000": 7.291264807635177e-06,
+   "r2_20000": 0.278729677481237,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": true,
+   "EPL_correct": true,
+   "trajectory": [
+    [
+     250,
+     "collapsed"
+    ],
+    [
+     500,
+     "collapsed"
+    ],
+    [
+     1000,
+     "collapsed"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     3500,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ],
+    [
+     7500,
+     "collapsed"
+    ],
+    [
+     10000,
+     "collapsed"
+    ],
+    [
+     15000,
+     "collapsed"
+    ],
+    [
+     20000,
+     "collapsed"
+    ]
+   ]
+  },
+  {
+   "cell": "S12",
+   "seed": 1,
+   "class_20000": "collapsed",
+   "share_20000": 6.5271674549522775e-06,
+   "r2_20000": 0.17854370473645476,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": true,
+   "EPL_correct": true,
+   "trajectory": [
+    [
+     250,
+     "collapsed"
+    ],
+    [
+     500,
+     "collapsed"
+    ],
+    [
+     1000,
+     "collapsed"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     3500,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ],
+    [
+     7500,
+     "collapsed"
+    ],
+    [
+     10000,
+     "collapsed"
+    ],
+    [
+     15000,
+     "collapsed"
+    ],
+    [
+     20000,
+     "collapsed"
+    ]
+   ]
+  },
+  {
+   "cell": "S6",
+   "seed": 0,
+   "class_20000": "healthy",
+   "share_20000": 0.44374751647150024,
+   "r2_20000": 0.9810573630514333,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     250,
+     "collapsed"
+    ],
+    [
+     500,
+     "collapsed"
+    ],
+    [
+     1000,
+     "collapsed"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     3500,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ],
+    [
+     7500,
+     "healthy"
+    ],
+    [
+     10000,
+     "healthy"
+    ],
+    [
+     15000,
+     "healthy"
+    ],
+    [
+     20000,
+     "healthy"
+    ]
+   ]
+  },
+  {
+   "cell": "S6",
+   "seed": 1,
+   "class_20000": "healthy",
+   "share_20000": 0.4613288170805581,
+   "r2_20000": 0.9790772960918257,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     250,
+     "collapsed"
+    ],
+    [
+     500,
+     "collapsed"
+    ],
+    [
+     1000,
+     "collapsed"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     3500,
+     "collapsed"
+    ],
+    [
+     5000,
+     "healthy"
+    ],
+    [
+     7500,
+     "healthy"
+    ],
+    [
+     10000,
+     "healthy"
+    ],
+    [
+     15000,
+     "healthy"
+    ],
+    [
+     20000,
+     "healthy"
+    ]
+   ]
+  },
+  {
+   "cell": "S3",
+   "seed": 0,
+   "class_20000": "collapsed",
+   "share_20000": 8.188697487205698e-06,
+   "r2_20000": 0.06651909627731367,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": true,
+   "EPL_correct": true,
+   "trajectory": [
+    [
+     250,
+     "collapsed"
+    ],
+    [
+     500,
+     "collapsed"
+    ],
+    [
+     1000,
+     "collapsed"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     3500,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ],
+    [
+     7500,
+     "collapsed"
+    ],
+    [
+     10000,
+     "collapsed"
+    ],
+    [
+     15000,
+     "collapsed"
+    ],
+    [
+     20000,
+     "collapsed"
+    ]
+   ]
+  },
+  {
+   "cell": "S3",
+   "seed": 1,
+   "class_20000": "collapsed",
+   "share_20000": 7.928145283853798e-06,
+   "r2_20000": 0.029076896442048583,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": true,
+   "EPL_correct": true,
+   "trajectory": [
+    [
+     250,
+     "collapsed"
+    ],
+    [
+     500,
+     "collapsed"
+    ],
+    [
+     1000,
+     "collapsed"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     3500,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ],
+    [
+     7500,
+     "collapsed"
+    ],
+    [
+     10000,
+     "collapsed"
+    ],
+    [
+     15000,
+     "collapsed"
+    ],
+    [
+     20000,
+     "collapsed"
+    ]
+   ]
+  },
+  {
+   "cell": "S9",
+   "seed": 0,
+   "class_20000": "collapsed",
+   "share_20000": 2.678288012168729e-06,
+   "r2_20000": -0.07064343131170792,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": true,
+   "EPL_correct": true,
+   "trajectory": [
+    [
+     250,
+     "collapsed"
+    ],
+    [
+     500,
+     "collapsed"
+    ],
+    [
+     1000,
+     "collapsed"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     3500,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ],
+    [
+     7500,
+     "collapsed"
+    ],
+    [
+     10000,
+     "collapsed"
+    ],
+    [
+     15000,
+     "collapsed"
+    ],
+    [
+     20000,
+     "collapsed"
+    ]
+   ]
+  },
+  {
+   "cell": "S9",
+   "seed": 1,
+   "class_20000": "collapsed",
+   "share_20000": 2.536361861614085e-06,
+   "r2_20000": -0.08254170022826024,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": true,
+   "EPL_correct": true,
+   "trajectory": [
+    [
+     250,
+     "collapsed"
+    ],
+    [
+     500,
+     "collapsed"
+    ],
+    [
+     1000,
+     "collapsed"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     3500,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ],
+    [
+     7500,
+     "collapsed"
+    ],
+    [
+     10000,
+     "collapsed"
+    ],
+    [
+     15000,
+     "collapsed"
+    ],
+    [
+     20000,
+     "collapsed"
+    ]
+   ]
+  }
+ ],
+ "correct": {
+  "price": 6,
+  "EPL": 8,
+  "of": 10
+ }
+}

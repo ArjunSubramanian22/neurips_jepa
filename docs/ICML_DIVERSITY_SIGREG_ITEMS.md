@@ -184,6 +184,13 @@ EPL = episodes per layout per batch.
   - S12, S6 and S3: both rules say collapsed (price close calls).
 - **Post hoc.** It separates "not yet escaped" from "stays collapsed", and cannot change the sweep verdict above.
 
+**Extension RESULT (26 December 2026; post hoc; `sweep_ext_score.json`, `sweep_ext_metrics.jsonl`).** All 10 runs verified done (4/4 checkpoints each).
+- **S15:** collapsed at every checkpoint to 20,000 in both seeds (share ≤ 1e-5). The price rule (healthy) is wrong in both seeds; the EPL rule is right. S15 at 20k stays in the price failures.
+- **S6:** escapes in both seeds. Seed 0 is healthy from 7,500 on; seed 1 was already healthy at 5,000. At 20,000: share 0.44 / 0.46, R²min 0.98 / 0.98. **Both rules predicted collapsed, so both are wrong on S6 in both seeds.** This is a new failure for the EPL cutoff as well as for the price rule.
+- **S12, S3, S9:** collapsed at every checkpoint in both seeds, as both rules predicted.
+- **Counts at 20,000:** price 6/10, EPL 8/10. Post hoc; the frozen 5,000-step sweep verdict is unchanged.
+- **Reading:** "not yet escaped by 5,000" is real for S6, a block-batch cell (N 32, G 8, r = 4) that both rules called a close call. For the random-batch cells (S15, S12) and the other block cells (S3, S9), 5,000 steps already gave the 20,000-step class. Neither rule predicts the S6 escape.
+
 ---
 
 ## Item 3: background test, redesigned to separate the price rule from the EPL rule (DESIGN RULES, 25 December 2026, written before any item 3 training)
