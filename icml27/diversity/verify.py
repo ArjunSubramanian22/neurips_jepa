@@ -101,6 +101,11 @@ def output_check(name):
         r = rows(base / env / f"{tag}_{recipe}_sealed_s{seed}.jsonl")
         n = len({x["goal_index"] for x in r})
         return n == want and len(r) == want, f"itemf final {n}/{want} sealed goals"
+    m = re.match(r"\d+_item6_(E2R|E2B|E3bR|E3bB)_s(\d)\.sh$", name)
+    if m:  # item 6, official LeWM model and loss (docs/ICML_DIVERSITY_ITEM6_PROTOCOL.md)
+        from icml27.diversity import item6
+        k, n = metric_count(REPO / item6.METRICS, item6.run_name(m.group(1), int(m.group(2))), item6.CKPTS)
+        return k == n, f"item6 metrics {k}/{n} checkpoints"
     m = re.match(r"\d+_dcs_(similarity|build_K(\d+)|train_(\w+)_s(\d)|gate|score)\.sh$", name)
     if m:  # public-benchmark go/no-go (docs/ICML_DIVERSITY_DCS_GONOGO_PROTOCOL.md)
         from icml27.diversity import dcs_gonogo as DG
@@ -144,7 +149,7 @@ def complete(name):
 
 
 FOLLOWUP = [f"210_follow_e3b_s{s}.sh" for s in (0, 1)] + [f"211_follow_e2_s{s}.sh" for s in (0, 1)]
-ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build|jblock64|itemf|analysis|b1024plan|dcs)_")
+ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build|jblock64|itemf|analysis|b1024plan|dcs|item6)_")
 
 
 def all_jobs():

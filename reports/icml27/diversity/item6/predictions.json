@@ -1,0 +1,46 @@
+{
+ "committed_before_training": true,
+ "protocol": "docs/ICML_DIVERSITY_ITEM6_PROTOCOL.md",
+ "official_source": {
+  "repo": "github.com/lucas-maes/le-wm",
+  "commit": "8edfeb336732b5f3ce7b8b210d0ba370a09e2cac",
+  "jepa.py_sha256": "41bad7fd21e0f14aea4c9c3d39a9c87037e787746d953ab62cdc0677e938ce96",
+  "module.py_sha256": "0b258a9e8dc24c29fcb1e8c50a09ec78b8ea85aeb79e21dd8adf712396646620"
+ },
+ "cells": {
+  "E2R": {
+   "data": "e2_K64_s{seed}",
+   "G": null,
+   "role": "primary",
+   "prediction": "not healthy (partial or collapsed)"
+  },
+  "E2B": {
+   "data": "e2_K64_s{seed}",
+   "G": 8,
+   "role": "primary",
+   "prediction": "healthy"
+  },
+  "E3bR": {
+   "data": "e3b_K64_s{seed}@bg1024",
+   "G": null,
+   "role": "secondary",
+   "prediction": "not healthy (partial or collapsed)"
+  },
+  "E3bB": {
+   "data": "e3b_K64_s{seed}@bg1024",
+   "G": 32,
+   "role": "secondary",
+   "prediction": "healthy"
+  }
+ },
+ "seeds": [
+  0,
+  1
+ ],
+ "class_checkpoint": 5000,
+ "pass": {
+  "primary": "E2R not healthy and E2B healthy in both seeds",
+  "secondary": "E3bR not healthy and E3bB healthy in both seeds"
+ },
+ "reported_separately": "random cells strictly collapsed, per run; partial never called collapsed"
+}
