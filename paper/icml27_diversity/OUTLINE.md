@@ -43,7 +43,7 @@ prevents it with no change to the loss.**
 
 - **H-JEPA** (Zhang, Terver, Rabbat, LeCun, Balestriero, 2026; arXiv 2610.06805, App. L) for the mechanism and the qualitative dependence on the number of scenes. We never claim either.
 - **jackshuxu/wm-vit-sigreg** (GitHub, December 2026) for per-environment SIGReg.
-  - It credits the observation that batch-wide SIGReg can be satisfied by between-environment spread.
+  - Also credited for the observation that batch-wide SIGReg can be satisfied by between-environment spread.
   - Item F arm f is our reimplementation, on our block sampler.
 - LeWM (official model and loss, item 6) for the base model.
 
