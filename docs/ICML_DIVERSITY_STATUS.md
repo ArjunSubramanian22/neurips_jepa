@@ -4,7 +4,45 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (26 December 2026, 06:30 CST): resume here. Benchmark approved and frozen; SADL read; order of the next items
+### Latest (26 December 2026, ~07:30 CST): resume here. Amendments frozen; item 6, SADL check 2 and item 5 queued behind the go/no-go
+
+**User instruction, 26 December 2026, after the 05:54 connection drop.** All of it was applied before any affected run:
+1. **Additive-edit check, then commit (40a6c60):**
+   - the verify verdicts of all existing jobs are unchanged (HEAD vs the working copy);
+   - initialisation and the batch/tc/group loss values are identical.
+   - The check was repeated for the later shared-code edits (6ef8a52).
+2. **DCS A1 (68ca87b):** the class R²min uses fingertip x and y only, as item 3 did. All six targets are reported, with an `angles_poorly_decoded` flag (angle R² < 0.80).
+3. **Item 6 B1 (6ef8a52):**
+   - If E2B is not healthy in both seeds at 5k, resume E2R and E2B (both seeds) to 10k; the 10k class is then final.
+   - If E2B is still not healthy, run the K8 random control (seed 0, 10k). If that also fails, the test is inconclusive.
+   - SADL's H statistics are recorded. If the extension costs more than 20 job-hours, ask first.
+4. **Item 5 V1 (6ef8a52):**
+   - Tune on E2 K8 random. If no weight is healthy, stop as inconclusive.
+   - One prediction: VR not healthy and VB healthy. It differs from the plan's "block helps less" because the covariance term was missing from that argument.
+5. **SADL:**
+   - Check 1 is approved; `249c_smoke_sadl1` is in pending and on SMOKE_OK releases `249d_sadl_check1`.
+   - Check 2 is frozen (`docs/ICML_DIVERSITY_SADL_CHECK2_PROTOCOL.md`): LayerNorm, LR and LB, seeds 0 and 1. It runs after item 6 and before item 5.
+   - The PDF has been read in full (acd357c). One claim is corrected: SADL's Z is degraded too, and its H and Z effective ranks have r = .993.
+
+**Order:** extension → tuning → item F "ready for review" (STOP) → B1024 planning → DCS → item 6 → SADL check 2 → VICReg → E1. Item F's final runs wait for the user.
+
+**Release automation (scratchpad, background tasks):**
+- RAM guard: bwhvn2v4z.
+- B1024 release: bjuddcl6d.
+- Extension waiter: bo2gc673m.
+- DCS chain: bzq3hgvg2.
+- **`release_chain2.sh` (bm20lv2d6):**
+  1. waits for the DCS chain;
+  2. item 6 smoke, which sets the per-job memory budget;
+  3. 291 primary, then 292 secondary, but only if the smoke projects ≤ 20 h;
+  4. 293 gate5k → 294 extension (if EXTEND and ≤ 20 h, else ASK USER) → 295 gate10k → 296 K8 control;
+  5. 297 score;
+  6. 298 smoke sadl2 → 299 LR/LB → 299z score;
+  7. 300 smoke vicreg → 301 tune → 302 select (releases 303 only on RUN_MAIN) → 304 score.
+- If the script is lost, release the jobs by hand in that order, checking with `verify`.
+- The superseded `release_item6.sh` watcher (ba4qh55fm) was stopped.
+
+### Earlier (26 December 2026, 06:30 CST): resume here. Benchmark approved and frozen; SADL read; order of the next items
 
 **User approval (26 December 2026; one approval for all of it):**
 - Downloads (done, SHA-256 in the protocol): the distracting-control 0.1.1rc3 wheel and the DAVIS 2017 zip.
