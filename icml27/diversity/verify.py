@@ -52,6 +52,12 @@ def output_check(name):
 
         k, n = metric_count(SIG / "sweep_metrics.jsonl", sweep.run_name(m.group(1), int(m.group(2))), sweep.CKPTS)
         return k == n, f"sweep_metrics {k}/{n} checkpoints"
+    if re.match(r"\d+_analysis_bgprobe\.sh$", name):
+        from icml27.diversity import bg_probe
+        r = rows(bg_probe.OUT)
+        n = len({(x["run"], x["checkpoint"]) for x in r})
+        want = len(bg_probe.RUNS) * len(bg_probe.CKPTS)
+        return n == want, f"bg_probe rows {n}/{want}"
     m = re.match(r"\d+_sweep_ext_(S\d+)_s(\d)\.sh$", name)
     if m:
         from icml27.diversity import sweep_ext
@@ -118,7 +124,7 @@ def complete(name):
 
 
 FOLLOWUP = [f"210_follow_e3b_s{s}.sh" for s in (0, 1)] + [f"211_follow_e2_s{s}.sh" for s in (0, 1)]
-ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build|jblock64|itemf)_")
+ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build|jblock64|itemf|analysis|b1024plan)_")
 
 
 def all_jobs():
