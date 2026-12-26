@@ -4,7 +4,25 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
-### Latest (26 December 2026, ~07:30 CST): resume here. Amendments frozen; item 6, SADL check 2 and item 5 queued behind the go/no-go
+### Latest (26 December 2026, 07:15 CST): resume here. Sweep extension and SADL check 1 scored (a21f2c8); item F tuning running
+
+**Results:**
+- **Sweep extension (post hoc, 10/10 runs verified):**
+  - S15 is collapsed to 20k in both seeds: the price rule is wrong, the EPL rule right.
+  - **S6 escapes in both seeds** (healthy from 7.5k / 5k; share .44/.46, R²min .98/.98). Both rules said collapsed, so this is a new failure for EPL as well as for price.
+  - S12, S3 and S9 are collapsed throughout, as both rules said.
+  - At 20k: price 6/10, EPL 8/10. The frozen 5k verdict is unchanged. Details are in `docs/ICML_DIVERSITY_SIGREG_ITEMS.md`.
+- **SADL check 1 (12/12 rows):**
+  - Collapsed runs have f_H .92–.97 ("not degraded" by SADL's rule). Their H is already a context code (within-context share 1e-5 in E2, ~.01 in E3b), and they have *higher* effective rank than the healthy runs.
+  - By the pre-stated reading, our collapse is upstream of the projector and is not SADL's shared component.
+  - Check 2 still runs as approved, because BatchNorm's batch statistics reach the encoder through the gradient. Details are in `docs/ICML_DIVERSITY_SADL_ASSESSMENT.md`.
+
+**Queue:**
+- Item F tuning is 3/34 done and 3 running, with 28 held by the RAM guard. Each job is about 1.6 h (20k steps at 0.27 s/step plus planning).
+- **Forecast:** tuning ends around 00:00 on 27 December. Then `itemf select` → "ready for review" (STOP). After that, B1024 (auto, bjuddcl6d) → DCS (bzq3hgvg2) → item 6 → check 2 → item 5 (bm20lv2d6).
+- **Waiter b2ebrm7c6:** fires when no 250_itemf_tune job is left. Then verify all 34 and run `python3.13 -m icml27.diversity.itemf select`.
+
+### Earlier (26 December 2026, ~07:30 CST): resume here. Amendments frozen; item 6, SADL check 2 and item 5 queued behind the go/no-go
 
 **User instruction, 26 December 2026, after the 05:54 connection drop.** All of it was applied before any affected run:
 1. **Additive-edit check, then commit (40a6c60):**
