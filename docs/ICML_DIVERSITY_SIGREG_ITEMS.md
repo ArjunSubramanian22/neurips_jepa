@@ -308,7 +308,7 @@ No sealed layout is opened.
    - Between-episode variance within a background is flat, and shape variance is flat.
 2. **The R² drop is not a background offset.**
    - Only 15–26% of the pooled probe's test error is between-background.
-   - Removing each background's mean does not help: it is below pooled at every checkpoint. This is partly noise, since the means come from about 5–8 fit episodes per background.
+   - Removing each background's mean does not help: it is below pooled at every B32 and B48 checkpoint except one (B32 s2 at 5k, 0.68 against 0.65). This is partly noise, since the means come from about 5–8 fit episodes per background.
 3. **Part of the drop is a background-dependent position map, in B32 only.**
    - At 5k the per-background linear probe beats pooled in all 3 B32 runs (+0.02, +0.09, +0.15).
    - In B48 it beats pooled in 1 of 3, with fewer episodes per background.
