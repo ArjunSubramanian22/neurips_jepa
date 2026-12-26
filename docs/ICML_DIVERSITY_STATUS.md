@@ -4,6 +4,40 @@ This file is the resume point after any interruption. Update it at every decisio
 
 ## Current stage
 
+### Latest (26 December 2026, 05:30 CST): resume here. Desk work only (user); the queue runs on its own
+
+**User message (26 December 2026, early morning), in force:**
+- Do not disturb the queue. Desk work only until the user approves more.
+- Tuning, B1024 planning and the stop at "ready for review" continue as planned.
+
+**Desk results:**
+- **A, wording and figures (cee13f1):**
+  - EPL is no longer called "the practical rule".
+  - Its 0.86 accuracy is binary: partial counts as not healthy. Scored three ways it is right on 4/14.
+  - Post-hoc figure `paper/icml27_diversity/figures/k_curve.pdf`: E2 changes abruptly (K16 → K32); E3b changes gradually over 16–256 backgrounds.
+- **B, public benchmark scoping** (`docs/ICML_DIVERSITY_BENCHMARK_SCOPING.md`):
+  - Recommended: DCS Reacher with static backgrounds.
+  - Downloads needing approval: the 0.03 MB DCS wheel and the 833 MB DAVIS zip (licence to be checked).
+  - Procgen does not run natively here.
+  - A draft ≤ 6 h go/no-go test is in the doc, not frozen.
+  - No prior paper found showing the effect. SADL (arXiv 2611.21596, BatchNorm-projector collapse in LeWM) must be cited.
+- **C, theory** (`docs/ICML_DIVERSITY_SIGREG_THEORY.md` Part 2; checks: `escape_theory.py`):
+  - Proposition 4 is exact: SIGReg along the context/state mixing path depends on the batch only through r = Σn_g²/N. It is simulation-checked.
+  - Collapse is stable iff λκ(r − 1) ≤ q, and the escape rate is linear in λ(r − 1).
+  - Escape order τ_b 0.75 [0.57, 0.86], against price 0.79.
+  - Fails on λ (S17, S18), on E3b block against random at equal r, and on the size of q. It is a heuristic model, not a claimed theorem.
+- **D, schedule** (`docs/ICML_DIVERSITY_SCHEDULE.md`):
+  - Writing protected 12–22 January.
+  - No new experiment starts after 8 January.
+  - About 100 queue-hours needed, against about 312 slot-hours available before 8 January.
+  - Cut order: F weak arms, then E1, then the benchmark follow-up, then VICReg, then F seeds.
+
+**Queue fix (no job touched):**
+- `release_b1024.sh` checked only `deferred/` for tuning jobs. The RAM guard parks them in `held/`, so B1024 planning could have started ahead of the remaining tuning.
+- The script now waits until no `250_itemf_tune` job is in deferred, held or pending. It was restarted as background task bjuddcl6d.
+
+**Waiting on the user:** approval of the benchmark downloads and test; items 4–6 (approved earlier, but not queued while desk-only is in force); the item F review after tuning.
+
 ### Latest (26 December 2026, 03:00 CST): resume here. Item 3 finishing; price rule dropped as a headline; new framing
 
 **Framing (user, 26 December 2026; outline: `paper/icml27_diversity/OUTLINE.md`):**

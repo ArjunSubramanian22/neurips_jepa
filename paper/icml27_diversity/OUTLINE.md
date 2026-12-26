@@ -45,6 +45,15 @@ prevents it with no change to the loss.**
   - Its 0.86 accuracy on the 14 item 3 runs is binary and counts partial as not healthy.
   - Scored three ways (partial is a miss), it is right on 4 of 14.
 
+## Theory (appendix; heuristic model, not a claimed theorem)
+
+- **Linear-Gaussian model** (`docs/ICML_DIVERSITY_SIGREG_THEORY.md`, Part 2):
+  - SIGReg's pull out of the collapsed code depends on the batch only through r = Σn_g²/N.
+  - Collapse is stable iff λκ(r − 1) ≤ q, and escape is linear in λ(r − 1).
+  - Block batches fix r = N/G; with random batches r → 1 as K grows.
+- **List its failures:** the λ cells, E3b block against random at equal r, and q fitted about 5–9× too large.
+- **Measured collapse price:** S_c ∝ r across 24 cells (ratio 0.47–0.53 to c·r).
+
 ## Prior work and credit (must appear)
 
 - **H-JEPA** (Zhang, Terver, Rabbat, LeCun, Balestriero, 2026; arXiv 2610.06805, App. L) for the mechanism and the qualitative dependence on the number of scenes. We never claim either.
@@ -52,6 +61,7 @@ prevents it with no change to the loss.**
   - Also credited for the observation that batch-wide SIGReg can be satisfied by between-environment spread.
   - Item F arm f is our reimplementation, on our block sampler.
 - LeWM (official model and loss, item 6) for the base model.
+- **SADL** (arXiv 2611.21596, November 2026): collapse in LeWM through a BatchNorm projector. Our projector has BatchNorm1d, so we must read it in full and discuss it.
 
 ## Planned or pending, not yet results
 
