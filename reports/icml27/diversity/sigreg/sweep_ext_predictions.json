@@ -1,0 +1,106 @@
+{
+ "post_hoc": true,
+ "committed_before_extension_training": true,
+ "date": "2026-12-26",
+ "cannot_change_sweep_verdict": "The frozen sweep is scored at 5,000 steps (sweep_score.json): EPL BA 1.00 vs price 0.92 on primary runs; EPL beat the price rule on S15. This extension does not change that verdict, and S15 is not called a success on its evidence.",
+ "design": "resume each run from its saved 5,000-step state (copied to sweep_e2_{cell}_s{seed}_ext; the frozen run is not written) to 20,000 steps on the original 20,000-step cosine schedule, same sampler RNG state; checkpoints 7,500 / 10,000 / 15,000 / 20,000; seeds 0 and 1; class rule unchanged (kill-test rule)",
+ "predictions": "at 20,000 steps, every cell's price prediction and EPL prediction are as frozen in the sweep (the price rule is a two-solution comparison, not a step count). Price: S15 ends healthy. EPL: S15 stays collapsed. S9 (control) stays collapsed under both rules. S12, S6, S3: both rules say collapsed; price labels them close calls.",
+ "scoring": "per run, class at 20,000 vs each rule; counts listed with every run's trajectory 250 -> 20,000. Read as separating 'not yet escaped by 5,000' from 'stays collapsed'. Partial counts as wrong for both.",
+ "cells": {
+  "S15": {
+   "role": "the only primary sweep cell where the rules disagree: price healthy, EPL collapsed",
+   "K": 16,
+   "N": 64,
+   "G": null,
+   "lambda": 0.09,
+   "margins": [
+    0.07273880218267441,
+    0.059600426746128365
+   ],
+   "close": false,
+   "price_prediction": "healthy",
+   "EPL": 4.065352147070352,
+   "EPL_prediction": "collapsed",
+   "observed_5000": {
+    "0": "collapsed",
+    "1": "collapsed"
+   }
+  },
+  "S12": {
+   "role": "close call (price margins of mixed sign); both rules collapsed",
+   "K": 32,
+   "N": 128,
+   "G": null,
+   "lambda": 0.09,
+   "margins": [
+    0.0211521562218666,
+    -0.0263986483693123
+   ],
+   "close": true,
+   "price_prediction": "collapsed",
+   "EPL": 4.069933767864891,
+   "EPL_prediction": "collapsed",
+   "observed_5000": {
+    "0": "collapsed",
+    "1": "collapsed"
+   }
+  },
+  "S6": {
+   "role": "close call (mixed sign); both rules collapsed; seed 1 was already healthy at 5,000",
+   "K": 64,
+   "N": 32,
+   "G": 8,
+   "lambda": 0.09,
+   "margins": [
+    0.02765245061814786,
+    -0.04311644105911255
+   ],
+   "close": true,
+   "price_prediction": "collapsed",
+   "EPL": 4.0,
+   "EPL_prediction": "collapsed",
+   "observed_5000": {
+    "0": "collapsed",
+    "1": "healthy"
+   }
+  },
+  "S3": {
+   "role": "close call; both rules collapsed",
+   "K": 64,
+   "N": 128,
+   "G": 32,
+   "lambda": 0.09,
+   "margins": [
+    -0.010489317107200573,
+    -0.043847112435102455
+   ],
+   "close": true,
+   "price_prediction": "collapsed",
+   "EPL": 4.0,
+   "EPL_prediction": "collapsed",
+   "observed_5000": {
+    "0": "collapsed",
+    "1": "collapsed"
+   }
+  },
+  "S9": {
+   "role": "control: price clearly collapsed (margin -0.083), EPL 2.0; expected to stay collapsed",
+   "K": 64,
+   "N": 64,
+   "G": 32,
+   "lambda": 0.09,
+   "margins": [
+    -0.08526054940819741,
+    -0.08007118092179297
+   ],
+   "close": false,
+   "price_prediction": "collapsed",
+   "EPL": 2.0,
+   "EPL_prediction": "collapsed",
+   "observed_5000": {
+    "0": "collapsed",
+    "1": "collapsed"
+   }
+  }
+ }
+}

@@ -451,3 +451,15 @@ Block-batch encoder (E3b trained with 8 × 16 blocks; E2 = kill-test cell 2), th
 - **Comparison (`kill_followup.py compare_jblock` → `jblock_compare.json`):** Jblock64 − J8, per seed and as the two-seed mean, with the same hierarchical bootstrap as §3b. Context only: Jblock64 − pilot J64, and Jblock64 − block E64_D64_C64.
 - **No prediction.** Exploratory.
 - **Scheduling:** queued after the item 3 B16 reference and the E3b seed-2 build (`242_jblock64_s{0,1}`), so it fills the gap while item 3 predictions are prepared and does not delay items 1–3.
+
+**Result (exploratory, development goals only, 76 per seed; S_unit mean %, hierarchical bootstrap 95% CI as §3b):**
+
+| Comparison | Seed 0 | Seed 1 | Two-seed mean |
+|---|---|---|---|
+| **Jblock64 − J8** | 53.6 − 43.8 = +9.9 [−5.7, +26.6] | 45.3 − 26.0 = +19.3 [+1.6, +37.0] | **+14.6 [+2.3, +26.0]** |
+| Jblock64 − J64 (context) | 53.6 − 14.1 = +39.6 | 45.3 − 6.2 = +39.1 | +39.3 [+26.3, +52.1] |
+| Jblock64 − block E64_D64_C64 (context) | 53.6 − 44.8 = +8.9 | 45.3 − 43.2 = +2.1 | +5.5 [−7.3, +18.8] |
+
+- Success counts: Jblock64 39 and 32 of 76; J8 31 and 19.
+- **Exploratory, two seeds, development goals.** Not a confirmatory result; it was not predicted.
+- The E3b J64-block plans (`243_jblock64_e3b_s{0,1}`) are an input to item F's recipe rule. They are not compared here.

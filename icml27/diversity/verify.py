@@ -52,6 +52,11 @@ def output_check(name):
 
         k, n = metric_count(SIG / "sweep_metrics.jsonl", sweep.run_name(m.group(1), int(m.group(2))), sweep.CKPTS)
         return k == n, f"sweep_metrics {k}/{n} checkpoints"
+    m = re.match(r"\d+_sweep_ext_(S\d+)_s(\d)\.sh$", name)
+    if m:
+        from icml27.diversity import sweep_ext
+        k, n = metric_count(sweep_ext.METRICS, sweep_ext.run_name(m.group(1), int(m.group(2))), sweep_ext.CKPTS)
+        return k == n, f"sweep_ext_metrics {k}/{n} checkpoints"
     m = re.match(r"\d+_bg_(B\w+)_s(\d)\.sh$", name)
     if m:
         from icml27.diversity import bg_test

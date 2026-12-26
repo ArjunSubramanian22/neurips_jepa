@@ -157,6 +157,33 @@ EPL = episodes per layout per batch.
   - plus 6 checkpoints × 38 runs of metrics at about 30 s each;
   - about 7–8 h of wall time in total.
 
+
+**Item 2 result (scored as frozen at 5,000 steps; `sweep_score.json`).**
+- 38 runs: 26 primary, 12 close calls, 0 partial.
+- Balanced accuracy on primary runs:
+
+| Rule | BA | Price − rule [95% CI] |
+|---|---|---|
+| Price | 0.92 | |
+| EPL | 1.00 | −0.08 [−0.25, 0.00] |
+| N | 0.60 | +0.32 [−0.06, +0.64] |
+| N/K | 0.51 | +0.40 [+0.16, +0.64] |
+| K | 0.49 | +0.43 [+0.25, +0.50] |
+
+- The price rule passes its own bar (BA ≥ 0.80). It beats K and N/K, but not N or EPL. By the frozen test, **EPL does as well**; on point estimates EPL does better.
+- **S15**, the only primary cell where the two rules disagree: price said healthy; both seeds were collapsed at 5,000 steps. **EPL beat the price rule on S15.** S15 is not called a success on any later evidence.
+- Close calls: price BA 0.83, EPL 0.83. S6 seed 1 escaped at 5,000; both rules had said collapsed.
+- Escape order: Kendall τ_b = 0.79 [0.61, 0.90]. Higher pressure → earlier escape; supported.
+
+**Item 2 POST-HOC extension (user decision 26 December 2026; predictions committed before training: `sweep_ext_predictions.json`).**
+- Resume S15, S12, S6, S3 and S9, both seeds, from their saved 5,000-step states to 20,000 steps on the original schedule. Each state is copied to a `_ext` run; the frozen runs are not written. Checkpoints 7,500 / 10,000 / 15,000 / 20,000.
+- **Predictions:**
+  - price rule: S15 ends healthy;
+  - EPL rule: S15 stays collapsed;
+  - S9 (control) stays collapsed under both rules;
+  - S12, S6 and S3: both rules say collapsed (price close calls).
+- **Post hoc.** It separates "not yet escaped" from "stays collapsed", and cannot change the sweep verdict above.
+
 ---
 
 ## Item 3: background test, redesigned to separate the price rule from the EPL rule (DESIGN RULES, 25 December 2026, written before any item 3 training)
