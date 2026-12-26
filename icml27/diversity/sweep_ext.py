@@ -36,7 +36,7 @@ def run_name(cell, seed):
 def prepare(cell, seed):
     """Copy the paused state of the frozen run into the extension run (once; atomic per file)."""
     src, dst = T.RUNS / SW.run_name(cell, seed), T.RUNS / run_name(cell, seed)
-    assert (src / "PAUSED_5000").exists(), f"{src} is not paused at 5,000"
+    assert (src / f"PAUSED_{smoke.pick(5000, 20)}").exists(), f"{src} is not paused"
     dst.mkdir(parents=True, exist_ok=True)
     if (dst / "state.pt").exists():
         return dst
