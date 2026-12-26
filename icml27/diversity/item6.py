@@ -16,6 +16,14 @@ Our training loop (as train.py): 20,000-step schedule (500 linear warmup, cosine
 official lr 5e-5 and weight decay 1e-3; gradient clip 1.0 (official); batch 128; fp32 (official: bf16, not used on
 MPS); gradient checkpointing in the ViT encoder (memory only; dropout is 0 in the encoder, so the forward is unchanged).
 Sampler: random batches (default) or block batches (G contexts per batch), data.Episodes.sample, unchanged.
+
+Amendment B1 (26 December 2026, user instruction, before any item 6 run; protocol section "Amendments"):
+  * if E2B is not healthy in both seeds at 5,000 steps, E2R and E2B (both seeds) resume to 10,000 steps on the same
+    20,000-step schedule; the 10,000-step class is then final and both are reported;
+  * if E2B is still not healthy at 10,000, one K = 8 random control (E2K8R, seed 0, 10,000 steps; kill_test's K = 8
+    layout subset, as sweep S11) runs; if it is not healthy either, the test is inconclusive (not evidence against
+    block batching);
+  * SADL's H statistics (f_H, erank, cos; sadl_metrics.py) are recorded beside Z's at every checkpoint.
 """
 
 import argparse
@@ -30,6 +38,7 @@ import torch.nn.functional as F
 
 from icml27.diversity import data, smoke, swap
 from icml27.diversity import kill_test as KT
+from icml27.diversity import sadl_metrics as SM
 from icml27.diversity import train as T
 from icml27.diversity.lewm_jepa import JEPA
 from icml27.diversity.lewm_module import MLP, SIGReg, ARPredictor, Embedder
@@ -37,10 +46,23 @@ from icml27.diversity.lewm_module import MLP, SIGReg, ARPredictor, Embedder
 OUT = smoke.path(Path("reports/icml27/diversity/item6"), "item6")
 METRICS = OUT / "metrics.jsonl"
 CKPTS = (500, 1000, 2000, 5000)
+EXT_STOP, EXT_CKPTS = 10000, (7500, 10000)
 STEPS, STOP, WARMUP, BATCH, LR, WD = 20000, 5000, 500, 128, 5e-5, 1e-3
 # cell: dataset pattern, G (None = random batches), role
 CELLS = {"E2R": ("e2_K64_s{s}", None, "primary"), "E2B": ("e2_K64_s{s}", 8, "primary"),
-         "E3bR": ("e3b_K64_s{s}@bg1024", None, "secondary"), "E3bB": ("e3b_K64_s{s}@bg1024", 32, "secondary")}
+         "E3bR": ("e3b_K64_s{s}@bg1024", None, "secondary"), "E3bB": ("e3b_K64_s{s}@bg1024", 32, "secondary"),
+         "E2K8R": ("e2_K64_s{s}", None, "control")}  # amendment B1: K = 8 layouts (KT.subset), 10,000 steps
+
+
+def subset(cell, seed):
+    return KT.subset(seed, 8) if cell == "E2K8R" else None
+
+
+def schedule(cell, extend=False):
+    """(stop, checkpoints) for a cell; extend = amendment B1's resume to 10,000 steps."""
+    if cell == "E2K8R" or extend:
+        return smoke.pick(EXT_STOP, 40), smoke.pick(CKPTS + EXT_CKPTS, (10, 20, 30, 40))
+    return smoke.pick(STOP, 20), smoke.pick(CKPTS, (10, 20))
 MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 
@@ -126,16 +148,19 @@ def run_name(cell, seed):
     return f"item6_{cell}_s{seed}"
 
 
-def train(cell, seed, device="mps"):
+def train(cell, seed, device="mps", extend=False):
     pattern, G, _ = CELLS[cell]
     name, dataset = run_name(cell, seed), pattern.format(s=seed)
-    steps, stop, ckpts = smoke.pick(STEPS, 30), smoke.pick(STOP, 20), smoke.pick(CKPTS, (10, 20))
+    steps = smoke.pick(STEPS, 50)
+    stop, ckpts = schedule(cell, extend)
     out = T.RUNS / name
     out.mkdir(parents=True, exist_ok=True)
     if (out / f"PAUSED_{stop}").exists():
         return out
     ds = data.Episodes(dataset)
     train_ep, _ = T.split_episodes(ds.meta["episodes"], seed)
+    if subset(cell, seed) is not None:
+        train_ep = train_ep[np.isin(ds.units[train_ep], subset(cell, seed))]
     torch.manual_seed(seed)
     mod = build(5 * ds.meta["action_dim"]).to(device)
     params = [p for p in mod.parameters() if p.requires_grad]
@@ -153,8 +178,12 @@ def train(cell, seed, device="mps"):
         rng.bit_generator.state = rng_state
     config = dict(name=name, dataset=dataset, cell=cell, seed=seed, steps=steps, stop_at=stop, lr=LR, weight_decay=WD,
                   batch=BATCH, layouts_per_batch=G, model="official LeWM model and loss (le-wm 8edfeb3)",
-                  precision="fp32", gradient_checkpointing=True, train_episodes=len(train_ep))
-    (out / "config.json").write_text(json.dumps(config, indent=1))
+                  precision="fp32", gradient_checkpointing=True, train_episodes=len(train_ep),
+                  layout_subset=subset(cell, seed))
+    if start:  # a resumed run keeps its first config.json; the resume is logged
+        (out / "log.jsonl").open("a").write(json.dumps({"step": start, "event": "resume", "stop_at": stop}) + "\n")
+    else:
+        (out / "config.json").write_text(json.dumps(config, indent=1))
     log = (out / "log.jsonl").open("a")
 
     def save_state(step):
@@ -203,12 +232,20 @@ class Encoder:
 
     @torch.no_grad()
     def __call__(self, pix):
+        """-> (H, Z), each (B, T, 192): H the CLS token the projector reads, Z = projector(H) = JEPA.encode's emb."""
         x = preprocess(torch.from_numpy(np.ascontiguousarray(pix)), self.device)
-        return self.mod.model.encode({"pixels": x})["emb"].float().cpu().numpy().astype(np.float64)
+        m = self.mod.model
+        b = x.shape[0]
+        h = m.encoder(x.flatten(0, 1), interpolate_pos_encoding=True).last_hidden_state[:, 0]  # as JEPA.encode
+        z = m.projector(h)
+        f = lambda u: u.view(b, -1, u.shape[-1]).float().cpu().numpy().astype(np.float64)  # noqa: E731
+        return f(h), f(z)
 
 
-def encode_eps(enc, ds, eps, frames=slice(None)):
-    return np.concatenate([enc(ds.pixels[eps[i : i + 8]][:, frames]) for i in range(0, len(eps), 8)])
+def encode_eps(enc, ds, eps, frames=slice(None), with_h=False):
+    out = [enc(ds.pixels[eps[i : i + 8]][:, frames]) for i in range(0, len(eps), 8)]
+    h, z = np.concatenate([o[0] for o in out]), np.concatenate([o[1] for o in out])
+    return (h, z) if with_h else z
 
 
 def split(z, groups):
@@ -236,11 +273,14 @@ def measure(run, which, device):
     ds = data.Episodes(cfg["dataset"])
     enc = Encoder(ck, ds, device)
     _, val = T.split_episodes(ds.meta["episodes"], cfg["seed"])
+    if cfg.get("layout_subset") is not None:
+        val = val[np.isin(ds.units[val], cfg["layout_subset"])]
     val = smoke.pick(val, val[:24])
     row = {"run": run, "checkpoint": which, "cell": cfg["cell"], "seed": cfg["seed"]}
     if cfg["cell"].startswith("E2"):
-        z = encode_eps(enc, ds, val)
+        hh, z = encode_eps(enc, ds, val, with_h=True)
         u = ds.units[val]
+        h_probe, z_probe = hh[:, ::5], z[:, ::5]
         sp = split(z, u)
         y = swap.state_features(ds.meta["env"], np.asarray(ds.states[val]))[..., :2]
         fit = np.zeros(len(val), bool)
@@ -255,7 +295,8 @@ def measure(run, which, device):
         per = max(2, 2048 // K)
         bal = np.concatenate([rng.choice(np.flatnonzero(ds.units == b), per, replace=False) for b in range(K)])
         bal = smoke.pick(bal, bal[:24])
-        sp = split(encode_eps(enc, ds, bal, slice(None, None, 5)), ds.units[bal])
+        h_probe, z_probe = encode_eps(enc, ds, bal, slice(None, None, 5), with_h=True)
+        sp = split(z_probe, ds.units[bal])
         zv = encode_eps(enc, ds, val)
         y = swap.state_features("e3b", np.asarray(ds.states[val]))[..., :2]
         fit = np.arange(len(val)) % 2 == 0
@@ -263,18 +304,21 @@ def measure(run, which, device):
         r2 = KT.ridge_r2(zv[fit].reshape(-1, d), y[fit].reshape(-1, 2), zv[~fit].reshape(-1, d), y[~fit].reshape(-1, 2))
         row.update(balanced_episodes=int(len(bal)), held_out_episodes=int(len(val)), by_background=sp)
     share = sp["within_group_share"]
+    row.update(SM.row("H", h_probe.reshape(-1, 192)), **SM.row("Z", z_probe.reshape(-1, 192)),
+               H_within_context_share=split(h_probe, ds.units[val] if cfg["cell"].startswith("E2") else ds.units[bal])[
+                   "within_group_share"], sadl_class_H=SM.sadl_class(SM.stats(h_probe.reshape(-1, 192))["f"]))
     row.update(within_context_share=share, r2=r2, r2_min=float(min(r2)), **{"class": classify(share, r2)},
                **{f"train_{k}": v for k, v in KT.log_window(run, which).items()})
     return row
 
 
-def do_metrics(cell, seed, device):
+def do_metrics(cell, seed, device, extend=False):
     run = run_name(cell, seed)
     done = set()
     if METRICS.exists():
         done = {(r["run"], r["checkpoint"]) for r in map(json.loads, METRICS.read_text().splitlines())}
     METRICS.parent.mkdir(parents=True, exist_ok=True)
-    for which in smoke.pick(CKPTS, (10, 20)):
+    for which in schedule(cell, extend)[1]:
         if (run, which) in done:
             continue
         row = measure(run, which, device)
@@ -283,32 +327,70 @@ def do_metrics(cell, seed, device):
             f.write(json.dumps(row) + "\n")
 
 
+def classes_at(step):
+    rows = map(json.loads, METRICS.read_text().splitlines()) if METRICS.exists() else []
+    return {(r["cell"], r["seed"]): r["class"] for r in rows if r["checkpoint"] == step}
+
+
+def gate(stage):
+    """Amendment B1. stage 5k: EXTEND if E2B is not healthy in both seeds at 5,000 steps (needs all four primary
+    rows). stage 10k: CONTROL if E2B is still not healthy in both seeds at 10,000 steps."""
+    step = smoke.pick(STOP, 20) if stage == "5k" else smoke.pick(EXT_STOP, 40)
+    c = classes_at(step)
+    need = [(x, s) for x in ("E2R", "E2B") for s in (0, 1)]
+    if any(k not in c for k in need):
+        res = {"decision": "INCOMPLETE", "missing": [k for k in need if k not in c]}
+    elif all(c[("E2B", s)] == "healthy" for s in (0, 1)):
+        res = {"decision": "NONE", "reason": f"E2B healthy in both seeds at {step}"}
+    else:
+        res = {"decision": "EXTEND" if stage == "5k" else "CONTROL",
+               "reason": f"E2B not healthy in both seeds at {step}"}
+    res["classes"] = {f"{k[0]}_s{k[1]}": v for k, v in c.items() if k in need}
+    (OUT / f"gate_{stage}.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))
+    print(f"GATE{stage.upper()}_{res['decision']}")
+
+
 def score():
     P = json.loads((Path("reports/icml27/diversity/item6") / "predictions.json").read_text())
-    last = smoke.pick(5000, 20)
-    rows = {(r["cell"], r["seed"]): r for r in map(json.loads, METRICS.read_text().splitlines()) if r["checkpoint"] == last}
-    runs = {f"{c}_s{s}": (rows[(c, s)]["class"] if (c, s) in rows else "not run") for c in CELLS for s in (0, 1)}
-    ok = lambda c, want: all(runs[f"{c}_s{s}"] in want for s in (0, 1))  # noqa: E731
-    out = {"runs": runs,
-           "primary_replication": ok("E2R", ("partial", "collapsed")) and ok("E2B", ("healthy",)),
-           "secondary_replication": ok("E3bR", ("partial", "collapsed")) and ok("E3bB", ("healthy",)),
-           "random_strictly_collapsed": {k: v == "collapsed" for k, v in runs.items() if "R_s" in k},
+    c5, c10 = classes_at(smoke.pick(STOP, 20)), classes_at(smoke.pick(EXT_STOP, 40))
+    extended = all((x, s) in c10 for x in ("E2R", "E2B") for s in (0, 1))
+    primary = c10 if extended else c5  # amendment B1: the 10,000-step class is final when the extension ran
+    cls = lambda d, x, s: d.get((x, s), "not run")  # noqa: E731
+    ok = lambda d, x, want: all(cls(d, x, s) in want for s in (0, 1))  # noqa: E731
+    out = {"runs_5000": {f"{x}_s{s}": cls(c5, x, s) for x in ("E2R", "E2B", "E3bR", "E3bB") for s in (0, 1)},
+           "runs_10000": {f"{x}_s{s}": cls(c10, x, s) for x in ("E2R", "E2B") for s in (0, 1)} if extended else "not run",
+           "primary_final_step": smoke.pick(EXT_STOP, 40) if extended else smoke.pick(STOP, 20),
+           "primary_replication": ok(primary, "E2R", ("partial", "collapsed")) and ok(primary, "E2B", ("healthy",)),
+           "secondary_replication": ok(c5, "E3bR", ("partial", "collapsed")) and ok(c5, "E3bB", ("healthy",)),
+           "random_strictly_collapsed": {f"E2R_s{s}": cls(primary, "E2R", s) == "collapsed" for s in (0, 1)} |
+                                        {f"E3bR_s{s}": cls(c5, "E3bR", s) == "collapsed" for s in (0, 1)},
            "predictions": P["cells"]}
+    k8 = cls(c10, "E2K8R", 0)
+    out["K8_control_10000"] = k8
+    if extended and not ok(c10, "E2B", ("healthy",)):
+        out["verdict"] = ("inconclusive: block batches not healthy and the K = 8 random control not healthy either "
+                          "(not evidence against block batching)") if k8 in ("partial", "collapsed") else \
+                         ("block batches not healthy at 10,000 while the K = 8 control is healthy" if k8 == "healthy"
+                          else "K = 8 control not run")
     (OUT / "score.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("op", choices=["train", "metrics", "score"])
+    ap.add_argument("op", choices=["train", "metrics", "gate5k", "gate10k", "score"])
     ap.add_argument("--cell")
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--extend", action="store_true", help="amendment B1: resume to 10,000 steps")
     ap.add_argument("--device", default="mps")
     a = ap.parse_args(argv)
     if a.op == "train":
-        train(a.cell, a.seed, a.device)
+        train(a.cell, a.seed, a.device, a.extend)
     elif a.op == "metrics":
-        do_metrics(a.cell, a.seed, a.device)
+        do_metrics(a.cell, a.seed, a.device, a.extend)
+    elif a.op in ("gate5k", "gate10k"):
+        gate(a.op[4:])
     else:
         score()
 

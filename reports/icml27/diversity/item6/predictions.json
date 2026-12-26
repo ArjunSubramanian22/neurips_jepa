@@ -31,6 +31,12 @@
    "G": 32,
    "role": "secondary",
    "prediction": "healthy"
+  },
+  "E2K8R": {
+   "data": "e2_K64_s{seed}, K=8 subset",
+   "G": null,
+   "role": "control (amendment B1, conditional)",
+   "prediction": "healthy (S11 with M1); if not healthy, the test is inconclusive"
   }
  },
  "seeds": [
@@ -42,5 +48,17 @@
   "primary": "E2R not healthy and E2B healthy in both seeds",
   "secondary": "E3bR not healthy and E3bB healthy in both seeds"
  },
- "reported_separately": "random cells strictly collapsed, per run; partial never called collapsed"
+ "reported_separately": "random cells strictly collapsed, per run; partial never called collapsed",
+ "amendments": [
+  {
+   "id": "B1",
+   "date": "2026-12-26",
+   "before_any_run": true,
+   "extension": "if E2B not healthy in both seeds at 5000: resume E2R and E2B (both seeds) to 10000 on the same schedule; 10000-step class final for the primary replication; both reported",
+   "control": "if E2B still not healthy at 10000: E2K8R (K=8 random, kill_test subset as S11, seed 0, 10000 steps); if not healthy either: inconclusive, not evidence against block batching",
+   "cost": "ask the user first if measured extension cost (incl. control) exceeds 20 job-hours",
+   "sadl_H": "f_H, erank(H), cos(H), H within-context share recorded at every checkpoint (descriptive)",
+   "reason": "official lr 5e-5 is 6x lower than M1's 3e-4; failure at 5000 could be undertraining"
+  }
+ ]
 }

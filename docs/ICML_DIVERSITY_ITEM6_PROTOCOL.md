@@ -72,6 +72,30 @@ The secondary cells are queued after the primary ones and are reported separatel
 2. `291_item6_{E2R,E2B}_s{0,1}`, the primary cells.
 3. `292_item6_{E3bR,E3bB}_s{0,1}`, the secondary cells.
 
-- **Release:** after the go/no-go chain ends, by a scratchpad release script.
-- **Memory:** if the smoke test shows MPS driver memory above 10 GB per job, the item 6 jobs run at most 2 at a time. That decision is made from the smoke log before release, and it depends on cost, not results.
+- **Release:** after the go/no-go chain ends, by a scratchpad release script (`release_item6.sh`). It waits until the go/no-go release script has exited and no go/no-go, B1024 planning or item F tuning job is waiting or running. It releases the secondary cells only if the smoke rate projects them at ≤ 20 job-hours.
+- **Memory** (amended 26 December 2026, before the smoke test or any run; resource rule only):
+  - The job's queue memory budget is set from the smoke log: max(3, ceil(peak MPS driver GB) + 1).
+  - The runner's 16 GB budget then limits how many item 6 jobs run at once.
+  - This replaces the earlier ">10 GB → at most 2 at a time" rule, which could have allowed two 11 GB jobs, above the 18 GB limit.
 - **Hours:** not yet measured. The ViT at 224 px with gradient checkpointing is estimated at 1–3 s per step, so roughly 1.5–4 h per run, 8 runs, and 12–32 job-hours. If the measured rate makes the secondary cells exceed 20 job-hours, they are labelled "not run" and the user is told. That rule depends on cost only.
+
+## Amendments (logged before any item 6 run)
+
+**B1 (26 December 2026, user instruction; no item 6 job, smoke test included, had started):**
+- **Reason:** the official learning rate (5e-5) is 6× lower than M1's (3e-4). A failure at 5,000 steps could therefore be undertraining rather than a failure of block batching.
+- **Extension:**
+  - If E2B is not healthy in both seeds at 5,000 steps (`293_item6_gate5k`), E2R and E2B, both seeds, resume to **10,000 steps** on the same 20,000-step schedule (`294_item6_ext_*`; new checkpoints at 7,500 and 10,000).
+  - The 10,000-step class is then **final** for the primary replication. The 5,000-step classes are reported beside it.
+- **Control:**
+  - If E2B is still not healthy in both seeds at 10,000 (`295_item6_gate10k`), one **K = 8 random control** runs: E2K8R, seed 0, 10,000 steps (`296`). It uses kill_test's K = 8 layout subset, the same one as sweep S11, which was healthy in both seeds with M1.
+  - If the control is also not healthy, the test is **inconclusive**: the official model at this budget does not learn a healthy E2 representation at all. It is then *not* evidence against block batching.
+  - If the control is healthy while E2B is not, that is reported as a failure of block batching with the official model.
+- **Cost:**
+  - Before releasing the extension, the measured seconds per step of the four primary runs give its cost: 4 × 5,000 × s/step.
+  - Before releasing the control, the cumulative extension cost includes the control's 10,000 steps.
+  - If either exceeds **20 job-hours**, the release script stops and the user is asked first.
+- **SADL's H statistics:** these are recorded at every checkpoint beside Z's.
+  - The statistics are f_H, erank(H) and cos(H) (`sadl_metrics.py`, definitions from the SADL PDF: App. A.1, Table 6, App. G), plus the within-context share of H. H is the CLS token the projector reads (SADL D.1: H = h_cls).
+  - They are descriptive. Classes are still from Z.
+  - *Disclosed expectation from the PDF, not a prediction:* SADL reports f_H ≈ 0.0001 at initialisation for this ViT, and MATH-attention LeWM training ending "degraded" (0.05 ≤ f_H < 0.5) in every seed (Table 1). Low f_H may therefore appear in every item 6 cell, whatever the sampler.
+- **Unchanged:** cells, seeds, predictions, the pass rules for the 5,000-step secondary cells, the classes, and "partial is never called collapsed". Resuming restores the CPU RNG and the sampler RNG. MPS dropout RNG is not saved, so a resumed run is not bit-identical to an uninterrupted one (disclosed).

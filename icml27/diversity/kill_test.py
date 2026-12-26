@@ -105,7 +105,8 @@ def measure(run, which, device):
     ck = torch.load(path, map_location=device, weights_only=False)
     cfg = ck["config"]
     ds = data.Episodes(cfg["dataset"])
-    model = WorldModel(cfg["encoder"], size=ds.meta["size"], action_dim=5 * ds.meta["action_dim"]).to(device)
+    model = WorldModel(cfg["encoder"], size=ds.meta["size"], action_dim=5 * ds.meta["action_dim"],
+                       norm=cfg.get("norm", "batch")).to(device)
     model.load_state_dict(ck["model"])
     model.eval()
     _, val = T.split_episodes(ds.meta["episodes"], cfg["seed"])

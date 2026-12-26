@@ -53,16 +53,19 @@ class ViTEncoder(nn.Module):
 
 
 class WorldModel(nn.Module):
-    def __init__(self, encoder="conv", size=64, action_dim=10, depth=4, heads=4, dim_head=48, mlp=768):
+    def __init__(self, encoder="conv", size=64, action_dim=10, depth=4, heads=4, dim_head=48, mlp=768, norm="batch"):
+        """norm (SADL check 2; default "batch" = unchanged): the normalisation inside projector and pred_proj,
+        "batch" BatchNorm1d or "layer" LayerNorm (the official module.MLP default)."""
         super().__init__()
+        norm_fn = {"batch": nn.BatchNorm1d, "layer": nn.LayerNorm}[norm]
         self.encoder = ConvEncoder(size=size) if encoder == "conv" else ViTEncoder(size=size)
-        self.projector = MLP(LATENT, 512, LATENT, norm_fn=nn.BatchNorm1d)
+        self.projector = MLP(LATENT, 512, LATENT, norm_fn=norm_fn)
         self.action_encoder = Embedder(input_dim=action_dim, smoothed_dim=action_dim, emb_dim=LATENT)
         self.predictor = ARPredictor(
             num_frames=HISTORY, depth=depth, heads=heads, mlp_dim=mlp, input_dim=LATENT,
             hidden_dim=LATENT, output_dim=LATENT, dim_head=dim_head, dropout=0.1,
         )
-        self.pred_proj = MLP(LATENT, 512, LATENT, norm_fn=nn.BatchNorm1d)
+        self.pred_proj = MLP(LATENT, 512, LATENT, norm_fn=norm_fn)
         self.sigreg = SIGReg(knots=17, num_proj=1024)
 
     @staticmethod

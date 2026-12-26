@@ -1,0 +1,28 @@
+{
+ "committed_before_training": true,
+ "protocol": "docs/ICML_DIVERSITY_SADL_CHECK2_PROTOCOL.md",
+ "change": "LayerNorm in place of BatchNorm1d in projector and pred_proj of M1",
+ "data": "e2_K64_s{seed}",
+ "seeds": [
+  0,
+  1
+ ],
+ "class_checkpoint": 5000,
+ "cells": {
+  "LR": {
+   "G": null,
+   "prediction": "not healthy (partial or collapsed)"
+  },
+  "LB": {
+   "G": 8,
+   "prediction": "healthy"
+  }
+ },
+ "prediction": "P1: LR not healthy in both seeds and LB healthy in both seeds",
+ "alternatives": {
+  "P2": "LR healthy in both seeds (collapse needs BatchNorm)",
+  "P3": "LR seeds disagree",
+  "inconclusive": "LB not healthy: propose no-normalisation variant, do not run"
+ },
+ "reported_separately": "LR strictly collapsed; H statistics descriptive"
+}

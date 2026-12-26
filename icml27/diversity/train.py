@@ -69,7 +69,7 @@ def split_episodes(n, seed, val_fraction=0.05):
 def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, device="mps",
           eval_every=1000, save_minutes=10.0, warmup=500, frozen_encoder=None, time_var=0.0, time_margin=0.5,
           idm=0.0, layouts_per_batch=None, layout_subset=None, stop_at=None, ckpt_steps=(), sigreg_weight=0.09,
-          sigreg_mode="batch"):
+          sigreg_mode="batch", norm="batch"):
     """frozen_encoder: run name whose encoder and projector are loaded and frozen; the
     action encoder, predictor and pred_proj are then trained from scratch on `dataset`
     with the prediction loss only (SIGReg on fixed latents is constant).
@@ -100,7 +100,7 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
     if stop_at is not None and (out / f"PAUSED_{stop_at}").exists():
         return out
     torch.manual_seed(seed)
-    model = WorldModel(encoder, size=data.meta["size"], action_dim=5 * data.meta["action_dim"]).to(device)
+    model = WorldModel(encoder, size=data.meta["size"], action_dim=5 * data.meta["action_dim"], norm=norm).to(device)
     reg_weight = sigreg_weight  # 0.09 unless a sweep cell sets it (item 2, lambda cells)
     if frozen_encoder:
         src = torch.load(RUNS / frozen_encoder / "final.pt", map_location=device, weights_only=False)
@@ -139,7 +139,7 @@ def train(name, dataset, steps, encoder="conv", lr=3e-4, batch=128, seed=0, devi
                   frozen_encoder=frozen_encoder, time_var=time_var, time_margin=time_margin, idm=idm)
     extra = dict(layouts_per_batch=layouts_per_batch, layout_subset=layout_subset, stop_at=stop_at,
                  ckpt_steps=list(ckpt_steps), sigreg_weight=None if sigreg_weight == 0.09 else sigreg_weight,
-                 sigreg_mode=None if sigreg_mode == "batch" else sigreg_mode)
+                 sigreg_mode=None if sigreg_mode == "batch" else sigreg_mode, norm=None if norm == "batch" else norm)
     config.update({k: v for k, v in extra.items() if v not in (None, [])})
     (out / "config.json").write_text(json.dumps(config, indent=1))
     log = (out / "log.jsonl").open("a")

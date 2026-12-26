@@ -101,6 +101,32 @@ def output_check(name):
         r = rows(base / env / f"{tag}_{recipe}_sealed_s{seed}.jsonl")
         n = len({x["goal_index"] for x in r})
         return n == want and len(r) == want, f"itemf final {n}/{want} sealed goals"
+    m = re.match(r"\d+_item6_ext_(E2R|E2B)_s(\d)\.sh$", name)
+    if m:  # item 6 amendment B1: resume to 10,000 steps
+        from icml27.diversity import item6
+        c = item6.CKPTS + item6.EXT_CKPTS
+        k, n = metric_count(REPO / item6.METRICS, item6.run_name(m.group(1), int(m.group(2))), c)
+        return k == n, f"item6 metrics {k}/{n} checkpoints (to 10,000)"
+    if re.match(r"\d+_item6_E2K8R_s0\.sh$", name):
+        from icml27.diversity import item6
+        c = item6.CKPTS + item6.EXT_CKPTS
+        k, n = metric_count(REPO / item6.METRICS, item6.run_name("E2K8R", 0), c)
+        return k == n, f"item6 K8 control metrics {k}/{n} checkpoints"
+    m = re.match(r"\d+_item6_(gate5k|gate10k|score)\.sh$", name)
+    if m:
+        f = REPO / "reports/icml27/diversity/item6" / {"gate5k": "gate_5k.json", "gate10k": "gate_10k.json", "score": "score.json"}[m.group(1)]
+        return f.exists(), f.name
+    if re.match(r"\d+[a-z]?_sadl_check1\.sh$", name):
+        r = rows(REPO / "reports/icml27/diversity/sadl/check1.jsonl")
+        return len(r) == 12, f"check1 rows {len(r)}/12"
+    m = re.match(r"\d+_sadl2_(LR|LB)_s(\d)\.sh$", name)
+    if m:
+        from icml27.diversity import sadl_check2 as C2
+        k, n = metric_count(REPO / C2.METRICS, C2.run_name(m.group(1), int(m.group(2))), C2.CKPTS)
+        return k == n, f"sadl2 metrics {k}/{n} checkpoints"
+    if re.match(r"\d+z?_sadl2_score\.sh$", name):
+        f = REPO / "reports/icml27/diversity/sadl/check2_score.json"
+        return f.exists(), f.name
     m = re.match(r"\d+_vicreg_(?:tune_w([\d.]+)|(VR|VB)_s(\d))\.sh$", name)
     if m:  # item 5, VICReg in place of SIGReg
         from icml27.diversity import vicreg_test as VT
@@ -159,7 +185,7 @@ def complete(name):
 
 
 FOLLOWUP = [f"210_follow_e3b_s{s}.sh" for s in (0, 1)] + [f"211_follow_e2_s{s}.sh" for s in (0, 1)]
-ITEM_RE = re.compile(r"\d+_(follow|item\d|sweep|bg|build|jblock64|itemf|analysis|b1024plan|dcs|item6|vicreg)_")
+ITEM_RE = re.compile(r"\d+[a-z]?_(follow|item\d|sweep|bg|build|jblock64|itemf|analysis|b1024plan|dcs|item6|vicreg|sadl|sadl2)_")
 
 
 def all_jobs():

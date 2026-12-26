@@ -1,0 +1,45 @@
+{
+ "committed_before_training": true,
+ "protocol": "docs/ICML_DIVERSITY_SIGREG_ITEMS.md, item 5",
+ "loss": "pred MSE + w * (mean relu(1 - sqrt(var + 1e-4)) + (1/25) * sum offdiag cov^2 / D), per frame over the batch",
+ "tuning": {
+  "data": "E2 K=8 random (kill_test subset, as S11), seed 0",
+  "weights": [
+   0.25,
+   0.5,
+   1,
+   2,
+   4
+  ],
+  "selection": "among healthy runs max R2min, ties to w closest to 1",
+  "if_none_healthy": "inconclusive; main cells not run"
+ },
+ "cells": {
+  "VR": {
+   "data": "e2_K64_s{seed}",
+   "G": null,
+   "prediction": "not healthy (partial or collapsed)"
+  },
+  "VB": {
+   "data": "e2_K64_s{seed}",
+   "G": 8,
+   "prediction": "healthy"
+  }
+ },
+ "seeds": [
+  0,
+  1
+ ],
+ "class_checkpoint": 5000,
+ "prediction": "VR not healthy and VB healthy, in both seeds",
+ "change_from_plan": "plan predicted block batches help less (variance hinge only); covariance term makes a context code cost >= nu(D/(n-1)-1): ~0.10 at random K64 vs ~1.06 at G8, so block batches predicted to help at least as much",
+ "amendments": [
+  {
+   "id": "V1",
+   "date": "2026-12-26",
+   "before_any_run": true,
+   "change": "tune on E2 K=8 random instead of K=16; stop as inconclusive if no weight healthy",
+   "reason": "S11 (K=8 random) was healthy in both seeds with SIGReg"
+  }
+ ]
+}

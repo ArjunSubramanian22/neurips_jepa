@@ -426,3 +426,54 @@ Files: `icml27/diversity/b1024_plan.py`; `reports/icml27/diversity/sigreg/b1024p
   - R² is 0.90–0.93 at 16 and 0.65–0.80 at 32–48. At 256 the seeds disagree (0.35 and 0.68). At 1,024 R² is negative (−3.1 and −2.5).
   - The only abrupt step in E3b is in R² between 256 and 1,024, and only two K values bracket it.
 - **Block batches in E3b at equal EPL:** B1024G32 (EPL 4) has a share of 0.59–0.61 and R² of 0.92. Random K = 32 (EPL ≈ 4.07) has a share of 0.50–0.51 and R² of 0.65–0.74. At the same EPL the block run is healthier, so EPL alone does not order the E3b runs. This is another way of seeing that the EPL cutoff did not transfer.
+
+---
+
+## Item 5: VICReg in place of SIGReg (FROZEN 26 December 2026, before any item 5 run; amendment V1 included)
+
+**Question.** Does the random-batch loss of state information, and its prevention by block batches, appear when VICReg replaces SIGReg? If it does not, the paper's claim is limited to SIGReg.
+
+**Loss** (`model.vicreg`, `reg_mode="vicreg"`):
+- pred MSE + w · [variance hinge + ν · covariance].
+- Variance hinge: mean_d relu(1 − sqrt(Var_batch z_d + 1e-4)).
+- Covariance: Σ_{i≠j} Cov_batch(z)_{ij}² / D, with ν = 1/25. That is VICReg's default 25 : 1 ratio of variance to covariance (Bardes et al. 2022), normalised so that w = 1 is the default ratio.
+- It is computed per frame over the batch, on the same tensor SIGReg used, then averaged over frames. The invariance term is the prediction loss.
+- Everything else is M1 and our loop, as kill cells 1–2: E2, batch 128, AdamW 3e-4, the 20,000-step schedule paused at 5,000.
+
+**Tuning (amendment V1, user instruction, before any run):**
+- The weight w ∈ {0.25, 0.5, 1, 2, 4} is tuned on **E2 K = 8 random batches**, using kill_test's K = 8 subset, the same as sweep S11. Seed 0, class at 5,000 steps.
+- K = 8 replaces the earlier K = 16 because S11 was healthy in both seeds with SIGReg. The tuning setting is therefore one where the regulariser is known to be able to work. It is development data.
+- **Selection:** among healthy runs, the highest R²min; ties go to the weight closest to 1.
+- **If no weight is healthy:** item 5 stops, reported as "inconclusive", and the main cells are **not run**. `302_vicreg_select` releases them only on SELECT_RUN_MAIN.
+- Tuning budget: 5 weights × 1 seed. This is comparable to the cells block batching had in the sweep. No tuning happens on the main cells.
+
+**Main cells** at the selected weight, seeds 0 and 1:
+- VR: E2 K64 random batches;
+- VB: E2 K64 block batches, G = 8.
+
+**Prediction (one, both seeds): VR not healthy (partial or collapsed), and VB healthy.**
+- `vicreg_test.score` sets `prediction_met` by exactly this rule.
+- Whether VR is strictly collapsed is reported separately. Partial is never called collapsed.
+
+**Change from the original plan** (`ICML_DIVERSITY_SIGREG_PLAN.md`, row C). That plan predicted that "a per-dimension std hinge is satisfiable by K ≥ 2 well-separated atoms, so layout identity is cheap at every K and block batches help less."
+- **What it missed:** that argument considered only the variance hinge. The covariance term changes it.
+  - A pure context code with n distinct contexts in a batch has covariance rank ≤ n − 1.
+  - With unit variance in all D = 192 dimensions, the off-diagonal term is then at least ν(D/(n − 1) − 1) per unit weight.
+- **The numbers:**
+
+  | Batch | Distinct contexts n | Bound ν(D/(n − 1) − 1) |
+  |---|---|---|
+  | Random K64, N = 128 | about 55 | 0.10 |
+  | Block G8 | 8 | 1.06 |
+  | Random K8 | 8 | 1.06 |
+
+  A healthy full-rank code costs 0.02 (rank-127 minimum) to 0.06 (Gaussian sample).
+- **What follows:** a context code is cheap under random K64 batches and roughly 25× more expensive under G8. Under SIGReg, our measured price ratio between those two batch types is about 5×, from r ≈ 3 against 16.
+- So we now predict that block batches help **at least as much** under VICReg as under SIGReg. We do **not** predict that they help less.
+- This is a desk calculation, fixed before any VICReg run. Whether the low random-batch price leads to collapse at all is the uncertain part.
+
+**Jobs:**
+- `300_smoke_vicreg`, then `301_vicreg_tune_w{0.25,0.5,1,2,4}`;
+- `302_vicreg_select`, which gates `303_vicreg_{VR,VB}_s{0,1}`;
+- `304_vicreg_score`.
+- About 9 runs × 25 min. They are released after SADL check 2.
