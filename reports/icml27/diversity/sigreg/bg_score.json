@@ -1,0 +1,389 @@
+{
+ "complete": true,
+ "missing": [],
+ "runs": [
+  {
+   "cell": "B32",
+   "seed": 0,
+   "role": "disagreement (primary)",
+   "observed": "partial",
+   "share": 0.5039480894582826,
+   "r2_min": 0.7365089358446676,
+   "price_prediction": "healthy",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     500,
+     "healthy"
+    ],
+    [
+     1000,
+     "healthy"
+    ],
+    [
+     2000,
+     "healthy"
+    ],
+    [
+     5000,
+     "partial"
+    ]
+   ]
+  },
+  {
+   "cell": "B32",
+   "seed": 1,
+   "role": "disagreement (primary)",
+   "observed": "partial",
+   "share": 0.5062150144059879,
+   "r2_min": 0.696792941263817,
+   "price_prediction": "healthy",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     500,
+     "healthy"
+    ],
+    [
+     1000,
+     "healthy"
+    ],
+    [
+     2000,
+     "healthy"
+    ],
+    [
+     5000,
+     "partial"
+    ]
+   ]
+  },
+  {
+   "cell": "B32",
+   "seed": 2,
+   "role": "disagreement (primary)",
+   "observed": "partial",
+   "share": 0.507031470765671,
+   "r2_min": 0.6514228989132942,
+   "price_prediction": "healthy",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     500,
+     "partial"
+    ],
+    [
+     1000,
+     "healthy"
+    ],
+    [
+     2000,
+     "healthy"
+    ],
+    [
+     5000,
+     "partial"
+    ]
+   ]
+  },
+  {
+   "cell": "B48",
+   "seed": 0,
+   "role": "disagreement (primary)",
+   "observed": "partial",
+   "share": 0.3924334529547243,
+   "r2_min": 0.7586591462224672,
+   "price_prediction": "healthy",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     500,
+     "healthy"
+    ],
+    [
+     1000,
+     "partial"
+    ],
+    [
+     2000,
+     "partial"
+    ],
+    [
+     5000,
+     "partial"
+    ]
+   ]
+  },
+  {
+   "cell": "B48",
+   "seed": 1,
+   "role": "disagreement (primary)",
+   "observed": "partial",
+   "share": 0.3773253848394885,
+   "r2_min": 0.7995689268665733,
+   "price_prediction": "healthy",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     500,
+     "healthy"
+    ],
+    [
+     1000,
+     "partial"
+    ],
+    [
+     2000,
+     "partial"
+    ],
+    [
+     5000,
+     "partial"
+    ]
+   ]
+  },
+  {
+   "cell": "B48",
+   "seed": 2,
+   "role": "disagreement (primary)",
+   "observed": "partial",
+   "share": 0.3882203875452713,
+   "r2_min": 0.7174310270883804,
+   "price_prediction": "healthy",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     500,
+     "partial"
+    ],
+    [
+     1000,
+     "partial"
+    ],
+    [
+     2000,
+     "partial"
+    ],
+    [
+     5000,
+     "partial"
+    ]
+   ]
+  },
+  {
+   "cell": "B256",
+   "seed": 0,
+   "role": "both rules collapsed (primary-design requirement; scored and listed, not in the head-to-head)",
+   "observed": "partial",
+   "share": 0.05235486550712421,
+   "r2_min": 0.35373597782719957,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     500,
+     "partial"
+    ],
+    [
+     1000,
+     "partial"
+    ],
+    [
+     2000,
+     "partial"
+    ],
+    [
+     5000,
+     "partial"
+    ]
+   ]
+  },
+  {
+   "cell": "B256",
+   "seed": 1,
+   "role": "both rules collapsed (primary-design requirement; scored and listed, not in the head-to-head)",
+   "observed": "partial",
+   "share": 0.06415891570226051,
+   "r2_min": 0.6842827691747715,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": false,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     500,
+     "partial"
+    ],
+    [
+     1000,
+     "partial"
+    ],
+    [
+     2000,
+     "partial"
+    ],
+    [
+     5000,
+     "partial"
+    ]
+   ]
+  },
+  {
+   "cell": "B1024",
+   "seed": 0,
+   "role": "both rules collapsed (listed; random-batch partner of the block cell)",
+   "observed": "collapsed",
+   "share": 0.007667574747834418,
+   "r2_min": -3.1417967868194125,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": true,
+   "EPL_correct": true,
+   "trajectory": [
+    [
+     500,
+     "partial"
+    ],
+    [
+     1000,
+     "partial"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ]
+   ]
+  },
+  {
+   "cell": "B1024",
+   "seed": 1,
+   "role": "both rules collapsed (listed; random-batch partner of the block cell)",
+   "observed": "collapsed",
+   "share": 0.011302439006198945,
+   "r2_min": -2.539276936331911,
+   "price_prediction": "collapsed",
+   "EPL_prediction": "collapsed",
+   "price_correct": true,
+   "EPL_correct": true,
+   "trajectory": [
+    [
+     500,
+     "partial"
+    ],
+    [
+     1000,
+     "partial"
+    ],
+    [
+     2000,
+     "collapsed"
+    ],
+    [
+     5000,
+     "collapsed"
+    ]
+   ]
+  },
+  {
+   "cell": "B1024G32",
+   "seed": 0,
+   "role": "secondary: block cell, 32 backgrounds x 4 episodes; the rules disagree here but it is not in the primary test (frozen design: block cell is secondary)",
+   "observed": "healthy",
+   "share": 0.5927009098683068,
+   "r2_min": 0.9203675384824608,
+   "price_prediction": "healthy",
+   "EPL_prediction": "collapsed",
+   "price_correct": true,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     500,
+     "healthy"
+    ],
+    [
+     1000,
+     "healthy"
+    ],
+    [
+     2000,
+     "healthy"
+    ],
+    [
+     5000,
+     "healthy"
+    ]
+   ]
+  },
+  {
+   "cell": "B1024G32",
+   "seed": 1,
+   "role": "secondary: block cell, 32 backgrounds x 4 episodes; the rules disagree here but it is not in the primary test (frozen design: block cell is secondary)",
+   "observed": "healthy",
+   "share": 0.606846026177999,
+   "r2_min": 0.915019667978082,
+   "price_prediction": "healthy",
+   "EPL_prediction": "collapsed",
+   "price_correct": true,
+   "EPL_correct": false,
+   "trajectory": [
+    [
+     500,
+     "healthy"
+    ],
+    [
+     1000,
+     "healthy"
+    ],
+    [
+     2000,
+     "healthy"
+    ],
+    [
+     5000,
+     "healthy"
+    ]
+   ]
+  }
+ ],
+ "primary": {
+  "price_correct": 0,
+  "EPL_correct": 0,
+  "of": 6,
+  "partial": 6,
+  "price_beats_EPL": false
+ },
+ "both_collapsed_cells_correct": {
+  "B256": [
+   false,
+   false
+  ],
+  "B1024": [
+   true,
+   true
+  ]
+ },
+ "secondary_best_EPL_cutoff": {
+  "cutoff_healthy_if_at_least": 8.002067881321238,
+  "accuracy": 0.8571428571428571,
+  "n_runs": 14,
+  "frozen_cutoff_accuracy": 0.8571428571428571
+ }
+}

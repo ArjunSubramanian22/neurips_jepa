@@ -29,8 +29,8 @@ This file is the resume point after any interruption. Update it at every decisio
 - **Disagreement cells, read from the finished files:** all 6 runs are **partial** at 5,000 steps.
   - B48 seed 1 has R²min 0.7996 < 0.80. It is not reclassified; the threshold is unchanged.
   - Price 0/6, EPL 0/6. **The price rule does not beat EPL, so it is dropped as a headline claim.**
-- **Still running:** B256 s0/s1 and B1024 s1.
-- **When all 12 are verified:** run `python3.13 -m icml27.diversity.bg_test score`, write the result into ITEMS.md, and report every run.
+- **SCORED (all 12 verified):** B1024 collapsed in both seeds; B256 partial in both (both rules wrong); B1024G32 healthy in both. Result in ITEMS.md.
+- **Probe analysis: done** (ITEMS.md).
 
 **Post-hoc probe analysis** (`bg_probe.py`, job `249_analysis_bgprobe`, analysis only):
 - Probes compared: pooled linear, background-mean removed, per-background, and a small MLP.

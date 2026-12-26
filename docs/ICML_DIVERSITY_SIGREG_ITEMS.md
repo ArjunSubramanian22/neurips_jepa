@@ -274,6 +274,35 @@ No sealed layout is opened.
 
 
 
+
+**Item 3 RESULT (scored exactly as frozen; `bg_score.json`; all 12 runs verified; class at 5,000 steps).**
+
+| Cell | Seed | Class | Share | R²min | Price | EPL | Trajectory (500 / 1k / 2k / 5k) |
+|---|---|---|---|---|---|---|---|
+| B32 | 0 | partial | 0.504 | 0.737 | healthy ✗ | collapsed ✗ | H H H P |
+| B32 | 1 | partial | 0.506 | 0.697 | healthy ✗ | collapsed ✗ | H H H P |
+| B32 | 2 | partial | 0.507 | 0.651 | healthy ✗ | collapsed ✗ | P H H P |
+| B48 | 0 | partial | 0.392 | 0.759 | healthy ✗ | collapsed ✗ | H P P P |
+| B48 | 1 | partial | 0.377 | 0.7996 | healthy ✗ | collapsed ✗ | H P P P |
+| B48 | 2 | partial | 0.388 | 0.717 | healthy ✗ | collapsed ✗ | P P P P |
+| B256 | 0 | partial | 0.052 | 0.354 | collapsed ✗ | collapsed ✗ | P P P P |
+| B256 | 1 | partial | 0.064 | 0.684 | collapsed ✗ | collapsed ✗ | P P P P |
+| B1024 | 0 | collapsed | 0.008 | −3.14 | collapsed ✓ | collapsed ✓ | P P C C |
+| B1024 | 1 | collapsed | 0.011 | −2.54 | collapsed ✓ | collapsed ✓ | P P C C |
+| B1024G32 (block, secondary) | 0 | healthy | 0.593 | 0.920 | healthy ✓ | collapsed ✗ | H H H H |
+| B1024G32 (block, secondary) | 1 | healthy | 0.607 | 0.915 | healthy ✓ | collapsed ✗ | H H H H |
+
+- **Primary: price 0/6, EPL 0/6.** All 6 disagreement runs are partial. **The price rule does not beat EPL.** As stated in advance, it is **dropped as a headline claim**, and EPL becomes the practical rule.
+  - B48 seed 1 (R² 0.7996) is not reclassified; the 0.80 threshold is unchanged.
+- **Both-collapsed cells:**
+  - B1024 collapsed in both seeds; both rules right.
+  - B256 was partial in both seeds, with shares of 0.052 and 0.064, just above the 0.05 cutoff. Both rules are wrong there.
+- **The EPL cutoff did not transfer:**
+  - B32 and B48 did not collapse;
+  - the block cell B1024G32 (EPL 4.0) was healthy in both seeds at every checkpoint.
+  - On all 14 item 3 runs (B16 included), the frozen cutoff 5.16 has accuracy 0.86. The best fitted cutoff (healthy if EPL ≥ 8.0) also has 0.86 (secondary; post hoc).
+- **Price rule on the secondary block cell:** right in both seeds. It is not part of the primary test.
+
 **Item 3 POST-HOC probe analysis (analysis only, no training; no class is changed).** Output: `bg_probe.jsonl`; code: `bg_probe.py`.
 
 **Question:** why did pooled linear position R² fall between 2,000 and 5,000 steps in B32 and B48, while the variance within backgrounds rose?
