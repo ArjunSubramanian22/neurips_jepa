@@ -46,6 +46,17 @@ GRID = {
     "f": [dict(sigreg_mode="layout", sigreg_weight=w, layouts_per_batch=8) for w in (0.03, 0.09, 0.27)],
 }
 DEVCHECK = {"fr": dict(sigreg_mode="layout", sigreg_weight=0.09)}  # development only: per-layout SIGReg, random batches
+# Amendment F2 (26 December 2026; user decision AFTER seeing the E2 tuning scores; protocol section 10). Added
+# configurations, appended so indices 0-2 are unchanged; they enter selection like the others:
+#   f3: per-layout SIGReg at lambda 0.72 = 0.09 x 128/16 (a constant code costs 6.43 x lambda in groups of 16
+#       against 51.46 x lambda in a batch of 128; measured with the module's SIGReg), both environments;
+#   e3: TC-SIGReg at lambda 0.81 (the E2 best, 0.27, sat at the grid edge), both environments;
+#   frx: development check fr at lambda 0.72, E2 only.
+GRID["f"].append(dict(sigreg_mode="layout", sigreg_weight=0.72, layouts_per_batch=8))
+GRID["e"].append(dict(sigreg_mode="tc", sigreg_weight=0.81))
+DEVCHECK["frx"] = dict(sigreg_mode="layout", sigreg_weight=0.72)
+ADDED_AFTER_E2_SCORES = {"e": [3], "f": [3], "devcheck": ["frx"]}
+COLLAPSE_STD = 1e-3  # train.py stops a run when validation latent_std falls below this (FloatingPointError)
 FIXED = {"a": {}, "g": {}, "h": dict(batch=512, warmup=125)}
 DEFAULT_CFG = {"b": 1, "c": 1, "d": 1, "e": 1, "f": 1}
 E3B_GUARD = 10.0  # selection constraint: E3b development success >= arm a's minus this many points
@@ -153,11 +164,32 @@ def choose_recipe():
 
 
 # -------------------------------------------------------------------------------------------------------- selection
-def dev_rate(env, arm, cfg):
+def collapse_stopped(run):
+    """True only if the run's own training log shows train.py's collapsed-latents stop: no final.pt, and the last
+    validation row has latent_std < COLLAPSE_STD (the exact condition under which train.py raises)."""
+    d = T.RUNS / run
+    if (d / "final.pt").exists() or not (d / "log.jsonl").exists():
+        return False
+    val = [r for r in map(json.loads, (d / "log.jsonl").read_text().splitlines()) if "latent_std" in r]
+    return bool(val) and val[-1]["latent_std"] < COLLAPSE_STD
+
+
+def dev_result(env, arm, cfg):
+    """Development success (layout mean, %) and status. Amendment F2: a tuning run stopped for collapsed latents
+    scores 0 in that environment and is listed as "collapsed". Any other missing plan file raises."""
     rec = arm_recipe(arm)
     p = OUT / env / f"{tag_of(arm, cfg)}_{rec}_val_s{TUNE_SEED}.jsonl"
+    if not p.exists():
+        run = names(env, arm, cfg, TUNE_SEED)["enc"]
+        if collapse_stopped(run):
+            return 0.0, "collapsed"
+        raise FileNotFoundError(f"{p} missing and {run} shows no collapsed-latents stop")
     rows = [json.loads(l) for l in p.read_text().splitlines()]
-    return S4.raw(rows)["S_unit_mean"]
+    return S4.raw(rows)["S_unit_mean"], "planned"
+
+
+def dev_rate(env, arm, cfg):
+    return dev_result(env, arm, cfg)[0]
 
 
 def select():
@@ -165,9 +197,13 @@ def select():
     those with E3b >= arm a's E3b - E3B_GUARD (if none qualifies: the highest E3b); ties within 1e-9 go to the source
     default (index 1), then to the lower index. Secondary: best configuration per environment."""
     a_e3b = dev_rate("e3b", "a", None)
-    res = {"a_e3b_dev": a_e3b, "guard": E3B_GUARD, "arms": {}}
+    res = {"a_e3b_dev": a_e3b, "guard": E3B_GUARD, "arms": {}, "added_after_e2_scores": ADDED_AFTER_E2_SCORES}
     for arm in GRID:
-        rows = [{"cfg": c, "e2": dev_rate("e2", arm, c), "e3b": dev_rate("e3b", arm, c)} for c in range(3)]
+        rows = []
+        for c in range(len(GRID[arm])):
+            (e2, s2), (e3, s3) = dev_result("e2", arm, c), dev_result("e3b", arm, c)
+            rows.append({"cfg": c, "kwargs": GRID[arm][c], "e2": e2, "e3b": e3, "status_e2": s2, "status_e3b": s3,
+                         "added_after_e2_scores": c in ADDED_AFTER_E2_SCORES.get(arm, [])})
         for r in rows:
             r["mean"] = (r["e2"] + r["e3b"]) / 2
             r["qualifies"] = r["e3b"] >= a_e3b - E3B_GUARD
@@ -177,6 +213,7 @@ def select():
         best = max(pool or rows, key=key)
         res["arms"][arm] = {"configs": rows, "selected": best["cfg"], "selected_kwargs": GRID[arm][best["cfg"]],
                             "no_config_qualified": not pool,
+                            "selected_at_grid_edge": best["cfg"] in (0, len(rows) - 1),
                             "secondary_best_e2": max(rows, key=lambda r: r["e2"])["cfg"],
                             "secondary_best_e3b": max(rows, key=lambda r: r["e3b"])["cfg"]}
     (OUT / "selected.json").write_text(json.dumps(res, indent=1))
@@ -228,11 +265,36 @@ def sealed_goals(env):
     return [(r[0], r[1], units[r[0]][1], np.array(r[2]), np.array(r[3]), r[4], r[5]) for r in raw]
 
 
+def collapsed_rows(env, seed, label, goals):
+    """Amendment F2, final runs: a seed whose training stops for collapsed latents scores 0 on every sealed goal of
+    that environment. Same row keys as pilot.evaluate (goal_index, unit, ...), success False, status "collapsed"."""
+    return [{"env": env, "seed": seed, "cell": label, "goal_index": i, "unit": g[0], "unit_seed": g[1],
+             "difficulty": g[5], "stratum": g[6], "start": np.asarray(g[3]).tolist(),
+             "target": np.asarray(g[4]).tolist(), "success": False, "status": "collapsed"}
+            for i, g in enumerate(goals)]
+
+
 def final(env, arm, seed):
     assert arm not in DEVCHECK and seed in final_seeds(env, arm), (env, arm, seed)
     sel = json.loads((OUT / "selected.json").read_text())
     cfg = sel["arms"][arm]["selected"] if arm in GRID else None
-    return plan(env, arm, cfg, seed, arm_recipe(arm), "sealed", goal_rows=sealed_goals(env))
+    goals = sealed_goals(env)
+    try:
+        return plan(env, arm, cfg, seed, arm_recipe(arm), "sealed", goal_rows=goals)
+    except FloatingPointError:
+        n = names(env, arm, cfg, seed)
+        if not collapse_stopped(n["enc"]):
+            raise  # any other failure (nonfinite loss, missing file) is a real error
+        label = f"{tag_of(arm, cfg)}_{arm_recipe(arm)}_sealed"
+        out = OUT / env / f"{label}_s{seed}.jsonl"
+        rows = collapsed_rows(env, seed, label, goals)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.with_suffix(".tmp").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+        out.with_suffix(".tmp").replace(out)
+        with open(OUT / "summary.jsonl", "a") as f:
+            f.write(json.dumps({"env": env, "seed": seed, "cell": label, "run": n["enc"], "goals": len(rows),
+                                "success": 0, "rate": 0.0, "status": "collapsed"}) + "\n")
+        return out
 
 
 # --------------------------------------------------------------------------------------------------------- analysis

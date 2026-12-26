@@ -80,7 +80,7 @@ def output_check(name):
         r = rows(SIG / "jblock" / env / f"Jblock64_s{m.group(2)}.jsonl")
         n = len({x["goal_index"] for x in r})
         return n == GOALS[env] and len(r) == GOALS[env], f"Jblock64 {env} plan file {n}/{GOALS[env]} goals"
-    m = re.match(r"\d+_itemf_tune_(e2|e3b)_([a-h]\d?|fr)\.sh$", name)
+    m = re.match(r"\d+_itemf_tune_(e2|e3b)_([a-h]\d?|frx?)\.sh$", name)
     if m:
         env, tag = m.groups()
         r = rows(REPO / f"reports/icml27/diversity/itemf/{env}/{tag}_joint_val_s0.jsonl") or \

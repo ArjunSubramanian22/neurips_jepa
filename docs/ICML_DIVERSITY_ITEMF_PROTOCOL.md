@@ -162,6 +162,42 @@ Every arm uses the M1 model (64-pixel conv encoder, LeWM predictor, BatchNorm pr
 3. **Disk:** deletion follows the rule in §7 only.
 4. **RAM:** the slot and guard rules are in §7.
 
+## 10. Amendment F2 (26 December 2026; user decisions AFTER the E2 tuning scores were seen; committed before selection and before any added configuration ran)
+
+**Logged as post hoc for tuning.** The E2 development scores were known when this was decided: f 34 and 32 goals of 76 at λ 0.09 and 0.27, f0 stopped; e 7, 5 and 23. The E3b tuning runs were still in progress, and selection had not been run.
+
+**1. Collapsed tuning runs are results.** Two tuning runs stopped at train.py's collapsed-latents guard (validation latent_std < 1e-3):
+- `F_e2_f0_s0` stopped at step 7,000, with logged SIGReg 6.4328, equal to the constant-code floor of 6.433 for groups of 16.
+- `F_e2_fr_s0` stopped at step 11,000, with logged SIGReg 1.140; the predicted constant-code floor for random K64 batches is 1.144.
+
+Neither run is retried.
+- **Tuning rule (`itemf.dev_result`, used by `select`):** a configuration whose plan file is missing scores 0 in that environment and is listed as "collapsed". This applies only if its training log shows the stop: no `final.pt`, and the last validation row has latent_std < 1e-3. Any other missing file raises an error. Unit tests: `tests/test_itemf.py::test_f2_*`.
+- **Final runs (`itemf.final`):** the same case is handled the same way. A final seed whose training stops for collapsed latents gets a row for every sealed goal of that environment, with success = False and status "collapsed". Its summary line says "collapsed". It enters every contrast and every bootstrap like any other seed and is not retried.
+  - A FloatingPointError without the logged stop, such as a nonfinite loss after its retry, is re-raised: that is a failed job, not a result.
+  - A collapsed seed's sealed goals are opened by the same single `sealed_goals` call as every other final run; nothing is opened twice.
+
+**2. Added configurations, for fair baselines.** They are appended at index 3, so indices 0–2 are unchanged, and they enter selection under the unchanged rule (§3). selected.json marks them `added_after_e2_scores`.
+
+| Tag | Arm | Setting | Environments | Reason |
+|---|---|---|---|---|
+| f3 | f | per-layout SIGReg λ 0.72, 8 × 16 blocks | E2, E3b | scale match (below) |
+| e3 | e | TC-SIGReg λ 0.81 | E2, E3b | the E2 best (λ 0.27) is at the grid edge |
+| frx | fr (development check) | per-layout SIGReg λ 0.72, random batches | E2 only | scale check |
+
+- **Scale verification, before adding f3** (desk computation with the module's own `SIGReg` and `group_sigreg`; `test_f2_constant_code_price_ratio`):
+  - The Epps–Pulley statistic is multiplied by the sample count, so a constant code costs e·n, with e = 0.40205 at the constant 0, its minimum.
+  - **Per group of 16:** 6.4328. **Per batch of 128:** 51.462. The ratio is exactly 8.
+  - Group mode weights each group by n_g/B, so the 8 × 16 block price equals the single-group price, 6.4328.
+  - λ = 0.72 = 0.09 × 128/16 gives 0.72 × 6.433 = 4.63, equal to the original loss's 0.09 × 51.46 = 4.63.
+- **frx stays weaker:**
+  - In random K64 batches of 128, E[Σ over groups with n_g > 1 of n_g²/B] = 2.85, simulated, so the constant-code price is 1.144.
+  - At λ 0.72 the price is 0.82, still 5.6× below the original 4.63.
+  - **So the paper may not claim that per-layout SIGReg fails on random batches in general,** only that it failed at the settings tested.
+- **Cost:** 5 tuning jobs at about 1.6 h each, 8 job-hours. They run in the queue before selection.
+- **Edge rule for the report:** selected.json records `selected_at_grid_edge` per arm. The ready-for-review report says if any winner, including the added ones, is still at an edge.
+
+**3. Other arms: scale and edge check (desk; nothing changed without the user's approval).** This is reported in the ready-for-review note. Arm c's E2 best (IDM 0.1) is at the lower edge, and its IDM loss is flat, so it is raised as a question.
+
 ## 8. Not done here
 
 - Item G stays on hold.
