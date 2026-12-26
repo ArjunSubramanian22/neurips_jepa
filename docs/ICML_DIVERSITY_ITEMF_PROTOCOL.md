@@ -1,6 +1,6 @@
 # Item F: closed-loop planning on unseen sealed layouts — PROTOCOL DRAFT (not frozen)
 
-Status: draft written 25 December 2026, for the user's code review. **No sealed layout is opened and no final training run is started.** Runner: `icml27/diversity/itemf.py`. Tests: `tests/test_itemf.py`, `tests/test_itemf_losses.py`. Power: `icml27/diversity/itemf_power.py` → `reports/icml27/diversity/itemf/power.json`.
+Status: draft written 25 December 2026, for the user's code review. Amended the same evening (user decisions, before any tuning result existed; §9). **No sealed layout is opened and no final training run is started.** Runner: `icml27/diversity/itemf.py`. Tests: `tests/test_itemf.py`, `tests/test_itemf_losses.py`. Power: `icml27/diversity/itemf_power.py` → `reports/icml27/diversity/itemf/power.json`.
 
 ## 1. Questions (unseen layouts: sealed interpolation sets, E2 327000+ and E3b 347000+)
 
@@ -19,7 +19,7 @@ Every arm uses the M1 model (64-pixel conv encoder, LeWM predictor, BatchNorm pr
 | c | Original loss + inverse-dynamics MLP on (z_t, z_{t+1}) → the 5-step action block (weight tuned) | 64 | IDM terms as in H-JEPA (2610.06805, App. K) and SMWM/NoGaussian. Ours is a 3-layer MLP (512 hidden), MSE to normalised actions, added to the full LeWM loss. H-JEPA's weight scale (100 on its loss) does not transfer, so we tune on our scale. |
 | d | Original loss + PLDM across-time variance hinge, weight × mean relu(0.5 − sqrt(Var_t z + 1e-4)) (weight tuned) | 64 | PLDM (arXiv 2502.14819, App. D.1.1). Only the across-time variance term is used, added to the LeWM loss. PLDM's other VICReg-style terms and its own architecture are not used. |
 | e | Temporally centred SIGReg: SIGReg on r_t = z_t − (window mean), replacing the batch-axis target (λ tuned) | 64 | TC-LeWM (Liu et al., arXiv 2607.26924, Eq. 2 and 5; default W = 4, λ = 0.09). Our window is the 4-frame training sequence, which equals their default W = 4 for four-frame sequences. Their centring-window placement is not stated; ours is the clip mean. A normality test along time (LeNEPA, as cited by MotionJEPA "LeWM-Time") is degenerate with 4 frames and is not used. |
-| f | Per-layout SIGReg: SIGReg within each layout's samples in the batch, weighted by the layout's share; groups of one sample dropped; replaces the batch-wide term (λ tuned) | 64 | jackshuxu/wm-vit-sigreg (per-environment SIGReg, 2 environments, commit 3da8e93; no licence file, so reimplemented, not copied), credited. Their additional within-clip SIGReg, NCE and EMA terms are not used. **With random batches over 64 layouts a group averages 2 samples**, so this test is weak by construction. That is the honest transfer of their method to 64 environments, and it is stated as a limitation. |
+| f | Per-layout SIGReg on **8-layout × 16-episode block batches (our sampler)**: SIGReg within each layout's 16 samples, weighted by the layout's share (1/8 each), replacing the batch-wide term (λ tuned) | 64 | jackshuxu/wm-vit-sigreg (per-environment SIGReg, 2 environments, commit 3da8e93; no licence file, so reimplemented, not copied), credited. Their additional within-clip SIGReg, NCE and EMA terms are not used. **This version uses our block sampler**, so that every layout in a batch has many samples, as each of the source's two environments did. With random batches over 64 layouts a layout averages about 2 samples, so that version is kept only as a development-only check ("fr": random batches, λ = 0.09, tuning seed, both environments; never a final arm). |
 | g | 8 training layouts, random batches, strongest 8-layout recipe | 8 | Recipe from development data: J8 (joint) beats E8_D8_C8 (staged). Mean of E2 and E3b two-seed means: J8 56.5 against 51.5 (E2 34.9 / 24.5; E3b 78.1 / 78.6). |
 | h | Larger batch: random, N = 512, 5,000 steps (the same 2.56 M sequences as the others), warmup 125, lr 3e-4 | 64 | No source; its collapse price at K64 N512 is about c·(1 − 1/64 + 8) ≈ 8.4 (Prop. 1), so it is predicted to avoid collapse. **Costed: about the same as arm a per pipeline, so it fits and is included.** |
 
@@ -36,7 +36,7 @@ Every arm uses the M1 model (64-pixel conv encoder, LeWM predictor, BatchNorm pr
 ## 3. Tuning (development only; runs after item 3)
 
 - **Data:** development seed 0 pools (`{env}_K64_s0`) and the pilot's validation goals (16 layouts × 6 goals; E2 76 reachable, E3b 96). No new seed, no sealed layout.
-- **Budget:** three configurations for each of b–f, fixed now. Index 1 is the source default or our default:
+- **Budget:** three configurations for each of b–f, fixed now, plus the development-only check fr (not selected, never final). Index 1 is the source default or our default:
 
   | Arm | Config 0 | Config 1 | Config 2 |
   |---|---|---|---|
@@ -44,7 +44,7 @@ Every arm uses the M1 model (64-pixel conv encoder, LeWM predictor, BatchNorm pr
   | c | IDM 0.1 | 0.3 | 1.0 |
   | d | variance 0.1 | 0.3 | 1.0 |
   | e | TC-SIGReg λ 0.03 | 0.09 (TC-LeWM default) | 0.27 |
-  | f | per-layout SIGReg λ 0.03 | 0.09 | 0.27 |
+  | f | per-layout SIGReg λ 0.03, 8 × 16 blocks | 0.09, 8 × 16 | 0.27, 8 × 16 |
 
 - **Grid reasoning:**
   - c and d span one decade at ratio 3, ending at the earlier repair's setting. tv1 (weight 1) and tv3idm (weight 3 plus IDM 1) broke E3b, so the grid runs below them.
@@ -56,7 +56,7 @@ Every arm uses the M1 model (64-pixel conv encoder, LeWM predictor, BatchNorm pr
   - b config 1: `kill_e2_c2_s0` and `kill_e3b_block_s0` and their D64/C64;
   - g: pilot `{env}_enc_K8_s0` and `cost_E8_C8`.
 - **Planning:** every configuration is planned afresh with the chosen recipe into `reports/icml27/diversity/itemf/`.
-- **New runs:** 14 configurations × 2 environments = 28 pipelines, plus 6 plan-only jobs.
+- **New runs:** 14 configurations × 2 environments = 28 pipelines, plus the fr check (2 pipelines) and 4 plan-only jobs (a and b config 1, both environments).
 - **Selection rule, one shared setting per arm across E2 and E3b (`itemf.select`):**
   - Pick the configuration with the highest mean of E2 and E3b development success, among those with E3b ≥ (arm a's E3b development success − 10 points).
   - If none qualifies, take the highest E3b.
@@ -66,11 +66,12 @@ Every arm uses the M1 model (64-pixel conv encoder, LeWM predictor, BatchNorm pr
 
 ## 4. Final runs (after the user's code review and approval only)
 
-- **Seeds:** three new training seeds, 3, 4 and 5. Each has its own new pools: K64 for a–f and h, and K8 for g, built by the existing pipeline (`pools.build`).
+- **Seeds:** three new training seeds, 3, 4 and 5, in both environments. **In E2 only, arms a, b and g also get seeds 6 and 7 (five seeds: 3–7).** Every comparison uses only the seeds both arms share (`hier_contrast`, unit-tested), so E2 b − a and b − g use 5 seeds, and every other comparison uses 3. Each has its own new pools: K64 for a–f and h, and K8 for g, built by the existing pipeline (`pools.build`).
   - `pools.splits` with seeds 0–5 leaves every existing split unchanged (checked, and unit-tested against the stored meta of seeds 0–1).
   - The new training units are disjoint from the sealed tests, validation, development units and the seed 0–2 pools.
+  - **E2 seeds 6 and 7:** existing splits and seeds 3–5 are unchanged with them added, and every unit is distinct (checked). Seed 6's generator seeds lie in the validation range (326019–326097) and seed 7's lie just past the sealed interpolation set (327039–327118). Their units are distinct from validation and sealed units by key, as the collision check verifies.
   - **E3b has only 526 distinct shapes. Seeds 3–5 use almost all the remaining ones,** so no further disjoint E3b seed exists. Seed 5's generator seeds reach the numeric range of the sealed generator; units are distinct by key, as checked.
-- **Arms:** 8 arms × 2 environments × 3 seeds = 48 pipelines, each with the selected configuration.
+- **Arms:** 8 arms × 2 environments × 3 seeds = 48 pipelines, plus 6 for E2 seeds 6–7 of a, b and g, so **54 pipelines**, each with the selected configuration. Final job names: `260_itemf_final_{env}_{arm}_s{seed}`.
 - **Sealed test:** interpolation layouts only, 32 per environment, 6 goals per layout from goal seed 327900 / 347900 (E2 drops unreachable goals, as the validation set does).
   - **Collision check before opening:** `itemf.check` (keys only; overlap 0 for both environments, unit-tested).
   - **Opened once:** `itemf.sealed_goals` refuses unless both the written approval file `docs/ICML_DIVERSITY_ITEMF_SEALED_APPROVAL.md` exists and `ICML_OPEN_SEALED=itemf-final-approved` is set.
@@ -108,15 +109,16 @@ Every arm uses the M1 model (64-pixel conv encoder, LeWM predictor, BatchNorm pr
 
 | Comparison | Development per-seed differences | Power, 3 seeds | Power, 5 seeds* |
 |---|---|---|---|
-| E2 (i) b − a | +36.5, +35.4 | ≈ 1.00 | ≈ 1.00 |
+| E2 (i) b − a (**5 seeds used**) | +36.5, +35.4 | ≈ 1.00 | ≈ 1.00 |
 | E3b (i) non-inferiority, margin 8, true difference ≈ +0.5 | +3.1, −2.1 | 0.79 | 0.95 |
-| E2 (iii) b − g (g = J8) | +1.0, +17.2 | 0.42 (Holm worst step 0.19) | 0.62 (0.35) |
+| E2 (iii) b − g (g = J8; **5 seeds used**) | +1.0, +17.2 | 0.42 (Holm worst step 0.19) | **0.62 (0.35)** |
 | E3b (iii) b − g | +9.4, +5.2 | 0.66 (0.39) | 0.86 (0.66) |
 
 \*Five disjoint seeds are impossible in E3b (shape supply).
 
 - **Minimum detectable difference at 80% power, 3 seeds:** E2 14.6 points; E3b 8.6 points.
-- **Question (iii) is underpowered at 3 seeds** in both environments, E2 especially. It is reported as an estimate with its CI, not as a confirmatory answer.
+- **Question (iii) is underpowered** even with five E2 seeds: power 0.62 at α = 0.05, 0.35 at the worst Holm step. In E3b (3 seeds) it is 0.66 (0.39). It stays **secondary**: it is reported as an estimate with its CI, and **the paper does not make it a main claim unless its Holm-adjusted test passes**.
+- Minimum detectable difference at 80% power, E2 with 5 seeds: 11.3 points.
 - **(ii):** there are no development data for tuned c–f yet. The same minimum detectable differences apply, so (ii) can detect only large differences.
 
 ## 7. Compute, disk and schedule
@@ -132,20 +134,33 @@ Every arm uses the M1 model (64-pixel conv encoder, LeWM predictor, BatchNorm pr
 | Block | Pipelines | Wall clock at 3 slots |
 |---|---|---|
 | Items 1–3 remaining (queued now) | — | about 12 h (until about 26 Dec, 08:00) |
-| F tuning (after item 3) | 28 new + 6 plan-only | about 18 h (until about 27 Dec, 02:00) → **ready for review** |
+| F tuning (after item 3) | 28 new + 2 fr + 4 plan-only | about 19 h → **ready for review** |
 | Items 4–6 (approved; while the user reviews) | — | about 15 h |
-| F final (after approval) | 48 + 12 pool builds | about 32 h |
-| **Total from now** | | **about 77 h of queue time**, plus review time |
+| F final (after approval) | 54 + 16 pool builds + 1 rebuild check (builds occupy a slot) | about 35 h |
+| **Total from now** | | **about 81 h of queue time**, plus review time |
 
 - **Finish:** about 29 December if approval comes by 27 December, so **January 5 is met** with about 6 days of slack (about 4 days if the RAM guard holds the queue to 2 slots).
 - **No arm needs to be cut.** If time runs short, the order to cut is:
   1. h (no source baseline);
   2. f (weak by construction at K = 64);
   3. the second recipe check.
-- **Disk:** 12 new pools × 12 GB = 144 GB. Free space is 262 GB now, but items 3 and 4 add about 36 GB, which would leave less than the 100 GB rule.
-  - **Plan:** build seeds 3 and 4 first (96 GB), train every arm on seed 3, then delete seed 3's pools before building seed 5.
-  - Pools are rebuilt deterministically by `pools.build`, and final planning needs only the trained models.
-  - **This deletion needs the user's approval at review.** Nothing is deleted before that.
+- **Disk:** 16 new pools × 12 GB = 192 GB (E2 K64 and K8 for seeds 3–7; E3b K64 and K8 for seeds 3–5). Free space is about 262 GB. Pools for at most two seeds are kept at once (≤ 96 GB).
+  - **Deletion (approved by the user, 25 December, only as follows; `itemf_disk.py`, unit-tested refusals):**
+    - **First, the rebuild check:** one new pool (e2_K8_s3) is rebuilt under another name, and every file's SHA-256 must match exactly (meta.json without its name field). **If they do not match, nothing is ever deleted and the user is told.** On a match, only the verified duplicate is removed.
+    - Only pools named `{e2,e3b}_K{64,8}_s{3..7}`, built for item F's final runs, may be deleted.
+    - A pool is deleted only after every final run using it is verified done (script in `queue/done` and complete sealed output).
+    - Each deletion is logged with the pool's checksums.
+    - **Never deleted:** pools for seeds 0–2, trained models, results, or anything sealed.
+- **RAM (user rule):**
+  - No smoke test or dataset build runs beside three training jobs. Builds and smoke tests run as queue jobs that occupy one of the 3 slots.
+  - The guard releases held jobs into any free slot when free RAM is ≥ 45%. Only jobs the guard actually stopped are limited to running next to one other job.
+
+## 9. Amendments (25 December 2026, evening; user decisions; committed before any tuning result existed)
+
+1. **Arm f** is per-layout SIGReg on 8 × 16 block batches, with the same three λ values. This version uses our sampler. The random-batch version (λ = 0.09) is a development-only check in both environments.
+2. **E2:** five training seeds (3–7) for arms a, b and g; the other arms use seeds 3–5. Comparisons use shared seeds only. Power and hours are updated (§6, §7). Question (iii) stays secondary and is not a main claim unless its adjusted test passes.
+3. **Disk:** deletion follows the rule in §7 only.
+4. **RAM:** the slot and guard rules are in §7.
 
 ## 8. Not done here
 

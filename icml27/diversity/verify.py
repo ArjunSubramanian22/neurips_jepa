@@ -64,13 +64,27 @@ def output_check(name):
         r = rows(SIG / "jblock" / env / f"Jblock64_s{m.group(2)}.jsonl")
         n = len({x["goal_index"] for x in r})
         return n == GOALS[env] and len(r) == GOALS[env], f"Jblock64 {env} plan file {n}/{GOALS[env]} goals"
-    m = re.match(r"\d+_itemf_tune_(e2|e3b)_([a-h]\d?)\.sh$", name)
+    m = re.match(r"\d+_itemf_tune_(e2|e3b)_([a-h]\d?|fr)\.sh$", name)
     if m:
         env, tag = m.groups()
         r = rows(REPO / f"reports/icml27/diversity/itemf/{env}/{tag}_joint_val_s0.jsonl") or \
             rows(REPO / f"reports/icml27/diversity/itemf/{env}/{tag}_staged_val_s0.jsonl")
         n = len({x["goal_index"] for x in r})
         return n == GOALS[env] and len(r) == GOALS[env], f"itemf tuning plan {n}/{GOALS[env]} goals"
+    m = re.match(r"\d+_itemf_final_(e2|e3b)_([a-h])_s(\d)\.sh$", name)
+    if m:
+        env, arm, seed = m.group(1), m.group(2), int(m.group(3))
+        base = REPO / "reports/icml27/diversity/itemf"
+        sel, goals, rec = base / "selected.json", base / env / "sealed_goals.json", base / "recipe.json"
+        if not (sel.exists() and goals.exists() and rec.exists()):
+            return False, "not run (selection, recipe or sealed goals missing)"
+        cfg = json.loads(sel.read_text())["arms"].get(arm, {}).get("selected")
+        tag = f"{arm}{cfg}" if cfg is not None else arm
+        recipe = "joint" if arm == "g" else json.loads(rec.read_text())["recipe"]
+        want = len(json.loads(goals.read_text()))
+        r = rows(base / env / f"{tag}_{recipe}_sealed_s{seed}.jsonl")
+        n = len({x["goal_index"] for x in r})
+        return n == want and len(r) == want, f"itemf final {n}/{want} sealed goals"
     m = re.match(r"\d+_build_(\w+)\.sh$", name)
     if m:
         meta = DATA / m.group(1) / "meta.json"

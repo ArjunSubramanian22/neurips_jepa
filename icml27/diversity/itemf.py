@@ -6,7 +6,8 @@ Arms (E2 and E3b, original M1 model, 20,000-step schedule, batch 128 unless stat
   c  original loss + inverse-dynamics MLP (tuned weight), K = 64
   d  original loss + PLDM across-time variance (tuned weight, margin 0.5), K = 64
   e  temporally centred SIGReg (TC-LeWM; tuned lambda), K = 64
-  f  per-layout SIGReg (after wm-vit-sigreg; tuned lambda), K = 64
+  f  per-layout SIGReg (after wm-vit-sigreg; tuned lambda) on 8 x 16 block batches (our sampler), K = 64
+     (development-only check "fr": the same loss on random batches, lambda 0.09, tuning seed only)
   g  8 training layouts, random batches, strongest 8-layout recipe from development data (J8), K = 8
   h  larger batch: random, N = 512, K = 64, 5,000 steps (same number of sequences as the others), warmup 125
 Recipe for a-f and h: RECIPE (joint or staged), chosen from development data before the freeze (choose_recipe).
@@ -32,6 +33,7 @@ from icml27.diversity import train as T
 OUT = smoke.path(Path("reports/icml27/diversity/itemf"), "itemf")
 TUNE_SEED = 0
 FINAL_SEEDS = (3, 4, 5)
+FINAL_SEEDS_E2_ABG = (3, 4, 5, 6, 7)  # user decision: five E2 seeds for arms a, b and g (power for (i) and (iii))
 STEPS = smoke.pick(20000, 30)
 
 # Tuning grid: three configurations per tuned arm (b-f), fixed before tuning. Index 1 is the source default.
@@ -41,9 +43,9 @@ GRID = {
     "d": [dict(time_var=0.1), dict(time_var=0.3), dict(time_var=1.0)],
     "e": [dict(sigreg_mode="tc", sigreg_weight=0.03), dict(sigreg_mode="tc", sigreg_weight=0.09),
           dict(sigreg_mode="tc", sigreg_weight=0.27)],
-    "f": [dict(sigreg_mode="layout", sigreg_weight=0.03), dict(sigreg_mode="layout", sigreg_weight=0.09),
-          dict(sigreg_mode="layout", sigreg_weight=0.27)],
+    "f": [dict(sigreg_mode="layout", sigreg_weight=w, layouts_per_batch=8) for w in (0.03, 0.09, 0.27)],
 }
+DEVCHECK = {"fr": dict(sigreg_mode="layout", sigreg_weight=0.09)}  # development only: per-layout SIGReg, random batches
 FIXED = {"a": {}, "g": {}, "h": dict(batch=512, warmup=125)}
 DEFAULT_CFG = {"b": 1, "c": 1, "d": 1, "e": 1, "f": 1}
 E3B_GUARD = 10.0  # selection constraint: E3b development success >= arm a's minus this many points
@@ -58,7 +60,13 @@ def steps_of(arm):
 
 
 def kwargs_of(arm, cfg):
+    if arm in DEVCHECK:
+        return dict(DEVCHECK[arm])
     return dict(GRID[arm][cfg]) if arm in GRID else dict(FIXED[arm])
+
+
+def final_seeds(env, arm):
+    return FINAL_SEEDS_E2_ABG if env == "e2" and arm in ("a", "b", "g") else FINAL_SEEDS
 
 
 def tag_of(arm, cfg):
@@ -115,6 +123,7 @@ def arm_recipe(arm):
 
 
 def tune(env, arm, cfg, seed=TUNE_SEED):
+    assert seed == TUNE_SEED or smoke.on(), "tuning uses the development seed only"
     rec = arm_recipe(arm)
     assert rec in ("joint", "staged"), "recipe not chosen yet (choose_recipe)"
     return plan(env, arm, cfg, seed, rec, "val")
@@ -185,7 +194,7 @@ def check():
     (seeds 0-5), validation and development, by key. Generates unit keys only; no goals, no rendering."""
     res = {}
     for env in ("e2", "e3b"):
-        sp = pools.splits(env, seeds=(0, 1, 2) + FINAL_SEEDS)
+        sp = pools.splits(env, seeds=(0, 1, 2) + (FINAL_SEEDS_E2_ABG if env == "e2" else FINAL_SEEDS))
         test = {pools._key(env, u) for _, u in sp["test_interp"]}
         used = {pools._key(env, u) for k, v in sp.items() if k != "test_interp" for _, u in v}
         used |= pools.development_keys(env)
@@ -220,6 +229,7 @@ def sealed_goals(env):
 
 
 def final(env, arm, seed):
+    assert arm not in DEVCHECK and seed in final_seeds(env, arm), (env, arm, seed)
     sel = json.loads((OUT / "selected.json").read_text())
     cfg = sel["arms"][arm]["selected"] if arm in GRID else None
     return plan(env, arm, cfg, seed, arm_recipe(arm), "sealed", goal_rows=sealed_goals(env))
@@ -229,7 +239,7 @@ def final(env, arm, seed):
 def hier_contrast(rows_by_arm_seed, wa, wb, draws=10000, rng_seed=0):
     """Mean over seeds of (arm A - arm B) layout-mean success, paired by seed, layout and goal. Bootstrap: resample
     seeds, then layouts, then goals within layouts (same draws for both arms). Returns estimate, 95% CI, p."""
-    seeds = sorted(rows_by_arm_seed[wa])
+    seeds = sorted(set(rows_by_arm_seed[wa]) & set(rows_by_arm_seed[wb]))  # only seeds both arms share
     per_seed = []
     for s in seeds:
         A, B = rows_by_arm_seed[wa][s], rows_by_arm_seed[wb][s]
@@ -250,7 +260,8 @@ def hier_contrast(rows_by_arm_seed, wa, wb, draws=10000, rng_seed=0):
         bs[k] = np.mean(vals)
     p = float(min(1.0, 2 * min((bs <= 0).mean(), (bs >= 0).mean())))
     return {"est": 100 * est, "ci": [100 * float(np.quantile(bs, 0.025)), 100 * float(np.quantile(bs, 0.975))],
-            "p_two_sided": p, "per_seed": [100 * float(np.mean([v.mean() for v in ps])) for ps in per_seed]}
+            "p_two_sided": p, "seeds": seeds,
+            "per_seed": [100 * float(np.mean([v.mean() for v in ps])) for ps in per_seed]}
 
 
 def holm(pvals, alpha=0.05):

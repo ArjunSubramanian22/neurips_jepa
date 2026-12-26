@@ -19,7 +19,9 @@ def test_every_tuned_arm_gets_the_same_number_of_configurations():
 def test_arm_kwargs():
     assert F.kwargs_of("b", 1) == {"layouts_per_batch": 8}
     assert F.kwargs_of("e", 1) == {"sigreg_mode": "tc", "sigreg_weight": 0.09}
-    assert F.kwargs_of("f", 0) == {"sigreg_mode": "layout", "sigreg_weight": 0.03}
+    assert F.kwargs_of("f", 0) == {"sigreg_mode": "layout", "sigreg_weight": 0.03, "layouts_per_batch": 8}
+    assert [F.kwargs_of("f", c)["sigreg_weight"] for c in range(3)] == [0.03, 0.09, 0.27]
+    assert F.kwargs_of("fr", None) == {"sigreg_mode": "layout", "sigreg_weight": 0.09}  # development-only check
     assert F.kwargs_of("h", None) == {"batch": 512, "warmup": 125}
     assert F.k_of("g") == 8 and F.k_of("a") == 64
     # equal sequences: h sees 512 x 5,000 = 128 x 20,000
@@ -79,3 +81,33 @@ def test_holm():
     assert h["x"]["reject"] and h["y"]["reject"] is True and h["z"]["reject"] is True
     h = F.holm({"x": 0.001, "y": 0.03, "z": 0.04})
     assert h["x"]["reject"] and not h["y"]["reject"] and not h["z"]["reject"]
+
+
+def test_final_seeds_and_shared_seed_contrasts():
+    assert F.final_seeds("e2", "a") == F.final_seeds("e2", "b") == F.final_seeds("e2", "g") == (3, 4, 5, 6, 7)
+    assert F.final_seeds("e2", "c") == F.final_seeds("e3b", "a") == (3, 4, 5)
+    rng = np.random.default_rng(1)
+    units = np.repeat(np.arange(4), 6)
+    A = {s: _rows(rng.random(24) < 0.5, units) for s in (3, 4, 5, 6, 7)}
+    C = {s: _rows(rng.random(24) < 0.5, units) for s in (3, 4, 5)}
+    r = F.hier_contrast({"A": A, "C": C}, "A", "C", draws=100)
+    assert r["seeds"] == [3, 4, 5] and len(r["per_seed"]) == 3
+
+
+def test_disk_delete_refuses_everything_outside_the_rule(tmp_path, monkeypatch):
+    from icml27.diversity import itemf_disk as D
+
+    for bad in ("e2_K64_s0", "e2_K64_s2", "e3b_K8_s1", "e2_K1_s3", "runs", "e2_K64_s3_rebuildcheck", "../e2_K64_s3"):
+        with pytest.raises(AssertionError):
+            D.delete(bad)
+    monkeypatch.setattr(D, "RECORD", tmp_path / "none.json")
+    with pytest.raises(AssertionError, match="rebuild check"):
+        D.delete("e2_K64_s3")
+    (tmp_path / "bad.json").write_text(json.dumps({"match": False}))
+    monkeypatch.setattr(D, "RECORD", tmp_path / "bad.json")
+    with pytest.raises(AssertionError, match="rebuild check"):
+        D.delete("e2_K64_s3")
+    (tmp_path / "ok.json").write_text(json.dumps({"match": True}))
+    monkeypatch.setattr(D, "RECORD", tmp_path / "ok.json")
+    with pytest.raises(AssertionError, match="verified done"):
+        D.delete("e2_K64_s3")  # no final run exists yet
