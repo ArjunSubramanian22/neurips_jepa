@@ -26,6 +26,10 @@ prevents it with no change to the loss.**
 6. **Collapse-then-escape and its order:** runs collapse early and some escape later. Higher pressure escapes earlier (Kendall τ_b 0.79 [0.61, 0.90]).
 7. **Planning:** E2 follow-up (above); E3b B1024 planning on training and new backgrounds (exploratory, not run yet).
 
+8. **Post-hoc K curve** (`figures/k_curve.pdf`; every seed at 5,000 steps; block runs marked separately).
+   - In E2 the collapse is abrupt: share 0.52 at K = 16, 0.00002 at K = 32.
+   - In E3b it is gradual over 16–256 backgrounds, roughly linear in log K, and R² drops sharply only between 256 and 1,024.
+
 ## Secondary: the price theory, with its failures
 
 - **What it is:** a two-solution comparison, m = λ(S_c − S_h) − (P_h − P_c). It is not a model of training dynamics.
@@ -37,7 +41,9 @@ prevents it with no change to the loss.**
 - **The EPL cutoff did not transfer either:**
   - Fitted on E2, the cutoff 5.16 predicted collapse for B32 and B48. Neither collapsed; all 6 runs were partial.
   - B1024G32 (EPL 4.0, predicted collapsed) was healthy in both seeds at 5,000 steps. Whether it stays healthy at 20,000 steps comes from the B1024 planning runs: pending.
-- **Practical rule:** EPL, with the caveat that its cutoff is environment-specific.
+- **No rule is offered as "the practical rule".** EPL orders cells within E2, but its cutoff did not transfer to E3b.
+  - Its 0.86 accuracy on the 14 item 3 runs is binary and counts partial as not healthy.
+  - Scored three ways (partial is a miss), it is right on 4 of 14.
 
 ## Prior work and credit (must appear)
 

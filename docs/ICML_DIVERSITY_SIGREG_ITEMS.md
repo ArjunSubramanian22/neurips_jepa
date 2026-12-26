@@ -292,7 +292,8 @@ No sealed layout is opened.
 | B1024G32 (block, secondary) | 0 | healthy | 0.593 | 0.920 | healthy ✓ | collapsed ✗ | H H H H |
 | B1024G32 (block, secondary) | 1 | healthy | 0.607 | 0.915 | healthy ✓ | collapsed ✗ | H H H H |
 
-- **Primary: price 0/6, EPL 0/6.** All 6 disagreement runs are partial. **The price rule does not beat EPL.** As stated in advance, it is **dropped as a headline claim**, and EPL becomes the practical rule.
+- **Primary: price 0/6, EPL 0/6.** All 6 disagreement runs are partial. **The price rule does not beat EPL.** As stated in advance, it is **dropped as a headline claim**.
+  - **Correction (user, 26 December 2026):** EPL is **not** called "the practical rule". Its frozen cutoff did not transfer (below). The advance statement that EPL would become the practical rule is kept above as written, and superseded here.
   - B48 seed 1 (R² 0.7996) is not reclassified; the 0.80 threshold is unchanged.
 - **Both-collapsed cells:**
   - B1024 collapsed in both seeds; both rules right.
@@ -301,6 +302,8 @@ No sealed layout is opened.
   - B32 and B48 did not collapse;
   - the block cell B1024G32 (EPL 4.0) was healthy in both seeds at every checkpoint.
   - On all 14 item 3 runs (B16 included), the frozen cutoff 5.16 has accuracy 0.86. The best fitted cutoff (healthy if EPL ≥ 8.0) also has 0.86 (secondary; post hoc).
+  - **This accuracy is binary:** it scores "healthy vs not healthy", so **partial counts as not healthy**. 8 of the 14 runs are partial (B32 ×3, B48 ×3, B256 ×2), and EPL predicted *collapsed* for all 8; those count as correct in the 0.86.
+  - Scored three ways (predicted collapsed must be observed collapsed, predicted healthy must be observed healthy, partial is a miss for either), the frozen cutoff is right on 4 of 14 (B16 ×2, B1024 ×2).
 - **Price rule on the secondary block cell:** right in both seeds. It is not part of the primary test.
 
 **Item 3 POST-HOC probe analysis (analysis only, no training; no class is changed).** Output: `bg_probe.jsonl`; code: `bg_probe.py`.
@@ -399,3 +402,27 @@ Files: `icml27/diversity/b1024_plan.py`; `reports/icml27/diversity/sigreg/b1024p
 - For `size="tiny", patch_size=14, image_size=224, pretrained=False, use_mask_token=False` it builds `ViTModel(ViTConfig(hidden_size=192, num_hidden_layers=12, num_attention_heads=3, intermediate_size=768, image_size=224, patch_size=14), add_pooling_layer=False, use_mask_token=False)`. It then sets `model.config.interpolate_pos_encoding = True`.
 - Our reconstruction (`icml27/hard_lewm.py:setup`) passes the same config and constructor arguments, and also loads the authors' released weights with `strict=True`.
 - **The one difference:** it does not set `config.interpolate_pos_encoding`. This has no effect through the official `jepa.py`, which calls `encoder(pixels, interpolate_pos_encoding=True)` explicitly. The item 6 code will still set it, to match.
+
+## Post-hoc figure: within-context share and position R² against the number of contexts (26 December 2026; existing runs only)
+
+**Files:**
+- figure: `paper/icml27_diversity/figures/k_curve.{png,pdf}`;
+- points: `reports/icml27/diversity/sigreg/k_curve_points.csv`;
+- code: `icml27/diversity/fig_k_curve.py`.
+
+**Data:** every seed at 5,000 steps, N = 128, λ = 0.09.
+- **E2 (layouts):** random batches at K = 8, 16, 32, 64 (S11, kill cell 3, S12, S1). Block batches at K = 64 with G = 64, 32, 16, 8, 4 (S2, S3, S4, kill cell 2, S5).
+- **E3b (backgrounds):** random batches at K = 16, 32, 48, 256, 1024. Block batches at K = 1024 with G = 32.
+- Nothing new was trained or evaluated.
+
+**Where the change is gradual and where it is abrupt.** This is post hoc, and the resolution is limited to the K values that were run.
+- **E2 is abrupt.**
+  - The within-layout share is 0.74 at K = 8 and 0.52 at K = 16. At K = 32 it is 0.00002, four orders of magnitude lower. No K between 16 and 32 was run, so the jump is located only to that interval.
+  - Block batches at K = 64 show the same jump in G: G16 gives 0.51–0.54 and G32 gives 0.00003.
+  - In both series the jump falls between EPL ≈ 8 (healthy) and EPL ≈ 4 (collapsed).
+  - Position R² falls more gradually than the share: 0.89–0.97, then 0.93, then 0.27–0.41, then 0.01–0.03. At K = 32 the probe keeps some position information with almost no within-layout variance. A plausible reading, not tested, is that it is reading position from layout identity.
+- **E3b is gradual over 16–256 backgrounds.**
+  - The share is 0.69–0.72 at K = 16, 0.50–0.51 at 32, 0.38–0.39 at 48, 0.05–0.06 at 256 and 0.008–0.011 at 1,024. That is roughly linear in log K, with no jump at the sampled K.
+  - R² is 0.90–0.93 at 16 and 0.65–0.80 at 32–48. At 256 the seeds disagree (0.35 and 0.68). At 1,024 R² is negative (−3.1 and −2.5).
+  - The only abrupt step in E3b is in R² between 256 and 1,024, and only two K values bracket it.
+- **Block batches in E3b at equal EPL:** B1024G32 (EPL 4) has a share of 0.59–0.61 and R² of 0.92. Random K = 32 (EPL ≈ 4.07) has a share of 0.50–0.51 and R² of 0.65–0.74. At the same EPL the block run is healthier, so EPL alone does not order the E3b runs. This is another way of seeing that the EPL cutoff did not transfer.
